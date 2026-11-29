@@ -12,6 +12,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from legal_content import PRIVACY, TERMS
 LANGS = {"en": "English", "pl": "Polski", "de": "Deutsch", "es": "Español"}
 path = lambda page, l: f"/{page}/" if l == "en" else f"/{page}/{l}/"
+home = lambda l: "/" if l == "en" else f"/{l}/"
+SITE = "https://critterboard.app"
+OG_LOCALE = {"en": "en_GB", "pl": "pl_PL", "de": "de_DE", "es": "es_ES"}
 
 UI = {
     "en": dict(title="Help & About", sub="Everything about finding, scanning and collecting bugs.", home="← Back to critterboard.app", toc="On this page", faq="FAQ", photo="Taking a good photo", contact="Contact", contactText="A real human reads every message. Reply usually within 48 hours.", footer="Bug identification runs on your device. © 2026 Critterboard · open source"),
@@ -275,8 +278,6 @@ summary{cursor:pointer;font-weight:700}details p{margin:8px 0 2px}
 .tip{display:flex;gap:12px;margin-bottom:10px}.tip i{font-style:normal;font-size:1.4rem}
 .help{background:var(--gn);color:#fff;border:var(--bd);border-radius:18px;box-shadow:var(--sh);padding:22px 24px;margin:26px 0 40px}
 .help a{color:#fff;font-weight:700}.help h2{color:#fff}
-.lang-menu a{display:block;width:100%;text-align:left;border-radius:8px;padding:8px 12px;font-family:"DM Sans",sans-serif;font-size:.9rem;color:var(--bk);text-decoration:none}
-.lang-menu a:hover,.lang-menu a[aria-current="true"]{background:var(--y)}
 .ft-links{flex-wrap:wrap}
 @media (max-width:768px){nav .container{max-width:none}.card{padding:22px 20px 4px}.mit{display:none}footer .container{flex-direction:column;align-items:flex-start;gap:10px}}
 """
@@ -309,10 +310,10 @@ def shared_nav(page, lang):
         f'<li><a href="{path(page, l)}" hreflang="{l}" data-lang="{l}"{" aria-current=true" if l == lang else ""}>{flag} {nm}</a></li>'
         for l, flag, nm in (("en", "🇬🇧", "English"), ("pl", "🇵🇱", "Polski"), ("es", "🇪🇸", "Español"), ("de", "🇩🇪", "Deutsch")))
     return f"""<nav><div class="container">
-<a href="/" class="logo"><div class="logo-icon">🪲</div>Critterboard</a>
+<a href="{home(lang)}" class="logo"><div class="logo-icon">🪲</div>Critterboard</a>
 <div class="nav-r"><div class="lang-switch">
-<button class="lang-btn" id="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="{html.escape(st.get('lang_label', 'Language'))}"><span>{lang.upper()}</span><span class="lang-caret" aria-hidden="true">▾</span></button>
-<ul class="lang-menu" id="lang-menu" role="listbox" hidden>{items}</ul></div>
+<button class="lang-btn" id="lang-btn" type="button" aria-expanded="false" aria-label="{html.escape(st.get('lang_label', 'Language'))}"><span>{lang.upper()}</span><span class="lang-caret" aria-hidden="true">▾</span></button>
+<ul class="lang-menu" id="lang-menu" hidden>{items}</ul></div>
 <a href="https://github.com/krzysztofradomski/critterboard" target="_blank" rel="noopener" class="mit">{html.escape(st['nav_mit'])}</a></div>
 </div></nav>"""
 
@@ -364,13 +365,18 @@ def render(page, lang):
         eyebrow, headline, upd, lead, body = (PRIVACY if page == "privacy" else TERMS)[lang]
         secs = [(None, t, "".join(block(b) for b in bs)) for t, bs in body]
     cards = "".join(f'<section{f" id=" + chr(34) + s + chr(34) if s else ""}><h2>{e(t)}</h2>{b}</section>' for s, t, b in secs)
-    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="https://critterboard.app{path(page, l)}">' for l in LANGS)
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{path(page, l)}">' for l in LANGS)
+    alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{path(page, "en")}">'
     helpbox = f'<div class="help"><h2>{e(n["more"])}</h2><p>{e(n["moreText"])}</p><p><a href="mailto:hello@critterboard.app">hello@critterboard.app</a></p></div>'
     title = {"support": n["support"], "privacy": n["privacy"], "terms": n["terms"]}[page]
     return f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{e(title)} — Critterboard</title><meta name="description" content="{e(lead)}">
-<link rel="canonical" href="https://critterboard.app{path(page, lang)}">{alts}
+<link rel="canonical" href="{SITE}{path(page, lang)}">{alts}
+<meta name="theme-color" content="#f5c840"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="Critterboard"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{path(page, lang)}"><meta property="og:locale" content="{OG_LOCALE[lang]}">
+<meta property="og:title" content="{e(title)} — Critterboard"><meta property="og:description" content="{e(lead)}">
+<meta property="og:image" content="{SITE}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>{SHARED_CSS}{PAGE_CSS}</style></head><body>
@@ -381,6 +387,39 @@ def render(page, lang):
 {MENU_JS}</body></html>"""
 
 
+def render_landing(lang):
+    """website/public/<lang>/index.html: the landing page with `lang`'s I18N strings baked in, so crawlers see the copy.
+
+    The page's JS keeps it in that language (data-fixed-lang); the hreflang set is copied unchanged from index.html.
+    """
+    import re
+    st, s = landing_strings(lang), INDEX
+    esc = lambda v: html.escape(v, quote=False)
+    def sub(pattern, repl, count=1, flags=0):
+        nonlocal s
+        s, n = re.subn(pattern, repl, s, flags=flags)
+        assert n == count, (pattern, n)  # fail loudly if index.html markup drifts
+    sub(r'<html lang="en">', f'<html lang="{lang}" data-fixed-lang>')
+    sub(r'<title>.*?</title>', lambda m: f"<title>{esc(st['title'])}</title>")
+    for attr, key in (('name="description"', "meta_desc"), ('property="og:title"', "title"), ('property="og:description"', "meta_desc")):
+        sub(rf'(<meta\s+{attr}\s+content=")[^"]*', lambda m, k=key: m.group(1) + html.escape(st[k]))
+    sub(r'(<link rel="canonical" href=")https://critterboard.app/(")', rf'\g<1>{SITE}{home(lang)}\2')
+    sub(r'(<meta property="og:url" content=")https://critterboard.app/(")', rf'\g<1>{SITE}{home(lang)}\2')
+    sub(r'(<meta property="og:locale" content=")en_GB', rf'\g<1>{OG_LOCALE[lang]}')
+    sub(r'<a href="/" class="logo">', f'<a href="{home(lang)}" class="logo">')
+    sub(r'(<a href="[^"]*" hreflang="(\w+)" data-lang="\2")>', lambda m: m.group(1) + (' aria-current="true">' if m.group(2) == lang else ">"), count=4)
+    sub(r'(<span id="lang-current">)EN<', lambda m: m.group(1) + esc(st["_label"]) + "<")
+    sub(r'src="/img/screens/en-', f'src="/img/screens/{lang}-', count=4)
+    sub(r'href="/(support|privacy|terms)/" data-page=', lambda m: f'href="{path(m.group(1), lang)}" data-page=', count=3)
+    for attr in ("placeholder", "alt", "aria-label"):
+        sub(rf'(?<![-\w]){attr}="[^"]*"(\s+data-i18n-{attr}="(\w+)")', lambda m, a=attr: f'{a}="{html.escape(st[m.group(2)])}"{m.group(1)}',
+            count=len(re.findall(rf"data-i18n-{attr}=", INDEX)))
+    # element text: everything up to the next tag, as applyLang's textContent would set it
+    keys = re.findall(r'data-i18n="(\w+)"', INDEX)
+    sub(r'(data-i18n="(\w+)"[^>]*>)[^<]*', lambda m: m.group(1) + esc(st[m.group(2)]), count=len(keys))
+    return s
+
+
 import shutil
 SHARED_CSS = shared_css()
 shutil.rmtree(PUB / "help", ignore_errors=True)  # superseded by /support/ (see _redirects)
@@ -389,5 +428,20 @@ for page in ("support", "privacy", "terms"):
         d = PUB / page / ("" if lang == "en" else lang)
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(render(page, lang), encoding="utf-8")
+for lang in LANGS:
+    if lang != "en":  # English is the hand-edited index.html itself
+        (PUB / lang).mkdir(exist_ok=True)
+        (PUB / lang / "index.html").write_text(render_landing(lang), encoding="utf-8")
 (PUB / "_redirects").write_text("/help /support 301\n/help/* /support/:splat 301\n")
-print("wrote support, privacy, terms x", list(LANGS))
+
+# sitemap.xml: every landing and generated page, each with its hreflang set.
+def _url(loc, alts=""):
+    return f"<url><loc>{SITE}{loc}</loc>{alts}</url>"
+pages = ("support", "privacy", "terms")
+alt = lambda url: "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url(l)}"/>' for l in LANGS) \
+    + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{url("en")}"/>'
+urls = [_url(home(l), alt(home)) for l in LANGS] \
+    + [_url(path(p, l), alt(lambda x, p=p: path(p, x))) for p in pages for l in LANGS]
+(PUB / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+                                 + "\n".join(urls) + "\n</urlset>\n")
+print("wrote landing, support, privacy, terms x", list(LANGS))

@@ -1,7 +1,11 @@
 <!doctype html>
 <html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Support — Critterboard</title><meta name="description" content="Alles übers Finden, Scannen und Sammeln von Insekten.">
-<link rel="canonical" href="https://critterboard.app/support/de/"><link rel="alternate" hreflang="en" href="https://critterboard.app/support/"><link rel="alternate" hreflang="pl" href="https://critterboard.app/support/pl/"><link rel="alternate" hreflang="de" href="https://critterboard.app/support/de/"><link rel="alternate" hreflang="es" href="https://critterboard.app/support/es/">
+<link rel="canonical" href="https://critterboard.app/support/de/"><link rel="alternate" hreflang="en" href="https://critterboard.app/support/"><link rel="alternate" hreflang="pl" href="https://critterboard.app/support/pl/"><link rel="alternate" hreflang="de" href="https://critterboard.app/support/de/"><link rel="alternate" hreflang="es" href="https://critterboard.app/support/es/"><link rel="alternate" hreflang="x-default" href="https://critterboard.app/support/">
+<meta name="theme-color" content="#f5c840"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="Critterboard"><meta property="og:type" content="website"><meta property="og:url" content="https://critterboard.app/support/de/"><meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Support — Critterboard"><meta property="og:description" content="Alles übers Finden, Scannen und Sammeln von Insekten.">
+<meta property="og:image" content="https://critterboard.app/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>:root {
@@ -194,12 +198,11 @@
       .lang-menu li {
         list-style: none;
       }
-      .lang-menu button {
+      .lang-menu a {
         display: block;
         width: 100%;
         text-align: left;
-        background: transparent;
-        border: none;
+        text-decoration: none;
         border-radius: 8px;
         padding: 8px 12px;
         font-family: "DM Sans", sans-serif;
@@ -207,8 +210,8 @@
         color: var(--bk);
         cursor: pointer;
       }
-      .lang-menu button:hover,
-      .lang-menu button[aria-current="true"] {
+      .lang-menu a:hover,
+      .lang-menu a[aria-current="true"] {
         background: var(--y);
       }
 
@@ -268,16 +271,14 @@ summary{cursor:pointer;font-weight:700}details p{margin:8px 0 2px}
 .tip{display:flex;gap:12px;margin-bottom:10px}.tip i{font-style:normal;font-size:1.4rem}
 .help{background:var(--gn);color:#fff;border:var(--bd);border-radius:18px;box-shadow:var(--sh);padding:22px 24px;margin:26px 0 40px}
 .help a{color:#fff;font-weight:700}.help h2{color:#fff}
-.lang-menu a{display:block;width:100%;text-align:left;border-radius:8px;padding:8px 12px;font-family:"DM Sans",sans-serif;font-size:.9rem;color:var(--bk);text-decoration:none}
-.lang-menu a:hover,.lang-menu a[aria-current="true"]{background:var(--y)}
 .ft-links{flex-wrap:wrap}
 @media (max-width:768px){nav .container{max-width:none}.card{padding:22px 20px 4px}.mit{display:none}footer .container{flex-direction:column;align-items:flex-start;gap:10px}}
 </style></head><body>
 <nav><div class="container">
-<a href="/" class="logo"><div class="logo-icon">🪲</div>Critterboard</a>
+<a href="/de/" class="logo"><div class="logo-icon">🪲</div>Critterboard</a>
 <div class="nav-r"><div class="lang-switch">
-<button class="lang-btn" id="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Sprache"><span>DE</span><span class="lang-caret" aria-hidden="true">▾</span></button>
-<ul class="lang-menu" id="lang-menu" role="listbox" hidden><li><a href="/support/" hreflang="en" data-lang="en">🇬🇧 English</a></li><li><a href="/support/pl/" hreflang="pl" data-lang="pl">🇵🇱 Polski</a></li><li><a href="/support/es/" hreflang="es" data-lang="es">🇪🇸 Español</a></li><li><a href="/support/de/" hreflang="de" data-lang="de" aria-current=true>🇩🇪 Deutsch</a></li></ul></div>
+<button class="lang-btn" id="lang-btn" type="button" aria-expanded="false" aria-label="Sprache"><span>DE</span><span class="lang-caret" aria-hidden="true">▾</span></button>
+<ul class="lang-menu" id="lang-menu" hidden><li><a href="/support/" hreflang="en" data-lang="en">🇬🇧 English</a></li><li><a href="/support/pl/" hreflang="pl" data-lang="pl">🇵🇱 Polski</a></li><li><a href="/support/es/" hreflang="es" data-lang="es">🇪🇸 Español</a></li><li><a href="/support/de/" hreflang="de" data-lang="de" aria-current=true>🇩🇪 Deutsch</a></li></ul></div>
 <a href="https://github.com/krzysztofradomski/critterboard" target="_blank" rel="noopener" class="mit">Open Source (MIT)</a></div>
 </div></nav>
 <main class="container"><p class="eyebrow">EIN BISSCHEN HILFE BEIM JAGEN</p><h1>Viel Spaß bei der Jagd.</h1><p class="lead">Alles übers Finden, Scannen und Sammeln von Insekten.</p>

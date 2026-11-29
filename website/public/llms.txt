@@ -1,0 +1,31 @@
+# Critterboard
+
+> Critterboard is a free, open-source (MIT) mobile game where you hunt real insects, photograph them and build a collection. A small AI model on the phone identifies each insect offline: no account, no cloud upload, no tracking. It is coming soon to iOS and Android; the beta opens in Europe first.
+
+Key facts:
+
+- Identification runs entirely on the device. Photos are never uploaded, and nobody trains on users' photos.
+- Each region has its own pack, trained only on the species found there. The Central Europe pack is about 145 MB: an 88 MB species-recognition model and a 56 MB offline map of Europe. Download it once on Wi-Fi; after that the app works with no signal.
+- Game loop: XP and levels (rarer species earn more), daily streaks with freezes, weekly quests, badges, species cards and an offline map of every catch.
+- Online features (global and weekly rankings, following friends, sharing sighting locations) are opt-in and off by default. There are still no accounts, and users can delete their online data at any time.
+- Citizen science: sightings export in Darwin Core, the format used by GBIF.
+- Optional chat guides run on Apple Intelligence, on the device (iPhone 15 Pro or later, iOS 26+).
+- Languages: English, Polish, German and Spanish.
+- Price: free, with no ads and no in-app purchases.
+
+## Pages
+
+- [Home](https://critterboard.app/): what Critterboard is, and the beta waitlist
+- [Help & FAQ](https://critterboard.app/support/): getting started, regional packs, progress, network features, troubleshooting, photo tips and your data
+- [Privacy](https://critterboard.app/privacy/): what is stored and where (almost everything stays on the phone)
+- [Terms](https://critterboard.app/terms/): terms of use for the app and website
+
+## Source
+
+- [GitHub repository](https://github.com/krzysztofradomski/critterboard): full source code under the MIT license
+
+## Optional
+
+- Translated pages: [Polish](https://critterboard.app/pl/), [German](https://critterboard.app/de/), [Spanish](https://critterboard.app/es/) home pages; add /pl/, /de/ or /es/ to /support/, /privacy/ or /terms/ for the rest
+- [Sitemap](https://critterboard.app/sitemap.xml)
+- Contact: hello@critterboard.app

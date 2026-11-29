@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Social preview card (website/public/og.jpg, 1200x630). Re-render from the repo root:
+  ~/Library/Caches/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-mac-arm64/chrome-headless-shell \
+    --hide-scrollbars --window-size=1200,630 --virtual-time-budget=5000 \
+    --screenshot=og.png "file://$PWD/tools/website/og_card.html" && python3 -c "from PIL import Image; Image.open('og.png').convert('RGB').save('website/public/og.jpg', quality=85)" && rm og.png
+-->
+<html lang="en"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=DM+Sans:wght@500&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #f5c840; color: #1a1209;
+         font-family: "DM Sans", sans-serif; display: flex; align-items: center; padding: 0 0 0 72px; position: relative; }
+  .l { width: 640px; }
+  .brand { display: flex; align-items: center; gap: 16px; font: 700 40px "Fredoka", sans-serif; margin-bottom: 34px; }
+  .brand img { width: 72px; height: 72px; border-radius: 18px; border: 3px solid #1a1209; box-shadow: 5px 5px 0 #1a1209; }
+  h1 { font: 700 72px/1.02 "Fredoka", sans-serif; letter-spacing: -1px; margin-bottom: 28px; }
+  p { font-size: 28px; line-height: 1.35; max-width: 580px; }
+  .tags { display: flex; gap: 10px; margin-top: 30px; }
+  .tags span { font: 600 20px "Fredoka", sans-serif; background: #1a1209; color: #f5c840; padding: 7px 16px; border-radius: 100px; }
+  .r { position: absolute; right: 16px; top: 50px; width: 470px; height: 640px; }
+  .r img { position: absolute; width: 250px; border: 3px solid #1a1209; border-radius: 30px; box-shadow: 8px 8px 0 #1a1209; }
+  .a { left: 0; top: 40px; transform: rotate(-6deg); }
+  .b { right: 0; top: 0; transform: rotate(5deg); }
+</style></head><body>
+  <div class="l">
+    <div class="brand"><img src="../../assets/icons/icon-butterfly_1024x1024.png" alt="">Critterboard</div>
+    <h1>Find a bug.<br>Snap it. Collect it.</h1>
+    <p>A free game that identifies real insects on your phone, even with no signal.</p>
+    <div class="tags"><span>offline</span><span>no sign-up</span><span>open source</span></div>
+  </div>
+  <div class="r">
+    <img class="a" src="../../website/public/img/screens/en-home.webp" alt="">
+    <img class="b" src="../../website/public/img/screens/en-map.webp" alt="">
+  </div>
+</body></html>

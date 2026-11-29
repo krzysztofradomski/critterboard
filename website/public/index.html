@@ -3,21 +3,79 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Critterboard — find a bug, snap it, collect it</title>
+    <title>Critterboard — snap, identify &amp; collect real insects</title>
     <meta
       name="description"
-      content="A free, open-source game where you hunt for real insects and build your own collection. Your phone identifies them, no internet or sign-up needed. Coming soon to iOS and Android."
+      content="A free, open-source game where you hunt real insects and your phone identifies them, offline and with no sign-up. Coming soon to iOS and Android."
     />
+    <link rel="canonical" href="https://critterboard.app/" />
+    <link rel="alternate" hreflang="en" href="https://critterboard.app/" />
+    <link rel="alternate" hreflang="pl" href="https://critterboard.app/pl/" />
+    <link rel="alternate" hreflang="de" href="https://critterboard.app/de/" />
+    <link rel="alternate" hreflang="es" href="https://critterboard.app/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://critterboard.app/" />
+    <meta name="theme-color" content="#f5c840" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:site_name" content="Critterboard" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://critterboard.app/" />
+    <meta property="og:locale" content="en_GB" />
     <meta
       property="og:title"
-      content="Critterboard — find a bug, snap it, collect it"
+      content="Critterboard — snap, identify &amp; collect real insects"
     />
     <meta
       property="og:description"
-      content="A free, open-source game where you hunt for real insects and build your own collection. Your phone identifies them, no internet or sign-up needed. Coming soon to iOS and Android."
+      content="A free, open-source game where you hunt real insects and your phone identifies them, offline and with no sign-up. Coming soon to iOS and Android."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://critterboard.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Critterboard: find a bug, snap it, collect it. Two app screens: the home screen and the offline map."
+    />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://critterboard.app/#website",
+            "url": "https://critterboard.app/",
+            "name": "Critterboard",
+            "inLanguage": ["en", "pl", "de", "es"]
+          },
+          {
+            "@type": "MobileApplication",
+            "@id": "https://critterboard.app/#app",
+            "name": "Critterboard",
+            "url": "https://critterboard.app/",
+            "description": "A free, open-source game where you hunt real insects and build a collection. An on-device AI model identifies them offline, with no account and no tracking. Sightings export as Darwin Core for GBIF.",
+            "applicationCategory": "GameApplication",
+            "applicationSubCategory": "Insect identification",
+            "operatingSystem": "iOS, Android",
+            "inLanguage": ["en", "pl", "de", "es"],
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "license": "https://opensource.org/licenses/MIT",
+            "image": "https://critterboard.app/og.jpg",
+            "screenshot": [
+              "https://critterboard.app/img/screens/en-home.webp",
+              "https://critterboard.app/img/screens/en-map.webp",
+              "https://critterboard.app/img/screens/en-brains.webp",
+              "https://critterboard.app/img/screens/en-quests.webp"
+            ],
+            "sameAs": ["https://github.com/krzysztofradomski/critterboard"]
+          }
+        ]
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -217,12 +275,11 @@
       .lang-menu li {
         list-style: none;
       }
-      .lang-menu button {
+      .lang-menu a {
         display: block;
         width: 100%;
         text-align: left;
-        background: transparent;
-        border: none;
+        text-decoration: none;
         border-radius: 8px;
         padding: 8px 12px;
         font-family: "DM Sans", sans-serif;
@@ -230,8 +287,8 @@
         color: var(--bk);
         cursor: pointer;
       }
-      .lang-menu button:hover,
-      .lang-menu button[aria-current="true"] {
+      .lang-menu a:hover,
+      .lang-menu a[aria-current="true"] {
         background: var(--y);
       }
 
@@ -874,7 +931,7 @@
   <body>
     <nav>
       <div class="container">
-      <a href="#" class="logo">
+      <a href="/" class="logo">
         <div class="logo-icon">🪲</div>
         Critterboard
       </a>
@@ -884,7 +941,6 @@
             class="lang-btn"
             id="lang-btn"
             type="button"
-            aria-haspopup="listbox"
             aria-expanded="false"
             aria-label="Language"
             data-i18n-aria-label="lang_label"
@@ -892,26 +948,18 @@
             <span id="lang-current">EN</span>
             <span class="lang-caret" aria-hidden="true">▾</span>
           </button>
-          <ul class="lang-menu" id="lang-menu" role="listbox" hidden>
+          <ul class="lang-menu" id="lang-menu" hidden>
             <li>
-              <button type="button" role="option" data-lang="en">
-                🇬🇧 English
-              </button>
+              <a href="/" hreflang="en" data-lang="en">🇬🇧 English</a>
             </li>
             <li>
-              <button type="button" role="option" data-lang="pl">
-                🇵🇱 Polski
-              </button>
+              <a href="/pl/" hreflang="pl" data-lang="pl">🇵🇱 Polski</a>
             </li>
             <li>
-              <button type="button" role="option" data-lang="es">
-                🇪🇸 Español
-              </button>
+              <a href="/es/" hreflang="es" data-lang="es">🇪🇸 Español</a>
             </li>
             <li>
-              <button type="button" role="option" data-lang="de">
-                🇩🇪 Deutsch
-              </button>
+              <a href="/de/" hreflang="de" data-lang="de">🇩🇪 Deutsch</a>
             </li>
           </ul>
         </div>
@@ -979,10 +1027,10 @@
 
       <div class="hero-r">
         <div class="screens">
-          <img class="sc sc-1" src="/img/screens/en-map.webp" data-shot="map" width="540" height="1174" alt="" data-i18n-alt="alt_map" />
-          <img class="sc sc-2" src="/img/screens/en-home.webp" data-shot="home" width="540" height="1174" alt="" data-i18n-alt="alt_home" />
-          <img class="sc sc-3" src="/img/screens/en-brains.webp" data-shot="brains" width="540" height="1174" alt="" data-i18n-alt="alt_brains" />
-          <img class="sc sc-4" src="/img/screens/en-quests.webp" data-shot="quests" width="540" height="1174" alt="" data-i18n-alt="alt_quests" />
+          <img class="sc sc-1" src="/img/screens/en-map.webp" data-shot="map" width="540" height="1174" alt="Map of Europe, working offline" data-i18n-alt="alt_map" />
+          <img class="sc sc-2" src="/img/screens/en-home.webp" data-shot="home" width="540" height="1174" alt="Home screen with the bug of the day" data-i18n-alt="alt_home" />
+          <img class="sc sc-3" src="/img/screens/en-brains.webp" data-shot="brains" width="540" height="1174" alt="Choosing the on-device AI models" data-i18n-alt="alt_brains" />
+          <img class="sc sc-4" src="/img/screens/en-quests.webp" data-shot="quests" width="540" height="1174" alt="Quests and badges" data-i18n-alt="alt_quests" />
         </div>
       </div>
       </div>
@@ -1133,9 +1181,9 @@
       const I18N = {
         en: {
           _label: "EN",
-          title: "Critterboard — find a bug, snap it, collect it",
+          title: "Critterboard — snap, identify & collect real insects",
           meta_desc:
-            "A free, open-source game where you hunt for real insects and build your own collection. Your phone identifies them, no internet or sign-up needed. Coming soon to iOS and Android.",
+            "A free, open-source game where you hunt real insects and your phone identifies them, offline and with no sign-up. Coming soon to iOS and Android.",
           nav_mit: "Open source (MIT)",
           pill: "Coming soon to iOS & Android",
           h1_l1: "Find a bug.",
@@ -1485,9 +1533,7 @@
         });
         menu.addEventListener("click", (e) => {
           const t = e.target.closest("[data-lang]");
-          if (!t) return;
-          applyLang(t.getAttribute("data-lang"));
-          close();
+          if (t) try { localStorage.setItem(STORAGE_KEY, t.dataset.lang); } catch {}
         });
         document.addEventListener("click", (e) => {
           if (!menu.hidden && !e.target.closest(".lang-switch")) close();
@@ -1497,7 +1543,10 @@
         });
       })();
 
-      applyLang(detectLang());
+      // /pl/, /de/, /es/ are generated with data-fixed-lang (tools/website/gen_site.py);
+      // only the root picks a language from the stored choice or the browser.
+      const root = document.documentElement;
+      applyLang(root.hasAttribute("data-fixed-lang") ? root.lang : detectLang());
 
       // ── form ─────────────────────────────────────────────────────────────
       document.getElementById("form").addEventListener("submit", async (e) => {
