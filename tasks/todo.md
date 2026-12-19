@@ -17,7 +17,7 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 - [ ] Add Critterboard as a game in Maywind and put its key in `.env` and `eas.json`. Until then the toggle is disabled.
 - [ ] Choose how long Maywind keeps Critterboard's events and state it in the privacy policy.
 - [x] Polish, German and Spanish wording approved by the author (2026-12-20).
-- [ ] Deploy the website together with the next app build: the current TestFlight build still uses Sentry, which the new policy no longer mentions.
+- [x] Website deployed on 2026-12-20, at the author's go-ahead (version `8a7bb0b5-9a05-4be1-a44e-6ddf3602ec08`). The current TestFlight build still has the Sentry switch; the author is its only tester.
 - [ ] Update the App Store and Google Play privacy answers before the next store build.
 - [ ] On a device with a key: turn it on, see the events arrive, force an error, turn it off.
 
