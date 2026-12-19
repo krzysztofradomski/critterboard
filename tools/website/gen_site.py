@@ -4,7 +4,7 @@ Photo tips, FAQ and contact text are read from assets/i18n so the site and the a
 support copy lives in CONTENT below, legal copy in legal_content.py. Search landing pages: landing_content.py (offline),
 landing_pages.py (the rest) and landing_species.py (species, months); photo credits in species_photos.json. Run: python3 tools/website/gen_site.py
 """
-import html, json, pathlib, re
+import datetime, hashlib, html, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PUB = ROOT / "website/public"
@@ -13,6 +13,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from landing_content import LANDING as OFFLINE
 from landing_pages import COMMON_PAGE, HUB, MONTHS_PAGE, PAGES
 from landing_species import COMMON, GROUPS, L, MONTHS, NAMES
+from og_images import PREVIEWS
 from legal_content import PRIVACY, TERMS
 LANGS = {"en": "English", "pl": "Polski", "de": "Deutsch", "es": "Español"}
 path = lambda page, l: f"/{page}/" if l == "en" else f"/{page}/{l}/"
@@ -392,7 +393,7 @@ def credit(latin, lang):
 
 
 def small_cards(latins, lang):
-    cell = lambda s: (f'<div class="ic"><img src="/img/species/{slug(s)}.webp" alt="" width="480" height="480" loading="lazy"><b>{name(s, lang)}</b>'
+    cell = lambda s: (f'<div class="ic"><img src="/img/species/{slug(s)}.webp" alt="{name(s, lang)}{"" if name(s, lang) == s else f" ({s})"}" width="480" height="480" loading="lazy"><b>{name(s, lang)}</b>'
                       + ("" if name(s, lang) == s else f"<i>{s}</i>") + credit(s, lang) + "</div>")
     return f'<div class="ics">{"".join(cell(s) for s in latins)}</div>'
 
@@ -459,10 +460,46 @@ def support_sections(lang):
     return secs
 
 
+def ld_script(data):
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n'
+
+
+def crumbs_ld(page, lang):
+    trail = [("Critterboard", home(lang)), (HUB[lang][0], path("guides", lang))]
+    if page != "guides":
+        trail.append((LANDING[page][lang]["nav"], path(page, lang)))
+    return ld_script({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": SITE + p} for i, (n, p) in enumerate(trail, 1)]})
+
+
+def article_ld(page, lang, dates):
+    c, org = LANDING[page][lang], {"@type": "Organization", "name": "Critterboard", "url": SITE + "/"}
+    return ld_script({"@context": "https://schema.org", "@type": "Article", "headline": c["h1"], "description": c["desc"], "image": og_image(page),
+                      "inLanguage": lang, "mainEntityOfPage": SITE + path(page, lang), "datePublished": dates["published"], "dateModified": dates["modified"],
+                      "author": org, "publisher": org})
+
+
+def og_image(page):
+    return f"{SITE}/img/og/{page}.jpg" if page in PREVIEWS else f"{SITE}/og.jpg"
+
+
+LASTMOD_FILE = ROOT / "tools/website/lastmod.json"
+LASTMOD = json.loads(LASTMOD_FILE.read_text()) if LASTMOD_FILE.exists() else {}
+
+
+def touch(url, content):
+    """Dates for `url`. `modified` moves only when the page's own content changes, not on every run or style change."""
+    digest, today = hashlib.sha256(content.encode()).hexdigest()[:16], datetime.date.today().isoformat()
+    old = LASTMOD.get(url, {"published": today})
+    if old.get("hash") != digest:
+        LASTMOD[url] = {"hash": digest, "published": old["published"], "modified": today}
+    return LASTMOD[url]
+
+
 def faq_ld(pairs):
     data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pairs]}
-    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n'
+    return ld_script(data)
 
 
 def render(page, lang):
@@ -504,6 +541,11 @@ def render(page, lang):
     else:
         title, desc = SUPPORT_META[lang] if page == "support" else (n[page], lead)
         title += " — Critterboard"
+    dates = touch(path(page, lang), "".join((title, desc, headline, lead, cards)))
+    if page in LANDING:
+        ld += article_ld(page, lang, dates)
+    if page in LANDING or page == "guides":
+        ld += crumbs_ld(page, lang)
     return f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
@@ -511,7 +553,7 @@ def render(page, lang):
 <meta name="theme-color" content="#f5c840"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Critterboard"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{path(page, lang)}"><meta property="og:locale" content="{OG_LOCALE[lang]}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{SITE}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{og_image(page)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Baloo+2:wght@600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 {ld}<style>{SHARED_CSS}{PAGE_CSS}</style></head><body>
@@ -582,9 +624,12 @@ NOT_FOUND = [("en", "Nothing here.", "Back to the home page"), ("pl", "Nic tu ni
 
 # sitemap.xml: every landing and generated page, each with its hreflang set.
 def _url(loc, alts=""):
-    return f"<url><loc>{SITE}{loc}</loc>{alts}</url>"
+    return f"<url><loc>{SITE}{loc}</loc><lastmod>{LASTMOD[loc]['modified']}</lastmod>{alts}</url>"
 alt = lambda url: "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url(l)}"/>' for l in LANGS) \
     + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{url("en")}"/>'
+for l in LANGS:
+    touch(home(l), json.dumps(landing_strings(l), ensure_ascii=False))
+LASTMOD_FILE.write_text(json.dumps(LASTMOD, indent=1) + "\n")
 urls = [_url(home(l), alt(home)) for l in LANGS] \
     + [_url(path(p, l), alt(lambda x, p=p: path(p, x))) for p in pages for l in LANGS]
 (PUB / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'

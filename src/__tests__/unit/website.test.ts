@@ -82,6 +82,31 @@ describe('landing pages', () => {
     }
   });
 
+  it.each(pages)('describe every species photo in alt text (/%s)', (path) => {
+    expect(read(`public/${path}index.html`)).not.toMatch(/<img src="\/img\/species\/[^>]*alt=""/);
+  });
+
+  it.each(LANDING.flatMap((p) => LANGS.map((l) => p + l)))('carry breadcrumbs and article data (/%s)', (path) => {
+    const page = read(`public/${path}index.html`);
+    const data = [...page.matchAll(/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1] ?? '') as { '@type': string });
+    expect(data.map((d) => d['@type'])).toEqual(expect.arrayContaining(['Article', 'BreadcrumbList', 'FAQPage']));
+  });
+
+  it.each(pages)('have a preview image that exists (/%s)', (path) => {
+    const src = read(`public/${path}index.html`).match(/og:image"\s+content="https:\/\/critterboard\.app(\/[^"]+)"/)?.[1];
+    expect(src && existsSync(`website/public${src}`), src).toBe(true);
+  });
+
+  it('show species photos in the preview of the insect pages', () => {
+    for (const slug of ['common-bugs-europe', 'insects-by-month', 'garden-insects', 'photograph-insects', 'bug-hunt'])
+      expect(read(`public/${slug}/index.html`)).toContain(`https://critterboard.app/img/og/${slug}.jpg`);
+  });
+
+  it('have a last-modified date for every sitemap entry', () => {
+    const sitemap = read('public/sitemap.xml');
+    expect(sitemap.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)?.length).toBe(sitemap.match(/<loc>/g)?.length);
+  });
+
   it('have a unique title and description each', () => {
     const heads = pages.map((p) => read(`public/${p}index.html`).match(/<title>[^<]*<\/title>/)?.[0]);
     expect(new Set(heads).size).toBe(pages.length);

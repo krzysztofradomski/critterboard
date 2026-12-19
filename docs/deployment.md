@@ -202,6 +202,8 @@ There is no email sign-up: the page states the launch window (first quarter of 2
 - `species_photos.json`: photo ID, author and licence for every file in `website/public/img/species/`. Photos come from iNaturalist and must be CC0 or CC BY; the generator refuses other licences and prints the credit under each photo.
 - The "25 most common" list is an editorial choice, and the page says so. GBIF record counts are skewed by butterfly monitoring schemes.
 - The launch date on landing pages lives in `LAUNCH_FAQ` in `gen_site.py`.
+- `og_images.py`: link-preview images for the insect pages, with photo credits printed in the image. Other pages use `og.jpg`.
+- `lastmod.json`: generated. Holds each page's content hash and dates, which feed the sitemap's `lastmod` and the Article data. Commit it with the pages.
 - To add a page, add the slug to `LANDING` in the test and a line to `llms.txt`.
 
 ```bash
