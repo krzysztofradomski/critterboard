@@ -750,10 +750,11 @@
       "sightingsLabel": "Sichtungen anderer zeigen",
       "sightingsOn": "Fänge anderer Spieler in der Nähe erscheinen auf deiner Karte. Dafür wird dein Standort gesendet, auf etwa 1 km gerundet.",
       "sightingsOff": "Nur deine eigenen Pins auf der Karte.",
-      "crashLabel": "Absturzberichte senden",
-      "crashOn": "Anonyme Diagnosen helfen uns, Bugs zu beheben.",
-      "crashOff": "Keine Absturzdaten verlassen dein Gerät.",
-      "crashNeeds": "Erfordert Netzwerkzugriff.",
+      "statsLabel": "Nutzungsstatistik und Fehler senden",
+      "statsOn": "Geht an maywind.app: App-Starts, geöffnete Bildschirme, Scans und Fehler.",
+      "statsOff": "Es werden keine Statistiken oder Fehler gesendet.",
+      "statsNeeds": "Erfordert Netzwerkzugriff.",
+      "statsUnavailable": "In dieser Version nicht verfügbar.",
       "model": {
         "ready": "BEREIT",
         "notSupported": "NICHT UNTERSTÜTZT",
@@ -773,7 +774,7 @@
       "naturalistsSub": "Bibliotheken & Abhängigkeiten",
       "helpTile": "Hilfe & Info",
       "helpSub": "FAQ · Datenexport",
-      "creditsTitle": "Für immer kostenlos. Keine Werbung. Kein Tracking.",
+      "creditsTitle": "Für immer kostenlos. Keine Werbung. Kein Konto.",
       "creditsSub": "Mit Liebe gebaut für Leute, die Käfer mögen.",
       "viewCredits": "CREDITS ANSEHEN →",
       "guideToast": "Guide: {name}",
@@ -843,9 +844,9 @@
         "sightingsTitle": "Sichtungen anderer zeigen?",
         "sightingsBody": "Jedes Mal, wenn du die Karte öffnest, wird dein Standort, auf etwa 1 km gerundet, an unseren Server gesendet, um Sichtungen in der Nähe zu finden. Er wird nicht gespeichert.",
         "sightingsYes": "Zeigen",
-        "crashTitle": "Absturzberichte senden?",
-        "crashBody": "Wenn die App abstürzt, sendet sie den Fehler, dein Telefonmodell, die Systemversion und die App-Version an Sentry, unseren Absturzdienst. Kein Name, keine Fotos, Fänge oder Orte.",
-        "crashYes": "Senden"
+        "statsTitle": "Nutzungsstatistik und Fehler senden?",
+        "statsBody": "Die App meldet an maywind.app, einen Dienst des Critterboard-Entwicklers, wann du sie öffnest, welche Bildschirme du aufrufst, wann ein Scan fertig ist und welche Fehler auftreten. Dazu kommen eine zufällige ID, dein System (iOS oder Android), die App-Version und dein Land, das aus der Verbindung ermittelt wird. Dein Name, Fotos, Arten und dein genauer Standort werden nie gesendet. Wenn du es ausschaltest, wird nichts mehr gesendet und die ID von deinem Telefon gelöscht.",
+        "statsYes": "Senden"
       },
       "haptics": {
         "label": "Vibration",
@@ -1258,7 +1259,7 @@
     },
     "credits": {
       "build": "v{version}",
-      "intro": "Gemacht von einem unabhängigen Entwickler, der Insekten ernsthaft cool findet. Kein VC-Geld, keine Werbung, kein Tracking, kein Konto. Nur Insekten und ein Telefon.",
+      "intro": "Gemacht von einem unabhängigen Entwickler, der Insekten ernsthaft cool findet. Kein VC-Geld, keine Werbung, kein Konto. Nur Insekten und ein Telefon.",
       "section": {
         "models": "Modelle auf dem Gerät",
         "data": "Daten & Dank"

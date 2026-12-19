@@ -4,11 +4,11 @@ Each page is (eyebrow, headline, updated-label, intro, [(title, [paragraph | ("u
 Facts here must match the code: see docs/modules/backend-adapter.md and the worker schema.
 """
 UPDATED = "2 October 2026"  # terms
-PRIVACY_UPDATED = "15 November 2026"  # optional direct photo search with Google Lens or Bing
+PRIVACY_UPDATED = "20 December 2026"  # opt-in usage statistics and errors (Maywind) replace Sentry crash reports
 
 PRIVACY = {
 "en": ("YOUR BUGS, YOURS TO KEEP", "Privacy, simply.", f"Last updated: {PRIVACY_UPDATED}",
- "Critterboard is a free bug-identification game. It has no accounts, advertising, purchases or analytics. It works fully offline, and your collection is stored on your phone.",
+ "Critterboard is a free bug-identification game. It has no accounts, advertising or purchases, and sends no usage statistics unless you turn them on. It works fully offline, and your collection is stored on your phone.",
  [
  ("On your phone", ["Your Dex, sightings, photos, settings and chat history are stored on your device. Identifying a bug runs on your phone. Chatting with the guides uses Apple Intelligence's on-device model, built into iOS (on iPhones that support it); what you type is not sent to us or to Apple. Photos you take or pick stay on your device unless you choose an online image search, or turn on “Help train the model” and share one (both described below). They stay on your device until you delete them or wipe the app's data. Your phone's own backup settings may also apply."]),
  ("Camera, photos and location", [
@@ -32,7 +32,18 @@ PRIVACY = {
  ]),
  ("Help train the model (off by default)", ["If you turn this on in Brains (it needs the network switch), you can share a photo when you add a bug to your Dex, to train the next species model. Each photo can be held back. A shared photo is sent smaller and without its metadata (no location, no device details), together with the species, the model's guesses and where the bug is in the photo. It is shared under the CC BY 4.0 licence and credited with your in-app name. Photos are stored with Cloudflare. “Delete shared photos” in Brains removes all of them, and so does deleting your online data. Photos already used in a released model stay in that model."]),
  ("Downloads", ["Regional packs and the offline map are downloaded from GitHub. Like any download, those hosts can see your IP address and the file you request. We do not add any identifier to these requests."]),
- ("Crash reports (off by default)", ["If you turn on crash reports, anonymous diagnostic information about a crash may be sent to our error-reporting provider, Sentry. It does not include your photos. You can turn this off at any time in the app."]),
+ ("Usage statistics and errors (off by default)", [
+   "If you turn on “Share usage statistics and errors” in Brains (it needs the network switch), the app sends statistics to <a href=\"https://maywind.app\">maywind.app</a>, a separate service run by Critterboard's developer on Cloudflare. We use them to see which parts of the app are used and to fix errors.",
+   "It receives:",
+   ("ul", [
+     "When the app is opened and closed, which screens you visit and when a scan finishes.",
+     "Errors: the type of error, its message with quoted text, links, file paths, email addresses and coordinates removed, and where in the code it happened.",
+     "A random ID created when you turn this on, your system (iOS or Android), the app version and the time.",
+     "Your country, worked out from your connection. Your IP address is used to deliver the data and limit abuse, and is not stored with the statistics.",
+   ]),
+   "It does not receive your name, photos, location on the map, chats or the species you find. The ID is not connected to your online profile or to any advertising ID, and we don't share or sell the statistics.",
+   "When you turn it off, sending stops, anything not yet sent is dropped and the ID is deleted from your phone. “Delete my online data” does not remove statistics already sent: they carry only the random ID, so we can't tell which ones came from you.",
+ ]),
  ("Deleting your data", [
    "Local data: “Wipe everything” (Me → Help) removes your Dex, sightings, photos, settings and downloaded models from the phone, and gives the app a fresh anonymous ID. If you have data online, it deletes that first (and stops if it can't reach the server, so nothing is left behind). Removing the app removes the rest.",
    "Server data: if you used the online features, the data listed above is stored under your anonymous ID until you delete it. Go to Me → Brains and tap “Delete my online data”: it removes your profile, uploaded catches (with any locations), follows, ranking entry and feed from our server. Switching Network off asks whether to keep your profile (hidden from rankings) or delete it, and switching “Share spotting locations” off removes the coordinates stored with your catches. You can also email us and we will delete it for you.",
@@ -41,7 +52,7 @@ PRIVACY = {
  ("Changes", ["If this policy changes in a meaningful way, we will update the date above and, where it matters, tell you in the app."]),
  ]),
 "pl": ("TWOJE OWADY, TWOJE", "Prywatność, po prostu.", "Ostatnia aktualizacja: 15 listopada 2026",
- "Critterboard to darmowa gra do rozpoznawania owadów. Nie ma kont, reklam, zakupów ani analityki. Działa w pełni offline, a twoja kolekcja jest przechowywana na telefonie.",
+ "Critterboard to darmowa gra do rozpoznawania owadów. Nie ma kont, reklam ani zakupów, a statystyki wysyła tylko wtedy, gdy je włączysz. Działa w pełni offline, a twoja kolekcja jest przechowywana na telefonie.",
  [
  ("Na twoim telefonie", ["Twój Dex, obserwacje, zdjęcia, ustawienia i historia czatu są przechowywane na urządzeniu. Rozpoznawanie owadów odbywa się na telefonie. Rozmowy z przewodnikami korzystają z modelu Apple Intelligence wbudowanego w iOS i działającego na telefonie (na iPhone'ach, które to obsługują); to, co wpiszesz, nie trafia ani do nas, ani do Apple. Zdjęcia, które robisz lub wybierasz, pozostają na urządzeniu, chyba że wybierzesz wyszukiwanie obrazem w internecie albo włączysz „Pomóż uczyć model” i udostępnisz zdjęcie (obie funkcje opisujemy niżej). Pozostają na urządzeniu, dopóki ich nie usuniesz lub nie wymażesz danych aplikacji. Mogą mieć zastosowanie także ustawienia kopii zapasowej twojego telefonu."]),
  ("Aparat, zdjęcia i lokalizacja", [
@@ -65,7 +76,18 @@ PRIVACY = {
  ]),
  ("Pomóż uczyć model (domyślnie wyłączone)", ["Jeśli włączysz to w Mózgu (wymaga przełącznika sieci), dodając owada do Dexa, możesz udostępnić jego zdjęcie do nauki kolejnego modelu. Każde zdjęcie możesz zatrzymać. Udostępnione zdjęcie jest wysyłane mniejsze i bez metadanych (bez lokalizacji i danych urządzenia), razem z gatunkiem, podpowiedziami modelu i miejscem owada na zdjęciu. Jest udostępniane na licencji CC BY 4.0, podpisane twoim imieniem z aplikacji. Zdjęcia są przechowywane w Cloudflare. „Usuń udostępnione” w Mózgu usuwa wszystkie, tak samo jak usunięcie danych online. Zdjęcia użyte już w wydanym modelu zostają w tym modelu."]),
  ("Pobieranie plików", ["Pakiety regionalne i mapa offline są pobierane z GitHuba. Jak przy każdym pobieraniu, te serwisy widzą twój adres IP i żądany plik. Do tych żądań nie dodajemy żadnego identyfikatora."]),
- ("Raporty o awariach (domyślnie wyłączone)", ["Jeśli włączysz raporty o awariach, anonimowe dane diagnostyczne o awarii mogą zostać wysłane do naszego dostawcy raportów błędów, Sentry. Nie zawierają twoich zdjęć. Możesz je wyłączyć w aplikacji w dowolnej chwili."]),
+ ("Statystyki i błędy (domyślnie wyłączone)", [
+   "Jeśli włączysz „Wysyłaj statystyki i błędy” w Mózgu (wymaga przełącznika sieci), aplikacja będzie wysyłać statystyki do <a href=\"https://maywind.app\">maywind.app</a>, osobnej usługi prowadzonej przez twórcę Critterboard na Cloudflare. Dzięki nim wiemy, z których części aplikacji się korzysta, i możemy naprawiać błędy.",
+   "Trafiają tam:",
+   ("ul", [
+     "Informacje o tym, kiedy aplikacja jest otwierana i zamykana, które ekrany otwierasz i kiedy kończy się skan.",
+     "Błędy: rodzaj błędu, jego komunikat bez cytowanego tekstu, linków, ścieżek plików, adresów e-mail i współrzędnych oraz miejsce w kodzie, w którym wystąpił.",
+     "Losowy identyfikator utworzony przy włączeniu tej opcji, system (iOS lub Android), wersja aplikacji i czas.",
+     "Kraj ustalony na podstawie połączenia. Adres IP służy do przesłania danych i ograniczania nadużyć; nie jest zapisywany razem ze statystykami.",
+   ]),
+   "Nie trafiają tam twoja nazwa, zdjęcia, położenie na mapie, rozmowy ani znalezione gatunki. Identyfikator nie jest powiązany z twoim profilem online ani z żadnym identyfikatorem reklamowym, a statystyk nikomu nie udostępniamy ani nie sprzedajemy.",
+   "Gdy wyłączysz tę opcję, wysyłanie ustaje, niewysłane dane są usuwane, a identyfikator znika z telefonu. „Usuń moje dane online” nie usuwa statystyk, które już wysłano: mają tylko losowy identyfikator, więc nie wiemy, które pochodzą od ciebie.",
+ ]),
  ("Usuwanie danych", [
    "Dane lokalne: „Wymaż wszystko” (Ja → Pomoc) usuwa z telefonu dex, obserwacje, zdjęcia, ustawienia i pobrane modele oraz nadaje aplikacji nowy anonimowy identyfikator. Jeśli masz dane online, najpierw je usuwa (i przerywa, jeśli nie ma połączenia z serwerem, żeby nic nie zostało). Usunięcie aplikacji usuwa resztę.",
    "Dane na serwerze: jeśli korzystałeś z funkcji online, wymienione wyżej dane są przechowywane pod twoim anonimowym identyfikatorem, dopóki ich nie usuniesz. Wejdź w Ja → Mózg i dotknij „Usuń moje dane online”: usuwa to z naszego serwera twój profil, wysłane złapania (wraz z lokalizacjami), obserwowanych, wpis w rankingu i feed. Wyłączenie sieci pyta, czy zachować profil (ukryty w rankingach), czy go usunąć, a wyłączenie „Udostępniaj miejsca obserwacji” usuwa współrzędne zapisane przy złapaniach. Możesz też napisać do nas, a usuniemy dane za ciebie.",
@@ -74,7 +96,7 @@ PRIVACY = {
  ("Zmiany", ["Jeśli polityka istotnie się zmieni, zaktualizujemy datę powyżej i, gdy to ważne, poinformujemy cię w aplikacji."]),
  ]),
 "de": ("DEINE INSEKTEN, DEINE DATEN", "Datenschutz, einfach erklärt.", "Zuletzt aktualisiert: 15. November 2026",
- "Critterboard ist ein kostenloses Spiel zum Bestimmen von Insekten. Es gibt keine Konten, Werbung, Käufe oder Analysen. Es funktioniert komplett offline, und deine Sammlung liegt auf deinem Telefon.",
+ "Critterboard ist ein kostenloses Spiel zum Bestimmen von Insekten. Es gibt keine Konten, keine Werbung und keine Käufe, und Nutzungsstatistiken sendet es nur, wenn du sie einschaltest. Es funktioniert komplett offline, und deine Sammlung liegt auf deinem Telefon.",
  [
  ("Auf deinem Telefon", ["Dein Dex, Sichtungen, Fotos, Einstellungen und Chatverlauf werden auf deinem Gerät gespeichert. Die Bestimmung eines Insekts läuft auf deinem Telefon. Der Chat mit den Guides nutzt das in iOS integrierte On-Device-Modell von Apple Intelligence (auf iPhones, die es unterstützen); was du tippst, geht weder an uns noch an Apple. Fotos, die du aufnimmst oder auswählst, bleiben auf deinem Gerät, außer du nutzt die Online-Bildersuche oder schaltest „Hilf, das Modell zu trainieren“ ein und teilst ein Foto (beides unten beschrieben). Sie bleiben auf deinem Gerät, bis du sie löschst oder die App-Daten löschst. Auch die Backup-Einstellungen deines Telefons können gelten."]),
  ("Kamera, Fotos und Standort", [
@@ -98,7 +120,18 @@ PRIVACY = {
  ]),
  ("Hilf, das Modell zu trainieren (standardmäßig aus)", ["Wenn du das im Hirn einschaltest (braucht den Netzwerk-Schalter), kannst du beim Hinzufügen eines Insekts zum Dex sein Foto teilen, um das nächste Artenmodell zu trainieren. Jedes Foto kannst du zurückhalten. Ein geteiltes Foto wird kleiner und ohne Metadaten gesendet (kein Standort, keine Gerätedaten), zusammen mit der Art, den Vermutungen des Modells und der Position des Insekts im Bild. Es steht unter der Lizenz CC BY 4.0 und wird mit deinem App-Namen genannt. Fotos werden bei Cloudflare gespeichert. „Geteilte Fotos löschen“ im Hirn entfernt alle, ebenso das Löschen deiner Online-Daten. Fotos, die schon in einem veröffentlichten Modell stecken, bleiben darin."]),
  ("Downloads", ["Regionalpakete und die Offline-Karte werden von GitHub geladen. Wie bei jedem Download sehen diese Hosts deine IP-Adresse und die angeforderte Datei. Wir fügen diesen Anfragen keine Kennung hinzu."]),
- ("Absturzberichte (standardmäßig aus)", ["Wenn du Absturzberichte einschaltest, können anonyme Diagnosedaten zu einem Absturz an unseren Anbieter für Fehlerberichte, Sentry, gesendet werden. Sie enthalten keine Fotos. Du kannst das in der App jederzeit ausschalten."]),
+ ("Nutzungsstatistik und Fehler (standardmäßig aus)", [
+   "Wenn du im Hirn „Nutzungsstatistik und Fehler senden“ einschaltest (dafür muss das Netzwerk an sein), sendet die App Statistiken an <a href=\"https://maywind.app\">maywind.app</a>, einen eigenen Dienst des Critterboard-Entwicklers, der auf Cloudflare läuft. So sehen wir, welche Teile der App genutzt werden, und können Fehler beheben.",
+   "Gesendet werden:",
+   ("ul", [
+     "Wann die App geöffnet und geschlossen wird, welche Bildschirme du aufrufst und wann ein Scan fertig ist.",
+     "Fehler: die Art des Fehlers, die Meldung ohne zitierten Text, Links, Dateipfade, E-Mail-Adressen und Koordinaten sowie die Stelle im Code.",
+     "Eine zufällige ID, die beim Einschalten entsteht, dein System (iOS oder Android), die App-Version und die Uhrzeit.",
+     "Dein Land, das aus der Verbindung ermittelt wird. Deine IP-Adresse dient der Übertragung und dem Schutz vor Missbrauch und wird nicht mit den Statistiken gespeichert.",
+   ]),
+   "Nicht gesendet werden dein Name, Fotos, dein Standort auf der Karte, Chats und die Arten, die du findest. Die ID ist weder mit deinem Online-Profil noch mit einer Werbe-ID verknüpft. Wir geben die Statistiken nicht weiter und verkaufen sie nicht.",
+   "Wenn du das ausschaltest, wird nichts mehr gesendet, noch nicht Gesendetes wird verworfen und die ID von deinem Telefon gelöscht. „Meine Online-Daten löschen“ entfernt bereits gesendete Statistiken nicht: Sie tragen nur die zufällige ID, deshalb können wir nicht erkennen, welche von dir stammen.",
+ ]),
  ("Deine Daten löschen", [
    "Lokale Daten: „Alles löschen“ (Ich → Hilfe) entfernt Dex, Sichtungen, Fotos, Einstellungen und geladene Modelle vom Telefon und gibt der App eine neue anonyme ID. Hast du Daten online, löscht es diese zuerst (und bricht ab, wenn der Server nicht erreichbar ist, damit nichts zurückbleibt). Wenn du die App löschst, verschwindet der Rest.",
    "Serverdaten: Wenn du die Online-Funktionen genutzt hast, liegen die oben genannten Daten unter deiner anonymen ID, bis du sie löschst. Gehe zu Ich → Hirn und tippe auf „Meine Online-Daten löschen“: Das entfernt Profil, hochgeladene Fänge (mit Orten), Follows, Ranglisteneintrag und Feed von unserem Server. Beim Ausschalten des Netzwerks wirst du gefragt, ob dein Profil bleiben (in Ranglisten versteckt) oder gelöscht werden soll, und das Ausschalten von „Sichtungsorte teilen“ entfernt die bei Fängen gespeicherten Koordinaten. Du kannst uns auch schreiben, dann löschen wir es für dich.",
@@ -107,7 +140,7 @@ PRIVACY = {
  ("Änderungen", ["Wenn sich diese Erklärung wesentlich ändert, aktualisieren wir das Datum oben und informieren dich, wo es wichtig ist, in der App."]),
  ]),
 "es": ("TUS BICHOS, TUYOS", "Privacidad, sin rodeos.", "Última actualización: 15 de noviembre de 2026",
- "Critterboard es un juego gratuito para identificar bichos. No tiene cuentas, publicidad, compras ni analítica. Funciona totalmente sin conexión y tu colección se guarda en tu teléfono.",
+ "Critterboard es un juego gratuito para identificar bichos. No tiene cuentas, publicidad ni compras, y solo envía estadísticas de uso si tú lo activas. Funciona totalmente sin conexión y tu colección se guarda en tu teléfono.",
  [
  ("En tu teléfono", ["Tu Dex, avistamientos, fotos, ajustes e historial de chat se guardan en tu dispositivo. Identificar un bicho ocurre en tu teléfono. Charlar con las guías usa el modelo en el dispositivo de Apple Intelligence, integrado en iOS (en los iPhone que lo admiten); lo que escribes no se envía ni a nosotros ni a Apple. Las fotos que haces o eliges permanecen en tu dispositivo, salvo que uses la búsqueda de imágenes en línea o actives «Ayuda a entrenar el modelo» y compartas una (ambas funciones se describen abajo). Permanecen en tu dispositivo hasta que las borres o borres los datos de la app. También pueden aplicarse los ajustes de copia de seguridad de tu teléfono."]),
  ("Cámara, fotos y ubicación", [
@@ -131,7 +164,18 @@ PRIVACY = {
  ]),
  ("Ayuda a entrenar el modelo (desactivado por defecto)", ["Si lo activas en Cerebro (necesita el interruptor de red), al añadir un bicho a tu Dex puedes compartir su foto para entrenar el próximo modelo de especies. Puedes guardarte cualquier foto. Una foto compartida se envía más pequeña y sin metadatos (sin ubicación ni datos del dispositivo), junto con la especie, lo que creyó el modelo y dónde está el bicho en la foto. Se comparte con licencia CC BY 4.0 y con tu nombre de la app como crédito. Las fotos se guardan en Cloudflare. «Borrar fotos compartidas» en Cerebro las quita todas, igual que borrar tus datos en línea. Las fotos ya usadas en un modelo publicado se quedan en ese modelo."]),
  ("Descargas", ["Los packs regionales y el mapa sin conexión se descargan desde GitHub. Como en cualquier descarga, esos servidores ven tu dirección IP y el archivo que pides. No añadimos ningún identificador a esas peticiones."]),
- ("Informes de fallos (desactivados por defecto)", ["Si activas los informes de fallos, se puede enviar información de diagnóstico anónima sobre un fallo a nuestro proveedor de informes de errores, Sentry. No incluye tus fotos. Puedes desactivarlo en la app cuando quieras."]),
+ ("Estadísticas de uso y errores (desactivado por defecto)", [
+   "Si activas «Enviar estadísticas de uso y errores» en Cerebro (necesita el interruptor de red), la app envía estadísticas a <a href=\"https://maywind.app\">maywind.app</a>, un servicio aparte que gestiona el desarrollador de Critterboard en Cloudflare. Nos sirven para saber qué partes de la app se usan y para corregir errores.",
+   "Recibe:",
+   ("ul", [
+     "Cuándo se abre y se cierra la app, qué pantallas visitas y cuándo termina un escaneo.",
+     "Errores: el tipo de error, su mensaje sin textos entre comillas, enlaces, rutas de archivos, correos ni coordenadas, y en qué parte del código ocurrió.",
+     "Un identificador aleatorio que se crea al activar esta opción, tu sistema (iOS o Android), la versión de la app y la hora.",
+     "Tu país, que se deduce de la conexión. Tu dirección IP se usa para transmitir los datos y limitar abusos, y no se guarda con las estadísticas.",
+   ]),
+   "No recibe tu nombre, tus fotos, tu ubicación en el mapa, tus chats ni las especies que encuentras. El identificador no está vinculado a tu perfil en línea ni a ningún identificador publicitario, y no compartimos ni vendemos las estadísticas.",
+   "Al desactivarlo, la app deja de enviar datos, descarta lo que quedara pendiente y borra el identificador del teléfono. «Borrar mis datos en línea» no elimina las estadísticas ya enviadas: solo llevan el identificador aleatorio, así que no podemos saber cuáles son tuyas.",
+ ]),
  ("Borrar tus datos", [
    "Datos locales: «Borrar todo» (Yo → Ayuda) elimina de tu teléfono el Dex, avistamientos, fotos, ajustes y modelos descargados, y da a la app un ID anónimo nuevo. Si tienes datos en línea, los borra primero (y se detiene si no hay conexión con el servidor, para que no quede nada). Al desinstalar la app desaparece el resto.",
    "Datos en el servidor: si usaste las funciones en línea, los datos indicados arriba se guardan bajo tu ID anónimo hasta que los borres. Ve a Yo → Cerebro y toca «Borrar mis datos en línea»: elimina de nuestro servidor tu perfil, las capturas subidas (con sus ubicaciones), a quién sigues, tu entrada en el ranking y tu feed. Al desactivar la red se te pregunta si conservar tu perfil (oculto en los rankings) o borrarlo, y al desactivar «Compartir ubicaciones de avistamientos» se eliminan las coordenadas guardadas con tus capturas. También puedes escribirnos y los borraremos por ti.",

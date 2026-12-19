@@ -30,12 +30,8 @@ export type Profile = {
   networkOn: boolean;
   leaderboardOn: boolean;
   locationShareOn: boolean;
-  /**
-   * Opt-in crash reporting. Off on first run. When `networkOn` flips
-   * off the Settings screen drops this back to `false` too — crash
-   * reports can't leave a fully-offline device.
-   */
-  crashReportingOn: boolean;
+  /** Opt-in usage statistics and error reports (needs Network, which clears it when switched off). Off on first run. */
+  analyticsOn: boolean;
   /**
    * Lowest model confidence (percent) a scan result may have and still be
    * offered for the Dex. Adjustable in Brains.
@@ -417,10 +413,10 @@ type PersistedWire = {
   followed?: string[];
   persona: PersonaId;
   language?: string;
-  // `crashReportingOn` was added after the first ship, so legacy blobs
-  // won't have it. `localLlmOn` existed until chat became Gemma-only (the
-  // model file on disk now decides); older blobs may still carry it.
-  profile: Omit<Profile, 'crashReportingOn' | 'minConfidence' | 'hapticsOn' | 'sightingsOn' | 'trainingShareOn'> & {
+  // Fields added after the first ship are optional here: older blobs won't have them.
+  // `localLlmOn` and `crashReportingOn` are retired; older blobs may still carry them.
+  profile: Omit<Profile, 'analyticsOn' | 'minConfidence' | 'hapticsOn' | 'sightingsOn' | 'trainingShareOn'> & {
+    analyticsOn?: boolean;
     crashReportingOn?: boolean;
     minConfidence?: number;
     hapticsOn?: boolean;
@@ -545,11 +541,9 @@ const wireStorage: PersistStorage<Persisted> = {
         followed: new Set(wrapped.state.followed ?? INITIAL_FOLLOWED),
         persona: wrapped.state.persona,
         language: coerceLang(wrapped.state.language ?? null),
-        // Backfill `crashReportingOn` for users persisted before the
-        // flag existed. Defaulting to false keeps the opt-in invariant
-        // intact — upgrading the app should never start sending crash
-        // reports without an explicit user action.
-        profile: (({ localLlmOn: _retired, ...p }) => ({ crashReportingOn: false, minConfidence: DEFAULT_MIN_CONFIDENCE, hapticsOn: true, sightingsOn: false, trainingShareOn: false, ...p }))(
+        // `analyticsOn` starts false for everyone: a yes to the old crash reports is not a yes
+        // to usage statistics, so an upgrade never starts sending them by itself.
+        profile: (({ localLlmOn: _llm, crashReportingOn: _crash, ...p }) => ({ analyticsOn: false, minConfidence: DEFAULT_MIN_CONFIDENCE, hapticsOn: true, sightingsOn: false, trainingShareOn: false, ...p }))(
           wrapped.state.profile,
         ),
         hasOnboarded: Boolean(wrapped.state.hasOnboarded),
@@ -602,7 +596,7 @@ export const useAppStore = create<AppStore>()(
         networkOn: false,
         leaderboardOn: true,
         locationShareOn: false,
-        crashReportingOn: false,
+        analyticsOn: false,
         minConfidence: DEFAULT_MIN_CONFIDENCE,
         hapticsOn: true,
         sightingsOn: false,
@@ -1050,7 +1044,7 @@ export const useAppStore = create<AppStore>()(
             networkOn: false,
             leaderboardOn: true,
             locationShareOn: false,
-            crashReportingOn: false,
+            analyticsOn: false,
             minConfidence: DEFAULT_MIN_CONFIDENCE,
             hapticsOn: true,
             sightingsOn: false,

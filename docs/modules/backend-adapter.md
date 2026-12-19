@@ -4,7 +4,7 @@
 
 Single seam between the UI and any out-of-process service. Today it resolves to an in-process mock (synthesizes from the existing static seeds); the same code paths will route to a Cloudflare Workers service once that ships.
 
-> See also: [[../decisions/002-backend-adapter-seam]] (the *why*), [[crash-reporting]] (sibling — same opt-in posture for any-byte-leaves-device features), [[../architecture]].
+> See also: [[../decisions/002-backend-adapter-seam]] (the *why*), [[analytics]] (sibling — same opt-in posture for any-byte-leaves-device features), [[../architecture]].
 
 ## Why a seam
 
@@ -180,4 +180,4 @@ What the Worker enforces, whatever a client sends. `worker/smoke.mjs` (`cd worke
 
 ### Confirmations
 
-Every switch that shares more, or deletes, asks first (`src/backend/useOnlineActions.ts`): Network on (once, then again after "Delete my online data"), Show me on leaderboard on, Share spotting locations on, and Share spotting locations off when locations are stored online (it deletes them). Network off with data online offers keep-hidden / delete. Turning the leaderboard off and crash reports either way need no confirmation: they only hide or are anonymous.
+Every switch that shares more, or deletes, asks first (`src/backend/useOnlineActions.ts`): Network on (once, then again after "Delete my online data"), Show me on leaderboard on, Share spotting locations on, and Share spotting locations off when locations are stored online (it deletes them). Network off with data online offers keep-hidden / delete. So does switching usage statistics and errors on ([[analytics]]). Turning the leaderboard or the statistics off needs no confirmation.

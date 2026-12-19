@@ -34,6 +34,7 @@ import { PB } from "@/tokens/pb";
 import { isOffensiveName } from "@/lib/moderation";
 import { useAppStore } from "@/store/useAppStore";
 import { useNav } from "@/store/useNav";
+import { analyticsAvailable } from '@/lib/analytics';
 import { haptics } from '@/lib/haptics';
 import { UpdatesCard } from '@/components/UpdatesCard';
 import { TrainingCard } from '@/components/TrainingCard';
@@ -327,19 +328,21 @@ export function Settings() {
                 disabled={!profile.networkOn}
               />
               <SettingToggle
-                icon="🛟"
+                icon="📊"
                 color={PB.red}
-                label={t("settings.crashLabel")}
+                label={t("settings.statsLabel")}
                 desc={
-                  !profile.networkOn
-                    ? t("settings.crashNeeds")
-                    : profile.crashReportingOn
-                      ? t("settings.crashOn")
-                      : t("settings.crashOff")
+                  !analyticsAvailable()
+                    ? t("settings.statsUnavailable")
+                    : !profile.networkOn
+                      ? t("settings.statsNeeds")
+                      : profile.analyticsOn
+                        ? t("settings.statsOn")
+                        : t("settings.statsOff")
                 }
-                value={profile.crashReportingOn && profile.networkOn}
-                onChange={online.setCrashReporting}
-                disabled={!profile.networkOn}
+                value={profile.analyticsOn && profile.networkOn && analyticsAvailable()}
+                onChange={online.setAnalytics}
+                disabled={!profile.networkOn || !analyticsAvailable()}
               />
               <TrainingCard />
               <SyncPanel />

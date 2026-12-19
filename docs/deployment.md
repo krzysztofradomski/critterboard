@@ -165,7 +165,7 @@ Runtime config uses `EXPO_PUBLIC_*` vars (see [`.env.example`](../.env.example))
 
 ```bash
 pnpm exec eas env:create --name EXPO_PUBLIC_BACKEND_URL --value "..." --environment production --visibility plaintext
-pnpm exec eas env:create --name EXPO_PUBLIC_SENTRY_DSN --value "..." --environment production --visibility plaintext
+pnpm exec eas env:create --name EXPO_PUBLIC_MAYWIND_KEY --value "..." --environment production --visibility plaintext
 ```
 
 Repeat with `--environment preview` / `development` for the other profiles. `EXPO_PUBLIC_*` values end up in the app bundle, so never put real secrets in them.

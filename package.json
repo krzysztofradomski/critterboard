@@ -36,7 +36,6 @@
     "@expo/metro-runtime": "~57.0.16",
     "@maplibre/maplibre-react-native": "^11.4.0",
     "@react-native-async-storage/async-storage": "2.2.0",
-    "@sentry/react-native": "~7.11.0",
     "expo": "~57.0.25",
     "expo-asset": "~57.0.18",
     "expo-build-properties": "~57.0.22",

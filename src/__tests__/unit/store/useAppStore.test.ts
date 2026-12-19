@@ -19,7 +19,7 @@ const BASE_STATE = {
     networkOn: false,
     leaderboardOn: true,
     locationShareOn: false,
-    crashReportingOn: false,
+    analyticsOn: false,
     minConfidence: 33,
     hapticsOn: true,
     sightingsOn: false,

@@ -1,41 +1,41 @@
 {
  "/support/": {
-  "hash": "fd083cf1ab01437d",
+  "hash": "d3ebfaff12cefa03",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
  "/support/pl/": {
-  "hash": "892775c7ddd8d564",
+  "hash": "67f09d52141adcb3",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
  "/support/de/": {
-  "hash": "dda1a3be31fc1075",
+  "hash": "9b079fff76f6f1b2",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
  "/support/es/": {
-  "hash": "dcdb0b819abfe560",
+  "hash": "1d315d1d0177d24f",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
  "/privacy/": {
-  "hash": "8da86ff12d810edf",
+  "hash": "ef5a6f19e4d30f23",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
  "/privacy/pl/": {
-  "hash": "8fa713e939de1bb9",
+  "hash": "d8fea132920a76d7",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
  "/privacy/de/": {
-  "hash": "f85785528ee5c648",
+  "hash": "ee7c0c86f8c0787a",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
  "/privacy/es/": {
-  "hash": "15a704ebc844cc04",
+  "hash": "9140801414dfe466",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
@@ -300,22 +300,22 @@
   "modified": "2026-12-20"
  },
  "/": {
-  "hash": "4ae3be15a252f9ca",
+  "hash": "f58ed0d78e31f3d5",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
  "/pl/": {
-  "hash": "de7804a4ac15ba48",
+  "hash": "9afd5e5acbdc9a62",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
  "/de/": {
-  "hash": "7e257830f56f3d3a",
+  "hash": "f2978590f3094546",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
  "/es/": {
-  "hash": "3ab55a3a496a4028",
+  "hash": "a94ad478b7d75ef5",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  }

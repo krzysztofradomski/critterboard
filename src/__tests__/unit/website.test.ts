@@ -145,3 +145,14 @@ describe('site worker', () => {
     expect(read('wrangler.jsonc')).toContain('"not_found_handling": "404-page"');
   });
 });
+
+describe('usage statistics claims', () => {
+  const files = [...pages.map((p) => `public/${p}index.html`), 'public/llms.txt'];
+  it.each(files)('%s makes no absolute "no tracking" claim', (path) => {
+    expect(read(path)).not.toMatch(/no tracking|bez śledzenia|kein Tracking|sin rastreo|Sentry/i);
+  });
+
+  it.each(LANGS)('privacy and support (/%s) say who gets the statistics', (lang) => {
+    for (const page of ['privacy/', 'support/']) expect(read(`public/${page}${lang}index.html`)).toContain('maywind.app');
+  });
+});

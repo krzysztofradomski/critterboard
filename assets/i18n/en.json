@@ -750,10 +750,11 @@
       "sightingsLabel": "Show others' sightings",
       "sightingsOn": "Nearby catches from other players appear on your map. Finding them sends your location, rounded to about 1 km.",
       "sightingsOff": "Only your own pins on the map.",
-      "crashLabel": "Send crash reports",
-      "crashOn": "Anonymous diagnostics help us fix bugs.",
-      "crashOff": "No crash data leaves your device.",
-      "crashNeeds": "Requires network access.",
+      "statsLabel": "Share usage statistics and errors",
+      "statsOn": "Sent to maywind.app: app opens, screens, scans and errors.",
+      "statsOff": "No statistics or errors are sent.",
+      "statsNeeds": "Requires network access.",
+      "statsUnavailable": "Not available in this version.",
       "model": {
         "ready": "READY",
         "notSupported": "NOT SUPPORTED",
@@ -780,7 +781,7 @@
       "naturalistsSub": "Libraries & dependencies",
       "helpTile": "Help & About",
       "helpSub": "FAQ · data export",
-      "creditsTitle": "Free forever. No ads. No tracking.",
+      "creditsTitle": "Free forever. No ads. No account.",
       "creditsSub": "Built with love for people who really like beetles.",
       "viewCredits": "VIEW CREDITS →",
       "guideToast": "Guide: {name}",
@@ -843,9 +844,9 @@
         "sightingsTitle": "Show others' sightings?",
         "sightingsBody": "Each time you open the Map, your location, rounded to about 1 km, is sent to our server to find nearby sightings. It isn't stored.",
         "sightingsYes": "Show them",
-        "crashTitle": "Send crash reports?",
-        "crashBody": "When the app crashes, it sends the error, your phone model, system version and app version to Sentry, our crash service. No name, photos, catches or location.",
-        "crashYes": "Send reports"
+        "statsTitle": "Share usage statistics and errors?",
+        "statsBody": "The app will tell maywind.app, a service run by Critterboard's developer, when you open it, which screens you visit, when a scan finishes and what errors occur. It adds a random ID, your system (iOS or Android), the app version and your country, worked out from your connection. It never sends your name, photos, species or exact location. Switch it off and sending stops, and the ID is deleted from your phone.",
+        "statsYes": "Share"
       },
       "haptics": {
         "label": "Vibration",
@@ -1258,7 +1259,7 @@
     },
     "credits": {
       "build": "v{version}",
-      "intro": "Made by an independent developer who genuinely thinks bugs are cool. No VC money, no ads, no tracking, no account. Just bugs and a phone.",
+      "intro": "Made by an independent developer who genuinely thinks bugs are cool. No VC money, no ads, no account. Just bugs and a phone.",
       "section": {
         "models": "On-device models",
         "data": "Data & thanks"

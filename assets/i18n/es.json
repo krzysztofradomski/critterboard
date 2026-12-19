@@ -750,10 +750,11 @@
       "sightingsLabel": "Mostrar avistamientos de otros",
       "sightingsOn": "Las capturas de otros jugadores cercanos aparecen en tu mapa. Para encontrarlas se envía tu ubicación, redondeada a 1 km aprox.",
       "sightingsOff": "Solo tus propias chinchetas en el mapa.",
-      "crashLabel": "Enviar informes de errores",
-      "crashOn": "Los diagnósticos anónimos nos ayudan a arreglar bugs.",
-      "crashOff": "No sale ningún dato de errores de tu dispositivo.",
-      "crashNeeds": "Requiere acceso a la red.",
+      "statsLabel": "Enviar estadísticas de uso y errores",
+      "statsOn": "Se envía a maywind.app: aperturas de la app, pantallas, escaneos y errores.",
+      "statsOff": "No se envían estadísticas ni errores.",
+      "statsNeeds": "Requiere acceso a la red.",
+      "statsUnavailable": "No disponible en esta versión.",
       "model": {
         "ready": "LISTO",
         "notSupported": "NO COMPATIBLE",
@@ -773,7 +774,7 @@
       "naturalistsSub": "Librerías y dependencias",
       "helpTile": "Ayuda y acerca de",
       "helpSub": "FAQ · exportar datos",
-      "creditsTitle": "Gratis para siempre. Sin anuncios. Sin rastreo.",
+      "creditsTitle": "Gratis para siempre. Sin anuncios. Sin cuenta.",
       "creditsSub": "Hecho con cariño para quienes aman los escarabajos.",
       "viewCredits": "VER CRÉDITOS →",
       "guideToast": "Guía: {name}",
@@ -843,9 +844,9 @@
         "sightingsTitle": "¿Mostrar avistamientos de otros?",
         "sightingsBody": "Cada vez que abres el Mapa, tu ubicación redondeada a 1 km aprox. se envía a nuestro servidor para encontrar avistamientos cercanos. No se guarda.",
         "sightingsYes": "Mostrar",
-        "crashTitle": "¿Enviar informes de errores?",
-        "crashBody": "Si la app falla, envía el error, el modelo del teléfono, la versión del sistema y la de la app a Sentry, nuestro servicio de errores. Sin nombre, fotos, capturas ni ubicación.",
-        "crashYes": "Enviar"
+        "statsTitle": "¿Enviar estadísticas de uso y errores?",
+        "statsBody": "La app comunicará a maywind.app, un servicio del desarrollador de Critterboard, cuándo la abres, qué pantallas visitas, cuándo termina un escaneo y qué errores se producen. Añade un identificador aleatorio, tu sistema (iOS o Android), la versión de la app y tu país, que se deduce de la conexión. Nunca envía tu nombre, fotos, especies ni ubicación exacta. Si lo desactivas, deja de enviar datos y el identificador se borra del teléfono.",
+        "statsYes": "Enviar"
       },
       "haptics": {
         "label": "Vibración",
@@ -1258,7 +1259,7 @@
     },
     "credits": {
       "build": "v{version}",
-      "intro": "Hecho por un desarrollador independiente que de verdad piensa que los bichos molan. Sin dinero de VC, sin anuncios, sin rastreo, sin cuenta. Solo bichos y un teléfono.",
+      "intro": "Hecho por un desarrollador independiente que de verdad piensa que los bichos molan. Sin dinero de VC, sin anuncios, sin cuenta. Solo bichos y un teléfono.",
       "section": {
         "models": "Modelos en el dispositivo",
         "data": "Datos y agradecimientos"

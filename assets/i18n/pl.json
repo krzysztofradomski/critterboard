@@ -750,10 +750,11 @@
       "sightingsLabel": "Pokazuj obserwacje innych",
       "sightingsOn": "Złapania innych graczy w pobliżu pojawią się na twojej mapie. Aby je znaleźć, wysyłana jest twoja lokalizacja zaokrąglona do ok. 1 km.",
       "sightingsOff": "Na mapie tylko twoje pinezki.",
-      "crashLabel": "Wysyłaj raporty o awariach",
-      "crashOn": "Anonimowe dane pomagają nam łapać błędy.",
-      "crashOff": "Żadne dane o awariach nie opuszczają urządzenia.",
-      "crashNeeds": "Wymaga dostępu do sieci.",
+      "statsLabel": "Wysyłaj statystyki i błędy",
+      "statsOn": "Do maywind.app trafiają: uruchomienia aplikacji, otwierane ekrany, skany i błędy.",
+      "statsOff": "Statystyki i błędy nie są wysyłane.",
+      "statsNeeds": "Wymaga dostępu do sieci.",
+      "statsUnavailable": "Niedostępne w tej wersji.",
       "model": {
         "ready": "GOTOWE",
         "notSupported": "NIEOBSŁUGIWANE",
@@ -773,7 +774,7 @@
       "naturalistsSub": "Biblioteki i zależności",
       "helpTile": "Pomoc i informacje",
       "helpSub": "FAQ · eksport danych",
-      "creditsTitle": "Darmowe na zawsze. Bez reklam. Bez śledzenia.",
+      "creditsTitle": "Darmowe na zawsze. Bez reklam. Bez konta.",
       "creditsSub": "Zrobione z miłością dla ludzi, którzy lubią chrząszcze.",
       "viewCredits": "ZOBACZ TWÓRCÓW →",
       "guideToast": "Przewodnik: {name}",
@@ -843,9 +844,9 @@
         "sightingsTitle": "Pokazywać obserwacje innych?",
         "sightingsBody": "Za każdym razem, gdy otwierasz Mapę, twoja lokalizacja zaokrąglona do ok. 1 km jest wysyłana na nasz serwer, by znaleźć obserwacje w pobliżu. Nie jest zapisywana.",
         "sightingsYes": "Pokazuj",
-        "crashTitle": "Wysyłać raporty o awariach?",
-        "crashBody": "Gdy aplikacja się zawiesi, wysyła błąd, model telefonu, wersję systemu i wersję aplikacji do Sentry, naszej usługi raportów awarii. Bez nazwy, zdjęć, złapań i lokalizacji.",
-        "crashYes": "Wysyłaj"
+        "statsTitle": "Wysyłać statystyki i błędy?",
+        "statsBody": "Aplikacja będzie przekazywać do maywind.app, usługi prowadzonej przez twórcę Critterboard, kiedy ją uruchamiasz, które ekrany otwierasz, kiedy kończy się skan i jakie błędy wystąpiły. Dołącza losowy identyfikator, system (iOS lub Android), wersję aplikacji i kraj ustalony na podstawie połączenia. Nigdy nie wysyła twojej nazwy, zdjęć, gatunków ani dokładnej lokalizacji. Gdy to wyłączysz, wysyłanie ustaje, a identyfikator znika z telefonu.",
+        "statsYes": "Wysyłaj"
       },
       "haptics": {
         "label": "Wibracje",
@@ -1258,7 +1259,7 @@
     },
     "credits": {
       "build": "v{version}",
-      "intro": "Zrobione przez niezależnego dewelopera, który naprawdę uważa, że owady są fajne. Bez VC, bez reklam, bez śledzenia, bez konta. Tylko owady i telefon.",
+      "intro": "Zrobione przez niezależnego dewelopera, który naprawdę uważa, że owady są fajne. Bez VC, bez reklam, bez konta. Tylko owady i telefon.",
       "section": {
         "models": "Modele na urządzeniu",
         "data": "Dane i podziękowania"

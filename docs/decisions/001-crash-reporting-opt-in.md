@@ -2,7 +2,7 @@
 
 `#adr` `#privacy`
 
-> See also: [[../modules/crash-reporting]] (how it's wired).
+> The opt-in rule stands. Sentry was replaced by Maywind in [[010-maywind-replaces-sentry]] (2026-12-20); how it's wired now: [[../modules/analytics]].
 
 ## Context
 

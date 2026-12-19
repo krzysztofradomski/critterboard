@@ -49,7 +49,7 @@ The app itself is small. Species and the map come as a **region pack**, download
 
 ### Optional social (opt-in)
 
-Bug ID and chat always stay on-device. If you turn **Network** on in Brains, the app syncs **pseudonymous** activity (catches, XP, friends, leaderboard rank) to a [Cloudflare Workers](https://workers.cloudflare.com/) backend so rankings and friends work. No account, no email, no ads. Shared catches appear with their exact spot, species and date (never your name) on nearby players' maps, and turning sharing off deletes the locations from the server. Everything uploaded can be deleted again from the app, and with Network off nothing leaves the phone. Crash reports are a separate opt-in.
+Bug ID and chat always stay on-device. If you turn **Network** on in Brains, the app syncs **pseudonymous** activity (catches, XP, friends, leaderboard rank) to a [Cloudflare Workers](https://workers.cloudflare.com/) backend so rankings and friends work. No account, no email, no ads. Shared catches appear with their exact spot, species and date (never your name) on nearby players' maps, and turning sharing off deletes the locations from the server. Everything uploaded can be deleted again from the app, and with Network off nothing leaves the phone. Usage statistics and error reports are a separate opt-in ([what is sent](docs/modules/analytics.md)).
 
 ## Where things stand
 

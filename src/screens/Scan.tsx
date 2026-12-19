@@ -23,6 +23,7 @@ import { Sticker } from '@/components/Sticker';
 import { TabBar } from '@/components/TabBar';
 import { useLiveGuess } from '@/ai/useLiveGuess';
 import { bugName, useT } from '@/i18n/helpers';
+import { track } from '@/lib/analytics';
 import { haptics } from '@/lib/haptics';
 import { isScanDoubleTap, type Point, type ScanTap } from '@/lib/scanTap';
 import { usePersona } from '@/personas/hooks';
@@ -287,6 +288,7 @@ export function Scan() {
       }
       const minHold = 2200 - (Date.now() - startedAt);
       setTimeout(() => {
+        track('scan:complete'); // that a scan finished, never what it found
         // Anything under the user's floor can't be added to the Dex at all.
         const floor = minConfidence / 100;
         const viable = candidates.filter((c) => c.confidence >= floor);

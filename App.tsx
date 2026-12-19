@@ -12,10 +12,7 @@ import { hydrateCachedPacks, syncRemotePacks, isKnownLang } from "@/i18n";
 import * as FileSystem from "expo-file-system/legacy";
 import { hydrateInstalledPacks, syncInstalledPacks } from "@/data/regionPacks";
 import { Router } from "@/navigation/Router";
-import {
-  initCrashReporting,
-  setCrashReportingEnabled,
-} from "@/lib/crashReporting";
+import { setAnalyticsEnabled, track } from "@/lib/analytics";
 import { syncStreakNudge } from "@/lib/notify";
 import { PB } from "@/tokens/pb";
 import { flushPersistedState, useAppStore } from "@/store/useAppStore";
@@ -24,7 +21,9 @@ export default function App() {
   const catchLog = useAppStore((s) => s.catchLog);
   const persona = useAppStore((s) => s.persona);
   const language = useAppStore((s) => s.language);
-  const crashReportingOn = useAppStore((s) => s.profile.crashReportingOn);
+  const hydrated = useAppStore((s) => s.hydrated);
+  const analyticsOn = useAppStore((s) => s.profile.networkOn && s.profile.analyticsOn);
+  const screen = useAppStore((s) => s.stack[s.stack.length - 1]!.name);
   const hasOnboarded = useAppStore((s) => s.hasOnboarded);
   const setLanguage = useAppStore((s) => s.setLanguage);
   const installedRegions = useAppStore((s) => s.installedRegions);
@@ -109,18 +108,14 @@ export default function App() {
     );
   }, []);
 
-  // Boot the crash-reporting wrapper once with the rehydrated preference,
-  // then keep the SDK in sync with later toggle flips. Both calls are
-  // idempotent and degrade to a no-op when the DSN or native SDK is
-  // unavailable, so it's safe to run in every build flavor.
+  // Opt-in statistics follow the saved choice. Wait for it to load: the default "off" would
+  // delete an error saved by the last launch. Screens are counted after the switch is applied.
   useEffect(() => {
-    initCrashReporting(crashReportingOn);
-    // Run only at mount; the next effect handles subsequent changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (hydrated) void setAnalyticsEnabled(analyticsOn);
+  }, [hydrated, analyticsOn]);
   useEffect(() => {
-    setCrashReportingEnabled(crashReportingOn);
-  }, [crashReportingOn]);
+    if (hydrated && analyticsOn) track(`screen:${screen}`);
+  }, [hydrated, analyticsOn, screen]);
 
   // Keep the daily streak nudge in sync with state. Each new catch, each
   // persona switch, and each language flip cancels any prior 18:00

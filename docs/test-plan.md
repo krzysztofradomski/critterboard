@@ -225,7 +225,7 @@ worker/
 | U-ST-13 | `activityLog` capped at 50 entries | 60 catches | log length ≤ 50 |
 | U-ST-14 | Persistence serialises Sets to arrays | followed Set | serialised JSON has array |
 | U-ST-15 | Rehydration deserialises arrays back to Sets | JSON with array | `followed` is a Set |
-| U-ST-16 | Legacy migration adds `crashReportingOn` | old state without field | field defaulted to `false` |
+| U-ST-16 | Legacy migration adds `analyticsOn` | old state, with crash reports on | `analyticsOn` is `false`, old field dropped |
 
 ### 2.11 `backend/mock.ts`
 
@@ -364,7 +364,7 @@ worker/
 |---|-----------|--------|----------|
 | S-SE-01 | Toggle network updates | press toggle | `networkOn` flipped in store |
 | S-SE-02 | Toggle leaderboard visibility | press toggle | `leaderboardOn` flipped |
-| S-SE-03 | Toggle crash reporting | press toggle | `crashReportingOn` flipped |
+| S-SE-03 | Toggle usage statistics and errors | press toggle, confirm | `analyticsOn` flipped |
 | S-SE-04 | Language picker changes language | select 'de' | `language` set to 'de', UI in German |
 | S-SE-05 | "Wipe data" confirmation dialog | press wipe | confirmation modal appears |
 | S-SE-06 | Confirm wipe clears store | confirm wipe | dex empty, catchLog empty |

@@ -57,7 +57,7 @@ CONTENT = {
      "<b>Friends:</b> follow other trainers from the Ranks tab. Friends see your public profile only.",
      "<b>Share spotting locations:</b> optional. Your catches appear with their exact spot, species and date (never your name) on nearby players' maps; switching it off deletes the locations from the server.",
      "<b>Show others' sightings:</b> optional. Puts nearby players' shared catches on your map; your location is sent rounded to about 1 km.",
-     "<b>Crash reports:</b> optional and anonymous.",
+     "<b>Usage statistics and errors:</b> a separate switch, off by default. It sends app opens, screens, finished scans and errors to maywind.app, a service run by Critterboard's developer. No name, photos, species or exact location.",
      "<b>Delete my online data:</b> in <b>Me → Brains</b> removes your profile, uploaded catches, follows and ranking entry from our server. Switching Network off asks whether to keep your profile (hidden from rankings) or delete it, and switching location sharing off removes the stored locations. Your Dex on the phone is never touched.",
      "<b>Existing catches:</b> the first time you go online, the app offers to upload catches you made before; Brains shows the progress and a Retry button if something fails.",
    ]),
@@ -77,7 +77,7 @@ CONTENT = {
    ]),
  ]),
  ("data", "Your data", [
-   "Everything lives on your phone: your Dex, sightings, photos and settings. There is no account, no ad tracking and no analytics unless you opt into crash reports.",
+   "Everything lives on your phone: your Dex, sightings, photos and settings. There is no account and no advertising, and usage statistics are sent only if you turn them on.",
    ("ul", [
      "<b>Export:</b> <b>Me → Help</b> lets you export your Dex (JSON), sightings (CSV), a GBIF-ready occurrence file (Darwin Core) or everything at once.",
      "<b>Wipe:</b> “Wipe everything” in the same screen removes your Dex, sightings, settings and downloaded models. Followers and leaderboard entries go too. There is no undo.",
@@ -113,7 +113,7 @@ CONTENT = {
      "<b>Znajomi:</b> obserwuj innych trenerów w zakładce Rankingi. Znajomi widzą tylko twój profil publiczny.",
      "<b>Udostępnianie lokalizacji:</b> opcjonalne. Twoje złapania widać z dokładnym miejscem, gatunkiem i datą (nigdy z nazwą) na mapach graczy w pobliżu; wyłączenie usuwa lokalizacje z serwera.",
      "<b>Pokazuj obserwacje innych:</b> opcjonalne. Pokazuje na twojej mapie udostępnione złapania graczy w pobliżu; twoja lokalizacja jest wysyłana zaokrąglona do ok. 1 km.",
-     "<b>Raporty o awariach:</b> opcjonalne i anonimowe.",
+     "<b>Statystyki i błędy:</b> osobny przełącznik, domyślnie wyłączony. Wysyła informacje o uruchomieniach, otwieranych ekranach, zakończonych skanach i błędach do maywind.app, usługi prowadzonej przez twórcę Critterboard. Bez nazwy, zdjęć, gatunków i dokładnej lokalizacji.",
      "<b>Usuń moje dane online:</b> w <b>Ja → Mózg</b> usuwa z naszego serwera twój profil, wysłane złapania, obserwowanych i wpis w rankingu. Wyłączenie sieci pyta, czy zachować profil (ukryty w rankingach), czy go usunąć, a wyłączenie udostępniania lokalizacji usuwa zapisane lokalizacje. Twój Dex na telefonie nigdy nie jest ruszany.",
      "<b>Wcześniejsze złapania:</b> przy pierwszym przejściu do trybu online aplikacja proponuje wysłanie wcześniejszych złapań; Mózg pokazuje postęp i przycisk Ponów, gdy coś się nie uda.",
    ]),
@@ -133,7 +133,7 @@ CONTENT = {
    ]),
  ]),
  ("data", "Twoje dane", [
-   "Wszystko mieszka na twoim telefonie: dex, obserwacje, zdjęcia i ustawienia. Nie ma konta, śledzenia reklamowego ani analityki, chyba że włączysz raporty o awariach.",
+   "Wszystko mieszka na twoim telefonie: dex, obserwacje, zdjęcia i ustawienia. Nie ma konta ani reklam, a statystyki są wysyłane tylko wtedy, gdy je włączysz.",
    ("ul", [
      "<b>Eksport:</b> w <b>Ja → Pomoc</b> wyeksportujesz dex (JSON), obserwacje (CSV), plik wystąpień gotowy dla GBIF (Darwin Core) albo wszystko naraz.",
      "<b>Wymazanie:</b> „Wymaż wszystko” na tym samym ekranie usuwa dex, obserwacje, ustawienia i pobrane modele. Obserwujący i wpisy rankingu też znikają. Nie ma cofnięcia.",
@@ -169,7 +169,7 @@ CONTENT = {
      "<b>Freunde:</b> folge anderen Trainern im Tab Ränge. Freunde sehen nur dein öffentliches Profil.",
      "<b>Sichtungsorte teilen:</b> optional. Deine Fänge erscheinen mit genauem Ort, Art und Datum (nie mit deinem Namen) auf den Karten von Spielern in der Nähe; beim Ausschalten werden die Orte vom Server gelöscht.",
      "<b>Sichtungen anderer zeigen:</b> optional. Zeigt geteilte Fänge von Spielern in der Nähe auf deiner Karte; dein Standort wird auf etwa 1 km gerundet gesendet.",
-     "<b>Absturzberichte:</b> optional und anonym.",
+     "<b>Nutzungsstatistik und Fehler:</b> ein eigener Schalter, standardmäßig aus. Er sendet App-Starts, geöffnete Bildschirme, fertige Scans und Fehler an maywind.app, einen Dienst des Critterboard-Entwicklers. Ohne Name, Fotos, Arten und genauen Standort.",
      "<b>Meine Online-Daten löschen:</b> unter <b>Ich → Hirn</b> entfernt Profil, hochgeladene Fänge, Follows und Ranglisteneintrag von unserem Server. Beim Ausschalten des Netzwerks wirst du gefragt, ob dein Profil bleiben (in Ranglisten versteckt) oder gelöscht werden soll; das Ausschalten der Ortsfreigabe entfernt die gespeicherten Orte. Dein Dex auf dem Telefon bleibt immer unberührt.",
      "<b>Frühere Fänge:</b> beim ersten Online-Gehen bietet die App an, frühere Fänge hochzuladen; das Hirn zeigt den Fortschritt und bei Fehlern eine Erneut-Taste.",
    ]),
@@ -189,7 +189,7 @@ CONTENT = {
    ]),
  ]),
  ("data", "Deine Daten", [
-   "Alles bleibt auf deinem Telefon: Dex, Sichtungen, Fotos und Einstellungen. Es gibt kein Konto, kein Werbe-Tracking und keine Analyse, außer du aktivierst Absturzberichte.",
+   "Alles bleibt auf deinem Telefon: Dex, Sichtungen, Fotos und Einstellungen. Es gibt kein Konto und keine Werbung, und Nutzungsstatistiken werden nur gesendet, wenn du sie einschaltest.",
    ("ul", [
      "<b>Export:</b> unter <b>Ich → Hilfe</b> exportierst du deinen Dex (JSON), Sichtungen (CSV), eine GBIF-taugliche Fundmeldedatei (Darwin Core) oder alles auf einmal.",
      "<b>Löschen:</b> „Alles löschen“ im selben Bildschirm entfernt Dex, Sichtungen, Einstellungen und geladene Modelle. Follower und Ranglisteneinträge verschwinden ebenfalls. Es gibt kein Zurück.",
@@ -225,7 +225,7 @@ CONTENT = {
      "<b>Amigos:</b> sigue a otros entrenadores desde la pestaña Rangos. Los amigos solo ven tu perfil público.",
      "<b>Compartir ubicaciones:</b> opcional. Tus capturas aparecen con su ubicación exacta, especie y fecha (nunca tu nombre) en los mapas de jugadores cercanos; al desactivarlo se borran las ubicaciones del servidor.",
      "<b>Mostrar avistamientos de otros:</b> opcional. Muestra en tu mapa las capturas compartidas de jugadores cercanos; tu ubicación se envía redondeada a 1 km aprox.",
-     "<b>Informes de fallos:</b> opcionales y anónimos.",
+     "<b>Estadísticas de uso y errores:</b> un interruptor aparte, desactivado por defecto. Envía aperturas de la app, pantallas visitadas, escaneos terminados y errores a maywind.app, un servicio del desarrollador de Critterboard. Sin nombre, fotos, especies ni ubicación exacta.",
      "<b>Borrar mis datos en línea:</b> en <b>Yo → Cerebro</b> elimina de nuestro servidor tu perfil, las capturas subidas, a quién sigues y tu entrada en el ranking. Al desactivar la red se te pregunta si conservar tu perfil (oculto en los rankings) o borrarlo, y al desactivar compartir ubicaciones se eliminan las guardadas. Tu Dex en el teléfono nunca se toca.",
      "<b>Capturas anteriores:</b> la primera vez que te conectas, la app ofrece subir las capturas hechas antes; Cerebro muestra el progreso y un botón Reintentar si algo falla.",
    ]),
@@ -245,7 +245,7 @@ CONTENT = {
    ]),
  ]),
  ("data", "Tus datos", [
-   "Todo vive en tu teléfono: tu Dex, avistamientos, fotos y ajustes. No hay cuenta, ni seguimiento publicitario, ni analítica salvo que actives los informes de fallos.",
+   "Todo vive en tu teléfono: tu Dex, avistamientos, fotos y ajustes. No hay cuenta ni publicidad, y las estadísticas de uso solo se envían si tú lo activas.",
    ("ul", [
      "<b>Exportar:</b> en <b>Yo → Ayuda</b> puedes exportar tu Dex (JSON), avistamientos (CSV), un archivo de registros listo para GBIF (Darwin Core) o todo a la vez.",
      "<b>Borrar:</b> «Borrar todo» en la misma pantalla elimina tu Dex, avistamientos, ajustes y modelos descargados. También seguidores y entradas de ranking. No hay deshacer.",

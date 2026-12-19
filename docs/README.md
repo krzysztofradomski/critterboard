@@ -19,14 +19,15 @@ Architecture notes, decisions, and module guides. Written for skimming in Obsidi
 | [[i18n]] | i18n architecture — bundled JSON packs, `t()` helper, remote OTA pack manifest, App Store notes. |
 | [[modules/responsive-layout-shell]] | Global centered app-shell with `maxWidth` so all screens render cleanly on larger displays. |
 | [[modules/permissions-web]] | Camera is "recommended, not required" on web — explains why mobile Safari can't prompt over HTTP and how the gallery-picker fallback covers it. |
-| [[modules/crash-reporting]] | Opt-in Sentry wrapper — toggle, DSN config, graceful degradation, what we send. |
+| [[modules/analytics]] | Opt-in usage statistics and errors (Maywind) — what is sent, the switch, scrubbing, setup. |
 | [[modules/backend-adapter]] | Backend adapter seam — mock today, Cloudflare Workers tomorrow. Schemas, hooks, privacy gating. |
 | [[modules/offline-map]] | Offline 2D map — MapLibre Native + local PMTiles packs, sticker style, download-once flow. |
 | [[modules/backup-restore]] | Manual file backup and restore: what's in it, the optional online key, how restore merges. |
 | [[modules/species-facts]] | Everything on the species card (facts, badges, safety, season, life cycle, description), plus optional automatic Google Lens / Bing photo searches: data sources, app-side rules and rebuild steps. |
 | [[modules/ui-performance]] | What keeps the UI fast: batched store saves, hydration gate, kept tabs, model/header caches, map pins as a layer. |
 | [[modules/species-icons]] | Photo-based sticker icons per species — how they are made (attention map + SAM), shipped as one atlas with the pack, emoji fallback. |
-| [[decisions/001-crash-reporting-opt-in]] | ADR — why crash reporting is opt-in and why Sentry. |
+| [[decisions/001-crash-reporting-opt-in]] | ADR — why crash reporting is opt-in (provider superseded by 010). |
+| [[decisions/010-maywind-replaces-sentry]] | ADR — one opt-in for usage statistics and errors, sent to Maywind; Sentry removed. |
 | [[decisions/002-backend-adapter-seam]] | ADR — single adapter seam for leaderboard / friends / feed, targeting Cloudflare Workers. |
 | [[decisions/004-remove-cloud-gemini]] | ADR — why the cloud Gemini fallback was removed; what scan and chat do instead. |
 | [[decisions/005-gemma-4-only-chat]] | ADR — (model superseded) chat on-device only, no scripted fallback, no web chat; Gemma 4 E2B and alternatives considered. |

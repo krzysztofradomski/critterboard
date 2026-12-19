@@ -52,13 +52,6 @@ vi.mock('expo-camera', () => ({
   CameraView: {},
 }));
 
-vi.mock('@sentry/react-native', () => ({
-  captureException: vi.fn(),
-  captureMessage: vi.fn(),
-  init: vi.fn(),
-  setUser: vi.fn(),
-}));
-
 vi.mock('react-native-reanimated', () => ({
   default: {},
   useSharedValue: vi.fn(() => ({ value: 0 })),

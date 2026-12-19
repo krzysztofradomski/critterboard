@@ -27,14 +27,14 @@ flowchart TB
   subgraph Remote["🌐 Remote (all optional)"]
     Worker[worker/ Cloudflare Worker<br/>D1 · KV · Durable Object · Cron]
     GH[GitHub raw + Releases<br/>packs/*.json, eu-ce.pte]
-    Sentry[Sentry<br/>opt-in]
+    Maywind[Maywind<br/>statistics and errors, opt-in]
     Search[Google Lens / Bing<br/>photo search on tap]
   end
 
   CF -->|JWT, networkOn only| Worker
   App -->|region + i18n packs| GH
   Vision -. model download .-> GH
-  App -. if opted in .-> Sentry
+  App -. if opted in .-> Maywind
   Screens -->|explicit photo-search tap| Search
 ```
 
@@ -42,7 +42,7 @@ flowchart TB
 
 | Path | Role |
 |---|---|
-| `App.tsx` / `index.ts` | Boot: language seeding, region-pack hydrate + refresh, i18n pack sync, crash reporting, streak notification. |
+| `App.tsx` / `index.ts` | Boot: language seeding, region-pack hydrate + refresh, i18n pack sync, opt-in statistics, streak notification. |
 | `src/navigation/` | Type-safe route table + a Zustand-backed stack router (no react-navigation). Home, Dex and Me stay mounted after a visit; nothing renders until the store has loaded ([[modules/ui-performance]]). |
 | `src/screens/` | One file per screen. Native `Map.tsx` uses the offline MapLibre map ([[modules/offline-map]]); `Map.web.tsx` still uses the globe. |
 | `src/map/` | Offline map style + map-pack download helper. |
@@ -65,7 +65,7 @@ These modules have native code, so the app **cannot run in Expo Go** and needs a
 - `react-native-executorch` (vision; its podspec pins iOS **17.0**)
 - `modules/apple-chat` (our own Expo module: chat on Apple's on-device model, iOS 26+, [[decisions/009-apple-intelligence-chat]])
 - `@maplibre/maplibre-react-native` (offline map)
-- `@sentry/react-native`, `expo-camera`, `expo-location`, `expo-notifications`, `expo-image-picker`, Reanimated/Worklets
+- `expo-camera`, `expo-location`, `expo-notifications`, `expo-image-picker`, Reanimated/Worklets
 
 ## Network touchpoints
 
@@ -78,4 +78,4 @@ Everything below is optional. Without it the app degrades to bundled or mock beh
 | Map pack (PMTiles) | Once, when the Map tab first opens (spike: `EXPO_PUBLIC_MAP_PACK_URL`) | `src/map/mapPack.ts` |
 | Cloudflare Worker | `profile.networkOn` **and** `EXPO_PUBLIC_BACKEND_URL` set | `src/backend/cloudflare.ts` |
 | Google Lens / Bing Visual Search ([[modules/species-facts]]) | User taps a Dex photo-search button; sends only a resized, re-encoded copy directly to the chosen provider and opens results. Independent of the Critterboard social/training settings. No app backend or photo hosting. | `src/lib/searchPhoto.ts` / `.web.ts`, `src/lib/imageSearch.ts` |
-| Sentry | `profile.crashReportingOn` **and** DSN set | `src/lib/crashReporting.ts` |
+| Maywind ([[modules/analytics]]) | `profile.networkOn` **and** `profile.analyticsOn` **and** `EXPO_PUBLIC_MAYWIND_KEY` set | `src/lib/analytics.ts` |

@@ -1,6 +1,6 @@
 # Critterboard
 
-> Critterboard is a free, open-source (MIT) mobile game where you hunt real insects, photograph them and build a collection. A small AI model on the phone identifies each insect offline: no account, no upload needed, no tracking. It is coming to iOS and Android in the first quarter of 2027.
+> Critterboard is a free, open-source (MIT) mobile game where you hunt real insects, photograph them and build a collection. A small AI model on the phone identifies each insect offline: no account, no upload needed, no ads. It is coming to iOS and Android in the first quarter of 2027.
 
 Key facts:
 
@@ -8,6 +8,7 @@ Key facts:
 - Each region has its own pack, trained only on the species found there. The Central Europe pack is about 145 MB: an 88 MB species-recognition model and a 56 MB offline map of Europe. Download it once on Wi-Fi; after that the app works with no signal.
 - Game loop: XP and levels (rarer species earn more), daily streaks with freezes, weekly quests, badges, species cards and an offline map of every catch.
 - Online features (global and weekly rankings, following friends, sharing sighting locations) are opt-in and off by default. There are still no accounts, and users can delete their online data at any time.
+- Usage statistics and error reports are a separate opt-in, off by default. When on, they go to maywind.app, a service run by Critterboard's developer, with a random ID and no name, photos, species or exact location.
 - Citizen science: sightings export in Darwin Core, the format used by GBIF.
 - Optional chat guides run on Apple Intelligence, on the device (iPhone 15 Pro or later, iOS 26+).
 - Languages: English, Polish, German and Spanish.

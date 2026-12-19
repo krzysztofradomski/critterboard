@@ -38,7 +38,7 @@ export function useOnlineActions() {
       networkOn: false,
       leaderboardOn: false,
       locationShareOn: false,
-      crashReportingOn: false,
+      analyticsOn: false,
       sightingsOn: false,
     });
   }, []);
@@ -161,14 +161,14 @@ export function useOnlineActions() {
     [confirm, t],
   );
 
-  const setCrashReporting = useCallback(
+  const setAnalytics = useCallback(
     (on: boolean) => {
-      const apply = () => useAppStore.getState().setProfile({ crashReportingOn: on });
-      if (on) confirm(t('settings.confirm.crashTitle'), t('settings.confirm.crashBody'), t('settings.confirm.crashYes'), apply);
+      const apply = () => useAppStore.getState().setProfile({ analyticsOn: on });
+      if (on) confirm(t('settings.confirm.statsTitle'), t('settings.confirm.statsBody'), t('settings.confirm.statsYes'), apply);
       else apply();
     },
     [confirm, t],
   );
 
-  return { setNetwork, setLeaderboard, setLocationShare, setSightings, setCrashReporting, confirmDelete };
+  return { setNetwork, setLeaderboard, setLocationShare, setSightings, setAnalytics, confirmDelete };
 }

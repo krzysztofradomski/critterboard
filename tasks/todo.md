@@ -10,6 +10,16 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 
 > Local runbook for everything below: [[docs/handoff]].
 
+## Usage statistics and errors with Maywind (2026-12-20)
+
+- [x] Replace the Sentry crash switch with one opt-in for statistics and errors, off by default ([[docs/modules/analytics]]).
+- [x] Settings text, privacy policy, support page and site claims in four languages.
+- [ ] Add Critterboard as a game in Maywind and put its key in `.env` and `eas.json`. Until then the toggle is disabled.
+- [ ] Choose how long Maywind keeps Critterboard's events and state it in the privacy policy.
+- [ ] Review the Polish, German and Spanish wording, then deploy the website.
+- [ ] Update the App Store and Google Play privacy answers before the next store build.
+- [ ] On a device with a key: turn it on, see the events arrive, force an error, turn it off.
+
 ## Website: launch window and search visibility (2026-12-19)
 
 - [x] Replace the beta sign-up with the Q1 2027 launch window; rewrite the Polish headline.

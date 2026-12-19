@@ -81,7 +81,7 @@ export function useBackupActions() {
                 ...settings,
                 // A restored identity is not trusted with sharing: everything online starts off.
                 ...(summary.adoptedIdentity
-                  ? { networkOn: false, leaderboardOn: false, locationShareOn: false, crashReportingOn: false }
+                  ? { networkOn: false, leaderboardOn: false, locationShareOn: false, analyticsOn: false }
                   : {}),
               },
               ...(summary.adoptedIdentity ? { online: EMPTY_ONLINE } : {}),

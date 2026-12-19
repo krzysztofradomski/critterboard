@@ -44,7 +44,7 @@ pnpm run check               # typecheck + tests, should be green
 |---|---|
 | `EXPO_PUBLIC_MAP_PACK_URL` | App downloads that PMTiles map pack once (spike) |
 | `EXPO_PUBLIC_BACKEND_URL` | Social features switch from mock data to your Worker |
-| `EXPO_PUBLIC_SENTRY_DSN` | Opt-in crash reporting |
+| `EXPO_PUBLIC_MAYWIND_KEY` | Opt-in usage statistics and errors |
 
 ## 2. Simulator
 
