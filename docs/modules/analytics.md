@@ -35,6 +35,10 @@ flowchart LR
 - Turning it on again creates a new id, so the two periods can't be joined.
 - An old "Send crash reports: on" is dropped, not carried over: it was consent to something else.
 
+## Retention
+
+Maywind deletes Critterboard's events after 365 days (the game's Setup page). The install record stays: random id, first day, system, version and country. The privacy policy states both, so change them together.
+
 ## Scrubbing
 
 - **Messages:** quoted text, links, file paths, email addresses and decimal numbers (coordinates) become placeholders. Cut to 300 characters.

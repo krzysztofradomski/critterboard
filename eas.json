@@ -42,7 +42,8 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_BACKEND_URL": "https://critterboard-api.stronginarm.workers.dev"
+        "EXPO_PUBLIC_BACKEND_URL": "https://critterboard-api.stronginarm.workers.dev",
+        "EXPO_PUBLIC_MAYWIND_KEY": "pk_180d09604f353b3de2fc6e919bac38e27df4"
       }
     },
     "production": {
@@ -55,7 +56,8 @@
         "buildType": "app-bundle"
       },
       "env": {
-        "EXPO_PUBLIC_BACKEND_URL": "https://critterboard-api.stronginarm.workers.dev"
+        "EXPO_PUBLIC_BACKEND_URL": "https://critterboard-api.stronginarm.workers.dev",
+        "EXPO_PUBLIC_MAYWIND_KEY": "pk_180d09604f353b3de2fc6e919bac38e27df4"
       }
     }
   },

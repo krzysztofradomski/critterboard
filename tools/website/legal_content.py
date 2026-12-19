@@ -42,7 +42,7 @@ PRIVACY = {
      "Your country, worked out from your connection. Your IP address is used to deliver the data and limit abuse, and is not stored with the statistics.",
    ]),
    "It does not receive your name, photos, location on the map, chats or the species you find. The ID is not connected to your online profile or to any advertising ID, and we don't share or sell the statistics.",
-   "When you turn it off, sending stops, anything not yet sent is dropped and the ID is deleted from your phone. “Delete my online data” does not remove statistics already sent: they carry only the random ID, so we can't tell which ones came from you.",
+   "When you turn it off, sending stops, anything not yet sent is dropped and the ID is deleted from your phone. “Delete my online data” does not remove statistics already sent: they carry only the random ID, so we can't tell which ones came from you. They are deleted automatically after 365 days. What stays is the random ID with the day it was first seen, the system, app version and country, so we can count how many people have used the app.",
  ]),
  ("Deleting your data", [
    "Local data: “Wipe everything” (Me → Help) removes your Dex, sightings, photos, settings and downloaded models from the phone, and gives the app a fresh anonymous ID. If you have data online, it deletes that first (and stops if it can't reach the server, so nothing is left behind). Removing the app removes the rest.",
@@ -86,7 +86,7 @@ PRIVACY = {
      "Kraj ustalony na podstawie połączenia. Adres IP służy do przesłania danych i ograniczania nadużyć; nie jest zapisywany razem ze statystykami.",
    ]),
    "Nie trafiają tam twoja nazwa, zdjęcia, położenie na mapie, rozmowy ani znalezione gatunki. Identyfikator nie jest powiązany z twoim profilem online ani z żadnym identyfikatorem reklamowym, a statystyk nikomu nie udostępniamy ani nie sprzedajemy.",
-   "Gdy wyłączysz tę opcję, wysyłanie ustaje, niewysłane dane są usuwane, a identyfikator znika z telefonu. „Usuń moje dane online” nie usuwa statystyk, które już wysłano: mają tylko losowy identyfikator, więc nie wiemy, które pochodzą od ciebie.",
+   "Gdy wyłączysz tę opcję, wysyłanie ustaje, niewysłane dane są usuwane, a identyfikator znika z telefonu. „Usuń moje dane online” nie usuwa statystyk, które już wysłano: mają tylko losowy identyfikator, więc nie wiemy, które pochodzą od ciebie. Są automatycznie usuwane po 365 dniach. Zostaje losowy identyfikator z datą pierwszego pojawienia się, systemem, wersją aplikacji i krajem, abyśmy mogli policzyć, ile osób korzystało z aplikacji.",
  ]),
  ("Usuwanie danych", [
    "Dane lokalne: „Wymaż wszystko” (Ja → Pomoc) usuwa z telefonu dex, obserwacje, zdjęcia, ustawienia i pobrane modele oraz nadaje aplikacji nowy anonimowy identyfikator. Jeśli masz dane online, najpierw je usuwa (i przerywa, jeśli nie ma połączenia z serwerem, żeby nic nie zostało). Usunięcie aplikacji usuwa resztę.",
@@ -130,7 +130,7 @@ PRIVACY = {
      "Dein Land, das aus der Verbindung ermittelt wird. Deine IP-Adresse dient der Übertragung und dem Schutz vor Missbrauch und wird nicht mit den Statistiken gespeichert.",
    ]),
    "Nicht gesendet werden dein Name, Fotos, dein Standort auf der Karte, Chats und die Arten, die du findest. Die ID ist weder mit deinem Online-Profil noch mit einer Werbe-ID verknüpft. Wir geben die Statistiken nicht weiter und verkaufen sie nicht.",
-   "Wenn du das ausschaltest, wird nichts mehr gesendet, noch nicht Gesendetes wird verworfen und die ID von deinem Telefon gelöscht. „Meine Online-Daten löschen“ entfernt bereits gesendete Statistiken nicht: Sie tragen nur die zufällige ID, deshalb können wir nicht erkennen, welche von dir stammen.",
+   "Wenn du das ausschaltest, wird nichts mehr gesendet, noch nicht Gesendetes wird verworfen und die ID von deinem Telefon gelöscht. „Meine Online-Daten löschen“ entfernt bereits gesendete Statistiken nicht: Sie tragen nur die zufällige ID, deshalb können wir nicht erkennen, welche von dir stammen. Nach 365 Tagen werden sie automatisch gelöscht. Erhalten bleibt die zufällige ID mit dem Tag, an dem sie zum ersten Mal auftauchte, dem System, der App-Version und dem Land, damit wir zählen können, wie viele Menschen die App genutzt haben.",
  ]),
  ("Deine Daten löschen", [
    "Lokale Daten: „Alles löschen“ (Ich → Hilfe) entfernt Dex, Sichtungen, Fotos, Einstellungen und geladene Modelle vom Telefon und gibt der App eine neue anonyme ID. Hast du Daten online, löscht es diese zuerst (und bricht ab, wenn der Server nicht erreichbar ist, damit nichts zurückbleibt). Wenn du die App löschst, verschwindet der Rest.",
@@ -174,7 +174,7 @@ PRIVACY = {
      "Tu país, que se deduce de la conexión. Tu dirección IP se usa para transmitir los datos y limitar abusos, y no se guarda con las estadísticas.",
    ]),
    "No recibe tu nombre, tus fotos, tu ubicación en el mapa, tus chats ni las especies que encuentras. El identificador no está vinculado a tu perfil en línea ni a ningún identificador publicitario, y no compartimos ni vendemos las estadísticas.",
-   "Al desactivarlo, la app deja de enviar datos, descarta lo que quedara pendiente y borra el identificador del teléfono. «Borrar mis datos en línea» no elimina las estadísticas ya enviadas: solo llevan el identificador aleatorio, así que no podemos saber cuáles son tuyas.",
+   "Al desactivarlo, la app deja de enviar datos, descarta lo que quedara pendiente y borra el identificador del teléfono. «Borrar mis datos en línea» no elimina las estadísticas ya enviadas: solo llevan el identificador aleatorio, así que no podemos saber cuáles son tuyas. Se eliminan automáticamente a los 365 días. Se conserva el identificador aleatorio con el día en que apareció por primera vez, el sistema, la versión de la app y el país, para poder contar cuántas personas han usado la app.",
  ]),
  ("Borrar tus datos", [
    "Datos locales: «Borrar todo» (Yo → Ayuda) elimina de tu teléfono el Dex, avistamientos, fotos, ajustes y modelos descargados, y da a la app un ID anónimo nuevo. Si tienes datos en línea, los borra primero (y se detiene si no hay conexión con el servidor, para que no quede nada). Al desinstalar la app desaparece el resto.",
