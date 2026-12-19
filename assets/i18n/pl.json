@@ -1176,7 +1176,7 @@
         },
         "faq5": {
           "q": "Skąd biorą się zdjęcia referencyjne?",
-          "a": "iNaturalist (CC-BY-NC) dla zdjęć; GBIF dla zasięgów. Nie trenujemy na twoich zdjęciach — aktualizacje modeli wypuszczamy tylko my."
+          "a": "iNaturalist (CC-BY-NC) dla zdjęć; GBIF dla zasięgów. Do trenowania używamy tylko zdjęć, które zechcesz udostępnić; aktualizacje modeli wypuszczamy tylko my."
         },
         "faq6": {
           "q": "Jak usunąć moje dane?",

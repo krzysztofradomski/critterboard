@@ -1,10 +1,10 @@
 # Critterboard
 
-> Critterboard is a free, open-source (MIT) mobile game where you hunt real insects, photograph them and build a collection. A small AI model on the phone identifies each insect offline: no account, no cloud upload, no tracking. It is coming to iOS and Android in the first quarter of 2027.
+> Critterboard is a free, open-source (MIT) mobile game where you hunt real insects, photograph them and build a collection. A small AI model on the phone identifies each insect offline: no account, no upload needed, no tracking. It is coming to iOS and Android in the first quarter of 2027.
 
 Key facts:
 
-- Identification runs entirely on the device. Photos are never uploaded, and nobody trains on users' photos.
+- Identification runs entirely on the device, with no photo upload. A photo leaves the phone only if the user taps an online image search (Google Lens or Bing), or opts in to share it for training the next model (off by default).
 - Each region has its own pack, trained only on the species found there. The Central Europe pack is about 145 MB: an 88 MB species-recognition model and a 56 MB offline map of Europe. Download it once on Wi-Fi; after that the app works with no signal.
 - Game loop: XP and levels (rarer species earn more), daily streaks with freezes, weekly quests, badges, species cards and an offline map of every catch.
 - Online features (global and weekly rankings, following friends, sharing sighting locations) are opt-in and off by default. There are still no accounts, and users can delete their online data at any time.
@@ -16,6 +16,7 @@ Key facts:
 ## Pages
 
 - [Home](https://critterboard.app/): what Critterboard is, and when it launches
+- [Offline insect identification](https://critterboard.app/offline-insect-identification/): what works without a connection, pack size and limits
 - [Help & FAQ](https://critterboard.app/support/): getting started, regional packs, progress, network features, troubleshooting, photo tips and your data
 - [Privacy](https://critterboard.app/privacy/): what is stored and where (almost everything stays on the phone)
 - [Terms](https://critterboard.app/terms/): terms of use for the app and website

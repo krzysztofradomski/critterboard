@@ -1,7 +1,7 @@
 """Generate the localized support, privacy and terms pages: website/public/{support,privacy,terms}/{,pl/,de/,es/}index.html.
 
 Photo tips, FAQ and contact text are read from assets/i18n so the site and the app never disagree;
-support copy lives in CONTENT below, legal copy in legal_content.py. Run: python3 tools/website/gen_site.py
+support copy lives in CONTENT below, legal copy in legal_content.py, search landing pages in landing_content.py. Run: python3 tools/website/gen_site.py
 """
 import html, json, pathlib
 
@@ -9,6 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 PUB = ROOT / "website/public"
 import sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from landing_content import LANDING
 from legal_content import PRIVACY, TERMS
 LANGS = {"en": "English", "pl": "Polski", "de": "Deutsch", "es": "Español"}
 path = lambda page, l: f"/{page}/" if l == "en" else f"/{page}/{l}/"
@@ -77,7 +78,7 @@ CONTENT = {
      "<b>Export:</b> <b>Me → Help</b> lets you export your Dex (JSON), sightings (CSV), a GBIF-ready occurrence file (Darwin Core) or everything at once.",
      "<b>Wipe:</b> “Wipe everything” in the same screen removes your Dex, sightings, settings and downloaded models. Followers and leaderboard entries go too. There is no undo.",
      "<b>Back up and restore:</b> <b>Me → Help</b> can save your Dex, catches, quests and settings to one file (keep it in Files or iCloud Drive) and restore it after a reinstall, or on another phone. Restoring only adds to what is there. Photos, chat history and the downloaded models are not included, and neither are your sharing choices: everything online starts off again.",
-     "<b>Photos and models:</b> reference photos come from iNaturalist and GBIF ranges. We never train on your photos.",
+     "<b>Photos and models:</b> reference photos come from iNaturalist and GBIF ranges. We train only on photos you choose to share.",
    ]),
  ]),
 ],
@@ -133,7 +134,7 @@ CONTENT = {
      "<b>Eksport:</b> w <b>Ja → Pomoc</b> wyeksportujesz dex (JSON), obserwacje (CSV), plik wystąpień gotowy dla GBIF (Darwin Core) albo wszystko naraz.",
      "<b>Wymazanie:</b> „Wymaż wszystko” na tym samym ekranie usuwa dex, obserwacje, ustawienia i pobrane modele. Obserwujący i wpisy rankingu też znikają. Nie ma cofnięcia.",
      "<b>Kopia i przywracanie:</b> w <b>Ja → Pomoc</b> zapiszesz dex, złapania, zadania i ustawienia w jednym pliku (trzymaj go w Plikach lub iCloud Drive) i przywrócisz go po ponownej instalacji lub na innym telefonie. Przywracanie tylko dodaje do tego, co już jest. Zdjęcia, historia czatu i pobrane modele nie są w niej zawarte, podobnie jak twoje wybory dotyczące udostępniania: wszystko online znów jest wyłączone.",
-     "<b>Zdjęcia i modele:</b> zdjęcia referencyjne pochodzą z iNaturalist, a zasięgi z GBIF. Nigdy nie trenujemy na twoich zdjęciach.",
+     "<b>Zdjęcia i modele:</b> zdjęcia referencyjne pochodzą z iNaturalist, a zasięgi z GBIF. Do trenowania używamy tylko zdjęć, które zechcesz udostępnić.",
    ]),
  ]),
 ],
@@ -189,7 +190,7 @@ CONTENT = {
      "<b>Export:</b> unter <b>Ich → Hilfe</b> exportierst du deinen Dex (JSON), Sichtungen (CSV), eine GBIF-taugliche Fundmeldedatei (Darwin Core) oder alles auf einmal.",
      "<b>Löschen:</b> „Alles löschen“ im selben Bildschirm entfernt Dex, Sichtungen, Einstellungen und geladene Modelle. Follower und Ranglisteneinträge verschwinden ebenfalls. Es gibt kein Zurück.",
      "<b>Sichern und wiederherstellen:</b> unter <b>Ich → Hilfe</b> kannst du Dex, Fänge, Quests und Einstellungen in einer Datei sichern (bewahre sie in Dateien oder iCloud Drive auf) und nach einer Neuinstallation oder auf einem anderen Telefon wiederherstellen. Wiederherstellen fügt nur hinzu. Fotos, Chatverlauf und geladene Modelle sind nicht enthalten, ebenso wenig deine Freigabe-Einstellungen: alles Online beginnt wieder ausgeschaltet.",
-     "<b>Fotos und Modelle:</b> Referenzfotos stammen von iNaturalist, Verbreitungsgebiete von GBIF. Wir trainieren nie mit deinen Fotos.",
+     "<b>Fotos und Modelle:</b> Referenzfotos stammen von iNaturalist, Verbreitungsgebiete von GBIF. Wir trainieren nur mit Fotos, die du freiwillig teilst.",
    ]),
  ]),
 ],
@@ -245,7 +246,7 @@ CONTENT = {
      "<b>Exportar:</b> en <b>Yo → Ayuda</b> puedes exportar tu Dex (JSON), avistamientos (CSV), un archivo de registros listo para GBIF (Darwin Core) o todo a la vez.",
      "<b>Borrar:</b> «Borrar todo» en la misma pantalla elimina tu Dex, avistamientos, ajustes y modelos descargados. También seguidores y entradas de ranking. No hay deshacer.",
      "<b>Copia y restauración:</b> en <b>Yo → Ayuda</b> puedes guardar tu Dex, capturas, misiones y ajustes en un archivo (guárdalo en Archivos o iCloud Drive) y restaurarlo tras reinstalar o en otro teléfono. Restaurar solo añade a lo que ya hay. Las fotos, el historial de chat y los modelos descargados no se incluyen, ni tampoco tus ajustes de compartir: todo lo que es en línea vuelve a empezar desactivado.",
-     "<b>Fotos y modelos:</b> las fotos de referencia vienen de iNaturalist y las distribuciones de GBIF. Nunca entrenamos con tus fotos.",
+     "<b>Fotos y modelos:</b> las fotos de referencia vienen de iNaturalist y las distribuciones de GBIF. Solo entrenamos con las fotos que decides compartir.",
    ]),
  ]),
 ],
@@ -259,18 +260,24 @@ NAV = {  # footer links + page labels
     "es": dict(support="Soporte", privacy="Privacidad", terms="Términos", more="¿Necesitas ayuda?", moreText="Cuéntanos tu dispositivo, sistema operativo, versión de la app y qué pasó. Las capturas ayudan. Nunca envíes contraseñas ni archivos personales.", seo="Critterboard"),
 }
 EYEBROW = {"en": "A LITTLE HELP TO HUNT", "pl": "TROCHĘ POMOCY NA ŁOWACH", "de": "EIN BISSCHEN HILFE BEIM JAGEN", "es": "UN POCO DE AYUDA PARA CAZAR"}
+SUPPORT_META = {  # <title> and description; the page itself opens with HEADLINE
+    "en": ("Insect identification help & FAQ", "How to identify insects with Critterboard: photo tips, regional packs, the offline map, XP and quests, privacy settings and troubleshooting."),
+    "pl": ("Rozpoznawanie owadów: pomoc i FAQ", "Jak rozpoznawać owady w Critterboard: wskazówki do zdjęć, pakiety regionalne, mapa offline, XP i zadania, prywatność i rozwiązywanie problemów."),
+    "de": ("Insekten bestimmen: Hilfe & FAQ", "So bestimmst du Insekten mit Critterboard: Fototipps, Regionalpakete, Offline-Karte, XP und Quests, Datenschutz und Hilfe bei Problemen."),
+    "es": ("Identificar insectos: ayuda y FAQ", "Cómo identificar insectos con Critterboard: consejos para las fotos, paquetes regionales, mapa sin conexión, XP y misiones, privacidad y problemas."),
+}
 HEADLINE = {"en": "Happy hunting.", "pl": "Udanych łowów.", "de": "Viel Spaß bei der Jagd.", "es": "Feliz caza."}
 
 # Page-specific styles. The base, header (nav + language menu) and footer styles are lifted
 # from the landing page itself (website/public/index.html), so every page stays in sync with it.
 PAGE_CSS = """
 .eyebrow{font-weight:700;letter-spacing:.14em;font-size:.78rem;margin-top:34px}
-h1{font-family:Fredoka,sans-serif;font-size:clamp(2.2rem,7vw,3.2rem);line-height:1.1;margin:6px 0 10px}
+h1{font-family:Fredoka,'Baloo 2',sans-serif;font-size:clamp(2.2rem,7vw,3.2rem);line-height:1.1;margin:6px 0 10px}
 .lead{font-size:1.1rem;max-width:560px}.upd{font-size:.9rem;opacity:.75;margin-top:6px}
 .card{background:var(--cr);border:var(--bd);border-radius:18px;box-shadow:var(--sh);padding:26px 30px 8px;margin:26px 0;column-width:380px;column-gap:56px}
 /* two columns on desktop keep the lines readable at the landing page's width */
 .card section{break-inside:avoid;margin-bottom:24px}
-h2{font-family:Fredoka,sans-serif;font-size:1.3rem;margin-bottom:8px}
+h2{font-family:Fredoka,'Baloo 2',sans-serif;font-size:1.3rem;margin-bottom:8px}
 main p{line-height:1.65;margin-bottom:10px}main ul{padding-left:20px;margin-bottom:10px}main li{margin-bottom:6px;line-height:1.6}
 main a{color:var(--bl)}
 details{border-top:1.5px solid #ecdcae;padding:8px 0}details:first-of-type{border-top:0}
@@ -320,7 +327,7 @@ def shared_nav(page, lang):
 
 def shared_footer(lang):
     st = landing_strings(lang)
-    links = "".join(f'<a href="{path(pg, lang)}">{html.escape(st["ft_" + pg])}</a>' for pg in ("support", "privacy", "terms"))
+    links = "".join(f'<a href="{path(pg, lang)}">{html.escape(st[key])}</a>' for pg, key in (("offline-insect-identification", "ft_offline"), ("support", "ft_support"), ("privacy", "ft_privacy"), ("terms", "ft_terms")))
     return f"""<footer><div class="container">
 <div class="ft-logo">🪲 Critterboard</div>
 <p>{html.escape(st['ft_tag'])}</p>
@@ -356,9 +363,23 @@ def support_sections(lang):
     return secs
 
 
+def faq_ld(pairs):
+    data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pairs]}
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n'
+
+
 def render(page, lang):
-    e, n = html.escape, NAV[lang]
-    if page == "support":
+    e, n, ld = html.escape, NAV[lang], ""
+    if page in LANDING:
+        c = LANDING[page][lang]
+        eyebrow, headline, lead, upd = c["eyebrow"], c["h1"], c["lead"], ""
+        secs = [(None, t, "".join(block(b) for b in body)) for t, body in c["sections"]]
+        secs.append(("faq", "FAQ", "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in c["faq"])))
+        ld = faq_ld(c["faq"])
+    elif page == "support":
+        faq = json.load(open(ROOT / f"assets/i18n/{lang}.json"))["strings"]["help"]["faq"]
+        ld = faq_ld([(f["q"], f["a"]) for f in faq.values()])
         eyebrow, headline, lead, upd = EYEBROW[lang], HEADLINE[lang], UI[lang]["sub"], ""
         secs = support_sections(lang)
     else:
@@ -368,18 +389,22 @@ def render(page, lang):
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{path(page, l)}">' for l in LANGS)
     alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{path(page, "en")}">'
     helpbox = f'<div class="help"><h2>{e(n["more"])}</h2><p>{e(n["moreText"])}</p><p><a href="mailto:hello@critterboard.app">hello@critterboard.app</a></p></div>'
-    title = {"support": n["support"], "privacy": n["privacy"], "terms": n["terms"]}[page]
+    if page in LANDING:
+        title, desc = c["title"], c["desc"]
+    else:
+        title, desc = SUPPORT_META[lang] if page == "support" else (n[page], lead)
+        title += " — Critterboard"
     return f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{e(title)} — Critterboard</title><meta name="description" content="{e(lead)}">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE}{path(page, lang)}">{alts}
 <meta name="theme-color" content="#f5c840"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Critterboard"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{path(page, lang)}"><meta property="og:locale" content="{OG_LOCALE[lang]}">
-<meta property="og:title" content="{e(title)} — Critterboard"><meta property="og:description" content="{e(lead)}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{SITE}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<style>{SHARED_CSS}{PAGE_CSS}</style></head><body>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Baloo+2:wght@600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+{ld}<style>{SHARED_CSS}{PAGE_CSS}</style></head><body>
 {shared_nav(page, lang)}
 <main class="container"><p class="eyebrow">{e(eyebrow)}</p><h1>{e(headline)}</h1><p class="lead">{e(lead)}</p>{f'<p class="upd">{e(upd)}</p>' if upd else ''}
 <div class="card">{cards}</div>{helpbox if page == "support" else ""}</main>
@@ -410,7 +435,7 @@ def render_landing(lang):
     sub(r'(<a href="[^"]*" hreflang="(\w+)" data-lang="\2")>', lambda m: m.group(1) + (' aria-current="true">' if m.group(2) == lang else ">"), count=4)
     sub(r'(<span id="lang-current">)EN<', lambda m: m.group(1) + esc(st["_label"]) + "<")
     sub(r'src="/img/screens/en-', f'src="/img/screens/{lang}-', count=4)
-    sub(r'href="/(support|privacy|terms)/" data-page=', lambda m: f'href="{path(m.group(1), lang)}" data-page=', count=3)
+    sub(r'href="/([\w-]+)/" data-page=', lambda m: f'href="{path(m.group(1), lang)}" data-page=', count=4)
     for attr in ("alt", "aria-label"):
         sub(rf'(?<![-\w]){attr}="[^"]*"(\s+data-i18n-{attr}="(\w+)")', lambda m, a=attr: f'{a}="{html.escape(st[m.group(2)])}"{m.group(1)}',
             count=len(re.findall(rf"data-i18n-{attr}=", INDEX)))
@@ -423,7 +448,8 @@ def render_landing(lang):
 import shutil
 SHARED_CSS = shared_css()
 shutil.rmtree(PUB / "help", ignore_errors=True)  # superseded by /support/ (see _redirects)
-for page in ("support", "privacy", "terms"):
+pages = ("support", "privacy", "terms", *LANDING)
+for page in pages:
     for lang in LANGS:
         d = PUB / page / ("" if lang == "en" else lang)
         d.mkdir(parents=True, exist_ok=True)
@@ -432,16 +458,30 @@ for lang in LANGS:
     if lang != "en":  # English is the hand-edited index.html itself
         (PUB / lang).mkdir(exist_ok=True)
         (PUB / lang / "index.html").write_text(render_landing(lang), encoding="utf-8")
-(PUB / "_redirects").write_text("/help /support 301\n/help/* /support/:splat 301\n")
+NOT_FOUND = [("en", "Nothing here.", "Back to the home page"), ("pl", "Nic tu nie ma.", "Wróć na stronę główną"), ("de", "Hier ist nichts.", "Zur Startseite"), ("es", "Aquí no hay nada.", "Volver al inicio")]
+(PUB / "404.html").write_text(f"""<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex">
+<title>Page not found — Critterboard</title><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Baloo+2:wght@600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.ico" sizes="48x48">
+<style>{SHARED_CSS}{PAGE_CSS}main{{min-height:60vh}}</style></head><body>
+{shared_nav("404", "en").replace('href="/404/', 'href="/')}
+<main class="container"><p class="eyebrow">404</p><h1>🪲 {NOT_FOUND[0][1]}</h1>
+{"".join(f'<p lang="{l}">{t} <a href="{home(l)}">{a}</a></p>' for l, t, a in NOT_FOUND)}</main>
+{shared_footer("en")}
+{MENU_JS}</body></html>""", encoding="utf-8")
+(PUB / "_redirects").write_text("/help /support/ 301\n/help/* /support/:splat 301\n")
 
 # sitemap.xml: every landing and generated page, each with its hreflang set.
 def _url(loc, alts=""):
     return f"<url><loc>{SITE}{loc}</loc>{alts}</url>"
-pages = ("support", "privacy", "terms")
 alt = lambda url: "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url(l)}"/>' for l in LANGS) \
     + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{url("en")}"/>'
 urls = [_url(home(l), alt(home)) for l in LANGS] \
     + [_url(path(p, l), alt(lambda x, p=p: path(p, x))) for p in pages for l in LANGS]
 (PUB / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
                                  + "\n".join(urls) + "\n</urlset>\n")
-print("wrote landing, support, privacy, terms x", list(LANGS))
+# index.html holds the English copy twice (markup and I18N); the JS would swap in the second on load.
+import re
+for key, text in re.findall(r'data-i18n="(\w+)"[^>]*>([^<]*)', INDEX):
+    assert " ".join(html.unescape(text).split()) == landing_strings("en")[key], f"index.html: {key} differs between markup and I18N"
+
+print("wrote", "home", *pages, "x", list(LANGS))

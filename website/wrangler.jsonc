@@ -1,8 +1,17 @@
-// Landing page: static assets only, no Worker script.
+// Landing page: static assets, plus worker.ts for the http and www redirects.
 // Deploy: cd website && npx wrangler deploy
 {
   "name": "critterboard-site",
+  "main": "worker.ts",
   "compatibility_date": "2026-09-30",
-  "assets": { "directory": "./public" },
-  "routes": [{ "pattern": "critterboard.app", "custom_domain": true }]
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/*", "!/img/*"]
+  },
+  "routes": [
+    { "pattern": "critterboard.app", "custom_domain": true },
+    { "pattern": "www.critterboard.app", "custom_domain": true }
+  ]
 }

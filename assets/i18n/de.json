@@ -1176,7 +1176,7 @@
         },
         "faq5": {
           "q": "Woher kommen die Referenzbilder?",
-          "a": "iNaturalist (CC-BY-NC) für Fotos; GBIF für Verbreitung. Wir trainieren nicht auf deinen Fotos — Modellupdates kommen nur von uns."
+          "a": "iNaturalist (CC-BY-NC) für Fotos; GBIF für Verbreitung. Wir trainieren nur mit Fotos, die du freiwillig teilst; Modellupdates kommen nur von uns."
         },
         "faq6": {
           "q": "Wie lösche ich meine Daten?",

@@ -1176,7 +1176,7 @@
         },
         "faq5": {
           "q": "¿De dónde vienen las imágenes de referencia?",
-          "a": "iNaturalist (CC-BY-NC) para fotos; GBIF para distribuciones. No entrenamos con tus fotos — los modelos los actualizamos solo nosotros."
+          "a": "iNaturalist (CC-BY-NC) para fotos; GBIF para distribuciones. Solo entrenamos con las fotos que decides compartir; los modelos los actualizamos solo nosotros."
         },
         "faq6": {
           "q": "¿Cómo borro mis datos?",

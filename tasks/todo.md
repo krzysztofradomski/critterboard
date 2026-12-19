@@ -10,6 +10,15 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 
 > Local runbook for everything below: [[docs/handoff]].
 
+## Website: launch window and search visibility (2026-12-19)
+
+- [x] Replace the beta sign-up with the Q1 2027 launch window; rewrite the Polish headline.
+- [x] Audit fixes: titles, descriptions, headings, photo-privacy wording, Polish font fallback, 404 page, http/www redirects.
+- [x] First search landing page (offline insect identification) and the template for more.
+- [ ] Author reviews the non-English copy, then deploy (`cd website && npx wrangler deploy`).
+- [ ] Add the site to Google Search Console and submit the sitemap.
+- [ ] Choose and write the next landing pages.
+
 ## Google Lens native upload failure (2026-11-15)
 
 - [ ] Reproduce the TestFlight 26 failure through the native upload path and identify the failing boundary.

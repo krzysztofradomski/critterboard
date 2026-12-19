@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import site from '../../../website/worker';
 
 const read = (path: string) => readFileSync(`website/${path}`, 'utf8');
 
@@ -19,6 +20,62 @@ describe('landing page', () => {
 
   it('has no sign-up endpoint', () => {
     expect(existsSync('website/worker.js')).toBe(false);
-    expect(read('wrangler.jsonc')).not.toMatch(/WAITLIST|worker\.js/);
+    expect(read('wrangler.jsonc')).not.toMatch(/WAITLIST|worker\.js\b/);
+  });
+});
+
+const LANGS = ['', 'pl/', 'de/', 'es/'];
+const PAGES = ['', 'support/', 'privacy/', 'terms/', 'offline-insect-identification/'];
+const pages = PAGES.flatMap((page) => LANGS.map((lang) => page + lang));
+
+describe('search basics on every page', () => {
+  it.each(pages)('/%s', (path) => {
+    const page = read(`public/${path}index.html`);
+    const title = page.match(/<title>([^<]*)/)?.[1] ?? '';
+    const description = page.match(/name="description"\s+content="([^"]*)/)?.[1] ?? '';
+    expect(title.length).toBeGreaterThan(19);
+    expect(title.length).toBeLessThanOrEqual(65);
+    expect(description.length).toBeGreaterThan(0);
+    // Legal pages reuse their lead as the description; nobody searches for those.
+    if (!/^(privacy|terms)/.test(path)) expect(description.length).toBeLessThanOrEqual(160);
+    expect(page.match(/<h1/g)).toHaveLength(1);
+    expect(page.match(/<h2/g)?.length).toBeGreaterThan(3);
+    expect(read('public/sitemap.xml')).toContain(`<loc>https://critterboard.app/${path}</loc>`);
+    for (const [, json] of page.matchAll(/<script type="application\/ld\+json">([^]*?)<\/script>/g)) {
+      expect(() => JSON.parse(json)).not.toThrow();
+    }
+  });
+});
+
+describe('photo privacy claims', () => {
+  it.each([...pages.map((p) => `public/${p}index.html`), 'public/llms.txt'])('%s admits photos can be shared by choice', (path) => {
+    expect(read(path)).not.toMatch(
+      /never uploaded|never train on|don't train on|Nie trenujemy|Nigdy nie trenujemy|trainieren nie|trainieren nicht|No entrenamos|Nunca entrenamos/,
+    );
+  });
+});
+
+describe('site worker', () => {
+  const env = { ASSETS: { fetch: async () => new Response('asset') } };
+  const get = (url: string) => site.fetch(new Request(url), env);
+
+  it.each([
+    ['http://critterboard.app/pl/?a=1', 'https://critterboard.app/pl/?a=1'],
+    ['https://www.critterboard.app/support/', 'https://critterboard.app/support/'],
+    ['http://www.critterboard.app/', 'https://critterboard.app/'],
+  ])('redirects %s', async (from, to) => {
+    const response = await get(from);
+    expect(response.status).toBe(301);
+    expect(response.headers.get('location')).toBe(to);
+  });
+
+  it('serves the canonical address and local development as they are', async () => {
+    expect(await (await get('https://critterboard.app/')).text()).toBe('asset');
+    expect(await (await get('http://localhost:8787/')).text()).toBe('asset');
+  });
+
+  it('has a 404 page', () => {
+    expect(read('public/404.html')).toContain('href="/"');
+    expect(read('wrangler.jsonc')).toContain('"not_found_handling": "404-page"');
   });
 });
