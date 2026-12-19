@@ -11,7 +11,7 @@
     "run_worker_first": ["/*", "!/img/*"]
   },
   "routes": [
-    { "pattern": "critterboard.app", "custom_domain": true },
-    { "pattern": "www.critterboard.app", "custom_domain": true }
+    { "pattern": "critterboard.app", "custom_domain": true }
+    // www is redirected by a separate worker, "www-redirect-critterboard".
   ]
 }

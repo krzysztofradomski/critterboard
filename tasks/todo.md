@@ -15,7 +15,7 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 - [x] Replace the beta sign-up with the Q1 2027 launch window; rewrite the Polish headline.
 - [x] Audit fixes: titles, descriptions, headings, photo-privacy wording, Polish font fallback, 404 page, http/www redirects.
 - [x] First search landing page (offline insect identification) and the template for more.
-- [ ] Author reviews the non-English copy, then deploy (`cd website && npx wrangler deploy`).
+- [x] Deployed to critterboard.app on 2026-12-20, at the author's go-ahead. The non-English copy has not had a native review.
 - [ ] Add the site to Google Search Console and submit the sitemap.
 - [x] Ten more landing pages and a guides hub, in four languages, with credited iNaturalist photos.
 
