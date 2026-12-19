@@ -1,15 +1,18 @@
 """Generate the localized support, privacy and terms pages: website/public/{support,privacy,terms}/{,pl/,de/,es/}index.html.
 
 Photo tips, FAQ and contact text are read from assets/i18n so the site and the app never disagree;
-support copy lives in CONTENT below, legal copy in legal_content.py, search landing pages in landing_content.py. Run: python3 tools/website/gen_site.py
+support copy lives in CONTENT below, legal copy in legal_content.py. Search landing pages: landing_content.py (offline),
+landing_pages.py (the rest) and landing_species.py (species, months); photo credits in species_photos.json. Run: python3 tools/website/gen_site.py
 """
-import html, json, pathlib
+import html, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PUB = ROOT / "website/public"
 import sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from landing_content import LANDING
+from landing_content import LANDING as OFFLINE
+from landing_pages import COMMON_PAGE, HUB, MONTHS_PAGE, PAGES
+from landing_species import COMMON, GROUPS, L, MONTHS, NAMES
 from legal_content import PRIVACY, TERMS
 LANGS = {"en": "English", "pl": "Polski", "de": "Deutsch", "es": "Español"}
 path = lambda page, l: f"/{page}/" if l == "en" else f"/{page}/{l}/"
@@ -287,9 +290,36 @@ summary{cursor:pointer;font-weight:700}details p{margin:8px 0 2px}
 .help a{color:#fff;font-weight:700}.help h2{color:#fff}
 .ft-links{flex-wrap:wrap}
 @media (max-width:768px){nav .container{max-width:none}.card{padding:22px 20px 4px}.mit{display:none}footer .container{flex-direction:column;align-items:flex-start;gap:10px}}
+.wide{column-width:auto}.card p,.card ul{max-width:760px}.wide section{break-inside:auto}
+.sps,.ics{display:grid;gap:20px;margin:12px 0 14px}.sps{grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr))}
+.sp img{width:100%;height:auto;aspect-ratio:1;border:var(--bd);border-radius:14px;display:block;margin-bottom:8px}
+.sp h3,.ic b{font-family:Fredoka,'Baloo 2',sans-serif;font-size:1.1rem;font-weight:600;line-height:1.25}.sp p{margin:4px 0;font-size:.95rem;line-height:1.5}.cr,.sp .cr{font-size:.75rem;opacity:.8;line-height:1.4;margin:4px 0}
+.ics{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px 16px}.ic{text-align:center}.ic img{width:100%;height:auto;aspect-ratio:1;border:var(--bd);border-radius:12px;display:block;margin-bottom:6px}.ic b{display:block;font-size:.98rem}.ic i{font-size:.85rem}
+.tbl{overflow-x:auto;margin-bottom:10px}table{border-collapse:collapse;min-width:640px;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1.5px solid #ecdcae;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0!important;margin:10px 0 18px}.chips a{display:inline-block;background:var(--cr);border:var(--bd);border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:500}
+.hub{column-width:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 40px}
+@media print{@page{margin:12mm}body{background:#fff}nav,footer,.eyebrow,.lead,.more,.help,.sheet section:not(:first-child){display:none!important}h1{font-size:1.7rem;margin:0}.card{border:0;box-shadow:none;padding:0;margin:10px 0;background:#fff}
+.sheet .ics{grid-template-columns:repeat(4,1fr);gap:12px}.cr{font-size:6.5pt!important}.cr a{color:#000;text-decoration:none}.sheet .ic::before{content:"";display:block;width:20px;height:20px;border:2px solid #000;border-radius:4px;margin:0 auto 6px}.ic{break-inside:avoid}}
 """
 
 INDEX = (ROOT / "website/public/index.html").read_text()
+
+LANDING = {"common-bugs-europe": COMMON_PAGE, "insects-by-month": MONTHS_PAGE, **PAGES, **OFFLINE}
+LAUNCH_FAQ = {  # closes the FAQ of every landing page, so the date lives in one place
+    "en": ("When can I get Critterboard?", "Critterboard comes to iOS and Android in the first quarter of 2027."),
+    "pl": ("Kiedy ukaże się Critterboard?", "Critterboard ukaże się na iOS i Androida w pierwszym kwartale 2027 roku."),
+    "de": ("Wann erscheint Critterboard?", "Critterboard erscheint im ersten Quartal 2027 für iOS und Android."),
+    "es": ("¿Cuándo sale Critterboard?", "Critterboard llega a iOS y Android en el primer trimestre de 2027."),
+}
+UI_LAND = {
+    "en": dict(seen="Best seen", all_year="all year", photo="Photo", cropped="cropped"),
+    "pl": dict(seen="Kiedy szukać", all_year="cały rok", photo="Zdjęcie", cropped="przycięte"),
+    "de": dict(seen="Beste Zeit", all_year="ganzjährig", photo="Foto", cropped="zugeschnitten"),
+    "es": dict(seen="Cuándo buscar", all_year="todo el año", photo="Foto", cropped="recortada"),
+}
+LICENCES = {"cc0": ("CC0", "https://creativecommons.org/publicdomain/zero/1.0/"), "cc-by": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/")}
+PHOTOS = json.loads((ROOT / "tools/website/species_photos.json").read_text())
+SEASON = json.loads((ROOT / "tools/facts/season.json").read_text())
 
 
 def _between(text, start, end):
@@ -327,7 +357,7 @@ def shared_nav(page, lang):
 
 def shared_footer(lang):
     st = landing_strings(lang)
-    links = "".join(f'<a href="{path(pg, lang)}">{html.escape(st[key])}</a>' for pg, key in (("offline-insect-identification", "ft_offline"), ("support", "ft_support"), ("privacy", "ft_privacy"), ("terms", "ft_terms")))
+    links = "".join(f'<a href="{path(pg, lang)}">{html.escape(st[key])}</a>' for pg, key in (("guides", "ft_guides"), ("support", "ft_support"), ("privacy", "ft_privacy"), ("terms", "ft_terms")))
     return f"""<footer><div class="container">
 <div class="ft-logo">🪲 Critterboard</div>
 <p>{html.escape(st['ft_tag'])}</p>
@@ -344,6 +374,72 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')c()});
 m.addEventListener('click',function(e){var a=e.target.closest('[data-lang]');if(a)try{localStorage.setItem('cb-lang',a.dataset.lang)}catch(_){}});
 try{localStorage.setItem('cb-lang',document.documentElement.lang)}catch(_){}})();
 </script>"""
+
+
+def slug(latin):
+    return latin.replace(" ", "-").lower()
+
+
+def name(latin, lang):
+    return NAMES[latin][L.index(lang)]
+
+
+def credit(latin, lang):
+    p, u = PHOTOS[latin], UI_LAND[lang]
+    lic = LICENCES[p["licence"]]  # KeyError = a licence we may not use
+    return (f'<p class="cr">{u["photo"]}: <a href="https://www.inaturalist.org/photos/{p["photo"]}" rel="noopener">{html.escape(p["author"])}</a>, '
+            f'<a href="{lic[1]}" rel="license noopener">{lic[0]}</a>, {u["cropped"]}</p>')
+
+
+def small_cards(latins, lang):
+    cell = lambda s: (f'<div class="ic"><img src="/img/species/{slug(s)}.webp" alt="" width="480" height="480" loading="lazy"><b>{name(s, lang)}</b>'
+                      + ("" if name(s, lang) == s else f"<i>{s}</i>") + credit(s, lang) + "</div>")
+    return f'<div class="ics">{"".join(cell(s) for s in latins)}</div>'
+
+
+def months_label(first, last, lang):
+    if (first, last) == (1, 12):
+        return UI_LAND[lang]["all_year"]
+    m = [row[0][L.index(lang)] for row in MONTHS]
+    return f"{m[first - 1]} – {m[last - 1]}" if lang in ("en", "de") else f"{m[first - 1]} – {m[last - 1]}".lower()
+
+
+def photo_card(latin, lang):
+    u, nm = UI_LAND[lang], name(latin, lang)
+    share = [n / sum(SEASON[latin]) for n in SEASON[latin]]
+    (first, last), text = COMMON[latin][0], COMMON[latin][1 + L.index(lang)]
+    assert min(share[first - 1:last]) > .005, (latin, "season")
+    return (f'<article class="sp"><img src="/img/species/{slug(latin)}.webp" alt="{html.escape(nm)} ({latin})" width="480" height="480" loading="lazy">'
+            f'<h3>{nm}</h3><i>{latin}</i><p>{text}</p><p><b>{u["seen"]}:</b> {months_label(first, last, lang)}</p>'
++ credit(latin, lang) + "</article>")
+
+
+def species_sections(lang):
+    i = L.index(lang)
+    return [(None, h[i], f'<div class="sps">{"".join(photo_card(s, lang) for s in group)}</div>') for h, group in GROUPS]
+
+
+def month_sections(lang):
+    i, secs = L.index(lang), []
+    for n, (names, latins, text) in enumerate(MONTHS):
+        for s in latins:
+            assert SEASON[s][n] / sum(SEASON[s]) > .03, (names[0], s, "is out of season")
+        secs.append((f"m{n + 1}", names[i], f"<p>{text[i]}</p>" + small_cards(latins, lang)))
+    return secs
+
+
+def table(head, rows):
+    tr = lambda cells: "<tr>" + f'<th scope="row">{cells[0]}</th>' + "".join(f"<td>{c}</td>" for c in cells[1:]) + "</tr>"
+    return (f'<div class="tbl" tabindex="0"><table><thead><tr>{"".join(f"<th scope=col>{h}</th>" if h else "<td></td>" for h in head)}</tr></thead>'
+            f'<tbody>{"".join(map(tr, rows))}</tbody></table></div>')
+
+
+def landing_block(x, lang):
+    if isinstance(x, tuple) and x[0] == "species":
+        return small_cards(x[1], lang)
+    if isinstance(x, tuple) and x[0] == "table":
+        return table(*x[1:])
+    return re.sub(r"\{([\w-]+)\}", lambda m: path(m.group(1), lang), block(x))
 
 
 def block(x):
@@ -370,13 +466,25 @@ def faq_ld(pairs):
 
 
 def render(page, lang):
-    e, n, ld = html.escape, NAV[lang], ""
+    e, n, ld, wide, extra = html.escape, NAV[lang], "", "", ""
     if page in LANDING:
         c = LANDING[page][lang]
         eyebrow, headline, lead, upd = c["eyebrow"], c["h1"], c["lead"], ""
-        secs = [(None, t, "".join(block(b) for b in body)) for t, body in c["sections"]]
-        secs.append(("faq", "FAQ", "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in c["faq"])))
-        ld = faq_ld(c["faq"])
+        secs = [(None, t, "".join(landing_block(b, lang) for b in body)) for t, body in c["sections"]]
+        if page == "common-bugs-europe":
+            secs = species_sections(lang)
+        if page == "insects-by-month":
+            secs = month_sections(lang)
+        faq = [*c["faq"], LAUNCH_FAQ[lang]]
+        wide = (" wide" if c.get("wide") else "") + (" sheet" if c.get("printable") else "")
+        more = "".join(f'<li><a href="{path(p, lang)}">{e(LANDING[p][lang]["nav"])}</a></li>' for p in LANDING if p != page)
+        extra = f'<div class="more"><h2><a href="{path("guides", lang)}">{e(HUB[lang][0])}</a></h2><ul class="chips">{more}</ul></div>'
+        secs.append(("faq", "FAQ", "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq)))
+        ld = faq_ld(faq)
+    elif page == "guides":
+        _, _, _, headline, lead = HUB[lang]
+        eyebrow, upd, wide = "CRITTERBOARD", "", " hub"
+        secs = [(None, LANDING[p][lang]["nav"], f'<p>{e(LANDING[p][lang]["desc"])}</p><p><a href="{path(p, lang)}">{e(LANDING[p][lang]["h1"])}</a></p>') for p in LANDING]
     elif page == "support":
         faq = json.load(open(ROOT / f"assets/i18n/{lang}.json"))["strings"]["help"]["faq"]
         ld = faq_ld([(f["q"], f["a"]) for f in faq.values()])
@@ -391,6 +499,8 @@ def render(page, lang):
     helpbox = f'<div class="help"><h2>{e(n["more"])}</h2><p>{e(n["moreText"])}</p><p><a href="mailto:hello@critterboard.app">hello@critterboard.app</a></p></div>'
     if page in LANDING:
         title, desc = c["title"], c["desc"]
+    elif page == "guides":
+        title, desc = HUB[lang][1:3]
     else:
         title, desc = SUPPORT_META[lang] if page == "support" else (n[page], lead)
         title += " — Critterboard"
@@ -407,7 +517,7 @@ def render(page, lang):
 {ld}<style>{SHARED_CSS}{PAGE_CSS}</style></head><body>
 {shared_nav(page, lang)}
 <main class="container"><p class="eyebrow">{e(eyebrow)}</p><h1>{e(headline)}</h1><p class="lead">{e(lead)}</p>{f'<p class="upd">{e(upd)}</p>' if upd else ''}
-<div class="card">{cards}</div>{helpbox if page == "support" else ""}</main>
+<div class="card{wide}">{cards}</div>{extra}{helpbox if page == "support" else ""}</main>
 {shared_footer(lang)}
 {MENU_JS}</body></html>"""
 
@@ -448,7 +558,7 @@ def render_landing(lang):
 import shutil
 SHARED_CSS = shared_css()
 shutil.rmtree(PUB / "help", ignore_errors=True)  # superseded by /support/ (see _redirects)
-pages = ("support", "privacy", "terms", *LANDING)
+pages = ("support", "privacy", "terms", "guides", *LANDING)
 for page in pages:
     for lang in LANGS:
         d = PUB / page / ("" if lang == "en" else lang)

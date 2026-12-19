@@ -17,7 +17,7 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 - [x] First search landing page (offline insect identification) and the template for more.
 - [ ] Author reviews the non-English copy, then deploy (`cd website && npx wrangler deploy`).
 - [ ] Add the site to Google Search Console and submit the sitemap.
-- [ ] Choose and write the next landing pages.
+- [x] Ten more landing pages and a guides hub, in four languages, with credited iNaturalist photos.
 
 ## Google Lens native upload failure (2026-11-15)
 

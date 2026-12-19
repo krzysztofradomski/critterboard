@@ -195,7 +195,14 @@ The support, privacy and terms pages (`/support/`, `/privacy/`, `/terms/`, each 
 There is no email sign-up: the page states the launch window (first quarter of 2027) in the hero, footer, meta descriptions and `llms.txt`. Change all of them together when it moves.
 `src/__tests__/unit/website.test.ts` checks the hero line in all four languages, the redirects, and titles, descriptions, headings and photo-privacy wording on every page.
 
-**Search landing pages** live in `tools/website/landing_content.py`, one entry per slug with four languages. The generator turns each into `/<slug>/{,pl/,de/,es/}` with FAQ structured data and adds it to the sitemap. Add the slug to `PAGES` in the test and to `llms.txt`.
+**Search landing pages** are generated too, one entry per slug with four languages. The generator turns each into `/<slug>/{,pl/,de/,es/}` with FAQ structured data, adds it to the sitemap and lists it on the `/guides/` hub, which the footer links to.
+
+- `landing_pages.py`: copy for most pages. `landing_content.py`: the offline page.
+- `landing_species.py`: species names in four languages, the 25 common bugs, and the picks for each month. The generator fails if a month pick is out of season in `tools/facts/season.json`.
+- `species_photos.json`: photo ID, author and licence for every file in `website/public/img/species/`. Photos come from iNaturalist and must be CC0 or CC BY; the generator refuses other licences and prints the credit under each photo.
+- The "25 most common" list is an editorial choice, and the page says so. GBIF record counts are skewed by butterfly monitoring schemes.
+- The launch date on landing pages lives in `LAUNCH_FAQ` in `gen_site.py`.
+- To add a page, add the slug to `LANDING` in the test and a line to `llms.txt`.
 
 ```bash
 cd website && npx wrangler deploy        # deploy

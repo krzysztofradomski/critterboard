@@ -16,6 +16,17 @@ Key facts:
 ## Pages
 
 - [Home](https://critterboard.app/): what Critterboard is, and when it launches
+- [Guides](https://critterboard.app/guides/): index of all guides below
+- [25 most common bugs in Europe](https://critterboard.app/common-bugs-europe/): photos, how to recognise them, best months
+- [Insects by month](https://critterboard.app/insects-by-month/): what to look for in Europe from January to December
+- [Garden insects](https://critterboard.app/garden-insects/): helpers and pests
+- [Photographing insects with a phone](https://critterboard.app/photograph-insects/): light, distance, focus and angle
+- [Bug hunt checklist](https://critterboard.app/bug-hunt/): printable activity for schools and clubs
+- [Bug collecting game](https://critterboard.app/bug-collecting-game/): how the game works
+- [Insect app for kids](https://critterboard.app/insect-app-for-kids/): what parents should know
+- [Free insect identifier](https://critterboard.app/free-insect-identifier/): why there is no subscription, and what is missing
+- [Insect app comparison](https://critterboard.app/insect-app-comparison/): Seek, Picture Insect and Critterboard, facts checked December 2026
+- [Open-source insect identification](https://critterboard.app/open-source-insect-identification/): model, accuracy, licences and GBIF-format export
 - [Offline insect identification](https://critterboard.app/offline-insect-identification/): what works without a connection, pack size and limits
 - [Help & FAQ](https://critterboard.app/support/): getting started, regional packs, progress, network features, troubleshooting, photo tips and your data
 - [Privacy](https://critterboard.app/privacy/): what is stored and where (almost everything stays on the phone)
@@ -27,6 +38,6 @@ Key facts:
 
 ## Optional
 
-- Translated pages: [Polish](https://critterboard.app/pl/), [German](https://critterboard.app/de/), [Spanish](https://critterboard.app/es/) home pages; add /pl/, /de/ or /es/ to /support/, /privacy/ or /terms/ for the rest
+- Translated pages: [Polish](https://critterboard.app/pl/), [German](https://critterboard.app/de/), [Spanish](https://critterboard.app/es/) home pages; add pl/, de/ or es/ to the end of any other page address for the rest
 - [Sitemap](https://critterboard.app/sitemap.xml)
 - Contact: hello@critterboard.app

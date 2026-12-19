@@ -1,0 +1,332 @@
+{
+ "Lasius niger": {
+  "photo": 717051832,
+  "licence": "cc-by",
+  "author": "Joss Carr",
+  "login": "josscarr"
+ },
+ "Apis mellifera": {
+  "photo": 359052365,
+  "licence": "cc-by",
+  "author": "Nick Butcher",
+  "login": "nick37158"
+ },
+ "Bombus terrestris": {
+  "photo": 707092687,
+  "licence": "cc-by",
+  "author": "Craig A. C. Symonds",
+  "login": "craigacsymonds"
+ },
+ "Vespula vulgaris": {
+  "photo": 673230363,
+  "licence": "cc-by",
+  "author": "Kai Löhr",
+  "login": "kai_pirinha"
+ },
+ "Vespa crabro": {
+  "photo": 134854239,
+  "licence": "cc-by",
+  "author": "Михаил Малышев",
+  "login": "mikhail_87_"
+ },
+ "Musca domestica": {
+  "photo": 53960448,
+  "licence": "cc0",
+  "author": "ivan_humljani",
+  "login": "ivan_humljani"
+ },
+ "Culex pipiens": {
+  "photo": 144713284,
+  "licence": "cc-by",
+  "author": "Igor Balashov",
+  "login": "igor117"
+ },
+ "Calliphora vicina": {
+  "photo": 5974873,
+  "licence": "cc-by",
+  "author": "Katja Schulz",
+  "login": "treegrow"
+ },
+ "Tipula paludosa": {
+  "photo": 716063505,
+  "licence": "cc-by",
+  "author": "Lee Miller",
+  "login": "ranger_lee"
+ },
+ "Episyrphus balteatus": {
+  "photo": 449851666,
+  "licence": "cc-by",
+  "author": "Gianni Del Bufalo bygdb",
+  "login": "gianni_del_bufalo"
+ },
+ "Coccinella septempunctata": {
+  "photo": 284544787,
+  "licence": "cc-by",
+  "author": "Matthew Vosper",
+  "login": "matthewvosper"
+ },
+ "Harmonia axyridis": {
+  "photo": 550380119,
+  "licence": "cc-by",
+  "author": "Jarro Nevsbaru",
+  "login": "jarronevsbaru"
+ },
+ "Pyrrhocoris apterus": {
+  "photo": 89265424,
+  "licence": "cc0",
+  "author": "Joe Carmichael",
+  "login": "regexj"
+ },
+ "Palomena prasina": {
+  "photo": 571423060,
+  "licence": "cc-by",
+  "author": "Kieran Roy Powell",
+  "login": "biocelt"
+ },
+ "Pieris rapae": {
+  "photo": 555842878,
+  "licence": "cc-by",
+  "author": "Will Taylor",
+  "login": "willt98"
+ },
+ "Aglais io": {
+  "photo": 566316447,
+  "licence": "cc-by",
+  "author": "Cheongweei Gan",
+  "login": "gancw1"
+ },
+ "Vanessa atalanta": {
+  "photo": 718689942,
+  "licence": "cc-by",
+  "author": "Gianni Del Bufalo bygdb",
+  "login": "gianni_del_bufalo"
+ },
+ "Gonepteryx rhamni": {
+  "photo": 143731493,
+  "licence": "cc-by",
+  "author": "Isabella Paleari",
+  "login": "sadiesilver"
+ },
+ "Noctua pronuba": {
+  "photo": 330209721,
+  "licence": "cc-by",
+  "author": "SteveM4560",
+  "login": "stevem4560"
+ },
+ "Forficula auricularia": {
+  "photo": 768123145,
+  "licence": "cc-by",
+  "author": "SteveM4560",
+  "login": "stevem4560"
+ },
+ "Pseudochorthippus parallelus": {
+  "photo": 145313960,
+  "licence": "cc-by",
+  "author": "Arthur Gelling",
+  "login": "artgelling"
+ },
+ "Ischnura elegans": {
+  "photo": 322731371,
+  "licence": "cc-by",
+  "author": "SteveM4560",
+  "login": "stevem4560"
+ },
+ "Lepisma saccharinum": {
+  "photo": 75493432,
+  "licence": "cc-by",
+  "author": "Philipp Pavelka",
+  "login": "philpav"
+ },
+ "Araneus diadematus": {
+  "photo": 156895100,
+  "licence": "cc-by",
+  "author": "Konrad Kałużyński",
+  "login": "konrad_k"
+ },
+ "Pholcus phalangioides": {
+  "photo": 169007990,
+  "licence": "cc-by",
+  "author": "rober025",
+  "login": "rober025"
+ },
+ "Operophtera brumata": {
+  "photo": 455059448,
+  "licence": "cc-by",
+  "author": "SteveM4560",
+  "login": "stevem4560"
+ },
+ "Phigalia pilosaria": {
+  "photo": 351209304,
+  "licence": "cc-by",
+  "author": "SteveM4560",
+  "login": "stevem4560"
+ },
+ "Leptoglossus occidentalis": {
+  "photo": 342226494,
+  "licence": "cc-by",
+  "author": "Konrad Kałużyński",
+  "login": "konrad_k"
+ },
+ "Osmia cornuta": {
+  "photo": 266493045,
+  "licence": "cc-by",
+  "author": "hannahmc",
+  "login": "hannahmc"
+ },
+ "Andrena fulva": {
+  "photo": 517753,
+  "licence": "cc-by",
+  "author": "Jon Mortin",
+  "login": "major_bombylius"
+ },
+ "Bombylius major": {
+  "photo": 627606155,
+  "licence": "cc-by",
+  "author": "Jonathan Prior",
+  "login": "p_r_i_o_r"
+ },
+ "Anthocharis cardamines": {
+  "photo": 267771493,
+  "licence": "cc-by",
+  "author": "SteveM4560",
+  "login": "stevem4560"
+ },
+ "Melolontha melolontha": {
+  "photo": 72108625,
+  "licence": "cc-by",
+  "author": "Frank Sengpiel",
+  "login": "frank103"
+ },
+ "Pyrochroa coccinea": {
+  "photo": 498239724,
+  "licence": "cc0",
+  "author": "Stuart",
+  "login": "sturuss"
+ },
+ "Cercopis vulnerata": {
+  "photo": 40449555,
+  "licence": "cc-by",
+  "author": "Wolfgang Jauch",
+  "login": "epsilon"
+ },
+ "Lucanus cervus": {
+  "photo": 691121128,
+  "licence": "cc-by",
+  "author": "Diego González Dopico",
+  "login": "diegodgd"
+ },
+ "Calopteryx splendens": {
+  "photo": 512448982,
+  "licence": "cc-by",
+  "author": "SteveM4560",
+  "login": "stevem4560"
+ },
+ "Cetonia aurata": {
+  "photo": 133688105,
+  "licence": "cc-by",
+  "author": "Michael Knapp",
+  "login": "waldgeist"
+ },
+ "Rhagonycha fulva": {
+  "photo": 408090528,
+  "licence": "cc-by",
+  "author": "Полина Полежанкина",
+  "login": "sowjaka"
+ },
+ "Melanargia galathea": {
+  "photo": 520808,
+  "licence": "cc-by",
+  "author": "Jon Mortin",
+  "login": "major_bombylius"
+ },
+ "Zygaena filipendulae": {
+  "photo": 11872638,
+  "licence": "cc-by",
+  "author": "Kostas Zontanos",
+  "login": "kostaszontanos"
+ },
+ "Tettigonia viridissima": {
+  "photo": 239075786,
+  "licence": "cc-by",
+  "author": "Fyodor Pudovikov",
+  "login": "fyodorp"
+ },
+ "Argiope bruennichi": {
+  "photo": 311776743,
+  "licence": "cc-by",
+  "author": "Michael Berardozzi",
+  "login": "berardom"
+ },
+ "Mantis religiosa": {
+  "photo": 48582732,
+  "licence": "cc-by",
+  "author": "Roman",
+  "login": "efarilis"
+ },
+ "Colletes hederae": {
+  "photo": 162504094,
+  "licence": "cc-by",
+  "author": "Paul Cook",
+  "login": "wildhamandpetersham"
+ },
+ "Aeshna mixta": {
+  "photo": 327878555,
+  "licence": "cc-by",
+  "author": "SteveM4560",
+  "login": "stevem4560"
+ },
+ "Colotois pennaria": {
+  "photo": 445295543,
+  "licence": "cc-by",
+  "author": "SteveM4560",
+  "login": "stevem4560"
+ },
+ "Erannis defoliaria": {
+  "photo": 456093987,
+  "licence": "cc-by",
+  "author": "SteveM4560",
+  "login": "stevem4560"
+ },
+ "Chrysoperla carnea": {
+  "photo": 79560054,
+  "licence": "cc0",
+  "author": "Andreas Manz",
+  "login": "amzamz"
+ },
+ "Osmia bicornis": {
+  "photo": 633950850,
+  "licence": "cc-by",
+  "author": "Jose Gutierrez Higa",
+  "login": "josehigas"
+ },
+ "Lilioceris lilii": {
+  "photo": 453530635,
+  "licence": "cc-by",
+  "author": "Zachary Dankowicz",
+  "login": "zdanko"
+ },
+ "Cydalima perspectalis": {
+  "photo": 672060021,
+  "licence": "cc-by",
+  "author": "Tommy Andriollo",
+  "login": "tommy_andriollo"
+ },
+ "Leptinotarsa decemlineata": {
+  "photo": 716220268,
+  "licence": "cc-by",
+  "author": "Johannes S.",
+  "login": "jo-s"
+ },
+ "Aphis fabae": {
+  "photo": 133515261,
+  "licence": "cc-by",
+  "author": "Alexis Tinker-Tsavalas",
+  "login": "alexis_orion"
+ },
+ "Pieris brassicae": {
+  "photo": 217911781,
+  "licence": "cc0",
+  "author": "Vinca B",
+  "login": "vinca_b"
+ }
+}

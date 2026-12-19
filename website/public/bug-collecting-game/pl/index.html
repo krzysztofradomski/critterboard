@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gra w kolekcjonowanie prawdziwych owadów – Critterboard</title><meta name="description" content="Znajdź prawdziwego owada, zrób zdjęcie i dodaj go do kolekcji. Darmowa gra z XP, zadaniami i odznakami. Na iOS i Androida w I kwartale 2027.">
+<link rel="canonical" href="https://critterboard.app/bug-collecting-game/pl/"><link rel="alternate" hreflang="en" href="https://critterboard.app/bug-collecting-game/"><link rel="alternate" hreflang="pl" href="https://critterboard.app/bug-collecting-game/pl/"><link rel="alternate" hreflang="de" href="https://critterboard.app/bug-collecting-game/de/"><link rel="alternate" hreflang="es" href="https://critterboard.app/bug-collecting-game/es/"><link rel="alternate" hreflang="x-default" href="https://critterboard.app/bug-collecting-game/">
+<meta name="theme-color" content="#f5c840"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="Critterboard"><meta property="og:type" content="website"><meta property="og:url" content="https://critterboard.app/bug-collecting-game/pl/"><meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Gra w kolekcjonowanie prawdziwych owadów – Critterboard"><meta property="og:description" content="Znajdź prawdziwego owada, zrób zdjęcie i dodaj go do kolekcji. Darmowa gra z XP, zadaniami i odznakami. Na iOS i Androida w I kwartale 2027.">
+<meta property="og:image" content="https://critterboard.app/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Baloo+2:wght@600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy są tu wymyślone stworzenia?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Wszystko w Dexie to prawdziwe gatunki, które trzeba znaleźć samemu."}}, {"@type": "Question", "name": "Czy można kupić przewagę?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Nie ma zakupów w aplikacji, skrzynek z nagrodami ani reklam."}}, {"@type": "Question", "name": "Czy to gra z serii Pokémon?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Critterboard to niezależny projekt open source, niezwiązany z Nintendo, Game Freak ani The Pokémon Company."}}, {"@type": "Question", "name": "Kiedy ukaże się Critterboard?", "acceptedAnswer": {"@type": "Answer", "text": "Critterboard ukaże się na iOS i Androida w pierwszym kwartale 2027 roku."}}]}</script>
+<style>:root {
+        --y: #f5c840;
+        --yd: #e0b020;
+        --cr: #fdf6e3;
+        --bk: #1a1209;
+        --gn: #3d9a4f;
+        --bl: #3b6fd4;
+        --pu: #7b4fc4;
+        --rd: #d94040;
+        --bd: 2.5px solid var(--bk);
+        --sh: 4px 4px 0 var(--bk);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--y);
+        color: var(--bk);
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1120px;
+        margin-inline: auto;
+        padding-inline: clamp(16px, 4vw, 32px);
+      }
+
+      /* noise */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 999;
+        opacity: 0.35;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--y);
+        border-bottom: var(--bd);
+        padding-block: 12px;
+      }
+      nav .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--bk);
+        font-family: "Fredoka", "Baloo 2", sans-serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+      }
+      .logo-icon {
+        width: 36px;
+        height: 36px;
+        background: var(--rd);
+        border: var(--bd);
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        box-shadow: var(--sh);
+      }
+
+      .nav-r {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .mit {
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+        background: var(--bk);
+        color: var(--y);
+        padding: 4px 11px;
+        border-radius: 100px;
+        text-decoration: none;
+        transition: opacity 0.15s;
+      }
+      .mit:hover {
+        opacity: 0.8;
+      }
+
+      .nav-btn {
+        font-family: "Fredoka", "Baloo 2", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 600;
+        background: var(--bk);
+        color: var(--y);
+        border: var(--bd);
+        border-radius: 100px;
+        padding: 8px 20px;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: var(--sh);
+        transition:
+          transform 0.1s,
+          box-shadow 0.1s;
+      }
+      .nav-btn:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--bk);
+      }
+      .nav-btn:active {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--bk);
+      }
+
+      /* ── LANGUAGE SWITCH ── */
+      .lang-switch {
+        position: relative;
+      }
+      .lang-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: transparent;
+        border: 2px solid var(--bk);
+        border-radius: 100px;
+        padding: 6px 12px;
+        font-family: "Fredoka", "Baloo 2", sans-serif;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: var(--bk);
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          transform 0.1s;
+      }
+      .lang-btn:hover {
+        background: var(--bk);
+        color: var(--y);
+      }
+      .lang-caret {
+        font-size: 0.7rem;
+        line-height: 1;
+        transition: transform 0.2s;
+      }
+      .lang-btn[aria-expanded="true"] .lang-caret {
+        transform: rotate(180deg);
+      }
+      .lang-menu {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        list-style: none;
+        margin: 0;
+        padding: 6px;
+        background: var(--cr);
+        border: var(--bd);
+        border-radius: 14px;
+        box-shadow: var(--sh);
+        z-index: 50;
+        min-width: 160px;
+      }
+      .lang-menu[hidden] {
+        display: none;
+      }
+      .lang-menu li {
+        list-style: none;
+      }
+      .lang-menu a {
+        display: block;
+        width: 100%;
+        text-align: left;
+        text-decoration: none;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.9rem;
+        color: var(--bk);
+        cursor: pointer;
+      }
+      .lang-menu a:hover,
+      .lang-menu a[aria-current="true"] {
+        background: var(--y);
+      }
+
+            footer {
+        background: var(--y);
+        border-top: var(--bd);
+        padding-block: 24px;
+      }
+      footer .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .ft-logo {
+        font-family: "Fredoka", "Baloo 2", sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .ft-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+      }
+      .ft-links a {
+        font-size: 0.82rem;
+        color: var(--bk);
+        opacity: 0.55;
+        text-decoration: none;
+        transition: opacity 0.2s;
+      }
+      .ft-links a:hover {
+        opacity: 1;
+      }
+      .ft-links .gh-star {
+        opacity: 0.85;
+        font-weight: 600;
+      }
+      footer p {
+        font-size: 0.75rem;
+        opacity: 0.35;
+      }
+.eyebrow{font-weight:700;letter-spacing:.14em;font-size:.78rem;margin-top:34px}
+h1{font-family:Fredoka,'Baloo 2',sans-serif;font-size:clamp(2.2rem,7vw,3.2rem);line-height:1.1;margin:6px 0 10px}
+.lead{font-size:1.1rem;max-width:560px}.upd{font-size:.9rem;opacity:.75;margin-top:6px}
+.card{background:var(--cr);border:var(--bd);border-radius:18px;box-shadow:var(--sh);padding:26px 30px 8px;margin:26px 0;column-width:380px;column-gap:56px}
+/* two columns on desktop keep the lines readable at the landing page's width */
+.card section{break-inside:avoid;margin-bottom:24px}
+h2{font-family:Fredoka,'Baloo 2',sans-serif;font-size:1.3rem;margin-bottom:8px}
+main p{line-height:1.65;margin-bottom:10px}main ul{padding-left:20px;margin-bottom:10px}main li{margin-bottom:6px;line-height:1.6}
+main a{color:var(--bl)}
+details{border-top:1.5px solid #ecdcae;padding:8px 0}details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:700}details p{margin:8px 0 2px}
+.tip{display:flex;gap:12px;margin-bottom:10px}.tip i{font-style:normal;font-size:1.4rem}
+.help{background:var(--gn);color:#fff;border:var(--bd);border-radius:18px;box-shadow:var(--sh);padding:22px 24px;margin:26px 0 40px}
+.help a{color:#fff;font-weight:700}.help h2{color:#fff}
+.ft-links{flex-wrap:wrap}
+@media (max-width:768px){nav .container{max-width:none}.card{padding:22px 20px 4px}.mit{display:none}footer .container{flex-direction:column;align-items:flex-start;gap:10px}}
+.wide{column-width:auto}.card p,.card ul{max-width:760px}.wide section{break-inside:auto}
+.sps,.ics{display:grid;gap:20px;margin:12px 0 14px}.sps{grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr))}
+.sp img{width:100%;height:auto;aspect-ratio:1;border:var(--bd);border-radius:14px;display:block;margin-bottom:8px}
+.sp h3,.ic b{font-family:Fredoka,'Baloo 2',sans-serif;font-size:1.1rem;font-weight:600;line-height:1.25}.sp p{margin:4px 0;font-size:.95rem;line-height:1.5}.cr,.sp .cr{font-size:.75rem;opacity:.8;line-height:1.4;margin:4px 0}
+.ics{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px 16px}.ic{text-align:center}.ic img{width:100%;height:auto;aspect-ratio:1;border:var(--bd);border-radius:12px;display:block;margin-bottom:6px}.ic b{display:block;font-size:.98rem}.ic i{font-size:.85rem}
+.tbl{overflow-x:auto;margin-bottom:10px}table{border-collapse:collapse;min-width:640px;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1.5px solid #ecdcae;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0!important;margin:10px 0 18px}.chips a{display:inline-block;background:var(--cr);border:var(--bd);border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:500}
+.hub{column-width:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 40px}
+@media print{@page{margin:12mm}body{background:#fff}nav,footer,.eyebrow,.lead,.more,.help,.sheet section:not(:first-child){display:none!important}h1{font-size:1.7rem;margin:0}.card{border:0;box-shadow:none;padding:0;margin:10px 0;background:#fff}
+.sheet .ics{grid-template-columns:repeat(4,1fr);gap:12px}.cr{font-size:6.5pt!important}.cr a{color:#000;text-decoration:none}.sheet .ic::before{content:"";display:block;width:20px;height:20px;border:2px solid #000;border-radius:4px;margin:0 auto 6px}.ic{break-inside:avoid}}
+</style></head><body>
+<nav><div class="container">
+<a href="/pl/" class="logo"><div class="logo-icon">🪲</div>Critterboard</a>
+<div class="nav-r"><div class="lang-switch">
+<button class="lang-btn" id="lang-btn" type="button" aria-expanded="false" aria-label="Język"><span>PL</span><span class="lang-caret" aria-hidden="true">▾</span></button>
+<ul class="lang-menu" id="lang-menu" hidden><li><a href="/bug-collecting-game/" hreflang="en" data-lang="en">🇬🇧 English</a></li><li><a href="/bug-collecting-game/pl/" hreflang="pl" data-lang="pl" aria-current=true>🇵🇱 Polski</a></li><li><a href="/bug-collecting-game/es/" hreflang="es" data-lang="es">🇪🇸 Español</a></li><li><a href="/bug-collecting-game/de/" hreflang="de" data-lang="de">🇩🇪 Deutsch</a></li></ul></div>
+<a href="https://github.com/krzysztofradomski/critterboard" target="_blank" rel="noopener" class="mit">Open source (MIT)</a></div>
+</div></nav>
+<main class="container"><p class="eyebrow">WYJDŹ Z DOMU</p><h1>Gra, w której kolekcjonujesz prawdziwe owady.</h1><p class="lead">Jeśli kiedyś zdarzyło ci się zapełniać Pokédex i było ci szkoda, że te stworzenia nie istnieją, zajrzyj pod liść. W Critterboard szukasz żywych owadów, fotografujesz je i dodajesz do własnego Dexa.</p>
+<div class="card"><section><h2>Jak wygląda złapanie owada</h2><ul><li>Znajdujesz owada i robisz mu zdjęcie.</li><li>Telefon rozpoznaje gatunek.</li><li>Owad trafia do Dexa z kartą gatunku, pinezką na mapie i punktami XP.</li></ul></section><section><h2>Około 1000 gatunków do znalezienia</h2><p>Pierwszy pakiet obejmuje Europę Środkową. Gatunki, których jeszcze nie masz, widać jako cienie, więc wiesz, jakiego kształtu szukać. Mają pięć stopni rzadkości, od pospolitych po legendarne, a za rzadsze dostajesz więcej XP.</p></section><section><h2>Po co wychodzić jeszcze raz</h2><ul><li><b>Zadania tygodniowe</b>, na przykład znalezienie legendarnego gatunku.</li><li><b>Odznaki</b> odblokowywane w trakcie gry.</li><li><b>Passa</b>, z zamrożeniem na dzień, w którym leje.</li><li><b>Owad dnia</b>, za którego jest więcej XP.</li></ul></section><section><h2>Samemu albo ze znajomymi</h2><p>Rankingi i znajomi czekają, jeśli masz na nich ochotę. Są wyłączone, dopóki ich nie włączysz, a cała gra działa bez nich.</p></section><section><h2>Łapiesz tylko aparatem</h2><p>Nikt nie ląduje w słoiku. Robisz zdjęcie, zostawiasz owada tam, gdzie był, i idziesz dalej.</p></section><section id="faq"><h2>FAQ</h2><details><summary>Czy są tu wymyślone stworzenia?</summary><p>Nie. Wszystko w Dexie to prawdziwe gatunki, które trzeba znaleźć samemu.</p></details><details><summary>Czy można kupić przewagę?</summary><p>Nie. Nie ma zakupów w aplikacji, skrzynek z nagrodami ani reklam.</p></details><details><summary>Czy to gra z serii Pokémon?</summary><p>Nie. Critterboard to niezależny projekt open source, niezwiązany z Nintendo, Game Freak ani The Pokémon Company.</p></details><details><summary>Kiedy ukaże się Critterboard?</summary><p>Critterboard ukaże się na iOS i Androida w pierwszym kwartale 2027 roku.</p></details></section></div><div class="more"><h2><a href="/guides/pl/">Poradniki o owadach</a></h2><ul class="chips"><li><a href="/common-bugs-europe/pl/">25 pospolitych owadów</a></li><li><a href="/insects-by-month/pl/">Owady miesiąc po miesiącu</a></li><li><a href="/insect-app-for-kids/pl/">Aplikacja dla dzieci</a></li><li><a href="/free-insect-identifier/pl/">Bez abonamentu</a></li><li><a href="/insect-app-comparison/pl/">Porównanie aplikacji</a></li><li><a href="/garden-insects/pl/">Owady w ogrodzie</a></li><li><a href="/photograph-insects/pl/">Fotografowanie owadów</a></li><li><a href="/bug-hunt/pl/">Lista do poszukiwań</a></li><li><a href="/open-source-insect-identification/pl/">Open source i GBIF</a></li><li><a href="/offline-insect-identification/pl/">Rozpoznawanie offline</a></li></ul></div></main>
+<footer><div class="container">
+<div class="ft-logo">🪲 Critterboard</div>
+<p>Za darmo · Open source (MIT) · I kwartał 2027</p>
+<div class="ft-links"><a href="https://github.com/krzysztofradomski/critterboard" target="_blank" rel="noopener" class="gh-star">★ Daj gwiazdkę na GitHubie</a><a href="mailto:hello@critterboard.app">Kontakt</a><a href="/guides/pl/">Poradniki</a><a href="/support/pl/">Pomoc</a><a href="/privacy/pl/">Prywatność</a><a href="/terms/pl/">Warunki</a></div>
+</div></footer>
+<script>
+(function(){var b=document.getElementById('lang-btn'),m=document.getElementById('lang-menu');
+function c(){m.hidden=true;b.setAttribute('aria-expanded','false')}
+b.addEventListener('click',function(e){e.stopPropagation();var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',String(o))});
+document.addEventListener('click',function(e){if(!m.hidden&&!e.target.closest('.lang-switch'))c()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')c()});
+m.addEventListener('click',function(e){var a=e.target.closest('[data-lang]');if(a)try{localStorage.setItem('cb-lang',a.dataset.lang)}catch(_){}});
+try{localStorage.setItem('cb-lang',document.documentElement.lang)}catch(_){}})();
+</script></body></html>

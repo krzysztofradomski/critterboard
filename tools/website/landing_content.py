@@ -7,6 +7,7 @@ To add a page, add a slug here, give it an `ft_<key>` label in index.html's I18N
 LANDING = {
 "offline-insect-identification": {
  "en": dict(
+   nav="Identify insects offline",
    title="Offline insect identification app — Critterboard",
    desc="Identify insects from a photo with no signal. Critterboard runs the AI on your phone: free, open source, no account. On iOS and Android in Q1 2027.",
    eyebrow="NO SIGNAL NEEDED",
@@ -32,9 +33,9 @@ LANDING = {
    ],
    faq=[("Is it free?", "Yes. There are no ads, subscriptions or in-app purchases, and the code is open source under the MIT license."),
         ("Do I need an account?", "No. Install the app, download the pack and start."),
-        ("Which countries does it cover?", "The first pack is for Central Europe. Other regions are planned."),
-        ("When can I get it?", "Critterboard is coming to iOS and Android in the first quarter of 2027.")]),
+        ("Which countries does it cover?", "The first pack is for Central Europe. Other regions are planned.")]),
  "pl": dict(
+   nav="Rozpoznawanie offline",
    title="Rozpoznawanie owadów offline – aplikacja Critterboard",
    desc="Rozpoznaj owada ze zdjęcia bez zasięgu. Model AI działa w telefonie: za darmo, bez konta, open source. Na iOS i Androida w I kwartale 2027.",
    eyebrow="ZASIĘG NIEPOTRZEBNY",
@@ -60,9 +61,9 @@ LANDING = {
    ],
    faq=[("Czy aplikacja jest darmowa?", "Tak. Nie ma reklam, abonamentu ani zakupów w aplikacji, a kod jest otwarty na licencji MIT."),
         ("Czy muszę zakładać konto?", "Nie. Instalujesz aplikację, pobierasz pakiet i zaczynasz."),
-        ("Jakie kraje obejmuje?", "Pierwszy pakiet dotyczy Europy Środkowej. Kolejne regiony są w planach."),
-        ("Kiedy będzie dostępna?", "Critterboard pojawi się na iOS i Androidzie w pierwszym kwartale 2027 roku.")]),
+        ("Jakie kraje obejmuje?", "Pierwszy pakiet dotyczy Europy Środkowej. Kolejne regiony są w planach.")]),
  "de": dict(
+   nav="Offline bestimmen",
    title="Insekten bestimmen ohne Internet – Critterboard-App",
    desc="Insekten per Foto bestimmen, auch ohne Netz. Die KI läuft auf dem Handy: kostenlos, Open Source, ohne Konto. Ab 1. Quartal 2027 für iOS und Android.",
    eyebrow="GANZ OHNE NETZ",
@@ -88,9 +89,9 @@ LANDING = {
    ],
    faq=[("Ist die App kostenlos?", "Ja. Es gibt keine Werbung, kein Abo und keine In-App-Käufe. Der Code ist Open Source unter MIT-Lizenz."),
         ("Brauche ich ein Konto?", "Nein. App installieren, Paket laden, loslegen."),
-        ("Welche Länder werden abgedeckt?", "Das erste Paket gilt für Mitteleuropa. Weitere Regionen sind geplant."),
-        ("Wann erscheint die App?", "Critterboard kommt im ersten Quartal 2027 für iOS und Android.")]),
+        ("Welche Länder werden abgedeckt?", "Das erste Paket gilt für Mitteleuropa. Weitere Regionen sind geplant.")]),
  "es": dict(
+   nav="Identificar sin conexión",
    title="Identificar insectos sin conexión – app Critterboard",
    desc="Identifica insectos con una foto, incluso sin cobertura. La IA funciona en tu móvil: gratis y sin cuenta. En iOS y Android el primer trimestre de 2027.",
    eyebrow="SIN COBERTURA",
@@ -116,7 +117,6 @@ LANDING = {
    ],
    faq=[("¿Es gratis?", "Sí. No tiene anuncios, suscripciones ni compras dentro de la app, y el código es abierto con licencia MIT."),
         ("¿Necesito una cuenta?", "No. Instalas la app, descargas el paquete y empiezas."),
-        ("¿Qué países cubre?", "El primer paquete es para Europa Central. Habrá más regiones."),
-        ("¿Cuándo sale?", "Critterboard llega a iOS y Android en el primer trimestre de 2027.")]),
+        ("¿Qué países cubre?", "El primer paquete es para Europa Central. Habrá más regiones.")]),
 },
 }

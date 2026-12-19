@@ -25,6 +25,10 @@ In the app from pack `eu-ce` v4 to v12, removed from the tree in v13 (still in t
 
 Cartoons made from CC0 iNaturalist photos. See [`packs/icons/CREDITS.md`](packs/icons/CREDITS.md).
 
+## Website species photos: `website/public/img/species/`
+
+Cropped iNaturalist photos, each CC0 or CC-BY 4.0. Author, licence and photo ID are in [`tools/website/species_photos.json`](tools/website/species_photos.json), and every photo is credited where it appears.
+
 ## Chat model: Gemma 4 E2B
 
 Not in this repository. Downloaded by the user from Settings. Apache License 2.0, 4-bit GGUF conversion by Unsloth.

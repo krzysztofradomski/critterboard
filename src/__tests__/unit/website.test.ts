@@ -25,7 +25,20 @@ describe('landing page', () => {
 });
 
 const LANGS = ['', 'pl/', 'de/', 'es/'];
-const PAGES = ['', 'support/', 'privacy/', 'terms/', 'offline-insect-identification/'];
+const LANDING = [
+  'bug-collecting-game/',
+  'common-bugs-europe/',
+  'insects-by-month/',
+  'insect-app-for-kids/',
+  'free-insect-identifier/',
+  'insect-app-comparison/',
+  'garden-insects/',
+  'photograph-insects/',
+  'bug-hunt/',
+  'open-source-insect-identification/',
+  'offline-insect-identification/',
+];
+const PAGES = ['', 'support/', 'privacy/', 'terms/', 'guides/', ...LANDING];
 const pages = PAGES.flatMap((page) => LANGS.map((lang) => page + lang));
 
 describe('search basics on every page', () => {
@@ -39,11 +52,39 @@ describe('search basics on every page', () => {
     // Legal pages reuse their lead as the description; nobody searches for those.
     if (!/^(privacy|terms)/.test(path)) expect(description.length).toBeLessThanOrEqual(160);
     expect(page.match(/<h1/g)).toHaveLength(1);
-    expect(page.match(/<h2/g)?.length).toBeGreaterThan(3);
+    if (!path.startsWith('guides')) expect(page.match(/<h2/g)?.length).toBeGreaterThan(3);
+    for (const [, src] of page.matchAll(/src="(\/img\/[^"]+)"/g)) expect(existsSync(`website/public${src}`), src).toBe(true);
     expect(read('public/sitemap.xml')).toContain(`<loc>https://critterboard.app/${path}</loc>`);
     for (const [, json] of page.matchAll(/<script type="application\/ld\+json">([^]*?)<\/script>/g)) {
       expect(() => JSON.parse(json)).not.toThrow();
     }
+  });
+});
+
+describe('landing pages', () => {
+  it.each(LANGS)('are all linked from the home page guides link and the hub (%s)', (lang) => {
+    expect(read(`public/${lang}index.html`)).toContain(`href="/guides/${lang}"`);
+    const hub = read(`public/guides/${lang}index.html`);
+    for (const slug of LANDING) expect(hub).toContain(`href="/${slug}${lang}"`);
+  });
+
+  it.each(LANGS)('common bugs lists 25 species, each with a picture (%s)', (lang) => {
+    const page = read(`public/common-bugs-europe/${lang}index.html`);
+    expect(page.match(/class="sp"/g)).toHaveLength(25);
+    expect(page.match(/<img [^>]*src="\/img\/species\//g)).toHaveLength(25);
+  });
+
+  it.each(pages)('credit every species photo with its author and a licence that allows reuse (/%s)', (path) => {
+    const cards = read(`public/${path}index.html`).split('src="/img/species/').slice(1);
+    for (const card of cards) {
+      expect(card).toMatch(/inaturalist\.org\/photos\/\d+"[^>]*>[^<]+<\/a>/);
+      expect(card).toMatch(/creativecommons\.org\/(licenses\/by\/4\.0|publicdomain\/zero\/1\.0)\//);
+    }
+  });
+
+  it('have a unique title and description each', () => {
+    const heads = pages.map((p) => read(`public/${p}index.html`).match(/<title>[^<]*<\/title>/)?.[0]);
+    expect(new Set(heads).size).toBe(pages.length);
   });
 });
 

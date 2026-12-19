@@ -275,6 +275,16 @@ summary{cursor:pointer;font-weight:700}details p{margin:8px 0 2px}
 .help a{color:#fff;font-weight:700}.help h2{color:#fff}
 .ft-links{flex-wrap:wrap}
 @media (max-width:768px){nav .container{max-width:none}.card{padding:22px 20px 4px}.mit{display:none}footer .container{flex-direction:column;align-items:flex-start;gap:10px}}
+.wide{column-width:auto}.card p,.card ul{max-width:760px}.wide section{break-inside:auto}
+.sps,.ics{display:grid;gap:20px;margin:12px 0 14px}.sps{grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr))}
+.sp img{width:100%;height:auto;aspect-ratio:1;border:var(--bd);border-radius:14px;display:block;margin-bottom:8px}
+.sp h3,.ic b{font-family:Fredoka,'Baloo 2',sans-serif;font-size:1.1rem;font-weight:600;line-height:1.25}.sp p{margin:4px 0;font-size:.95rem;line-height:1.5}.cr,.sp .cr{font-size:.75rem;opacity:.8;line-height:1.4;margin:4px 0}
+.ics{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px 16px}.ic{text-align:center}.ic img{width:100%;height:auto;aspect-ratio:1;border:var(--bd);border-radius:12px;display:block;margin-bottom:6px}.ic b{display:block;font-size:.98rem}.ic i{font-size:.85rem}
+.tbl{overflow-x:auto;margin-bottom:10px}table{border-collapse:collapse;min-width:640px;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1.5px solid #ecdcae;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0!important;margin:10px 0 18px}.chips a{display:inline-block;background:var(--cr);border:var(--bd);border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:500}
+.hub{column-width:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 40px}
+@media print{@page{margin:12mm}body{background:#fff}nav,footer,.eyebrow,.lead,.more,.help,.sheet section:not(:first-child){display:none!important}h1{font-size:1.7rem;margin:0}.card{border:0;box-shadow:none;padding:0;margin:10px 0;background:#fff}
+.sheet .ics{grid-template-columns:repeat(4,1fr);gap:12px}.cr{font-size:6.5pt!important}.cr a{color:#000;text-decoration:none}.sheet .ic::before{content:"";display:block;width:20px;height:20px;border:2px solid #000;border-radius:4px;margin:0 auto 6px}.ic{break-inside:avoid}}
 </style></head><body>
 <nav><div class="container">
 <a href="/pl/" class="logo"><div class="logo-icon">🪲</div>Critterboard</a>
@@ -288,7 +298,7 @@ summary{cursor:pointer;font-weight:700}details p{margin:8px 0 2px}
 <footer><div class="container">
 <div class="ft-logo">🪲 Critterboard</div>
 <p>Za darmo · Open source (MIT) · I kwartał 2027</p>
-<div class="ft-links"><a href="https://github.com/krzysztofradomski/critterboard" target="_blank" rel="noopener" class="gh-star">★ Daj gwiazdkę na GitHubie</a><a href="mailto:hello@critterboard.app">Kontakt</a><a href="/offline-insect-identification/pl/">Rozpoznawanie offline</a><a href="/support/pl/">Pomoc</a><a href="/privacy/pl/">Prywatność</a><a href="/terms/pl/">Warunki</a></div>
+<div class="ft-links"><a href="https://github.com/krzysztofradomski/critterboard" target="_blank" rel="noopener" class="gh-star">★ Daj gwiazdkę na GitHubie</a><a href="mailto:hello@critterboard.app">Kontakt</a><a href="/guides/pl/">Poradniki</a><a href="/support/pl/">Pomoc</a><a href="/privacy/pl/">Prywatność</a><a href="/terms/pl/">Warunki</a></div>
 </div></footer>
 <script>
 (function(){var b=document.getElementById('lang-btn'),m=document.getElementById('lang-menu');
