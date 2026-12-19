@@ -411,7 +411,7 @@ def render_landing(lang):
     sub(r'(<span id="lang-current">)EN<', lambda m: m.group(1) + esc(st["_label"]) + "<")
     sub(r'src="/img/screens/en-', f'src="/img/screens/{lang}-', count=4)
     sub(r'href="/(support|privacy|terms)/" data-page=', lambda m: f'href="{path(m.group(1), lang)}" data-page=', count=3)
-    for attr in ("placeholder", "alt", "aria-label"):
+    for attr in ("alt", "aria-label"):
         sub(rf'(?<![-\w]){attr}="[^"]*"(\s+data-i18n-{attr}="(\w+)")', lambda m, a=attr: f'{a}="{html.escape(st[m.group(2)])}"{m.group(1)}',
             count=len(re.findall(rf"data-i18n-{attr}=", INDEX)))
     # element text: everything up to the next tag, as applyLang's textContent would set it

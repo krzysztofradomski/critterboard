@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Critterboard: złap robala na gimbala – albo z rąsi</title>
+    <title>Critterboard – gra, w której rozpoznajesz prawdziwe owady</title>
     <meta
       name="description"
-      content="Darmowa gra open source, w której polujesz na prawdziwe owady i budujesz własną kolekcję. Telefon sam je rozpozna, bez internetu i bez rejestracji. Wkrótce na iOS i Androida."
+      content="Darmowa gra open source, w której polujesz na prawdziwe owady i budujesz własną kolekcję. Telefon sam je rozpozna, bez internetu i bez rejestracji. Na iOS i Androida w I kwartale 2027."
     />
     <link rel="canonical" href="https://critterboard.app/pl/" />
     <link rel="alternate" hreflang="en" href="https://critterboard.app/" />
@@ -25,11 +25,11 @@
     <meta property="og:locale" content="pl_PL" />
     <meta
       property="og:title"
-      content="Critterboard: złap robala na gimbala – albo z rąsi"
+      content="Critterboard – gra, w której rozpoznajesz prawdziwe owady"
     />
     <meta
       property="og:description"
-      content="Darmowa gra open source, w której polujesz na prawdziwe owady i budujesz własną kolekcję. Telefon sam je rozpozna, bez internetu i bez rejestracji. Wkrótce na iOS i Androida."
+      content="Darmowa gra open source, w której polujesz na prawdziwe owady i budujesz własną kolekcję. Telefon sam je rozpozna, bez internetu i bez rejestracji. Na iOS i Androida w I kwartale 2027."
     />
     <meta property="og:image" content="https://critterboard.app/og.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -309,29 +309,6 @@
         animation: up 0.55s ease both;
       }
 
-      .pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        background: var(--cr);
-        border: var(--bd);
-        border-radius: 100px;
-        padding: 5px 14px;
-        font-size: 0.78rem;
-        font-weight: 600;
-        letter-spacing: 0.4px;
-        text-transform: uppercase;
-        box-shadow: var(--sh);
-        margin-bottom: 26px;
-      }
-      .dot {
-        width: 8px;
-        height: 8px;
-        background: var(--gn);
-        border-radius: 50%;
-        animation: pulse 2s infinite;
-      }
-
       h1 {
         font-family: "Fredoka", sans-serif;
         font-size: clamp(3rem, 5.5vw, 5.2rem);
@@ -348,63 +325,18 @@
         line-height: 1.6;
       }
 
-      /* email */
-      .form {
-        display: flex;
-        max-width: 420px;
-        margin-bottom: 22px;
-      }
-      .inp {
-        flex: 1;
-        padding: 13px 18px;
-        font-family: "DM Sans", sans-serif;
-        font-size: 1rem;
-        border: var(--bd);
-        border-right: none;
-        border-radius: 12px 0 0 12px;
-        background: var(--cr);
-        color: var(--bk);
-        outline: none;
-      }
-      .inp:focus {
-        background: #fff;
-      }
-      .inp::placeholder {
-        opacity: 0.45;
-      }
-      .sub-btn {
+      .launch {
+        display: inline-block;
         font-family: "Fredoka", sans-serif;
-        font-size: 1rem;
+        font-size: clamp(1.1rem, 1.8vw, 1.3rem);
         font-weight: 600;
-        padding: 13px 20px;
-        white-space: nowrap;
+        line-height: 1.35;
+        text-wrap: balance;
         background: var(--bk);
         color: var(--y);
-        border: var(--bd);
-        border-radius: 0 12px 12px 0;
-        cursor: pointer;
-        transition: background 0.15s;
-      }
-      .sub-btn:hover {
-        background: var(--gn);
-      }
-
-      .honeypot-field {
-        position: absolute;
-        left: -9999px;
-        overflow: hidden;
-      }
-      .note {
-        font-size: 0.75rem;
-        opacity: 0.45;
-        margin-bottom: 22px;
-      }
-      .privacy-note {
-        font-size: 0.72rem;
-        opacity: 0.4;
-        margin-top: -16px;
-        margin-bottom: 16px;
-        max-width: 420px;
+        border-radius: 12px;
+        padding: 14px 20px;
+        margin-bottom: 26px;
       }
 
       .promises {
@@ -568,21 +500,6 @@
         opacity: 0.35;
       }
 
-      /* success */
-      .success {
-        display: none;
-        background: var(--gn);
-        color: #fff;
-        border: var(--bd);
-        border-radius: 12px;
-        padding: 12px 22px;
-        max-width: 420px;
-        font-family: "Fredoka", sans-serif;
-        font-size: 1rem;
-        font-weight: 600;
-        box-shadow: var(--sh);
-      }
-
       /* ── ANIMATIONS ── */
       @keyframes up {
         from {
@@ -592,17 +509,6 @@
         to {
           opacity: 1;
           transform: none;
-        }
-      }
-      @keyframes pulse {
-        0%,
-        100% {
-          opacity: 1;
-          transform: scale(1);
-        }
-        50% {
-          opacity: 0.4;
-          transform: scale(0.8);
         }
       }
       @keyframes fa {
@@ -849,22 +755,6 @@
         .promises {
           justify-content: center;
         }
-        .form,
-        .success,
-        .privacy-note {
-          margin-inline: auto;
-        }
-        .form {
-          flex-direction: column;
-        }
-        .inp {
-          border-right: var(--bd);
-          border-radius: 12px;
-          margin-bottom: 8px;
-        }
-        .sub-btn {
-          border-radius: 12px;
-        }
         .zeroes {
           grid-template-columns: repeat(2, 1fr);
         }
@@ -975,17 +865,13 @@
       </div>
     </nav>
 
-    <section class="hero" id="notify">
+    <section class="hero">
       <div class="container">
       <div class="hero-l">
-        <div class="pill">
-          <div class="dot"></div>
-          <span data-i18n="pill">Wkrótce na iOS i Androida</span>
-        </div>
         <h1>
-          <span data-i18n="h1_l1">Złap robala</span><br />
-          <span data-i18n="h1_l2">na gimbala</span><br />
-          <span data-i18n="h1_l3">– albo z rąsi.</span>
+          <span data-i18n="h1_l1">Poznaj owady,</span><br />
+          <span data-i18n="h1_l2">które mijasz</span><br />
+          <span data-i18n="h1_l3">po drodze.</span>
         </h1>
         <p class="sub">
           <span data-i18n="sub_l1"
@@ -994,27 +880,7 @@
           <span data-i18n="sub_l2">Bez chmury, bez konta, bez płacenia.</span>
         </p>
 
-        <form
-          class="form"
-          id="form"
-          name="waitlist"
-        >
-          <p class="honeypot-field">
-            <label>Don't fill this out: <input name="bot-field" /></label>
-          </p>
-          <input
-            class="inp"
-            type="email"
-            name="email"
-            placeholder="Twój adres e-mail"
-            data-i18n-placeholder="email_ph"
-            required
-          />
-          <button class="sub-btn" type="submit" data-i18n="submit">Dołącz do bety 🪲</button>
-        </form>
-        <p class="privacy-note" data-i18n="privacy_note">Zapisujemy tylko Twój adres e-mail i datę zapisu. Nic więcej.</p>
-        <div class="success" id="ok" data-i18n="success">🎉 Jesteś na liście. Napiszemy, gdy ruszy beta.</div>
-        <p class="note" data-i18n="note">Beta rusza najpierw w Europie.</p>
+        <p class="launch" data-i18n="launch">Na iOS i Androida w pierwszym kwartale 2027 roku.</p>
 
         <div class="promises">
           <span class="tag" data-i18n="tag_acc">✓ bez rejestracji</span>
@@ -1156,7 +1022,7 @@
     <footer>
       <div class="container">
       <div class="ft-logo">🪲 Critterboard</div>
-      <p data-i18n="ft_tag">Za darmo · Open source (MIT) · Wkrótce</p>
+      <p data-i18n="ft_tag">Za darmo · Open source (MIT) · I kwartał 2027</p>
       <div class="ft-links">
         <a
           href="https://github.com/krzysztofradomski/critterboard"
@@ -1183,20 +1049,15 @@
           _label: "EN",
           title: "Critterboard — snap, identify & collect real insects",
           meta_desc:
-            "A free, open-source game where you hunt real insects and your phone identifies them, offline and with no sign-up. Coming soon to iOS and Android.",
+            "A free, open-source game where you hunt real insects and your phone identifies them, offline and with no sign-up. Coming to iOS and Android in Q1 2027.",
           nav_mit: "Open source (MIT)",
-          pill: "Coming soon to iOS & Android",
+          launch: "Coming to iOS and Android in the first quarter of 2027.",
           h1_l1: "Find a bug.",
           h1_l2: "Snap it.",
           h1_l3: "Collect it.",
           sub_l1:
             "A free game where you hunt for real insects and build your own collection. Your phone identifies them, even with no signal.",
           sub_l2: "No cloud, no sign-up, no cost.",
-          email_ph: "Your email",
-          submit: "Join the beta 🪲",
-          success: "🎉 You're on the list. We'll email you when the beta opens.",
-          err: "That didn't work. Try again? 🐛",
-          note: "The beta opens in Europe first.",
           tag_acc: "✓ no sign-up",
           tag_net: "✓ works offline",
           tag_cost: "✓ free",
@@ -1212,7 +1073,7 @@
           z4_d: "Open source, under the MIT license.",
           z5_t: "Addictive",
           z5_d: "XP, streaks, quests, an offline map of everything you've found, and optional rankings.",
-          ft_tag: "Free · Open source (MIT) · Coming soon",
+          ft_tag: "Free · Open source (MIT) · Coming Q1 2027",
           ft_contact: "Contact",
           ft_support: "Support",
           ft_privacy: "Privacy",
@@ -1241,8 +1102,6 @@
           sci_body:
             "Export your sightings in Darwin Core, the format used by GBIF and research institutions around the world.",
           sci_badge: "GBIF-compatible",
-          privacy_note:
-            "We only store your email address and the date you signed up. Nothing else.",
           alt_home: "Home screen with the bug of the day",
           alt_brains: "Choosing the on-device AI models",
           alt_map: "Map of Europe, working offline",
@@ -1251,22 +1110,17 @@
         },
         pl: {
           _label: "PL",
-          title: "Critterboard: złap robala na gimbala – albo z rąsi",
+          title: "Critterboard – gra, w której rozpoznajesz prawdziwe owady",
           meta_desc:
-            "Darmowa gra open source, w której polujesz na prawdziwe owady i budujesz własną kolekcję. Telefon sam je rozpozna, bez internetu i bez rejestracji. Wkrótce na iOS i Androida.",
+            "Darmowa gra open source, w której polujesz na prawdziwe owady i budujesz własną kolekcję. Telefon sam je rozpozna, bez internetu i bez rejestracji. Na iOS i Androida w I kwartale 2027.",
           nav_mit: "Open source (MIT)",
-          pill: "Wkrótce na iOS i Androida",
-          h1_l1: "Złap robala",
-          h1_l2: "na gimbala",
-          h1_l3: "– albo z rąsi.",
+          launch: "Na iOS i Androida w pierwszym kwartale 2027 roku.",
+          h1_l1: "Poznaj owady,",
+          h1_l2: "które mijasz",
+          h1_l3: "po drodze.",
           sub_l1:
             "Darmowa gra, w której polujesz na prawdziwe owady i budujesz własną kolekcję. Telefon sam je rozpozna, nawet bez zasięgu.",
           sub_l2: "Bez chmury, bez konta, bez płacenia.",
-          email_ph: "Twój adres e-mail",
-          submit: "Dołącz do bety 🪲",
-          success: "🎉 Jesteś na liście. Napiszemy, gdy ruszy beta.",
-          err: "Nie udało się zapisać. Spróbuj jeszcze raz 🐛",
-          note: "Beta rusza najpierw w Europie.",
           tag_acc: "✓ bez rejestracji",
           tag_net: "✓ działa bez internetu",
           tag_cost: "✓ za darmo",
@@ -1282,7 +1136,7 @@
           z4_d: "Otwarty kod na licencji MIT.",
           z5_t: "Wciąga",
           z5_d: "Zbierasz XP, pilnujesz passy, robisz zadania, każde znalezisko ląduje na mapie offline, a jeśli chcesz, możesz się ścigać w rankingach.",
-          ft_tag: "Za darmo · Open source (MIT) · Wkrótce",
+          ft_tag: "Za darmo · Open source (MIT) · I kwartał 2027",
           ft_contact: "Kontakt",
           ft_support: "Pomoc",
           ft_privacy: "Prywatność",
@@ -1311,8 +1165,6 @@
           sci_body:
             "Wyeksportujesz je w formacie Darwin Core – tym samym, którego używają GBIF i instytucje naukowe na całym świecie.",
           sci_badge: "Zgodny z GBIF",
-          privacy_note:
-            "Zapisujemy tylko Twój adres e-mail i datę zapisu. Nic więcej.",
           alt_home: "Ekran główny z owadem dnia",
           alt_brains: "Wybór modeli AI w telefonie",
           alt_map: "Mapa Europy działająca offline",
@@ -1323,20 +1175,15 @@
           _label: "ES",
           title: "Critterboard — caza bichos con el móvil",
           meta_desc:
-            "Un juego gratis y de código abierto en el que sales a cazar insectos de verdad y montas tu propia colección. El móvil los reconoce solo, sin internet y sin registro. Muy pronto en iOS y Android.",
+            "Un juego gratis y de código abierto en el que sales a cazar insectos de verdad y montas tu propia colección. El móvil los reconoce solo, sin internet y sin registro. En iOS y Android en el primer trimestre de 2027.",
           nav_mit: "Código abierto (MIT)",
-          pill: "Muy pronto en iOS y Android",
+          launch: "Llega a iOS y Android en el primer trimestre de 2027.",
           h1_l1: "Caza bichos",
           h1_l2: "con el móvil.",
           h1_l3: "",
           sub_l1:
             "Un juego gratis en el que sales a cazar insectos de verdad y montas tu propia colección. El móvil los reconoce solo, incluso sin cobertura.",
           sub_l2: "Sin nube, sin registro, sin pagar nada.",
-          email_ph: "Tu correo electrónico",
-          submit: "Únete a la beta 🪲",
-          success: "🎉 Ya estás en la lista. Te escribiremos cuando abra la beta.",
-          err: "No se ha podido guardar. ¿Lo intentas otra vez? 🐛",
-          note: "La beta abre primero en Europa.",
           tag_acc: "✓ sin registro",
           tag_net: "✓ funciona sin conexión",
           tag_cost: "✓ gratis",
@@ -1352,7 +1199,7 @@
           z4_d: "Y de código abierto, con licencia MIT.",
           z5_t: "Engancha",
           z5_d: "Gana XP, mantén tu racha, completa misiones y mira todo lo que has encontrado en un mapa sin conexión y, si quieres, compite en rankings.",
-          ft_tag: "Gratis · Código abierto (MIT) · Muy pronto",
+          ft_tag: "Gratis · Código abierto (MIT) · Primer trimestre de 2027",
           ft_contact: "Contacto",
           ft_support: "Soporte",
           ft_privacy: "Privacidad",
@@ -1381,8 +1228,6 @@
           sci_body:
             "Exporta tus observaciones en Darwin Core, el formato que usan GBIF y centros de investigación de todo el mundo.",
           sci_badge: "Compatible con GBIF",
-          privacy_note:
-            "Solo guardamos tu correo electrónico y la fecha en que te apuntaste. Nada más.",
           alt_home: "Pantalla de inicio con el bicho del día",
           alt_brains: "Elección de los modelos de IA del móvil",
           alt_map: "Mapa de Europa sin conexión",
@@ -1393,20 +1238,15 @@
           _label: "DE",
           title: "Critterboard – Krabbler finden, knipsen, sammeln",
           meta_desc:
-            "Ein kostenloses Open-Source-Spiel: Du gehst auf Insektenjagd und baust deine eigene Sammlung auf. Dein Handy bestimmt die Tiere selbst – ohne Internet und ohne Anmeldung. Bald für iOS und Android.",
+            "Ein kostenloses Open-Source-Spiel: Du gehst auf Insektenjagd und baust deine eigene Sammlung auf. Dein Handy bestimmt die Tiere selbst – ohne Internet und ohne Anmeldung. Ab dem 1. Quartal 2027 für iOS und Android.",
           nav_mit: "Open Source (MIT)",
-          pill: "Bald für iOS & Android",
+          launch: "Kommt im ersten Quartal 2027 für iOS und Android.",
           h1_l1: "Krabbler finden.",
           h1_l2: "Knipsen.",
           h1_l3: "Sammeln.",
           sub_l1:
             "Ein kostenloses Spiel: Du gehst auf Insektenjagd und baust deine eigene Sammlung auf. Dein Handy bestimmt die Tiere selbst – auch ohne Netz.",
           sub_l2: "Keine Cloud, keine Anmeldung, keine Kosten.",
-          email_ph: "Deine E-Mail-Adresse",
-          submit: "Zur Beta anmelden 🪲",
-          success: "🎉 Du stehst auf der Liste. Wir melden uns, sobald die Beta startet.",
-          err: "Das hat nicht geklappt. Nochmal versuchen? 🐛",
-          note: "Die Beta startet zuerst in Europa.",
           tag_acc: "✓ ohne Anmeldung",
           tag_net: "✓ funktioniert offline",
           tag_cost: "✓ kostenlos",
@@ -1422,7 +1262,7 @@
           z4_d: "Und Open Source unter MIT-Lizenz.",
           z5_t: "Macht süchtig",
           z5_d: "XP sammeln, Serie halten, Quests erledigen, alle Funde auf einer Offline-Karte sehen und, wenn du magst, in Ranglisten antreten.",
-          ft_tag: "Kostenlos · Open Source (MIT) · Bald verfügbar",
+          ft_tag: "Kostenlos · Open Source (MIT) · 1. Quartal 2027",
           ft_contact: "Kontakt",
           ft_support: "Support",
           ft_privacy: "Datenschutz",
@@ -1451,8 +1291,6 @@
           sci_body:
             "Exportiere deine Beobachtungen im Darwin-Core-Format, das auch GBIF und Forschungseinrichtungen weltweit nutzen.",
           sci_badge: "GBIF-kompatibel",
-          privacy_note:
-            "Wir speichern nur deine E-Mail-Adresse und das Anmeldedatum. Sonst nichts.",
           alt_home: "Startbildschirm mit dem Insekt des Tages",
           alt_brains: "Auswahl der KI-Modelle auf dem Handy",
           alt_map: "Europakarte, die offline funktioniert",
@@ -1492,7 +1330,7 @@
           const key = el.getAttribute("data-i18n");
           if (dict[key] != null) el.textContent = dict[key];
         });
-        for (const attr of ["placeholder", "alt", "aria-label"]) {
+        for (const attr of ["alt", "aria-label"]) {
           document.querySelectorAll(`[data-i18n-${attr}]`).forEach((el) => {
             const key = el.getAttribute(`data-i18n-${attr}`);
             if (dict[key] != null) el.setAttribute(attr, dict[key]);
@@ -1547,33 +1385,6 @@
       // only the root picks a language from the stored choice or the browser.
       const root = document.documentElement;
       applyLang(root.hasAttribute("data-fixed-lang") ? root.lang : detectLang());
-
-      // ── form ─────────────────────────────────────────────────────────────
-      document.getElementById("form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const form = e.target;
-        const btn = form.querySelector("button");
-        const email = form.querySelector("input[type=email]").value;
-        const botField = form.querySelector("input[name=bot-field]").value;
-        btn.textContent = "...";
-        btn.disabled = true;
-        let ok = false;
-        try {
-          const res = await fetch("/api/waitlist", {
-            method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body: new URLSearchParams({ "bot-field": botField, email }).toString(),
-          });
-          ok = res.ok;
-        } catch {}
-        if (!ok) {
-          btn.textContent = (I18N[document.documentElement.lang] || I18N.en).err;
-          btn.disabled = false;
-          return;
-        }
-        form.style.display = "none";
-        document.getElementById("ok").style.display = "block";
-      });
     </script>
   </body>
 </html>

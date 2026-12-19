@@ -55,7 +55,7 @@ flowchart TB
 | `worker/` | Cloudflare Worker (`critterboard-api`), D1 schema, wrangler config. Deployed on its own, not bundled into the app. |
 | `packs/` | Region-pack manifest + pack JSON, served from `raw.githubusercontent.com`. |
 | `training/`, `tools/training-ui/` | Python pipelines for the vision model and persona LoRAs. |
-| `website/` | Landing page at critterboard.app: static page + a tiny Cloudflare Worker for the waitlist (see [[deployment]]). |
+| `website/` | Landing page at critterboard.app: static pages on Cloudflare, no server code (see [[deployment]]). |
 | `evals/` | Evalite chat evals. |
 
 ## Native surface (what forces a dev client)

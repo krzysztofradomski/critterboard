@@ -164,8 +164,9 @@ the layout itself forced unnatural grammar in every language except English.
 1. If a layout trick (big "0%" over a noun, puns, rhyme) only works in English,
    change the layout so each language can use a natural phrase.
 2. Write each language's headline as a native copywriter would, using that
-   language's own idioms and slang ("na gimbala albo z rąsi", "wciąga",
-   "engancha", "macht süchtig"), not a translation of the English line.
+   language's own idioms ("wciąga", "engancha", "macht süchtig"), not a translation of
+   the English line. Natural, not try-hard: the user dropped "na gimbala – albo z rąsi"
+   as cringy (2026-12-19). No youth slang or forced rhymes in headlines.
 3. Show the user non-English copy before deploying. They are the native speaker.
 
 ## Website legal/support pages are generated: edit the generator, not the HTML

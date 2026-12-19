@@ -190,14 +190,12 @@ asset on the `critterboard.app` custom domain. No build step.
 
 The support, privacy and terms pages (`/support/`, `/privacy/`, `/terms/`, each with `/pl/`, `/de/`, `/es/` variants) are generated, not hand-edited: edit `tools/website/gen_site.py` (support) or `tools/website/legal_content.py` (privacy, terms) and run `python3 tools/website/gen_site.py`. The generated pages reuse the landing page's own header, footer and base CSS (read from `website/public/index.html` at generation time), so change those there and regenerate. Support's photo tips, FAQ and contact text are read from `assets/i18n/*.json`, so the site matches the app. The app's ↗ button on the Help screen opens `/support/` in the UI language, and `_redirects` sends the old `/help` URLs there. Keep the privacy copy true to the code (what the worker stores, what the app sends) whenever either changes.
 
-`website/worker.js` only handles `POST /api/waitlist`, the email form. It stores
-`email -> ISO date` in the `WAITLIST` KV namespace (nothing else, per the page's
-privacy note). Bots filling the hidden `bot-field` get a 204 and are dropped.
+There is no Worker script and no email sign-up: the page states the launch window (first quarter of 2027) in the hero, footer, meta descriptions and `llms.txt`. Change all of them together when it moves.
+`src/__tests__/unit/website.test.ts` checks the hero line in all four languages.
 
 ```bash
 cd website && npx wrangler deploy        # deploy
-npx wrangler dev                         # local, uses a local KV
-npx wrangler kv key list --binding WAITLIST --remote   # read the waitlist
+npx wrangler dev                         # local
 ```
 
 Cloudflare manages the apex DNS record for the custom domain; don't add A/CNAME

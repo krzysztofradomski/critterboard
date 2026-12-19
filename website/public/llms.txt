@@ -1,6 +1,6 @@
 # Critterboard
 
-> Critterboard is a free, open-source (MIT) mobile game where you hunt real insects, photograph them and build a collection. A small AI model on the phone identifies each insect offline: no account, no cloud upload, no tracking. It is coming soon to iOS and Android; the beta opens in Europe first.
+> Critterboard is a free, open-source (MIT) mobile game where you hunt real insects, photograph them and build a collection. A small AI model on the phone identifies each insect offline: no account, no cloud upload, no tracking. It is coming to iOS and Android in the first quarter of 2027.
 
 Key facts:
 
@@ -15,7 +15,7 @@ Key facts:
 
 ## Pages
 
-- [Home](https://critterboard.app/): what Critterboard is, and the beta waitlist
+- [Home](https://critterboard.app/): what Critterboard is, and when it launches
 - [Help & FAQ](https://critterboard.app/support/): getting started, regional packs, progress, network features, troubleshooting, photo tips and your data
 - [Privacy](https://critterboard.app/privacy/): what is stored and where (almost everything stays on the phone)
 - [Terms](https://critterboard.app/terms/): terms of use for the app and website
