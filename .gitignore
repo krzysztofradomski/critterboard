@@ -62,3 +62,6 @@ tools/map/out/
 
 # Local EAS build artifacts
 *.ipa
+
+# Hugging Face upload folder (training/vision/huggingface/build.py)
+training/vision/huggingface/out/

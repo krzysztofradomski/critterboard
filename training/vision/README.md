@@ -124,3 +124,7 @@ On CPUs with AMX (Sapphire Rapids and later), bf16 matmuls reach ~1 TFLOP/s whil
 | RegNetY-016 | ~35 |
 
 That is why mobile-style depthwise convnets are the slow option to *train* here.
+
+## Publishing on Hugging Face
+
+`huggingface/build.py` turns the field-v7 checkpoint into an upload folder (`huggingface/out/`, git-ignored): `timm` weights and config, the shipped `.pte`, labels, licence and photo credits. It then checks that the `timm` weights and the `.pte` give the same scores. It uploads nothing. The model page's text is `huggingface/README.md`. The app still downloads its model from this repository.
