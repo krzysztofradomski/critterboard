@@ -222,7 +222,8 @@ Findings from the audit of the committed model and training pipeline. The model 
 - [x] `training/vision/requirements.txt` (executorch 1.0.1 pinned; other versions of the shipped run were not recorded)
 - [ ] Retrain `eu-1k-commercial-v1` on the photographer-grouped split (~9.5 h on 4 CPUs) and re-measure the `.pte`; save `pip freeze` with the run
 - [x] Hugging Face package prepared and checked against the `.pte` (`training/vision/huggingface/`)
-- [ ] Author reviews the model card, creates the Hugging Face account and uploads
+- [x] Published on 2026-12-20 as `radomski-dev/critterboard-european-insects`; landing page `/train-vision-model/` links to it
+- [ ] Measure the model on a test set with no overlap with any ancestor's training photos
 - [ ] Decide where the model lives (R2 / Releases / Hugging Face / stays in git). `packs/eu-ce.json` `modelUrl` points at `raw.githubusercontent.com/.../main/`, so the app needs the repo public. Then `.gitignore` `*.pte`, bump the pack version
 - [x] Weights licence: Apache-2.0 + required attribution (`NOTICE.md`)
 - [ ] Lawyer review before commercial launch

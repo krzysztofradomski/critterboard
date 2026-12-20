@@ -14,6 +14,7 @@ The MIT licence in [`LICENSE`](LICENSE) covers the **source code**. The files be
   > Uses the Critterboard species model by Krzysztof Radomski (https://github.com/krzysztofradomski/critterboard), a fine-tune of Google's Vision Transformer (AugReg, Apache 2.0), trained on iNaturalist photos under CC0 and CC-BY 4.0.
 
 - **Also keep with the weights:** the Apache 2.0 text, the [model card](training/vision/results/household-v3/MODEL_CARD.md) and the photo attribution files above, since the CC-BY photographers must be credited.
+- **Published copy of the current model (`eu-1k-field-v7`, same terms):** [Hugging Face](https://huggingface.co/radomski-dev/critterboard-european-insects).
 - **No warranty.** Accuracy is measured on held-out photos only, see the model card. Not yet run on a phone.
 - **Open points:** the legal status of training on CC photos and the ImageNet-21k provenance of the base weights are listed in the model card. Have a lawyer review before a commercial launch.
 

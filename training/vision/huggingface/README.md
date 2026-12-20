@@ -62,13 +62,15 @@ It does well on clear, close photos and much worse on small bugs in ordinary pho
 
 | Test | Top-1 | Top-3 |
 |---|---|---|
-| Clean iNaturalist photos (24,595, from photographers not used in training) | 82.4% | 92.7% |
+| Clean iNaturalist photos (24,595) | 82.4% | 92.7% |
 | Simulated phone shot, large bug, cropped around it | 81.2% | 90.0% |
 | Simulated phone shot, large bug, position unknown | 78.4% | 89.0% |
 | Simulated phone shot, **small bug**, cropped around it | **46.0%** | 59.6% |
 | Simulated phone shot, **small bug**, position unknown | **33.8%** | 44.0% |
 
 The simulated shots are 500 test photos, one per species, pasted onto plant backgrounds. "Position unknown" means the app's own search, which tries several crops and combines them. The same generator was used in training, so these numbers flatter the model. It has not been scored on a labelled set of real phone photos. All numbers were measured on the `.pte` file.
+
+**The clean-photo score is probably too high.** The model was fine-tuned in several stages, and 6,971 of the 24,599 photos in its test list had been used to train the first stage. The simulated shots use photos from the same list. How much this changes the scores has not been measured.
 
 ## Limits
 
@@ -81,7 +83,7 @@ The simulated shots are 500 test photos, one per species, pasted onto plant back
 
 ## Training
 
-Google's ViT-S/16 (AugReg) was fine-tuned on the iNaturalist photos, split by photographer. It then had two more epochs at 256 px in which half the photos were pasted small onto CC0 plant backgrounds and degraded with blur, noise and JPEG compression, to resemble crops of phone photos. The earlier version without that step scored 82.8% on clean photos, but only 22.6% on small cropped bugs.
+Google's ViT-S/16 (AugReg) was fine-tuned on the iNaturalist photos in several stages. It then had two more epochs at 256 px in which half the photos were pasted small onto CC0 plant backgrounds and degraded with blur, noise and JPEG compression, to resemble crops of phone photos. The earlier version without that step scored 82.8% on clean photos, but only 22.6% on small cropped bugs.
 
 Code, full model card and logs: [github.com/krzysztofradomski/critterboard](https://github.com/krzysztofradomski/critterboard/tree/main/training/vision).
 

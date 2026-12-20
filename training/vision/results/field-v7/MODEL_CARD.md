@@ -61,6 +61,7 @@ As v3 (see its "Licensing", "Obligations when you ship it" and "Residual risks")
 
 ## Known limitations
 
+- **The test set is not fully independent.** 6,971 of the 24,599 photos in the test list were in the training split of `commercial-1k-v1`, the first model in this one's warm-start chain. The scores are probably optimistic; by how much has not been measured. See `docs/articles/vision-pipeline-draft.md`.
 - **The fake shots flatter v7.** They come from the same generator v7 was trained with, though on held-out photos and backgrounds. Real phone photos are the honest test: `field_eval.py photos --dir <folder> --pte <v3> <v7>` compares models side by side.
 - **Auto-search confidence stays low** (45% mean on big bugs, which are right 78% of the time). Most of that comes from the app averaging its crop groups (`combineScores`), not from the model.
 - **Small bugs are still hard:** under half are right even when tapped. When the app goes straight to Result for a small tapped bug, it is wrong about 1 time in 8 (v3: 1 in 3).

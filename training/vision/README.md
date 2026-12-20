@@ -127,4 +127,4 @@ That is why mobile-style depthwise convnets are the slow option to *train* here.
 
 ## Publishing on Hugging Face
 
-`huggingface/build.py` turns the field-v7 checkpoint into an upload folder (`huggingface/out/`, git-ignored): `timm` weights and config, the shipped `.pte`, labels, licence and photo credits. It then checks that the `timm` weights and the `.pte` give the same scores. It uploads nothing. The model page's text is `huggingface/README.md`. The app still downloads its model from this repository.
+`huggingface/build.py` turns the field-v7 checkpoint into an upload folder (`huggingface/out/`, git-ignored): `timm` weights and config, the shipped `.pte`, labels, licence and photo credits. It then checks that the `timm` weights and the `.pte` give the same scores. It uploads nothing. Published as [radomski-dev/critterboard-european-insects](https://huggingface.co/radomski-dev/critterboard-european-insects); after changing anything, rebuild and run `hf upload radomski-dev/critterboard-european-insects training/vision/huggingface/out .`. The model page's text is `huggingface/README.md`. The app still downloads its model from this repository.

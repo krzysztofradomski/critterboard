@@ -60,22 +60,22 @@
   "modified": "2026-12-20"
  },
  "/guides/": {
-  "hash": "4a0110c8f0579e78",
+  "hash": "3f563b8cec80cae4",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
  "/guides/pl/": {
-  "hash": "0ebc0ed6ccf17cf7",
+  "hash": "44e644054a610990",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
  "/guides/de/": {
-  "hash": "39a488eaebbe1179",
+  "hash": "6856cbadd6728b20",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
  "/guides/es/": {
-  "hash": "e45bcbfacd4ff296",
+  "hash": "bec8116132a643de",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
@@ -260,22 +260,22 @@
   "modified": "2026-12-20"
  },
  "/open-source-insect-identification/": {
-  "hash": "8b33054e5f9bbf4c",
+  "hash": "c836bea2a3d5404a",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
  "/open-source-insect-identification/pl/": {
-  "hash": "4b389b705861ddfb",
+  "hash": "276553f0224659e6",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
  "/open-source-insect-identification/de/": {
-  "hash": "910f7f29d3a1609d",
+  "hash": "528a4b174e33f709",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
  "/open-source-insect-identification/es/": {
-  "hash": "734d852f20dd63a5",
+  "hash": "12c83c34a3f85c2d",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  },
@@ -316,6 +316,26 @@
  },
  "/es/": {
   "hash": "a94ad478b7d75ef5",
+  "published": "2026-12-20",
+  "modified": "2026-12-20"
+ },
+ "/train-vision-model/": {
+  "hash": "6993c900156426dc",
+  "published": "2026-12-20",
+  "modified": "2026-12-20"
+ },
+ "/train-vision-model/pl/": {
+  "hash": "b92980998ae75eef",
+  "published": "2026-12-20",
+  "modified": "2026-12-20"
+ },
+ "/train-vision-model/de/": {
+  "hash": "e711b7db9d56be78",
+  "published": "2026-12-20",
+  "modified": "2026-12-20"
+ },
+ "/train-vision-model/es/": {
+  "hash": "400675ff6da709ee",
   "published": "2026-12-20",
   "modified": "2026-12-20"
  }

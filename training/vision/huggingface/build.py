@@ -73,7 +73,7 @@ def check():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", type=pathlib.Path, required=True)
-    ap.add_argument("--repo", default="YOUR_USERNAME/critterboard-european-insects")
+    ap.add_argument("--repo", default="radomski-dev/critterboard-european-insects")
     a = ap.parse_args()
     build(a.ckpt, a.repo)
     check()

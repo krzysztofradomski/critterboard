@@ -37,6 +37,7 @@ const LANDING = [
   'bug-hunt/',
   'open-source-insect-identification/',
   'offline-insect-identification/',
+  'train-vision-model/',
 ];
 const PAGES = ['', 'support/', 'privacy/', 'terms/', 'guides/', ...LANDING];
 const pages = PAGES.flatMap((page) => LANGS.map((lang) => page + lang));
@@ -105,6 +106,15 @@ describe('landing pages', () => {
   it('have a last-modified date for every sitemap entry', () => {
     const sitemap = read('public/sitemap.xml');
     expect(sitemap.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)?.length).toBe(sitemap.match(/<loc>/g)?.length);
+  });
+
+  it.each(LANGS)('link the published model and admit the train/test overlap (%s)', (lang) => {
+    for (const slug of ['train-vision-model', 'open-source-insect-identification']) {
+      const page = read(`public/${slug}/${lang}index.html`);
+      expect(page).toContain('https://huggingface.co/radomski-dev/critterboard-european-insects');
+      expect(page).toMatch(/7[., ]?000/);
+    }
+    expect(read(`public/train-vision-model/${lang}index.html`)).toContain('<pre');
   });
 
   it('have a unique title and description each', () => {

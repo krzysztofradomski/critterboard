@@ -28,6 +28,7 @@ Key facts:
 - [Free insect identifier](https://critterboard.app/free-insect-identifier/): why there is no subscription, and what is missing
 - [Insect app comparison](https://critterboard.app/insect-app-comparison/): Seek, Picture Insect and Critterboard, facts checked December 2026
 - [Open-source insect identification](https://critterboard.app/open-source-insect-identification/): model, accuracy, licences and GBIF-format export
+- [Train a local vision model](https://critterboard.app/train-vision-model/): how the species model was trained, hours, results and mistakes
 - [Offline insect identification](https://critterboard.app/offline-insect-identification/): what works without a connection, pack size and limits
 - [Help & FAQ](https://critterboard.app/support/): getting started, regional packs, progress, network features, troubleshooting, photo tips and your data
 - [Privacy](https://critterboard.app/privacy/): what is stored and where (almost everything stays on the phone)
@@ -36,6 +37,8 @@ Key facts:
 ## Source
 
 - [GitHub repository](https://github.com/krzysztofradomski/critterboard): full source code under the MIT license
+
+- [Species model on Hugging Face](https://huggingface.co/radomski-dev/critterboard-european-insects): weights, labels, credits and limits, Apache 2.0
 
 ## Optional
 

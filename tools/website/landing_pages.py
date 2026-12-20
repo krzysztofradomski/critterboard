@@ -1,7 +1,7 @@
 """Copy for the search landing pages, except the offline page (landing_content.py) and species text (landing_species.py).
 
 Each language is written on its own. Section bodies use the same blocks as the support page, plus:
-  ("species", [latin, ...])  picture cards; ("table", [header], [[cells], ...])  comparison table.
+  ("species", [latin, ...])  picture cards; ("table", [header], [[cells], ...])  comparison table; ("code", text)  a code sample.
 """
 
 
@@ -10,6 +10,20 @@ def P(nav, title, desc, eyebrow, h1, lead, sections, faq, **extra):
 
 
 REPO = "https://github.com/krzysztofradomski/critterboard"
+HF = "https://huggingface.co/radomski-dev/critterboard-european-insects"
+HF_CODE = """import timm, torch
+from PIL import Image
+
+model = timm.create_model("hf-hub:radomski-dev/critterboard-european-insects", pretrained=True).eval()
+transform = timm.data.create_transform(**timm.data.resolve_model_data_config(model), is_training=False)
+
+image = Image.open("bug.jpg").convert("RGB")  # crop to a square around the bug first
+with torch.no_grad():
+    scores = model(transform(image)[None]).softmax(-1)[0]
+
+for score, index in zip(*scores.topk(3)):
+    print(f"{score:.0%}  {model.pretrained_cfg['label_names'][index]}")
+"""  # same as the example in training/vision/huggingface/README.md
 SEEK_APP = "https://apps.apple.com/us/app/seek-by-inaturalist/id1353224144"
 SEEK_HELP = "https://help.inaturalist.org/en/support/solutions/articles/151000169914"
 PI_APP = "https://apps.apple.com/us/app/id1461694973"
@@ -384,14 +398,109 @@ PAGES = {
     ("¿Hace falta la app?", "No. La lista funciona en papel. Cuando salga la app, un móvil por equipo ayudará con lo que no esté en la lista.")], wide=True, printable=True),
 },
 
+"train-vision-model": {
+ "en": P("Train your own model", "How to train a vision model for biology on your own computer",
+   "How we trained a 1,004-species insect classifier on a Mac: photos, splits, hours, results and mistakes. With code and the finished model to download.",
+   "FROM PHOTOS TO A PHONE", "Train a local vision model for biology.",
+   "You don't need a data centre to teach a computer to recognise species. Critterboard's insect model was trained on four processor cores and then an Apple M1 Mac, and it runs on a phone without a connection. Here is how, including what went wrong.",
+   [("What you need", [("ul", ["<b>Labelled photos.</b> We had at least 100 for almost every species, and used at most 250.", "<b>A pretrained model.</b> It already knows edges, textures and shapes, so you only teach it the species.", "<b>A computer and some patience.</b> Each main training run took between 6 and 10 hours."])]),
+    ("The steps", [("ul", ["<b>Choose the species.</b> We ranked European insects and arachnids by how often they are reported on iNaturalist, then added common household ones.", "<b>Collect photos you may use.</b> Ours come from iNaturalist's open data, only CC0 and CC BY. Save the author and licence of every photo from day one.", "<b>Limit each photographer.</b> We took at most three photos per person and species, so the model doesn't learn one person's camera.", "<b>Set test photos aside.</b> Split by photographer, not by photo, and never change that split.", "<b>Fine-tune.</b> We started from Google's ViT-S/16, a small Vision Transformer with 22 million parameters, using PyTorch and timm.", "<b>Export and test again.</b> We convert to ExecuTorch for phones and measure the exported file, not just the original."])]),
+    ("How long it took", [("table", ["", "Species", "Hardware", "Time"], [
+       ["First model, 5 passes", "1,000", "4 processor cores", "About 9.5 h"],
+       ["More household species, 5 passes", "1,000", "Apple M1", "9 h 10 min"],
+       ["Phone-like photos, 2 passes", "1,004", "Apple M1", "5 h 51 min"]]),
+       "A pass means going through all the training photos once. Downloading and preparing about 248,000 photos comes on top."]),
+    ("Train on the photos you will really get", ["Our first models did well on neat close-ups and badly on real phone shots, where the insect is a small dot in a busy picture. So we pasted half of the training photos small onto plant backgrounds and added blur, noise and compression.",
+       ("table", ["Correct on the first guess", "Before", "After"], [
+       ["Clean photos", "82.8%", "82.4%"],
+       ["Simulated phone shot, large insect", "79.8%", "81.2%"],
+       ["Simulated phone shot, small insect", "22.6%", "46.0%"]]),
+       "In both simulated tests the picture was cropped around the insect first. The tests were made the same way as the training pictures, so real photos may gain less."]),
+    ("Mistakes worth avoiding", [("ul", ["<b>Our test set leaked.</b> We changed the split between versions, and about 7,000 of the 24,599 test photos turned out to have trained an earlier version. Our scores are probably too high. Fix the split before the first run and keep it.", "<b>No “I don't know”.</b> The model always names one of its species, even for a photo of a chair. Plan for that in your app.", "<b>Simulated photos aren't real ones.</b> We still need a proper test on labelled phone photos."])]),
+    ("Try the finished model", [f"The model is <a href=\"{HF}\">on Hugging Face</a> under the Apache 2.0 licence, with its labels, photo credits and limits. This names the insect in a photo:", ("code", HF_CODE),
+       f"The training scripts are in the <a href=\"{REPO}/tree/main/training/vision\">GitHub repository</a>. If you use the model, keep the attribution given on its page."])],
+   [("Do I need a graphics card?", "Not a separate one. Our first run used only four processor cores, and the later ones used the graphics built into an Apple M1. A dedicated card would be faster."),
+    ("How many photos per species are enough?", "We aimed for 100 to 250. Four species had only 68 to 99 and did clearly worse, though we had just 38 test photos for them, too few to be sure."),
+    ("Does this work for plants, birds or fungi?", "The method should carry over to any group with enough labelled photos, but we have only tried it with insects and arachnids.")], wide=True),
+ "pl": P("Wytrenuj własny model", "Jak wytrenować model rozpoznający gatunki na własnym komputerze",
+   "Jak na Macu powstał model rozpoznający 1004 gatunki owadów i pajęczaków: zdjęcia, godziny, wyniki i błędy. Z kodem i gotowym modelem do pobrania.",
+   "OD ZDJĘĆ DO TELEFONU", "Wytrenuj lokalny model do rozpoznawania gatunków.",
+   "Żeby nauczyć komputer rozpoznawania gatunków, nie trzeba serwerowni. Model Critterboard trenowaliśmy najpierw na czterech rdzeniach procesora, a potem na Macu z układem M1, i działa w telefonie bez internetu. Oto jak to zrobiliśmy i co poszło nie tak.",
+   [("Czego potrzebujesz", [("ul", ["<b>Podpisanych zdjęć.</b> Prawie dla każdego gatunku mieliśmy co najmniej 100, a używaliśmy najwyżej 250.", "<b>Wstępnie wytrenowanego modelu.</b> Zna już krawędzie, faktury i kształty, więc uczysz go tylko gatunków.", "<b>Komputera i cierpliwości.</b> Każdy z głównych treningów trwał od 6 do 10 godzin."])]),
+    ("Krok po kroku", [("ul", ["<b>Wybierz gatunki.</b> Ułożyliśmy europejskie owady i pajęczaki według liczby zgłoszeń w iNaturalist i dodaliśmy te, które często trafiają się w domu.", "<b>Zbierz zdjęcia, których wolno ci użyć.</b> Nasze pochodzą z otwartych danych iNaturalist, wyłącznie na licencjach CC0 i CC BY. Od pierwszego dnia zapisuj autora i licencję każdego zdjęcia.", "<b>Ogranicz liczbę zdjęć od jednej osoby.</b> Braliśmy najwyżej trzy na osobę i gatunek, żeby model nie uczył się czyjegoś aparatu.", "<b>Odłóż zdjęcia testowe.</b> Dziel według autorów, a nie pojedynczych zdjęć, i nigdy nie zmieniaj tego podziału.", "<b>Dotrenuj model.</b> Zaczęliśmy od ViT-S/16 firmy Google, małego Vision Transformera z 22 milionami parametrów, w PyTorch i timm.", "<b>Wyeksportuj i sprawdź ponownie.</b> Na telefony konwertujemy model do formatu ExecuTorch i testujemy ten gotowy plik, a nie tylko oryginał."])]),
+    ("Ile to trwało", [("table", ["", "Gatunki", "Sprzęt", "Czas"], [
+       ["Pierwszy model, 5 przebiegów", "1000", "4 rdzenie procesora", "Około 9,5 godz."],
+       ["Więcej gatunków domowych, 5 przebiegów", "1000", "Apple M1", "9 godz. 10 min"],
+       ["Zdjęcia jak z telefonu, 2 przebiegi", "1004", "Apple M1", "5 godz. 51 min"]]),
+       "Przebieg to jednokrotne przejście przez wszystkie zdjęcia treningowe. Do tego dochodzi pobranie i przygotowanie około 248 tysięcy zdjęć."]),
+    ("Trenuj na takich zdjęciach, jakie naprawdę dostaniesz", ["Pierwsze modele dobrze radziły sobie z ładnymi zbliżeniami, a słabo ze zwykłymi zdjęciami z telefonu, na których owad jest małą kropką na niespokojnym tle. Dlatego połowę zdjęć treningowych wkleiliśmy w pomniejszeniu na tła z roślinami i dodaliśmy rozmycie, szum i kompresję.",
+       ("table", ["Trafienia za pierwszym razem", "Przed", "Po"], [
+       ["Wyraźne zdjęcia", "82,8%", "82,4%"],
+       ["Symulowane zdjęcie z telefonu, duży owad", "79,8%", "81,2%"],
+       ["Symulowane zdjęcie z telefonu, mały owad", "22,6%", "46,0%"]]),
+       "W obu testach symulowanych zdjęcie było najpierw przycięte wokół owada. Testy powstały tą samą metodą co zdjęcia treningowe, więc na prawdziwych zdjęciach poprawa może być mniejsza."]),
+    ("Błędy, których warto uniknąć", [("ul", ["<b>Zdjęcia testowe przeciekły do treningu.</b> Między wersjami zmieniliśmy podział i okazało się, że około 7000 z 24 599 zdjęć testowych posłużyło wcześniej do trenowania starszej wersji. Nasze wyniki są więc prawdopodobnie zawyżone. Ustal podział przed pierwszym treningiem i już go nie ruszaj.", "<b>Brak odpowiedzi „nie wiem”.</b> Model zawsze wskaże któryś ze swoich gatunków, nawet gdy na zdjęciu jest krzesło. Aplikacja musi to uwzględniać.", "<b>Symulacja to nie prawdziwe zdjęcia.</b> Porządny test na podpisanych zdjęciach z telefonu wciąż przed nami."])]),
+    ("Wypróbuj gotowy model", [f"Model jest <a href=\"{HF}\">na Hugging Face</a> na licencji Apache 2.0, razem z listą gatunków, autorami zdjęć i opisem ograniczeń. Ten kod rozpoznaje owada na zdjęciu:", ("code", HF_CODE),
+       f"Skrypty treningowe są w <a href=\"{REPO}/tree/main/training/vision\">repozytorium na GitHubie</a>. Jeśli użyjesz modelu, zachowaj informację o autorstwie podaną na jego stronie."])],
+   [("Czy potrzebuję karty graficznej?", "Osobnej nie. Pierwszy trening działał tylko na czterech rdzeniach procesora, a kolejne na układzie graficznym wbudowanym w Apple M1. Z osobną kartą poszłoby szybciej."),
+    ("Ile zdjęć na gatunek wystarczy?", "Celowaliśmy w 100–250. Cztery gatunki miały tylko od 68 do 99 zdjęć i wypadły wyraźnie gorzej, ale testowaliśmy je na zaledwie 38 zdjęciach, więc to nic pewnego."),
+    ("Czy to zadziała dla roślin, ptaków albo grzybów?", "Metoda powinna sprawdzić się wszędzie tam, gdzie jest dość podpisanych zdjęć, ale my wypróbowaliśmy ją tylko na owadach i pajęczakach.")], wide=True),
+ "de": P("Eigenes Modell trainieren", "Ein Bildmodell für die Biologie am eigenen Rechner trainieren",
+   "So entstand auf einem Mac ein Modell für 1.004 Insekten und Spinnentiere: Fotos, Stunden, Ergebnisse und Fehler. Mit Code und fertigem Modell.",
+   "VOM FOTO AUFS HANDY", "Trainiere ein lokales Modell zur Artbestimmung.",
+   "Um einem Computer Arten beizubringen, brauchst du kein Rechenzentrum. Das Insektenmodell von Critterboard wurde erst auf vier Prozessorkernen und dann auf einem Mac mit M1 trainiert und läuft ohne Internet auf dem Handy. So sind wir vorgegangen, und das ist schiefgelaufen.",
+   [("Was du brauchst", [("ul", ["<b>Beschriftete Fotos.</b> Wir hatten für fast jede Art mindestens 100 und haben höchstens 250 verwendet.", "<b>Ein vortrainiertes Modell.</b> Es kennt schon Kanten, Strukturen und Formen, du bringst ihm nur noch die Arten bei.", "<b>Einen Rechner und etwas Geduld.</b> Die großen Trainingsläufe dauerten jeweils 6 bis 10 Stunden."])]),
+    ("Schritt für Schritt", [("ul", ["<b>Arten auswählen.</b> Wir haben europäische Insekten und Spinnentiere danach sortiert, wie oft sie auf iNaturalist gemeldet werden, und häufige Hausbewohner ergänzt.", "<b>Fotos sammeln, die du verwenden darfst.</b> Unsere stammen aus den offenen Daten von iNaturalist, nur CC0 und CC BY. Speichere vom ersten Tag an Urheber und Lizenz jedes Fotos.", "<b>Fotos pro Person begrenzen.</b> Wir nahmen höchstens drei pro Person und Art, damit das Modell nicht eine bestimmte Kamera lernt.", "<b>Testfotos beiseitelegen.</b> Teile nach Fotografen auf, nicht nach einzelnen Fotos, und ändere diese Aufteilung nie wieder.", "<b>Nachtrainieren.</b> Ausgangspunkt war Googles ViT-S/16, ein kleiner Vision Transformer mit 22 Millionen Parametern, mit PyTorch und timm.", "<b>Exportieren und noch einmal testen.</b> Fürs Handy wandeln wir das Modell in ExecuTorch um und messen diese Datei, nicht nur das Original."])]),
+    ("Wie lange es gedauert hat", [("table", ["", "Arten", "Hardware", "Dauer"], [
+       ["Erstes Modell, 5 Durchgänge", "1.000", "4 Prozessorkerne", "Rund 9,5 Std."],
+       ["Mehr Arten aus dem Haushalt, 5 Durchgänge", "1.000", "Apple M1", "9 Std. 10 Min."],
+       ["Fotos wie vom Handy, 2 Durchgänge", "1.004", "Apple M1", "5 Std. 51 Min."]]),
+       "Ein Durchgang heißt: einmal alle Trainingsfotos. Dazu kommen Download und Aufbereitung von rund 248.000 Fotos."]),
+    ("Trainiere mit den Fotos, die wirklich kommen", ["Unsere ersten Modelle waren gut bei sauberen Nahaufnahmen und schlecht bei echten Handyfotos, auf denen das Insekt nur ein kleiner Punkt vor unruhigem Hintergrund ist. Deshalb haben wir die Hälfte der Trainingsfotos verkleinert auf Pflanzenbilder gesetzt und Unschärfe, Rauschen und Kompression ergänzt.",
+       ("table", ["Beim ersten Versuch richtig", "Vorher", "Nachher"], [
+       ["Klare Fotos", "82,8 %", "82,4 %"],
+       ["Simuliertes Handyfoto, großes Insekt", "79,8 %", "81,2 %"],
+       ["Simuliertes Handyfoto, kleines Insekt", "22,6 %", "46,0 %"]]),
+       "In beiden simulierten Tests wurde das Bild zuerst um das Insekt herum zugeschnitten. Die Testbilder entstanden genauso wie die Trainingsbilder, bei echten Fotos kann der Gewinn also kleiner sein."]),
+    ("Fehler, die du vermeiden kannst", [("ul", ["<b>Testfotos sind ins Training geraten.</b> Wir haben die Aufteilung zwischen zwei Versionen geändert. Rund 7.000 der 24.599 Testfotos hatten deshalb schon eine frühere Version trainiert, und unsere Werte sind vermutlich zu hoch. Leg die Aufteilung vor dem ersten Lauf fest und bleib dabei.", "<b>Kein „Weiß ich nicht“.</b> Das Modell nennt immer eine seiner Arten, auch wenn auf dem Foto ein Stuhl ist. Das muss deine App auffangen.", "<b>Simulierte Fotos sind keine echten.</b> Ein ordentlicher Test mit beschrifteten Handyfotos steht noch aus."])]),
+    ("Probier das fertige Modell aus", [f"Das Modell liegt <a href=\"{HF}\">auf Hugging Face</a> unter Apache 2.0, samt Artenliste, Bildnachweisen und Grenzen. Dieser Code bestimmt das Insekt auf einem Foto:", ("code", HF_CODE),
+       f"Die Trainingsskripte findest du im <a href=\"{REPO}/tree/main/training/vision\">GitHub-Repository</a>. Wenn du das Modell verwendest, übernimm die Namensnennung von seiner Seite."])],
+   [("Brauche ich eine Grafikkarte?", "Keine eigene. Der erste Lauf nutzte nur vier Prozessorkerne, die späteren die eingebaute Grafikeinheit eines Apple M1. Mit einer separaten Karte ginge es schneller."),
+    ("Wie viele Fotos pro Art reichen?", "Unser Ziel waren 100 bis 250. Vier Arten hatten nur 68 bis 99 und schnitten deutlich schlechter ab. Dafür gab es aber nur 38 Testfotos, zu wenige für ein sicheres Urteil."),
+    ("Geht das auch mit Pflanzen, Vögeln oder Pilzen?", "Die Methode sollte sich auf jede Gruppe mit genug beschrifteten Fotos übertragen lassen. Ausprobiert haben wir sie nur mit Insekten und Spinnentieren.")], wide=True),
+ "es": P("Entrena tu propio modelo", "Cómo entrenar un modelo de visión para biología en tu ordenador",
+   "Cómo entrenamos en un Mac un modelo para 1004 especies de insectos y arácnidos: fotos, horas, resultados y errores. Con código y modelo descargable.",
+   "DE LAS FOTOS AL MÓVIL", "Entrena un modelo local para identificar especies.",
+   "No hace falta un centro de datos para enseñar a un ordenador a reconocer especies. El modelo de Critterboard se entrenó primero con cuatro núcleos de procesador y después en un Mac con M1, y funciona en el móvil sin conexión. Así lo hicimos, y esto es lo que salió mal.",
+   [("Qué necesitas", [("ul", ["<b>Fotos etiquetadas.</b> Teníamos al menos 100 de casi todas las especies y usamos 250 como máximo.", "<b>Un modelo preentrenado.</b> Ya conoce bordes, texturas y formas, así que solo le enseñas las especies.", "<b>Un ordenador y algo de paciencia.</b> Cada entrenamiento principal duró entre 6 y 10 horas."])]),
+    ("Los pasos", [("ul", ["<b>Elige las especies.</b> Ordenamos los insectos y arácnidos europeos según cuánto se registran en iNaturalist y añadimos los más habituales en casa.", "<b>Reúne fotos que puedas usar.</b> Las nuestras vienen de los datos abiertos de iNaturalist, solo CC0 y CC BY. Guarda el autor y la licencia de cada foto desde el primer día.", "<b>Limita las fotos por persona.</b> Cogimos tres como máximo por persona y especie, para que el modelo no aprenda la cámara de alguien.", "<b>Aparta las fotos de prueba.</b> Reparte por fotógrafo, no por foto, y no cambies nunca ese reparto.", "<b>Ajusta el modelo.</b> Partimos de ViT-S/16 de Google, un Vision Transformer pequeño con 22 millones de parámetros, con PyTorch y timm.", "<b>Exporta y vuelve a probar.</b> Para el móvil lo convertimos a ExecuTorch y medimos ese archivo, no solo el original."])]),
+    ("Cuánto tardó", [("table", ["", "Especies", "Equipo", "Tiempo"], [
+       ["Primer modelo, 5 pasadas", "1000", "4 núcleos de procesador", "Unas 9,5 h"],
+       ["Más especies domésticas, 5 pasadas", "1000", "Apple M1", "9 h 10 min"],
+       ["Fotos como las del móvil, 2 pasadas", "1004", "Apple M1", "5 h 51 min"]]),
+       "Una pasada es recorrer una vez todas las fotos de entrenamiento. Aparte queda descargar y preparar unas 248 000 fotos."]),
+    ("Entrena con las fotos que vas a recibir de verdad", ["Nuestros primeros modelos acertaban con primeros planos limpios y fallaban con fotos normales de móvil, donde el insecto es un punto pequeño sobre un fondo recargado. Por eso pegamos la mitad de las fotos, reducidas, sobre fondos de plantas y añadimos desenfoque, ruido y compresión.",
+       ("table", ["Acierto a la primera", "Antes", "Después"], [
+       ["Fotos claras", "82,8 %", "82,4 %"],
+       ["Foto de móvil simulada, insecto grande", "79,8 %", "81,2 %"],
+       ["Foto de móvil simulada, insecto pequeño", "22,6 %", "46,0 %"]]),
+       "En las dos pruebas simuladas la imagen se recortó antes alrededor del insecto. Se crearon igual que las imágenes de entrenamiento, así que con fotos reales la mejora puede ser menor."]),
+    ("Errores que conviene evitar", [("ul", ["<b>Se nos colaron fotos de prueba.</b> Cambiamos el reparto entre versiones y unas 7000 de las 24 599 fotos de prueba ya habían servido para entrenar una versión anterior. Nuestros resultados son probablemente demasiado altos. Fija el reparto antes del primer entrenamiento y no lo toques.", "<b>No sabe decir «no lo sé».</b> El modelo siempre nombra una de sus especies, aunque en la foto haya una silla. Tu app tiene que contar con ello.", "<b>Las fotos simuladas no son reales.</b> Aún nos falta una buena prueba con fotos de móvil etiquetadas."])]),
+    ("Prueba el modelo terminado", [f"El modelo está <a href=\"{HF}\">en Hugging Face</a> con licencia Apache 2.0, junto con la lista de especies, los créditos de las fotos y sus límites. Este código identifica el insecto de una foto:", ("code", HF_CODE),
+       f"Los scripts de entrenamiento están en el <a href=\"{REPO}/tree/main/training/vision\">repositorio de GitHub</a>. Si usas el modelo, conserva la atribución que aparece en su página."])],
+   [("¿Necesito una tarjeta gráfica?", "No una aparte. El primer entrenamiento usó solo cuatro núcleos de procesador, y los siguientes, la gráfica integrada de un Apple M1. Con una tarjeta dedicada iría más rápido."),
+    ("¿Cuántas fotos por especie bastan?", "Buscábamos entre 100 y 250. Cuatro especies tenían solo entre 68 y 99 y salieron claramente peor, aunque con apenas 38 fotos de prueba no podemos asegurarlo."),
+    ("¿Sirve para plantas, aves u hongos?", "El método debería servir para cualquier grupo con suficientes fotos etiquetadas, pero solo lo hemos probado con insectos y arácnidos.")], wide=True),
+},
+
 "open-source-insect-identification": {
  "en": P("Open source and GBIF", "Open-source insect identification with GBIF export",
    "Critterboard's code, species model and training notes are public. It runs on the phone and exports sightings as Darwin Core, the format GBIF uses.",
    "FOR NATURALISTS AND DEVELOPERS", "Open-source insect identification you can inspect.",
    "Critterboard is a game, but what's underneath may interest you for other reasons: an insect classifier that runs on a phone, published together with its training scripts, test results and known weaknesses.",
-   [("What is open", [("ul", ["<b>The app:</b> TypeScript and React Native (Expo), MIT license.", "<b>The species model:</b> weights under Apache 2.0, with attribution.", "<b>Training:</b> scripts, model card, and a credit for every photographer whose picture was used."]),
+   [("What is open", [("ul", ["<b>The app:</b> TypeScript and React Native (Expo), MIT license.", "<b>The species model:</b> weights <a href=\"https://huggingface.co/radomski-dev/critterboard-european-insects\">on Hugging Face</a> under Apache 2.0, with attribution.", "<b>Training:</b> scripts, model card, and a credit for every photographer whose picture was used. See <a href=\"{train-vision-model}\">how we trained it</a>."]),
        f"Everything is in the <a href=\"{REPO}\">GitHub repository</a>."]),
-    ("The model in numbers", [("ul", ["A small Vision Transformer (ViT-S/16), 88 MB on the phone.", "1,004 species from Central Europe, mostly insects plus some spiders and other arachnids.", "Trained on about 248,000 iNaturalist photos licensed CC0 or CC BY.", "On 24,595 test photos by other photographers: the right species first in 82.4% of cases, and in the top three in 92.7%."]),
+    ("The model in numbers", [("ul", ["A small Vision Transformer (ViT-S/16), 88 MB on the phone.", "1,004 species from Central Europe, mostly insects plus some spiders and other arachnids.", "Trained on about 248,000 iNaturalist photos licensed CC0 or CC BY.", "On 24,595 test photos: the right species first in 82.4% of cases, and in the top three in 92.7%. This is probably too high, because about 7,000 of them had trained an earlier version."]),
        "Those are clean, well-framed photos. Small insects in casual phone shots are much harder, and the model card says so."]),
     ("Your sightings as data", ["The app exports sightings as a CSV file in Darwin Core, the standard GBIF works with. It doesn't submit anything for you. Check the identifications before you pass them on, because an app's guess isn't a verified record."]),
     ("Privacy by design", ["Identification happens on the device and there are no accounts. The online features are optional, and the server code is in the same repository."]),
@@ -402,9 +511,9 @@ PAGES = {
    "Kod, model gatunków i notatki z treningu są publiczne. Critterboard działa w telefonie i eksportuje obserwacje w formacie Darwin Core.",
    "DLA PRZYRODNIKÓW I PROGRAMISTÓW", "Rozpoznawanie owadów z otwartym kodem.",
    "Critterboard to gra, ale jej wnętrze może zaciekawić z innych powodów: to klasyfikator owadów działający w telefonie, udostępniony razem ze skryptami treningowymi, wynikami testów i opisem słabych stron.",
-   [("Co jest otwarte", [("ul", ["<b>Aplikacja:</b> TypeScript i React Native (Expo), licencja MIT.", "<b>Model gatunków:</b> wagi na licencji Apache 2.0, z podaniem autorstwa.", "<b>Trening:</b> skrypty, karta modelu i lista wszystkich autorów wykorzystanych zdjęć."]),
+   [("Co jest otwarte", [("ul", ["<b>Aplikacja:</b> TypeScript i React Native (Expo), licencja MIT.", "<b>Model gatunków:</b> wagi <a href=\"https://huggingface.co/radomski-dev/critterboard-european-insects\">na Hugging Face</a> na licencji Apache 2.0, z podaniem autorstwa.", "<b>Trening:</b> skrypty, karta modelu i lista wszystkich autorów wykorzystanych zdjęć. Zobacz, <a href=\"{train-vision-model}\">jak go trenowaliśmy</a>."]),
        f"Całość znajdziesz w <a href=\"{REPO}\">repozytorium na GitHubie</a>."]),
-    ("Model w liczbach", [("ul", ["Mały Vision Transformer (ViT-S/16), 88 MB w telefonie.", "1004 gatunki z Europy Środkowej: głównie owady, a do tego pająki i inne pajęczaki.", "Wytrenowany na około 248 tysiącach zdjęć z iNaturalist na licencjach CC0 i CC BY.", "Na 24 595 zdjęciach testowych innych autorów właściwy gatunek był na pierwszym miejscu w 82,4% przypadków, a w pierwszej trójce w 92,7%."]),
+    ("Model w liczbach", [("ul", ["Mały Vision Transformer (ViT-S/16), 88 MB w telefonie.", "1004 gatunki z Europy Środkowej: głównie owady, a do tego pająki i inne pajęczaki.", "Wytrenowany na około 248 tysiącach zdjęć z iNaturalist na licencjach CC0 i CC BY.", "Na 24 595 zdjęciach testowych właściwy gatunek był na pierwszym miejscu w 82,4% przypadków, a w pierwszej trójce w 92,7%. To prawdopodobnie zawyżony wynik, bo około 7000 z nich posłużyło do trenowania starszej wersji."]),
        "To wyraźne, dobrze skadrowane zdjęcia. Małe owady na przypadkowych ujęciach z telefonu są znacznie trudniejsze i karta modelu otwarcie o tym mówi."]),
     ("Obserwacje jako dane", ["Aplikacja eksportuje obserwacje do pliku CSV w standardzie Darwin Core, z którego korzysta GBIF. Niczego nie wysyła za ciebie. Zanim przekażesz dane dalej, sprawdź oznaczenia, bo podpowiedź aplikacji to nie to samo co zweryfikowana obserwacja."]),
     ("Prywatność od podstaw", ["Rozpoznawanie odbywa się na urządzeniu i nie ma kont. Funkcje online są opcjonalne, a kod serwera jest w tym samym repozytorium."]),
@@ -415,9 +524,9 @@ PAGES = {
    "Code, Artenmodell und Trainingsnotizen sind öffentlich. Critterboard läuft auf dem Handy und exportiert Funde als Darwin Core, das Format von GBIF.",
    "FÜR NATURKUNDIGE UND ENTWICKLER", "Insektenbestimmung mit offenem Quellcode.",
    "Critterboard ist ein Spiel, aber das Innenleben ist auch aus anderen Gründen interessant: ein Insekten-Klassifikator fürs Handy, veröffentlicht samt Trainingsskripten, Testergebnissen und bekannten Schwächen.",
-   [("Was offen ist", [("ul", ["<b>Die App:</b> TypeScript und React Native (Expo), MIT-Lizenz.", "<b>Das Artenmodell:</b> Gewichte unter Apache 2.0, mit Namensnennung.", "<b>Das Training:</b> Skripte, Model Card und eine Liste aller Fotografen, deren Bilder verwendet wurden."]),
+   [("Was offen ist", [("ul", ["<b>Die App:</b> TypeScript und React Native (Expo), MIT-Lizenz.", "<b>Das Artenmodell:</b> Gewichte <a href=\"https://huggingface.co/radomski-dev/critterboard-european-insects\">auf Hugging Face</a> unter Apache 2.0, mit Namensnennung.", "<b>Das Training:</b> Skripte, Model Card und eine Liste aller Fotografen, deren Bilder verwendet wurden. <a href=\"{train-vision-model}\">So haben wir trainiert</a>."]),
        f"Alles liegt im <a href=\"{REPO}\">GitHub-Repository</a>."]),
-    ("Das Modell in Zahlen", [("ul", ["Ein kleiner Vision Transformer (ViT-S/16), 88 MB auf dem Handy.", "1.004 Arten aus Mitteleuropa, vor allem Insekten, dazu Spinnen und andere Spinnentiere.", "Trainiert mit rund 248.000 iNaturalist-Fotos unter CC0 oder CC BY.", "Bei 24.595 Testfotos anderer Fotografen lag die richtige Art in 82,4 % der Fälle auf Platz eins und in 92,7 % unter den ersten drei."]),
+    ("Das Modell in Zahlen", [("ul", ["Ein kleiner Vision Transformer (ViT-S/16), 88 MB auf dem Handy.", "1.004 Arten aus Mitteleuropa, vor allem Insekten, dazu Spinnen und andere Spinnentiere.", "Trainiert mit rund 248.000 iNaturalist-Fotos unter CC0 oder CC BY.", "Bei 24.595 Testfotos lag die richtige Art in 82,4 % der Fälle auf Platz eins und in 92,7 % unter den ersten drei. Das ist vermutlich zu hoch, denn rund 7.000 davon hatten schon eine frühere Version trainiert."]),
        "Das sind klare, gut gerahmte Fotos. Kleine Insekten auf schnellen Handybildern sind deutlich schwieriger, und das steht auch in der Model Card."]),
     ("Deine Funde als Daten", ["Die App exportiert Beobachtungen als CSV-Datei im Standard Darwin Core, mit dem GBIF arbeitet. Sie reicht nichts für dich ein. Prüfe die Bestimmungen, bevor du sie weitergibst, denn der Vorschlag einer App ist kein verifizierter Nachweis."]),
     ("Datenschutz von Anfang an", ["Die Bestimmung läuft auf dem Gerät, und es gibt keine Konten. Die Online-Funktionen sind optional, der Servercode liegt im selben Repository."]),
@@ -428,9 +537,9 @@ PAGES = {
    "El código, el modelo y las notas de entrenamiento son públicos. Critterboard funciona en el móvil y exporta en Darwin Core, el formato de GBIF.",
    "PARA NATURALISTAS Y DESARROLLADORES", "Identificación de insectos con código abierto.",
    "Critterboard es un juego, pero lo que lleva dentro puede interesarte por otros motivos: un clasificador de insectos que funciona en el móvil, publicado con sus scripts de entrenamiento, sus resultados y sus puntos débiles.",
-   [("Qué está abierto", [("ul", ["<b>La app:</b> TypeScript y React Native (Expo), licencia MIT.", "<b>El modelo de especies:</b> pesos con licencia Apache 2.0, con atribución.", "<b>El entrenamiento:</b> scripts, ficha del modelo y créditos de todas las personas cuyas fotos se usaron."]),
+   [("Qué está abierto", [("ul", ["<b>La app:</b> TypeScript y React Native (Expo), licencia MIT.", "<b>El modelo de especies:</b> pesos <a href=\"https://huggingface.co/radomski-dev/critterboard-european-insects\">en Hugging Face</a> con licencia Apache 2.0, con atribución.", "<b>El entrenamiento:</b> scripts, ficha del modelo y créditos de todas las personas cuyas fotos se usaron. Mira <a href=\"{train-vision-model}\">cómo lo entrenamos</a>."]),
        f"Todo está en el <a href=\"{REPO}\">repositorio de GitHub</a>."]),
-    ("El modelo en cifras", [("ul", ["Un Vision Transformer pequeño (ViT-S/16), 88 MB en el móvil.", "1004 especies de Europa Central, sobre todo insectos, además de arañas y otros arácnidos.", "Entrenado con unas 248 000 fotos de iNaturalist con licencia CC0 o CC BY.", "Con 24 595 fotos de prueba de otros autores, la especie correcta quedó primera en el 82,4 % de los casos y entre las tres primeras en el 92,7 %."]),
+    ("El modelo en cifras", [("ul", ["Un Vision Transformer pequeño (ViT-S/16), 88 MB en el móvil.", "1004 especies de Europa Central, sobre todo insectos, además de arañas y otros arácnidos.", "Entrenado con unas 248 000 fotos de iNaturalist con licencia CC0 o CC BY.", "Con 24 595 fotos de prueba, la especie correcta quedó primera en el 82,4 % de los casos y entre las tres primeras en el 92,7 %. Es probablemente demasiado alto, porque unas 7000 ya habían servido para entrenar una versión anterior."]),
        "Son fotos claras y bien encuadradas. Los insectos pequeños en fotos rápidas de móvil son mucho más difíciles, y la ficha del modelo lo dice."]),
     ("Tus observaciones como datos", ["La app exporta las observaciones a un archivo CSV en Darwin Core, el estándar con el que trabaja GBIF. No envía nada por ti. Revisa las identificaciones antes de compartirlas: la propuesta de una app no es un registro verificado."]),
     ("Privacidad desde el diseño", ["La identificación se hace en el dispositivo y no hay cuentas. Las funciones en línea son opcionales y el código del servidor está en el mismo repositorio."]),
