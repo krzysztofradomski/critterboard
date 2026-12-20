@@ -40,6 +40,8 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 
 **Plan.** Inspect preparation, actual Expo multipart encoding, the provider response and redirect handling separately. Use a bundled test image rather than personal catch photos. Browser success and mocked transport are insufficient proof of the iOS path. Preserve unrelated article changes.
 
+**Findings (2026-12-20), not reproduced.** Ran the real `searchPhoto` in a Release build on the iOS 27 simulator: 9 of 9 Google and 5 of 5 Bing searches returned a results link (1200 px, 12 MP, EXIF-rotated, HEIC and file name with a space; EN and PL). `/v3/upload` and `/upload` both redirect to results, so the red route test in `imageSearch.test.ts` does not describe a proven cause. Not ruled out: the phone's network, its iOS version, a change on Google's side since November, and Sentry (in build 26, since removed). Next: retry Google Lens in build 26 on the phone and note the exact message.
+
 ## Visual search TestFlight release (2026-11-15)
 
 - [x] Verify the feature, translations, photo-upload tests and current production build configuration.
