@@ -75,10 +75,11 @@ def test_scan_crops_match_typescript():
     assert sc.tap_rects(img, 1000, 2000) == [(819, 1819, 363, 363), (622, 1622, 756, 756), (244, 1244, 1512, 1512)]
 
 
-def test_combine_scores_best_of_group_then_mean():
+def test_combine_scores_best_of_group_then_confidence_weighted_mean():
     a = [np.array([0.2, 0.1]), np.array([0.1, 0.7])]
     b = [np.array([0.6, 0.3])]
-    assert np.allclose(sc.combine_scores([a, b]), [0.35, 0.5])
+    # Group winners [0.1, 0.7] (top 0.7) and [0.6, 0.3] (top 0.6), weighted by their top score.
+    assert np.allclose(sc.combine_scores([a, b]), [0.43 / 1.3, 0.67 / 1.3])
 
 
 def test_backgrounds_split_disjoint():
@@ -172,7 +173,8 @@ def test_field_nll_combines_crops_like_the_app():
     c = np.array([1.0, 0.0])
     items = [[[a, b], [c]]]
     sm = lambda z: np.exp(z) / np.exp(z).sum()
-    expected = -np.log(np.mean([sm(b), sm(c)], axis=0)[0])  # b is more confident than a
+    w = np.array([sm(b).max(), sm(c).max()])  # b is more confident than a; groups weighted by top score
+    expected = -np.log((w[0] * sm(b) + w[1] * sm(c))[0] / w.sum())
     assert np.isclose(calibrate.field_nll(1.0, items, [0]), expected)
     assert type(calibrate.field_nll(1.0, items, [0])) is float  # goes into temperature.json
 

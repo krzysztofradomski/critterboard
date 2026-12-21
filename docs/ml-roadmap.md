@@ -95,7 +95,8 @@ Phone tests showed busy backgrounds and damaged bugs were hard to identify. A ma
 
 - **Aimed capture:** three squares around the second tap, at 12%, 25% and 50% of the photo's short side (fruit fly to butterfly). The most confident one wins, since the tap marks the bug's location.
 - **Shutter or gallery:** auto search. A 3×3 grid of tiles, each 0.4× the reticle, finds a small bug anywhere in it. The most confident tile is averaged with three squares centred on the reticle (1×, 1.6× and the full short side), which keep big bugs whole. Gallery picks search the photo centre and also add the untouched photo.
-- **Combining:** crops come in groups. `useExecutorchClassifier().classify` keeps the most confident crop of each group and averages the groups (`combineScores`).
+- **Combining:** crops come in groups. `useExecutorchClassifier().classify` keeps the most confident crop of each group and averages the groups, each weighted by its top score (`combineScores`, since app 1.5.0). A plain mean let an unsure wide crop drag down a tile that had found the bug.
+  - Measured with the int8 model on 1,000 fake shots, the rule chosen on val photos and checked on test photos. Test: top-1 56.1% → 56.4%, top-3 66.6% → 67.2%, and shots that go straight to Result (≥ 0.7 and 0.15 ahead) 8.5% → 20.4%, right 98.8% → 98.5% of the time. Taking only the most confident crop reached 46% straight to Result on val, but only 82% right on small bugs, so it was dropped.
 
 ```mermaid
 flowchart LR
@@ -132,7 +133,7 @@ Clean iNaturalist test photos: 81.7% top-1 on the 17,626 that no earlier model t
 Since pack v17 the app downloads v7 as dynamic int8: 23.8 MB instead of 88.5 MB, same scores (see the [model card](../training/vision/results/field-v7/MODEL_CARD.md#int8-build)).
 
 - **Confidence:** v7 needs no temperature. Fitted on fake val shots through the crop search, it comes out at T = 1.0. Fitting on clean photos instead (`calibrate.py` without `--field-pte`) would sharpen v3 (T = 0.75) and make small tapped bugs snap wrongly half the time.
-- **Auto search stays unsure** (45% mean confidence on big bugs that are right 78% of the time). The cause is `combineScores` averaging four groups, of which the wide crops often disagree. That is an app change, not done yet.
+- **Auto search stays unsure** (45% mean confidence on big bugs that are right 78% of the time). The cause is `combineScores` averaging four groups, of which the wide crops often disagree. Fixed in app 1.5.0: the groups are now weighted by their top score (see *Combining* above).
 - **Real photos:** `field_eval.py photos --dir <folder> --pte <v3.pte> <v7.pte> --labels labels.csv` runs iPhone photos (HEIC fine) through the app's gallery path and prints both models side by side. Name a file `Genus species 1.heic` to have it scored.
 
 - **EXIF:** OpenCV's `imread` in react-native-executorch already applies EXIF orientation. The crops come out of the manipulator upright anyway.

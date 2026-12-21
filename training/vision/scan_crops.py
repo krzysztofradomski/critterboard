@@ -59,5 +59,6 @@ def tile_rects(img, area):
 
 
 def combine_scores(groups):
+    """As scanCrops.ts combineScores: each group's most confident crop, averaged weighted by its top score."""
     best = [max(g, key=lambda p: p.max()) for g in groups if len(g)]
-    return np.mean(best, axis=0)
+    return np.average(best, axis=0, weights=[p.max() for p in best])

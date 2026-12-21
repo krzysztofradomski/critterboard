@@ -104,14 +104,15 @@ describe("scanCrops geometry", () => {
 		expect(Math.max(...rects.map((r) => r.originY + r.height))).toBe(2340);
 	});
 
-	it("keeps the most confident crop of each group, then averages the groups", () => {
+	it("keeps the most confident crop of each group, then averages the groups weighted by their top score", () => {
 		const tiles = [
 			{ a: 0.3, b: 0.3 },
 			{ a: 0.1, b: 0.9 },
 		]; // tile 2 found the bug
+		// A sure group (0.9) counts more than an unsure one (0.5): b = (0.9·0.9 + 0.5·0.5) / 1.4.
 		const m = combineScores([tiles, [{ a: 0.5, b: 0.5 }], []]);
-		expect(m.a).toBeCloseTo(0.3);
-		expect(m.b).toBeCloseTo(0.7);
+		expect(m.a).toBeCloseTo(0.34 / 1.4);
+		expect(m.b).toBeCloseTo(1.06 / 1.4);
 	});
 });
 

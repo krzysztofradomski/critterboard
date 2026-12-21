@@ -10,12 +10,22 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 
 > Local runbook for everything below: [[docs/handoff]].
 
+## Expo SDK 59 and app 1.5.0 (2026-12-22)
+
+- [x] Dependencies updated to their newest versions at least 7 days old (`minimumReleaseAge: 10080` in `pnpm-workspace.yaml`): Expo SDK 57 → 59, React Native 0.86 → 0.89, React 19.3, gesture-handler 3, Reanimated 4.8, vision-camera 5.2.5, MapLibre 11.5.
+- [x] Held back on purpose: `react-native-executorch` 0.9.3 (every newer release requires worklets < 0.14; SDK 59 needs 0.14.1), async-storage 2.2 (SDK 59 pins it), Babel 7 (Expo's preset uses Babel 7 plugins). A few SDK 59 patch releases were under 7 days old: run `npx expo install --fix` again after 2026-12-22.
+- [x] Screens opened from Home came up blank and untappable on RN 0.89: its C++ native Animated (`cxxNativeAnimatedEnabled`, now on by default) sometimes dropped a fade started in the commit that mounts its view, leaving opacity 0. Entrance fades (screens, dialogs, toasts) now run on the JS driver (`ENTRANCE_NATIVE_DRIVER` in `src/lib/animation.ts`); try the native driver again after the next RN upgrade, on a simulator, Home → Scan.
+- [x] App version 1.5.0: `runtimeVersion` follows the app version, and the SDK change is native, so 1.4.0 builds must not get this JS.
+- [x] Auto search weights crop groups by confidence ([[docs/ml-roadmap]], *Combining*).
+- [ ] App Store Connect: update the privacy answers for the Maywind opt-in before submitting (author).
+- [ ] Phone check of the 1.5.0 build: live guess and auto snap, a gallery scan, Chat while a reply streams, the lightbox, map, Maywind events with a key.
+
 ## Lint setup: Biome, oxlint, knip (2026-12-21)
 
 - [x] Biome (tabs, 120 columns, double quotes) formats and lints the app, the worker and the config files; JSON written by the Python tools is left to them (`biome.jsonc`).
 - [x] oxlint `--type-aware` with the correctness rules and no `any`; knip for unused files, exports and dependencies. `pnpm run lint` runs all three and is the first step of `pnpm run check`.
 - [x] Fixed on the way: `Btn` and `IconBtn` only wrapped a plain string in `<Text>`, so the quest dialog's `✨ {label}` and `✓ {label}` buttons put raw text in a `Pressable` (`components/isTextOnly.ts`); Result called three hooks after an early return; dead code and unused exports removed; `expo-device` and `react-native-screens` removed (nothing imported them).
-- [ ] Review the effect dependency lists: `useExhaustiveDependencies` (Biome) and `exhaustive-deps` (oxlint) are off; about 50 hooks leave out values, many on purpose. Each change needs a phone check.
+- [x] Review the effect dependency lists (2026-12-22): fixed the Chat typing dots (restarted on every render), the paged fetchers' stale `opts`, NameItSheet's names and PhotoLightbox's list; the 17 deliberate lists say why in a `biome-ignore`. Biome's rule is on again. Phone check: Chat while a reply streams.
 - [ ] Install `expo-system-ui`: Android needs it for app.json's `userInterfaceStyle` (knip ignores it until then).
 - [ ] The repo has no CI pipeline, so `pnpm run check` is only run by hand.
 
@@ -132,7 +142,7 @@ Wrong species and low confidence on real iPhone photos: the model learned from t
 - [x] 7 Ship gate → pack v14 / model v7, model card, docs
 - [ ] Push `field-v7` to main (pack v14 + model) and the `field-v7-results` branch, once approved
 - [ ] Check on the iPhone: the pack update downloads model v7; compare real photos with `field_eval.py photos`
-- [ ] Follow-up: auto search averages 4 crop groups (`combineScores`), which dilutes confidence (45% mean on big bugs right 78% of the time). Consider best-of-all-crops or a weighted mean, measured with `field_eval.py`
+- [x] Follow-up: auto search averaged 4 crop groups (`combineScores`), diluting confidence. Now a confidence-weighted mean (app 1.5.0): straight-to-Result 8.5% → 20.4% of test shots, still 98.5% right ([[docs/ml-roadmap]], *Combining*).
 
 **Review (2026-10-09).** v3's dataset was rebuilt exactly (byte-identical `.pte`, 82.82%). v7 = v3 + 2 epochs with field shots (5 h 51 min on the M1).
 - Clean test: 82.4%.

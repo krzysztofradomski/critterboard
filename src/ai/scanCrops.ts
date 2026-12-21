@@ -14,7 +14,7 @@
  * top-1 with reticle crops alone to ~27% with auto search and ~48% when tapped.
  *
  * Crops are returned in groups: the classifier keeps the most confident crop of each group and
- * averages the groups (see combineScores).
+ * averages the groups, weighting each by how sure it is (see combineScores).
  */
 
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
@@ -136,9 +136,21 @@ function mostConfident(maps: Record<string, number>[]): Record<string, number> {
 	return maps.reduce((best, m) => (topScore(m) > topScore(best) ? m : best));
 }
 
-/** Groups of per-crop scores → one map: the most confident crop of each group, averaged. */
+/**
+ * Groups of per-crop scores → one map: the most confident crop of each group, averaged with each
+ * weighted by its top score. A plain mean let an unsure reticle crop drag down a tile that found the
+ * bug: on fake val shots 8% of auto searches cleared Result's direct bar (≥ 0.7, 0.15 ahead), 21%
+ * weighted, still right 99% of the time, with top-1 and top-3 unchanged or slightly up.
+ */
 export function combineScores(groups: Record<string, number>[][]): Record<string, number> {
-	return meanScores(groups.filter((g) => g.length > 0).map(mostConfident));
+	const winners = groups.filter((g) => g.length > 0).map(mostConfident);
+	const total = winners.reduce((sum, m) => sum + topScore(m), 0);
+	const out: Record<string, number> = {};
+	for (const m of winners) {
+		const w = topScore(m) / total;
+		for (const [label, p] of Object.entries(m)) out[label] = (out[label] ?? 0) + p * w;
+	}
+	return out;
 }
 
 /**
