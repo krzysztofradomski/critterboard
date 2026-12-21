@@ -85,6 +85,7 @@ export const Router = memo(function Router() {
 	if (keptNow !== kept) setKept(keptNow);
 
 	// A hidden screen keeps its focused input, and with it the keyboard.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: dismisses the keyboard whenever the top screen changes.
 	useEffect(() => Keyboard.dismiss(), [top.name]);
 
 	if (!hydrated) return null;

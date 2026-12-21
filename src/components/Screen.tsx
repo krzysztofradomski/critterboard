@@ -12,6 +12,7 @@ export function Screen({ children, keyName }: { children: React.ReactNode; keyNa
 	const opacity = useRef(new Animated.Value(0)).current;
 	const ty = useRef(new Animated.Value(8)).current;
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `keyName` replays the entrance animation when the screen changes.
 	useEffect(() => {
 		opacity.setValue(0);
 		ty.setValue(8);

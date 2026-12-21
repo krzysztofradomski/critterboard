@@ -69,6 +69,7 @@ function useQuery<T>(key: string, fetcher: () => Promise<T>, enabled: boolean): 
 	const [bump, setBump] = useState(0);
 	const tokenRef = useRef(0);
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `key` covers every input of `fetcher`, so it changes exactly when the fetcher does; `bump` forces a refetch.
 	useEffect(() => {
 		if (!enabled) {
 			setData(null);
@@ -94,7 +95,6 @@ function useQuery<T>(key: string, fetcher: () => Promise<T>, enabled: boolean): 
 		// The `key` is a memo handle for the screen to widen — we read
 		// it so the linter sees the dep, but the fetcher closes over the
 		// real inputs.
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [key, bump, enabled]);
 
 	const refetch = useCallback(() => setBump((b) => b + 1), []);
@@ -153,7 +153,8 @@ export function useLeaderboard(scope: LeaderboardScope, opts?: UseLeaderboardOpt
 	// Re-key on inputs the snapshot depends on (xp drives the user's
 	// slot; followed size drives the friends scope).
 	const key = `lb:${scope}:${opts?.cursor ?? ""}:${opts?.limit ?? ""}:${xp}:${followedSize}:${networkOn ? 1 : 0}`;
-	const fetcher = useCallback(() => backend.fetchLeaderboard(scope, opts), [scope, opts?.cursor, opts?.limit]);
+	const { cursor, limit } = opts ?? {};
+	const fetcher = useCallback(() => backend.fetchLeaderboard(scope, { cursor, limit }), [scope, cursor, limit]);
 	return useQuery(key, fetcher, networkOn);
 }
 
@@ -162,7 +163,8 @@ export function useFriends(scope: FriendScope, opts?: PageOpts): QueryState<Frie
 	const networkOn = useAppStore((s) => s.profile.networkOn);
 	const followedSize = useAppStore((s) => s.followed.size);
 	const key = `fr:${scope}:${opts?.cursor ?? ""}:${opts?.limit ?? ""}:${followedSize}:${networkOn ? 1 : 0}`;
-	const fetcher = useCallback(() => backend.fetchFriends(scope, opts), [scope, opts?.cursor, opts?.limit]);
+	const { cursor, limit } = opts ?? {};
+	const fetcher = useCallback(() => backend.fetchFriends(scope, { cursor, limit }), [scope, cursor, limit]);
 	return useQuery(key, fetcher, networkOn);
 }
 
@@ -171,7 +173,8 @@ export function useFeed(opts?: PageOpts): QueryState<FeedPage> {
 	const networkOn = useAppStore((s) => s.profile.networkOn);
 	const followedSize = useAppStore((s) => s.followed.size);
 	const key = `feed:${opts?.cursor ?? ""}:${opts?.limit ?? ""}:${followedSize}:${networkOn ? 1 : 0}`;
-	const fetcher = useCallback(() => backend.fetchFeed(opts), [opts?.cursor, opts?.limit]);
+	const { cursor, limit } = opts ?? {};
+	const fetcher = useCallback(() => backend.fetchFeed({ cursor, limit }), [cursor, limit]);
 	return useQuery(key, fetcher, networkOn);
 }
 
@@ -289,6 +292,7 @@ export function useNearbySightings(): Sighting[] {
 		sightingsCache && sightingsCache.key === key ? sightingsCache.data : [],
 	);
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `key` is the location rounded to about 1 km, so a GPS wobble doesn't refetch.
 	useEffect(() => {
 		if (!on || !loc || !key) return;
 		if (sightingsCache?.key === key && Date.now() - sightingsCache.at < SIGHTINGS_TTL_MS) {
@@ -309,7 +313,6 @@ export function useNearbySightings(): Sighting[] {
 			cancelled = true;
 		};
 		// `key` stands for `loc` (rounded): a GPS wobble under ~1 km doesn't refetch.
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [on, key]);
 
 	return on ? data : [];
@@ -381,6 +384,7 @@ export function useTrainingStats(): { waiting: number; shared: number | null; de
 		() => 0,
 	);
 	const [shared, setShared] = useState<number | null>(null);
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `waiting` changes when the queue sends something, which is when the shared count goes up.
 	useEffect(() => {
 		void loadQueue();
 		if (!networkOn) return;

@@ -55,7 +55,7 @@ export function RegionDetail() {
 			() => setModelFile(false),
 		);
 	};
-	useEffect(checkModelFile, [installed, r.id]); // eslint-disable-line react-hooks/exhaustive-deps
+	useEffect(checkModelFile, [installed, r.id]);
 
 	const unloadModel = () => {
 		unloadVisionModel();

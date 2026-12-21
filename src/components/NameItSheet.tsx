@@ -46,7 +46,10 @@ export function NameItSheet({
 	const canShare = useCanShareTraining();
 
 	const nameOf = (b: Bug) => bugName(lang, b.id);
-	const results = useMemo(() => searchSpecies(allBugs(), query, nameOf).slice(0, MAX_RESULTS), [query, lang]); // eslint-disable-line react-hooks/exhaustive-deps
+	const results = useMemo(
+		() => searchSpecies(allBugs(), query, (b) => bugName(lang, b.id)).slice(0, MAX_RESULTS),
+		[query, lang],
+	);
 	const suggested = useMemo(() => top3.map((id) => findBug(id)).filter((b): b is Bug => !!b), [top3]);
 
 	const close = () => {

@@ -178,6 +178,7 @@ export function Scan() {
 	}).current;
 	Object.assign(gesture, { zoom, min: minZoom, max: maxZoom });
 	// A zoom changes what the reticle covers: map it onto the camera again.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: a zoom change restarts the camera preview, which the live guess has to know about.
 	useEffect(() => live.onPreviewStarted(), [zoom, live.onPreviewStarted]);
 	const gestureResponder = useRef(
 		PanResponder.create({
@@ -412,6 +413,7 @@ export function Scan() {
 	};
 	// The same species, sure enough, on consecutive live guesses: snap it without a tap.
 	const streak = useRef({ bugId: "", count: 0 }).current;
+	// biome-ignore lint/correctness/useExhaustiveDependencies: only a new guess counts toward the auto-snap streak; the other values are read fresh when it runs.
 	useEffect(() => {
 		const g = live.guess;
 		if (manualFocus.current || gesture.startedAt !== null || tipsOpen || !g || g.confidence < AUTO_SNAP) {
@@ -424,7 +426,6 @@ export function Scan() {
 			streak.count = 0;
 			void shutter(null);
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [live.guess]);
 
 	gesture.onTap = (point, startedAt) => {

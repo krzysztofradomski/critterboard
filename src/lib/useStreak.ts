@@ -25,14 +25,14 @@ export type { DayCell };
 export function useStreakSummary(): StreakSummary {
 	const log = useAppStore((s) => s.catchLog);
 	const today = todayKey();
-	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `today` recomputes the streak after midnight.
 	return useMemo(() => streakSummary(log), [log, today]);
 }
 
 export function useCalendar(days: number): DayCell[] {
 	const log = useAppStore((s) => s.catchLog);
 	const today = todayKey();
-	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `today` moves the calendar on after midnight.
 	return useMemo(() => calendarGrid(log, days), [log, days, today]);
 }
 

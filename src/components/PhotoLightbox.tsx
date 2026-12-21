@@ -53,7 +53,7 @@ export function PhotoLightbox({
 				(w, h) => setImage({ w, h }),
 				() => setImage({ w: 0, h: 0 }),
 			);
-	}, [visible, src]); // eslint-disable-line react-hooks/exhaustive-deps
+	}, [visible, src, scale, savedScale, tx, ty, savedTx, savedTy, dismissY]);
 
 	const save = () => {
 		"worklet";

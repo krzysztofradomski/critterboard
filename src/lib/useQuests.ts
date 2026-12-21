@@ -43,6 +43,7 @@ export function useQuests(): Quest[] {
 	const questProgress = useAppStore((s) => s.questProgress);
 	const catchLog = useAppStore((s) => s.catchLog);
 	const today = todayKey();
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `today` recomputes the streak quests after midnight.
 	return useMemo(() => {
 		const streak = currentStreak(catchLog);
 		return QUESTS.map((q) => {
@@ -50,6 +51,5 @@ export function useQuests(): Quest[] {
 			if (QUEST_RULES[q.id]?.kind === "streak") progress = streak;
 			return { ...q, progress: Math.min(q.total, progress) };
 		});
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [questProgress, catchLog, today]);
 }

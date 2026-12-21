@@ -38,9 +38,10 @@ export function UpdatesCard() {
 		setChecking(false);
 	};
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: checks each time the network is switched on; `check` is a new function on every render.
 	useEffect(() => {
 		if (networkOn) void check();
-	}, [networkOn]); // eslint-disable-line react-hooks/exhaustive-deps
+	}, [networkOn]);
 
 	return (
 		<Sticker bg={PB.cream2} style={{ padding: 14 }}>

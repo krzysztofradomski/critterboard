@@ -29,6 +29,7 @@ export function useRegionMap(regionId: string | null): {
 	// Bumped by download() so a retry re-runs the check.
 	const [attempt, setAttempt] = useState(0);
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `attempt` (a retry) and `packVersion` (a pack update) both mean: check for the map file again.
 	useEffect(() => {
 		if (!regionId) {
 			setState({ kind: "no-region" });

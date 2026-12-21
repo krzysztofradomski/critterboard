@@ -75,6 +75,7 @@ export function Chat() {
 	/** Cancellation token for the in-flight `complete()` iteration. */
 	const abortRef = useRef<AbortController | null>(null);
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: loads the stored transcript only when the thread or persona changes; following storedThread would reset the chat on every saved message.
 	useEffect(() => {
 		// Switching thread/persona should cancel in-flight replies and load
 		// the persisted transcript for that thread.
@@ -83,6 +84,7 @@ export function Chat() {
 		setMsgs((storedThread?.messages.length ? storedThread.messages : initialMessages(P, topic)) as Msg[]);
 	}, [threadId, P, topic]);
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: scrolls to the end on each new message or streamed token.
 	useEffect(() => {
 		// No animation per streamed token: a new one would restart it every few ms.
 		scrollRef.current?.scrollToEnd({ animated: !typing });
@@ -362,11 +364,8 @@ const Bubble = memo(function Bubble({
 });
 
 function TypingDots() {
-	const opacities = [
-		useRef(new Animated.Value(0.3)).current,
-		useRef(new Animated.Value(0.3)).current,
-		useRef(new Animated.Value(0.3)).current,
-	];
+	// Made once: a new array each render would stop and restart the loop on every parent render.
+	const [opacities] = useState(() => [new Animated.Value(0.3), new Animated.Value(0.3), new Animated.Value(0.3)]);
 	useEffect(() => {
 		const loops = opacities.map((o, i) =>
 			Animated.loop(

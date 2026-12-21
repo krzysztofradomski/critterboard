@@ -63,6 +63,7 @@ export default function App() {
 	// On first launch, seed the language from the device locale so users
 	// with a supported language don't have to visit Settings manually.
 	// Only runs before onboarding; after that the user's explicit choice wins.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: runs once, on first launch: guess the language from the phone's locale before onboarding.
 	useEffect(() => {
 		if (hasOnboarded) return;
 		try {
@@ -72,13 +73,13 @@ export default function App() {
 		} catch {
 			// Intl unavailable — keep the default English.
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	// Merge each installed region pack's species into the in-memory bug
 	// registry so findBug() covers all downloaded packs after every cold
 	// launch. Runs again after store rehydration (installedRegions dependency)
 	// in case the store wasn't ready on the first render.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: re-runs when the installed regions change; the versions are read fresh on each run and the store actions never change.
 	useEffect(() => {
 		if (installedRegions.length === 0) return;
 		// Replay cached packs immediately (cheap, offline), then opportunistically
@@ -94,7 +95,6 @@ export default function App() {
 			}),
 		);
 		// installedRegions is the trigger; the rest are stable store refs.
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [installedRegions]);
 
 	// Replay any cached remote translation packs before first paint

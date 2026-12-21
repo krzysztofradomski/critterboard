@@ -17,6 +17,7 @@ export function SyncPanel() {
 	const setOnline = useAppStore((s) => s.setOnline);
 	const { confirmDelete } = useOnlineActions();
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: pendingCatches reads the whole store; `online` and `catchLog` are the parts it depends on.
 	const { older } = useMemo(() => pendingCatches(useAppStore.getState()), [online, catchLog]);
 	if (!networkOn && !online.hasData) return null;
 

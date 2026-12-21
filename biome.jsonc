@@ -33,9 +33,8 @@
 				"noNonNullAssertion": "off"
 			},
 			"correctness": {
-				// Many effects list only what should re-run them, on purpose (see the old eslint-disable comments).
-				// Adding the rest changes when they run, so each needs a check on a phone first.
-				"useExhaustiveDependencies": "off",
+				// On. A hook that lists only what should re-run it says why in a biome-ignore comment.
+				"useExhaustiveDependencies": "error",
 				// Btn and IconBtn wrap text children in <Text> themselves (components/isTextOnly.ts).
 				"noReactNativeRawText": { "level": "error", "options": { "skip": ["Btn", "IconBtn"] } }
 			},

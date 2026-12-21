@@ -9,7 +9,7 @@
 		"react/immutability": "off",
 		"react/set-state-in-effect": "off",
 		"react/purity": "off",
-		// Effects list only what should re-run them, on purpose; see biome.jsonc (useExhaustiveDependencies).
+		// Biome checks hook dependencies (useExhaustiveDependencies); one owner for one rule.
 		"react-hooks/exhaustive-deps": "off"
 	},
 	"overrides": [
