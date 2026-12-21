@@ -1,6 +1,6 @@
-import * as Location from 'expo-location';
+import * as Location from "expo-location";
 
-import { useAppStore } from '@/store/useAppStore';
+import { useAppStore } from "@/store/useAppStore";
 
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
@@ -14,36 +14,36 @@ const CACHE_TTL_MS = 15 * 60 * 1000;
  * to ask. Denied/failed lookups are swallowed: the Map renders a fallback.
  */
 export async function refreshMapLocation(now: number = Date.now()): Promise<void> {
-  const { mapLocation, setMapLocation } = useAppStore.getState();
-  if (mapLocation && now - mapLocation.at < CACHE_TTL_MS) return;
+	const { mapLocation, setMapLocation } = useAppStore.getState();
+	if (mapLocation && now - mapLocation.at < CACHE_TTL_MS) return;
 
-  try {
-    let perm = await Location.getForegroundPermissionsAsync();
-    if (!perm.granted && perm.canAskAgain && perm.status === Location.PermissionStatus.UNDETERMINED) {
-      perm = await Location.requestForegroundPermissionsAsync();
-    }
-    if (!perm.granted) return;
+	try {
+		let perm = await Location.getForegroundPermissionsAsync();
+		if (!perm.granted && perm.canAskAgain && perm.status === Location.PermissionStatus.UNDETERMINED) {
+			perm = await Location.requestForegroundPermissionsAsync();
+		}
+		if (!perm.granted) return;
 
-    const pos = await Location.getCurrentPositionAsync({
-      accuracy: Location.Accuracy.Balanced,
-    });
-    // Coordinates are enough to centre the map; the place name is a bonus
-    // (reverse geocoding is flaky offline and on simulators).
-    const place = await Location.reverseGeocodeAsync({
-      latitude: pos.coords.latitude,
-      longitude: pos.coords.longitude,
-    })
-      .then((places) => places[0])
-      .catch(() => undefined);
+		const pos = await Location.getCurrentPositionAsync({
+			accuracy: Location.Accuracy.Balanced,
+		});
+		// Coordinates are enough to centre the map; the place name is a bonus
+		// (reverse geocoding is flaky offline and on simulators).
+		const place = await Location.reverseGeocodeAsync({
+			latitude: pos.coords.latitude,
+			longitude: pos.coords.longitude,
+		})
+			.then((places) => places[0])
+			.catch(() => undefined);
 
-    setMapLocation({
-      lat: pos.coords.latitude,
-      lng: pos.coords.longitude,
-      city: place?.city ?? place?.subregion ?? place?.district ?? '',
-      region: place?.region ?? place?.country ?? '',
-      at: now,
-    });
-  } catch {
-    // Best-effort — the Map falls back to its static label on failure.
-  }
+		setMapLocation({
+			lat: pos.coords.latitude,
+			lng: pos.coords.longitude,
+			city: place?.city ?? place?.subregion ?? place?.district ?? "",
+			region: place?.region ?? place?.country ?? "",
+			at: now,
+		});
+	} catch {
+		// Best-effort — the Map falls back to its static label on failure.
+	}
 }

@@ -1,168 +1,177 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
-import site from '../../../website/worker';
+import { existsSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import site from "../../../website/worker";
 
-const read = (path: string) => readFileSync(`website/${path}`, 'utf8');
+const read = (path: string) => readFileSync(`website/${path}`, "utf8");
 
 const LAUNCH = {
-  'public/index.html': 'Coming to iOS and Android in the first quarter of 2027.',
-  'public/pl/index.html': 'Na iOS i Androida w pierwszym kwartale 2027 roku.',
-  'public/de/index.html': 'Kommt im ersten Quartal 2027 für iOS und Android.',
-  'public/es/index.html': 'Llega a iOS y Android en el primer trimestre de 2027.',
+	"public/index.html": "Coming to iOS and Android in the first quarter of 2027.",
+	"public/pl/index.html": "Na iOS i Androida w pierwszym kwartale 2027 roku.",
+	"public/de/index.html": "Kommt im ersten Quartal 2027 für iOS und Android.",
+	"public/es/index.html": "Llega a iOS y Android en el primer trimestre de 2027.",
 };
 
-describe('landing page', () => {
-  it.each(Object.entries(LAUNCH))('%s announces the launch and has no sign-up', (path, text) => {
-    const page = read(path);
-    expect(page).toContain(`data-i18n="launch">${text}</p>`);
-    expect(page).not.toMatch(/<form|<input|waitlist|\bbeta\b/i);
-  });
+describe("landing page", () => {
+	it.each(Object.entries(LAUNCH))("%s announces the launch and has no sign-up", (path, text) => {
+		const page = read(path);
+		expect(page).toContain(`data-i18n="launch">${text}</p>`);
+		expect(page).not.toMatch(/<form|<input|waitlist|\bbeta\b/i);
+	});
 
-  it('has no sign-up endpoint', () => {
-    expect(existsSync('website/worker.js')).toBe(false);
-    expect(read('wrangler.jsonc')).not.toMatch(/WAITLIST|worker\.js\b/);
-  });
+	it("has no sign-up endpoint", () => {
+		expect(existsSync("website/worker.js")).toBe(false);
+		expect(read("wrangler.jsonc")).not.toMatch(/WAITLIST|worker\.js\b/);
+	});
 });
 
-const LANGS = ['', 'pl/', 'de/', 'es/'];
+const LANGS = ["", "pl/", "de/", "es/"];
 const LANDING = [
-  'bug-collecting-game/',
-  'common-bugs-europe/',
-  'insects-by-month/',
-  'insect-app-for-kids/',
-  'free-insect-identifier/',
-  'insect-app-comparison/',
-  'garden-insects/',
-  'photograph-insects/',
-  'bug-hunt/',
-  'open-source-insect-identification/',
-  'offline-insect-identification/',
-  'train-vision-model/',
+	"bug-collecting-game/",
+	"common-bugs-europe/",
+	"insects-by-month/",
+	"insect-app-for-kids/",
+	"free-insect-identifier/",
+	"insect-app-comparison/",
+	"garden-insects/",
+	"photograph-insects/",
+	"bug-hunt/",
+	"open-source-insect-identification/",
+	"offline-insect-identification/",
+	"train-vision-model/",
 ];
-const PAGES = ['', 'support/', 'privacy/', 'terms/', 'guides/', ...LANDING];
+const PAGES = ["", "support/", "privacy/", "terms/", "guides/", ...LANDING];
 const pages = PAGES.flatMap((page) => LANGS.map((lang) => page + lang));
 
-describe('search basics on every page', () => {
-  it.each(pages)('/%s', (path) => {
-    const page = read(`public/${path}index.html`);
-    const title = page.match(/<title>([^<]*)/)?.[1] ?? '';
-    const description = page.match(/name="description"\s+content="([^"]*)/)?.[1] ?? '';
-    expect(title.length).toBeGreaterThan(19);
-    expect(title.length).toBeLessThanOrEqual(65);
-    expect(description.length).toBeGreaterThan(0);
-    // Legal pages reuse their lead as the description; nobody searches for those.
-    if (!/^(privacy|terms)/.test(path)) expect(description.length).toBeLessThanOrEqual(160);
-    expect(page.match(/<h1/g)).toHaveLength(1);
-    if (!path.startsWith('guides')) expect(page.match(/<h2/g)?.length).toBeGreaterThan(3);
-    for (const [, src] of page.matchAll(/src="(\/img\/[^"]+)"/g)) expect(existsSync(`website/public${src}`), src).toBe(true);
-    expect(read('public/sitemap.xml')).toContain(`<loc>https://critterboard.app/${path}</loc>`);
-    for (const [, json] of page.matchAll(/<script type="application\/ld\+json">([^]*?)<\/script>/g)) {
-      expect(() => JSON.parse(json)).not.toThrow();
-    }
-  });
+describe("search basics on every page", () => {
+	it.each(pages)("/%s", (path) => {
+		const page = read(`public/${path}index.html`);
+		const title = page.match(/<title>([^<]*)/)?.[1] ?? "";
+		const description = page.match(/name="description"\s+content="([^"]*)/)?.[1] ?? "";
+		expect(title.length).toBeGreaterThan(19);
+		expect(title.length).toBeLessThanOrEqual(65);
+		expect(description.length).toBeGreaterThan(0);
+		// Legal pages reuse their lead as the description; nobody searches for those.
+		if (!/^(privacy|terms)/.test(path)) expect(description.length).toBeLessThanOrEqual(160);
+		expect(page.match(/<h1/g)).toHaveLength(1);
+		if (!path.startsWith("guides")) expect(page.match(/<h2/g)?.length).toBeGreaterThan(3);
+		for (const [, src] of page.matchAll(/src="(\/img\/[^"]+)"/g))
+			expect(existsSync(`website/public${src}`), src).toBe(true);
+		expect(read("public/sitemap.xml")).toContain(`<loc>https://critterboard.app/${path}</loc>`);
+		for (const [, json] of page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+			expect(() => JSON.parse(json)).not.toThrow();
+		}
+	});
 });
 
-describe('landing pages', () => {
-  it.each(LANGS)('are all linked from the home page guides link and the hub (%s)', (lang) => {
-    expect(read(`public/${lang}index.html`)).toContain(`href="/guides/${lang}"`);
-    const hub = read(`public/guides/${lang}index.html`);
-    for (const slug of LANDING) expect(hub).toContain(`href="/${slug}${lang}"`);
-  });
+describe("landing pages", () => {
+	it.each(LANGS)("are all linked from the home page guides link and the hub (%s)", (lang) => {
+		expect(read(`public/${lang}index.html`)).toContain(`href="/guides/${lang}"`);
+		const hub = read(`public/guides/${lang}index.html`);
+		for (const slug of LANDING) expect(hub).toContain(`href="/${slug}${lang}"`);
+	});
 
-  it.each(LANGS)('common bugs lists 25 species, each with a picture (%s)', (lang) => {
-    const page = read(`public/common-bugs-europe/${lang}index.html`);
-    expect(page.match(/class="sp"/g)).toHaveLength(25);
-    expect(page.match(/<img [^>]*src="\/img\/species\//g)).toHaveLength(25);
-  });
+	it.each(LANGS)("common bugs lists 25 species, each with a picture (%s)", (lang) => {
+		const page = read(`public/common-bugs-europe/${lang}index.html`);
+		expect(page.match(/class="sp"/g)).toHaveLength(25);
+		expect(page.match(/<img [^>]*src="\/img\/species\//g)).toHaveLength(25);
+	});
 
-  it.each(pages)('credit every species photo with its author and a licence that allows reuse (/%s)', (path) => {
-    const cards = read(`public/${path}index.html`).split('src="/img/species/').slice(1);
-    for (const card of cards) {
-      expect(card).toMatch(/inaturalist\.org\/photos\/\d+"[^>]*>[^<]+<\/a>/);
-      expect(card).toMatch(/creativecommons\.org\/(licenses\/by\/4\.0|publicdomain\/zero\/1\.0)\//);
-    }
-  });
+	it.each(pages)("credit every species photo with its author and a licence that allows reuse (/%s)", (path) => {
+		const cards = read(`public/${path}index.html`).split('src="/img/species/').slice(1);
+		for (const card of cards) {
+			expect(card).toMatch(/inaturalist\.org\/photos\/\d+"[^>]*>[^<]+<\/a>/);
+			expect(card).toMatch(/creativecommons\.org\/(licenses\/by\/4\.0|publicdomain\/zero\/1\.0)\//);
+		}
+	});
 
-  it.each(pages)('describe every species photo in alt text (/%s)', (path) => {
-    expect(read(`public/${path}index.html`)).not.toMatch(/<img src="\/img\/species\/[^>]*alt=""/);
-  });
+	it.each(pages)("describe every species photo in alt text (/%s)", (path) => {
+		expect(read(`public/${path}index.html`)).not.toMatch(/<img src="\/img\/species\/[^>]*alt=""/);
+	});
 
-  it.each(LANDING.flatMap((p) => LANGS.map((l) => p + l)))('carry breadcrumbs and article data (/%s)', (path) => {
-    const page = read(`public/${path}index.html`);
-    const data = [...page.matchAll(/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1] ?? '') as { '@type': string });
-    expect(data.map((d) => d['@type'])).toEqual(expect.arrayContaining(['Article', 'BreadcrumbList', 'FAQPage']));
-  });
+	it.each(LANDING.flatMap((p) => LANGS.map((l) => p + l)))("carry breadcrumbs and article data (/%s)", (path) => {
+		const page = read(`public/${path}index.html`);
+		const data = [...page.matchAll(/ld\+json">(.*?)<\/script>/gs)].map(
+			(m) => JSON.parse(m[1] ?? "") as { "@type": string },
+		);
+		expect(data.map((d) => d["@type"])).toEqual(expect.arrayContaining(["Article", "BreadcrumbList", "FAQPage"]));
+	});
 
-  it.each(pages)('have a preview image that exists (/%s)', (path) => {
-    const src = read(`public/${path}index.html`).match(/og:image"\s+content="https:\/\/critterboard\.app(\/[^"]+)"/)?.[1];
-    expect(src && existsSync(`website/public${src}`), src).toBe(true);
-  });
+	it.each(pages)("have a preview image that exists (/%s)", (path) => {
+		const src = read(`public/${path}index.html`).match(
+			/og:image"\s+content="https:\/\/critterboard\.app(\/[^"]+)"/,
+		)?.[1];
+		expect(src && existsSync(`website/public${src}`), src).toBe(true);
+	});
 
-  it('show species photos in the preview of the insect pages', () => {
-    for (const slug of ['common-bugs-europe', 'insects-by-month', 'garden-insects', 'photograph-insects', 'bug-hunt'])
-      expect(read(`public/${slug}/index.html`)).toContain(`https://critterboard.app/img/og/${slug}.jpg`);
-  });
+	it("show species photos in the preview of the insect pages", () => {
+		for (const slug of ["common-bugs-europe", "insects-by-month", "garden-insects", "photograph-insects", "bug-hunt"])
+			expect(read(`public/${slug}/index.html`)).toContain(`https://critterboard.app/img/og/${slug}.jpg`);
+	});
 
-  it('have a last-modified date for every sitemap entry', () => {
-    const sitemap = read('public/sitemap.xml');
-    expect(sitemap.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)?.length).toBe(sitemap.match(/<loc>/g)?.length);
-  });
+	it("have a last-modified date for every sitemap entry", () => {
+		const sitemap = read("public/sitemap.xml");
+		expect(sitemap.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)?.length).toBe(sitemap.match(/<loc>/g)?.length);
+	});
 
-  it.each(LANGS)('link the published model and admit the train/test overlap (%s)', (lang) => {
-    for (const slug of ['train-vision-model', 'open-source-insect-identification']) {
-      const page = read(`public/${slug}/${lang}index.html`);
-      expect(page).toContain('https://huggingface.co/radomski-dev/critterboard-european-insects');
-      expect(page).toMatch(/7[., ]?000/);
-    }
-    expect(read(`public/train-vision-model/${lang}index.html`)).toContain('<pre');
-  });
+	it.each(LANGS)("link the published model and admit the train/test overlap (%s)", (lang) => {
+		for (const slug of ["train-vision-model", "open-source-insect-identification"]) {
+			const page = read(`public/${slug}/${lang}index.html`);
+			expect(page).toContain("https://huggingface.co/radomski-dev/critterboard-european-insects");
+			expect(page).toMatch(/7[., ]?000/);
+		}
+		expect(read(`public/train-vision-model/${lang}index.html`)).toContain("<pre");
+	});
 
-  it('have a unique title and description each', () => {
-    const heads = pages.map((p) => read(`public/${p}index.html`).match(/<title>[^<]*<\/title>/)?.[0]);
-    expect(new Set(heads).size).toBe(pages.length);
-  });
+	it("have a unique title and description each", () => {
+		const heads = pages.map((p) => read(`public/${p}index.html`).match(/<title>[^<]*<\/title>/)?.[0]);
+		expect(new Set(heads).size).toBe(pages.length);
+	});
 });
 
-describe('photo privacy claims', () => {
-  it.each([...pages.map((p) => `public/${p}index.html`), 'public/llms.txt'])('%s admits photos can be shared by choice', (path) => {
-    expect(read(path)).not.toMatch(
-      /never uploaded|never train on|don't train on|Nie trenujemy|Nigdy nie trenujemy|trainieren nie|trainieren nicht|No entrenamos|Nunca entrenamos/,
-    );
-  });
+describe("photo privacy claims", () => {
+	it.each([...pages.map((p) => `public/${p}index.html`), "public/llms.txt"])(
+		"%s admits photos can be shared by choice",
+		(path) => {
+			expect(read(path)).not.toMatch(
+				/never uploaded|never train on|don't train on|Nie trenujemy|Nigdy nie trenujemy|trainieren nie|trainieren nicht|No entrenamos|Nunca entrenamos/,
+			);
+		},
+	);
 });
 
-describe('site worker', () => {
-  const env = { ASSETS: { fetch: async () => new Response('asset') } };
-  const get = (url: string) => site.fetch(new Request(url), env);
+describe("site worker", () => {
+	const env = { ASSETS: { fetch: async () => new Response("asset") } };
+	const get = (url: string) => site.fetch(new Request(url), env);
 
-  it.each([
-    ['http://critterboard.app/pl/?a=1', 'https://critterboard.app/pl/?a=1'],
-    ['https://www.critterboard.app/support/', 'https://critterboard.app/support/'],
-    ['http://www.critterboard.app/', 'https://critterboard.app/'],
-  ])('redirects %s', async (from, to) => {
-    const response = await get(from);
-    expect(response.status).toBe(301);
-    expect(response.headers.get('location')).toBe(to);
-  });
+	it.each([
+		["http://critterboard.app/pl/?a=1", "https://critterboard.app/pl/?a=1"],
+		["https://www.critterboard.app/support/", "https://critterboard.app/support/"],
+		["http://www.critterboard.app/", "https://critterboard.app/"],
+	])("redirects %s", async (from, to) => {
+		const response = await get(from);
+		expect(response.status).toBe(301);
+		expect(response.headers.get("location")).toBe(to);
+	});
 
-  it('serves the canonical address and local development as they are', async () => {
-    expect(await (await get('https://critterboard.app/')).text()).toBe('asset');
-    expect(await (await get('http://localhost:8787/')).text()).toBe('asset');
-  });
+	it("serves the canonical address and local development as they are", async () => {
+		expect(await (await get("https://critterboard.app/")).text()).toBe("asset");
+		expect(await (await get("http://localhost:8787/")).text()).toBe("asset");
+	});
 
-  it('has a 404 page', () => {
-    expect(read('public/404.html')).toContain('href="/"');
-    expect(read('wrangler.jsonc')).toContain('"not_found_handling": "404-page"');
-  });
+	it("has a 404 page", () => {
+		expect(read("public/404.html")).toContain('href="/"');
+		expect(read("wrangler.jsonc")).toContain('"not_found_handling": "404-page"');
+	});
 });
 
-describe('usage statistics claims', () => {
-  const files = [...pages.map((p) => `public/${p}index.html`), 'public/llms.txt'];
-  it.each(files)('%s makes no absolute "no tracking" claim', (path) => {
-    expect(read(path)).not.toMatch(/no tracking|bez śledzenia|kein Tracking|sin rastreo|Sentry/i);
-  });
+describe("usage statistics claims", () => {
+	const files = [...pages.map((p) => `public/${p}index.html`), "public/llms.txt"];
+	it.each(files)('%s makes no absolute "no tracking" claim', (path) => {
+		expect(read(path)).not.toMatch(/no tracking|bez śledzenia|kein Tracking|sin rastreo|Sentry/i);
+	});
 
-  it.each(LANGS)('privacy and support (/%s) say who gets the statistics', (lang) => {
-    for (const page of ['privacy/', 'support/']) expect(read(`public/${page}${lang}index.html`)).toContain('maywind.app');
-  });
+	it.each(LANGS)("privacy and support (/%s) say who gets the statistics", (lang) => {
+		for (const page of ["privacy/", "support/"])
+			expect(read(`public/${page}${lang}index.html`)).toContain("maywind.app");
+	});
 });

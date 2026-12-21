@@ -1,9 +1,9 @@
-import { useMemo } from 'react';
+import { useMemo } from "react";
 
-import { allBugs, findBug } from '@/data/bugs';
-import { LEADERS } from '@/data/leaderboard';
-import { QUESTS } from '@/data/quests';
-import { useAppStore } from '@/store/useAppStore';
+import { allBugs, findBug } from "@/data/bugs";
+import { LEADERS } from "@/data/leaderboard";
+import { QUESTS } from "@/data/quests";
+import { useAppStore } from "@/store/useAppStore";
 
 /**
  * Progression model.
@@ -30,21 +30,21 @@ const EXPONENT = 1.7;
 
 /** Cumulative XP needed to reach `level` (level 1 needs none). */
 export function xpToReach(level: number): number {
-  if (level <= 1) return 0;
-  return Math.round((BASE_XP * Math.pow(level - 1, EXPONENT)) / 10) * 10;
+	if (level <= 1) return 0;
+	return Math.round((BASE_XP * (level - 1) ** EXPONENT) / 10) * 10;
 }
 
 export type LevelInfo = {
-  /** Current level, 1-indexed. */
-  level: number;
-  /** Cumulative XP earned. */
-  xp: number;
-  /** XP earned within the current level (`xp - prevAt`). */
-  into: number;
-  /** XP span between this level's floor and the next. */
-  span: number;
-  /** Absolute cumulative XP required to reach `level + 1`. */
-  nextAt: number;
+	/** Current level, 1-indexed. */
+	level: number;
+	/** Cumulative XP earned. */
+	xp: number;
+	/** XP earned within the current level (`xp - prevAt`). */
+	into: number;
+	/** XP span between this level's floor and the next. */
+	span: number;
+	/** Absolute cumulative XP required to reach `level + 1`. */
+	nextAt: number;
 };
 
 /**
@@ -57,25 +57,28 @@ export type LevelInfo = {
  * so the local level matches the server's, which only sees model catches. A species in the Dex
  * with no catch log entry (older data) still counts.
  */
-export function scoredSpecies(dex: Iterable<string>, catchLog: ReadonlyArray<{ id: string; source?: 'manual' }>): Set<string> {
-  const seen = new Set<string>();
-  const byModel = new Set<string>();
-  for (const c of catchLog) {
-    seen.add(c.id);
-    if (c.source !== 'manual') byModel.add(c.id);
-  }
-  const out = new Set<string>();
-  for (const id of dex) if (!seen.has(id) || byModel.has(id)) out.add(id);
-  return out;
+export function scoredSpecies(
+	dex: Iterable<string>,
+	catchLog: ReadonlyArray<{ id: string; source?: "manual" }>,
+): Set<string> {
+	const seen = new Set<string>();
+	const byModel = new Set<string>();
+	for (const c of catchLog) {
+		seen.add(c.id);
+		if (c.source !== "manual") byModel.add(c.id);
+	}
+	const out = new Set<string>();
+	for (const id of dex) if (!seen.has(id) || byModel.has(id)) out.add(id);
+	return out;
 }
 
 export function xpFromDex(dex: Iterable<string>): number {
-  let total = 0;
-  for (const id of dex) {
-    const b = findBug(id);
-    if (b) total += b.xp;
-  }
-  return total;
+	let total = 0;
+	for (const id of dex) {
+		const b = findBug(id);
+		if (b) total += b.xp;
+	}
+	return total;
 }
 
 /**
@@ -86,12 +89,12 @@ export function xpFromDex(dex: Iterable<string>): number {
  * silently skipped.
  */
 export function xpFromClaimedQuests(claimed: Record<string, number>): number {
-  let total = 0;
-  for (const id of Object.keys(claimed)) {
-    const q = QUESTS.find((x) => x.id === id);
-    if (q) total += q.reward;
-  }
-  return total;
+	let total = 0;
+	for (const id of Object.keys(claimed)) {
+		const q = QUESTS.find((x) => x.id === id);
+		if (q) total += q.reward;
+	}
+	return total;
 }
 
 /**
@@ -100,7 +103,7 @@ export function xpFromClaimedQuests(claimed: Record<string, number>): number {
  * region packs add species after startup.
  */
 export function maxXp(): number {
-  return allBugs().reduce((sum, b) => sum + b.xp, 0);
+	return allBugs().reduce((sum, b) => sum + b.xp, 0);
 }
 
 /**
@@ -108,20 +111,20 @@ export function maxXp(): number {
  * renders, safe to call from store actions, no React imports.
  */
 export function levelFromXp(xp: number): LevelInfo {
-  const safe = Math.max(0, Math.floor(xp));
-  // Invert the curve for a first guess, then settle on the exact threshold (rounding can nudge it by one).
-  let level = Math.max(1, Math.floor(Math.pow(safe / BASE_XP, 1 / EXPONENT)) + 1);
-  while (xpToReach(level) > safe) level -= 1;
-  while (xpToReach(level + 1) <= safe) level += 1;
-  const prevAt = xpToReach(level);
-  const nextAt = xpToReach(level + 1);
-  return {
-    level,
-    xp: safe,
-    into: safe - prevAt,
-    span: nextAt - prevAt,
-    nextAt,
-  };
+	const safe = Math.max(0, Math.floor(xp));
+	// Invert the curve for a first guess, then settle on the exact threshold (rounding can nudge it by one).
+	let level = Math.max(1, Math.floor((safe / BASE_XP) ** (1 / EXPONENT)) + 1);
+	while (xpToReach(level) > safe) level -= 1;
+	while (xpToReach(level + 1) <= safe) level += 1;
+	const prevAt = xpToReach(level);
+	const nextAt = xpToReach(level + 1);
+	return {
+		level,
+		xp: safe,
+		into: safe - prevAt,
+		span: nextAt - prevAt,
+		nextAt,
+	};
 }
 
 /**
@@ -136,10 +139,10 @@ export function levelFromXp(xp: number): LevelInfo {
  * the design treats these numbers as iconography, not as currency.
  */
 export function formatXp(xp: number): string {
-  if (xp < 1000) return String(Math.floor(xp));
-  if (xp < 10_000) return `${(xp / 1000).toFixed(1)}k`;
-  if (xp < 100_000) return `${(xp / 1000).toFixed(1)}k`;
-  return `${Math.floor(xp / 1000)}k`;
+	if (xp < 1000) return String(Math.floor(xp));
+	if (xp < 10_000) return `${(xp / 1000).toFixed(1)}k`;
+	if (xp < 100_000) return `${(xp / 1000).toFixed(1)}k`;
+	return `${Math.floor(xp / 1000)}k`;
 }
 
 // ──────────────────────────────────────────────────────────────────────────
@@ -151,18 +154,18 @@ export function formatXp(xp: number): string {
  * Re-renders only when the dex Set identity changes (i.e. on catch).
  */
 export function useXp(): number {
-  const dex = useAppStore((s) => s.dex);
-  const catchLog = useAppStore((s) => s.catchLog);
-  const claimed = useAppStore((s) => s.questClaimedAt);
-  return useMemo(
-    () => xpFromDex(scoredSpecies(dex, catchLog)) + xpFromClaimedQuests(claimed),
-    [dex, catchLog, claimed],
-  );
+	const dex = useAppStore((s) => s.dex);
+	const catchLog = useAppStore((s) => s.catchLog);
+	const claimed = useAppStore((s) => s.questClaimedAt);
+	return useMemo(
+		() => xpFromDex(scoredSpecies(dex, catchLog)) + xpFromClaimedQuests(claimed),
+		[dex, catchLog, claimed],
+	);
 }
 
 export function useLevel(): LevelInfo {
-  const xp = useXp();
-  return useMemo(() => levelFromXp(xp), [xp]);
+	const xp = useXp();
+	return useMemo(() => levelFromXp(xp), [xp]);
 }
 
 /**
@@ -175,17 +178,16 @@ export function useLevel(): LevelInfo {
  * the rest of the app doesn't change.
  */
 export function rankFromXp(xp: number): number {
-  let rank = 1;
-  for (const row of LEADERS) {
-    if (row.self) continue;
-    if (row.xp > xp) rank += 1;
-  }
-  return rank;
+	let rank = 1;
+	for (const row of LEADERS) {
+		if (row.self) continue;
+		if (row.xp > xp) rank += 1;
+	}
+	return rank;
 }
 
 /** The user's rank, or `null` while there is nobody to rank against (no peers yet). */
 export function useRank(): number | null {
-  const xp = useXp();
-  return useMemo(() => (LEADERS.some((r) => !r.self) ? rankFromXp(xp) : null), [xp]);
+	const xp = useXp();
+	return useMemo(() => (LEADERS.some((r) => !r.self) ? rankFromXp(xp) : null), [xp]);
 }
-

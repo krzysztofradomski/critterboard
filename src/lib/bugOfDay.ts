@@ -1,4 +1,4 @@
-import { allBugs, BUGS, type Bug } from '@/data/bugs';
+import { allBugs, BUGS, type Bug } from "@/data/bugs";
 
 /**
  * Pool the Bug-of-the-Day rotates through: the rarer species (rare and up)
@@ -6,12 +6,12 @@ import { allBugs, BUGS, type Bug } from '@/data/bugs';
  * is always a "worth hunting" target and its rarity tag is truthful.
  * Computed per call because packs merge into the registry after boot.
  */
-const HERO_RARITIES: ReadonlySet<Bug['rarity']> = new Set(['rare', 'epic', 'legendary']);
+const HERO_RARITIES: ReadonlySet<Bug["rarity"]> = new Set(["rare", "epic", "legendary"]);
 
 function heroPool(): readonly Bug[] {
-  const all = allBugs();
-  const rare = all.filter((b) => HERO_RARITIES.has(b.rarity));
-  return rare.length > 0 ? rare : all;
+	const all = allBugs();
+	const rare = all.filter((b) => HERO_RARITIES.has(b.rarity));
+	return rare.length > 0 ? rare : all;
 }
 
 /**
@@ -20,9 +20,9 @@ function heroPool(): readonly Bug[] {
  * not UTC, so "today" matches what the user's wall calendar says.
  */
 function dayOfYear(date: Date): number {
-  const start = new Date(date.getFullYear(), 0, 0);
-  const diff = date.getTime() - start.getTime();
-  return Math.floor(diff / (1000 * 60 * 60 * 24));
+	const start = new Date(date.getFullYear(), 0, 0);
+	const diff = date.getTime() - start.getTime();
+	return Math.floor(diff / (1000 * 60 * 60 * 24));
 }
 
 /**
@@ -34,7 +34,7 @@ function dayOfYear(date: Date): number {
  * if that is somehow empty, falls back to the first BUG in the dataset.
  */
 export function bugOfDay(date: Date = new Date()): Bug {
-  const pool = heroPool();
-  if (pool.length === 0) return BUGS[0]!;
-  return pool[dayOfYear(date) % pool.length]!;
+	const pool = heroPool();
+	if (pool.length === 0) return BUGS[0]!;
+	return pool[dayOfYear(date) % pool.length]!;
 }

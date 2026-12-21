@@ -1,5 +1,5 @@
-import { useAppStore } from '@/store/useAppStore';
-import type { RouteName, RouteParamMap } from '@/navigation/routes';
+import type { RouteName, RouteParamMap } from "@/navigation/routes";
+import { useAppStore } from "@/store/useAppStore";
 
 /**
  * Replacement for the prototype's `useNav()` context.
@@ -10,12 +10,12 @@ import type { RouteName, RouteParamMap } from '@/navigation/routes';
  * or wrapping in a provider.
  */
 export type NavApi = {
-  go: <R extends RouteName>(name: R, params?: RouteParamMap[R]) => void;
-  back: () => void;
+	go: <R extends RouteName>(name: R, params?: RouteParamMap[R]) => void;
+	back: () => void;
 };
 
 export function useNav(): NavApi {
-  const go = useAppStore((s) => s.go);
-  const back = useAppStore((s) => s.back);
-  return { go, back };
+	const go = useAppStore((s) => s.go);
+	const back = useAppStore((s) => s.back);
+	return { go, back };
 }

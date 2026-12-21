@@ -1,18 +1,12 @@
 import { findBug } from "@/data/bugs";
-import { QUESTS, QUEST_RULES, type QuestRule } from "@/data/quests";
+import { QUEST_RULES, QUESTS, type QuestRule } from "@/data/quests";
 import type { Rarity } from "@/tokens/pb";
 
 /** Ordered weakest → strongest. Used by the rarity rule. */
-const RARITY_ORDER: ReadonlyArray<Rarity> = [
-  "common",
-  "uncommon",
-  "rare",
-  "epic",
-  "legendary",
-];
+const RARITY_ORDER: ReadonlyArray<Rarity> = ["common", "uncommon", "rare", "epic", "legendary"];
 
 export function rarityIndex(r: Rarity): number {
-  return RARITY_ORDER.indexOf(r);
+	return RARITY_ORDER.indexOf(r);
 }
 
 /**
@@ -23,14 +17,14 @@ export function rarityIndex(r: Rarity): number {
  * counters to bump.
  */
 export function catchSatisfiesRule(rule: QuestRule, bugId: string): boolean {
-  const bug = findBug(bugId);
-  if (!bug) return false;
-  if (rule.kind === "trait") return bug.traits.includes(rule.trait);
-  if (rule.kind === "rarity") {
-    return rarityIndex(bug.rarity) >= rarityIndex(rule.rarity);
-  }
-  // 'streak' rules don't fire on individual catches — they're derived.
-  return false;
+	const bug = findBug(bugId);
+	if (!bug) return false;
+	if (rule.kind === "trait") return bug.traits.includes(rule.trait);
+	if (rule.kind === "rarity") {
+		return rarityIndex(bug.rarity) >= rarityIndex(rule.rarity);
+	}
+	// 'streak' rules don't fire on individual catches — they're derived.
+	return false;
 }
 
 /**
@@ -38,19 +32,16 @@ export function catchSatisfiesRule(rule: QuestRule, bugId: string): boolean {
  * should bump by 1. Quests already at `total` are not in the list —
  * the store doesn't need to keep counting after completion.
  */
-export function questsAdvancedBy(
-  bugId: string,
-  questProgress: Record<string, number>,
-): string[] {
-  const out: string[] = [];
-  for (const q of QUESTS) {
-    const rule = QUEST_RULES[q.id];
-    if (!rule) continue;
-    const cur = questProgress[q.id] ?? q.progress;
-    if (cur >= q.total) continue;
-    if (catchSatisfiesRule(rule, bugId)) out.push(q.id);
-  }
-  return out;
+export function questsAdvancedBy(bugId: string, questProgress: Record<string, number>): string[] {
+	const out: string[] = [];
+	for (const q of QUESTS) {
+		const rule = QUEST_RULES[q.id];
+		if (!rule) continue;
+		const cur = questProgress[q.id] ?? q.progress;
+		if (cur >= q.total) continue;
+		if (catchSatisfiesRule(rule, bugId)) out.push(q.id);
+	}
+	return out;
 }
 
 // ──────────────────────────────────────────────────────────────────────────
@@ -69,12 +60,12 @@ export function questsAdvancedBy(
 export type ClaimState = "unready" | "claimable" | "claimed";
 
 export function claimStateOf(
-  questId: string,
-  progress: number,
-  total: number,
-  claimed: Record<string, number>,
+	questId: string,
+	progress: number,
+	total: number,
+	claimed: Record<string, number>,
 ): ClaimState {
-  if (claimed[questId] !== undefined) return "claimed";
-  if (progress >= total) return "claimable";
-  return "unready";
+	if (claimed[questId] !== undefined) return "claimed";
+	if (progress >= total) return "claimable";
+	return "unready";
 }

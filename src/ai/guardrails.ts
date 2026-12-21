@@ -1,16 +1,7 @@
 import type { ChatAdapter, ChatReplyParams } from "@/ai/chatAdapter";
-import {
-  GUARDRAILS_DEFAULTS,
-  checkInput,
-  redactPii,
-  type GuardrailsConfig,
-} from "@/ai/guardrailsCore";
+import { checkInput, GUARDRAILS_DEFAULTS, type GuardrailsConfig, redactPii } from "@/ai/guardrailsCore";
 
-export type {
-  GuardCode,
-  GuardResult,
-  GuardrailsConfig,
-} from "@/ai/guardrailsCore";
+export type { GuardrailsConfig } from "@/ai/guardrailsCore";
 export { checkInput, redactPii } from "@/ai/guardrailsCore";
 
 /**
@@ -28,31 +19,25 @@ export { checkInput, redactPii } from "@/ai/guardrailsCore";
  * layer; it is Node-only (`node:module`, piscina worker threads) and broke
  * the iOS/Android bundle, so its guards were ported to regex here.
  */
-export function withGuardrails(
-  adapter: ChatAdapter,
-  config?: GuardrailsConfig,
-): ChatAdapter {
-  const cfg = { ...GUARDRAILS_DEFAULTS, ...config };
+export function withGuardrails(adapter: ChatAdapter, config?: GuardrailsConfig): ChatAdapter {
+	const cfg = { ...GUARDRAILS_DEFAULTS, ...config };
 
-  return {
-    ready: () => adapter.ready(),
+	return {
+		ready: () => adapter.ready(),
 
-    async *streamReply(params: ChatReplyParams): AsyncIterable<string> {
-      const check = checkInput(params.userText, cfg);
-      if (!check.pass) {
-        yield check.reason;
-        return;
-      }
+		async *streamReply(params: ChatReplyParams): AsyncIterable<string> {
+			const check = checkInput(params.userText, cfg);
+			if (!check.pass) {
+				yield check.reason;
+				return;
+			}
 
-      const userText = cfg.redactInputPii
-        ? redactPii(params.userText)
-        : params.userText;
-      const effectiveParams =
-        userText === params.userText ? params : { ...params, userText };
+			const userText = cfg.redactInputPii ? redactPii(params.userText) : params.userText;
+			const effectiveParams = userText === params.userText ? params : { ...params, userText };
 
-      for await (const chunk of adapter.streamReply(effectiveParams)) {
-        yield cfg.redactOutputPii ? redactPii(chunk) : chunk;
-      }
-    },
-  };
+			for await (const chunk of adapter.streamReply(effectiveParams)) {
+				yield cfg.redactOutputPii ? redactPii(chunk) : chunk;
+			}
+		},
+	};
 }

@@ -13,33 +13,33 @@
  * Drives the user's pins on the Map screen. Both fields are optional and travel together.
  */
 export type CatchEvent = {
-  id: string;
-  at: number;
-  photoUri?: string;
-  lat?: number;
-  lng?: number;
-  /** 'manual': the player named this species themselves ("Name it yourself"). Counts for the
-   * Dex, quests and streak, but is never uploaded and earns no leaderboard XP. */
-  source?: 'manual';
+	id: string;
+	at: number;
+	photoUri?: string;
+	lat?: number;
+	lng?: number;
+	/** 'manual': the player named this species themselves ("Name it yourself"). Counts for the
+	 * Dex, quests and streak, but is never uploaded and earns no leaderboard XP. */
+	source?: "manual";
 };
 
 /** Calendar cell — what the Streak grid renders. */
 export type DayCell = {
-  /** Days-ago index: 0 is today, 1 is yesterday, etc. */
-  daysAgo: number;
-  /** Local-day key `YYYY-MM-DD` for debugging. */
-  key: string;
-  /** Number of catches on this day. */
-  count: number;
-  /** True if the user caught at least one bug that day. */
-  caught: boolean;
-  /** True if a banked freeze covered a miss on this day. */
-  freeze: boolean;
-  /** True for the rightmost cell. */
-  isToday: boolean;
+	/** Days-ago index: 0 is today, 1 is yesterday, etc. */
+	daysAgo: number;
+	/** Local-day key `YYYY-MM-DD` for debugging. */
+	key: string;
+	/** Number of catches on this day. */
+	count: number;
+	/** True if the user caught at least one bug that day. */
+	caught: boolean;
+	/** True if a banked freeze covered a miss on this day. */
+	freeze: boolean;
+	/** True for the rightmost cell. */
+	isToday: boolean;
 };
 
-export const MAX_BANKED_FREEZES = 3;
+const MAX_BANKED_FREEZES = 3;
 const CATCHES_PER_FREEZE = 7;
 
 // ──────────────────────────────────────────────────────────────────────────
@@ -53,17 +53,17 @@ const CATCHES_PER_FREEZE = 7;
  * where they live.
  */
 function dayKey(at: number): string {
-  const d = new Date(at);
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
+	const d = new Date(at);
+	const y = d.getFullYear();
+	const m = String(d.getMonth() + 1).padStart(2, "0");
+	const day = String(d.getDate()).padStart(2, "0");
+	return `${y}-${m}-${day}`;
 }
 
 function dayKeyOffset(now: number, daysAgo: number): string {
-  const d = new Date(now);
-  d.setDate(d.getDate() - daysAgo);
-  return dayKey(d.getTime());
+	const d = new Date(now);
+	d.setDate(d.getDate() - daysAgo);
+	return dayKey(d.getTime());
 }
 
 /**
@@ -71,12 +71,12 @@ function dayKeyOffset(now: number, daysAgo: number): string {
  * catches don't appear in the map — the calendar grid fills those in.
  */
 export function bucketByLocalDay(events: CatchEvent[]): Map<string, number> {
-  const out = new Map<string, number>();
-  for (const e of events) {
-    const k = dayKey(e.at);
-    out.set(k, (out.get(k) ?? 0) + 1);
-  }
-  return out;
+	const out = new Map<string, number>();
+	for (const e of events) {
+		const k = dayKey(e.at);
+		out.set(k, (out.get(k) ?? 0) + 1);
+	}
+	return out;
 }
 
 // ──────────────────────────────────────────────────────────────────────────
@@ -99,58 +99,52 @@ export function bucketByLocalDay(events: CatchEvent[]): Map<string, number> {
  * before they installed it.
  */
 export type FreezeState = {
-  /** dayKeys where a banked freeze covered a missed day. */
-  spent: Set<string>;
-  /** Currently banked freezes (after replay through today). */
-  available: number;
+	/** dayKeys where a banked freeze covered a missed day. */
+	spent: Set<string>;
+	/** Currently banked freezes (after replay through today). */
+	available: number;
 };
 
-export function computeFreezeState(
-  events: CatchEvent[],
-  now: number = Date.now(),
-): FreezeState {
-  const buckets = bucketByLocalDay(events);
-  if (buckets.size === 0) {
-    return { spent: new Set(), available: 0 };
-  }
+export function computeFreezeState(events: CatchEvent[], now: number = Date.now()): FreezeState {
+	const buckets = bucketByLocalDay(events);
+	if (buckets.size === 0) {
+		return { spent: new Set(), available: 0 };
+	}
 
-  // Find first catch — that's the start of the walk.
-  let firstAt = Infinity;
-  for (const e of events) if (e.at < firstAt) firstAt = e.at;
+	// Find first catch — that's the start of the walk.
+	let firstAt = Infinity;
+	for (const e of events) if (e.at < firstAt) firstAt = e.at;
 
-  // Walk from firstKey through today, day by day.
-  const todayKey = dayKey(now);
-  const spent = new Set<string>();
-  let banked = 0;
-  let caughtRunForEarn = 0;
+	// Walk from firstKey through today, day by day.
+	const todayKey = dayKey(now);
+	const spent = new Set<string>();
+	let banked = 0;
+	let caughtRunForEarn = 0;
 
-  const cursor = new Date(firstAt);
-  cursor.setHours(12, 0, 0, 0);
-  // Safety cap so a corrupt clock can't loop forever.
-  for (let i = 0; i < 10_000; i++) {
-    const k = dayKey(cursor.getTime());
-    if (buckets.has(k)) {
-      caughtRunForEarn += 1;
-      if (
-        caughtRunForEarn % CATCHES_PER_FREEZE === 0 &&
-        banked < MAX_BANKED_FREEZES
-      ) {
-        banked += 1;
-      }
-    } else {
-      // Missed day. Spend a freeze if we have one, else break the run.
-      if (banked > 0) {
-        banked -= 1;
-        spent.add(k);
-      } else {
-        caughtRunForEarn = 0;
-      }
-    }
-    if (k === todayKey) break;
-    cursor.setDate(cursor.getDate() + 1);
-  }
+	const cursor = new Date(firstAt);
+	cursor.setHours(12, 0, 0, 0);
+	// Safety cap so a corrupt clock can't loop forever.
+	for (let i = 0; i < 10_000; i++) {
+		const k = dayKey(cursor.getTime());
+		if (buckets.has(k)) {
+			caughtRunForEarn += 1;
+			if (caughtRunForEarn % CATCHES_PER_FREEZE === 0 && banked < MAX_BANKED_FREEZES) {
+				banked += 1;
+			}
+		} else {
+			// Missed day. Spend a freeze if we have one, else break the run.
+			if (banked > 0) {
+				banked -= 1;
+				spent.add(k);
+			} else {
+				caughtRunForEarn = 0;
+			}
+		}
+		if (k === todayKey) break;
+		cursor.setDate(cursor.getDate() + 1);
+	}
 
-  return { spent, available: banked };
+	return { spent, available: banked };
 }
 
 // ──────────────────────────────────────────────────────────────────────────
@@ -163,62 +157,56 @@ export function computeFreezeState(
  * count as if caught. The "yesterday" clause is what makes streaks
  * survive the first part of a day before the user opens the app.
  */
-export function currentStreak(
-  events: CatchEvent[],
-  now: number = Date.now(),
-): number {
-  const buckets = bucketByLocalDay(events);
-  if (buckets.size === 0) return 0;
-  return streakFrom(buckets, computeFreezeState(events, now).spent, now);
+export function currentStreak(events: CatchEvent[], now: number = Date.now()): number {
+	const buckets = bucketByLocalDay(events);
+	if (buckets.size === 0) return 0;
+	return streakFrom(buckets, computeFreezeState(events, now).spent, now);
 }
 
 function streakFrom(buckets: Map<string, number>, spent: Set<string>, now: number): number {
-  let startOffset = 0;
-  const todayCaught = buckets.has(dayKeyOffset(now, 0));
-  const ydayCaught = buckets.has(dayKeyOffset(now, 1));
-  if (!todayCaught && ydayCaught) startOffset = 1;
+	let startOffset = 0;
+	const todayCaught = buckets.has(dayKeyOffset(now, 0));
+	const ydayCaught = buckets.has(dayKeyOffset(now, 1));
+	if (!todayCaught && ydayCaught) startOffset = 1;
 
-  let streak = 0;
-  for (let i = startOffset; i < 10_000; i++) {
-    const k = dayKeyOffset(now, i);
-    if (buckets.has(k) || spent.has(k)) streak += 1;
-    else break;
-  }
-  return streak;
+	let streak = 0;
+	for (let i = startOffset; i < 10_000; i++) {
+		const k = dayKeyOffset(now, i);
+		if (buckets.has(k) || spent.has(k)) streak += 1;
+		else break;
+	}
+	return streak;
 }
 
 /**
  * Longest run of consecutive caught-or-freeze-saved days anywhere in
  * the supplied history. Includes freeze-protected days.
  */
-export function bestStreak(
-  events: CatchEvent[],
-  now: number = Date.now(),
-): number {
-  const caught = bucketByLocalDay(events);
-  if (caught.size === 0) return 0;
-  return bestFrom(caught, computeFreezeState(events, now).spent);
+export function bestStreak(events: CatchEvent[], now: number = Date.now()): number {
+	const caught = bucketByLocalDay(events);
+	if (caught.size === 0) return 0;
+	return bestFrom(caught, computeFreezeState(events, now).spent);
 }
 
 function bestFrom(caught: Map<string, number>, spent: Set<string>): number {
-  // Combine caught + freeze-spent into one sorted day list.
-  const days = new Set<string>([...caught.keys(), ...spent]);
-  const sorted = Array.from(days).sort();
+	// Combine caught + freeze-spent into one sorted day list.
+	const days = new Set<string>([...caught.keys(), ...spent]);
+	const sorted = Array.from(days).sort();
 
-  let best = 1;
-  let run = 1;
-  for (let i = 1; i < sorted.length; i++) {
-    const prev = new Date(sorted[i - 1] + "T00:00:00");
-    const cur = new Date(sorted[i] + "T00:00:00");
-    const diff = Math.round((cur.getTime() - prev.getTime()) / 86_400_000);
-    if (diff === 1) {
-      run += 1;
-      if (run > best) best = run;
-    } else {
-      run = 1;
-    }
-  }
-  return best;
+	let best = 1;
+	let run = 1;
+	for (let i = 1; i < sorted.length; i++) {
+		const prev = new Date(`${sorted[i - 1]}T00:00:00`);
+		const cur = new Date(`${sorted[i]}T00:00:00`);
+		const diff = Math.round((cur.getTime() - prev.getTime()) / 86_400_000);
+		if (diff === 1) {
+			run += 1;
+			if (run > best) best = run;
+		} else {
+			run = 1;
+		}
+	}
+	return best;
 }
 
 /**
@@ -226,28 +214,28 @@ function bestFrom(caught: Map<string, number>, spent: Set<string>): number {
  * every day since the first catch, and the streak/best/freeze helpers each ran it on their own.
  */
 export function streakSummary(
-  events: CatchEvent[],
-  now: number = Date.now(),
+	events: CatchEvent[],
+	now: number = Date.now(),
 ): { current: number; best: number; total: number; freezes: number } {
-  const buckets = bucketByLocalDay(events);
-  if (buckets.size === 0) return { current: 0, best: 0, total: events.length, freezes: 0 };
-  const { spent, available } = computeFreezeState(events, now);
-  return {
-    current: streakFrom(buckets, spent, now),
-    best: bestFrom(buckets, spent),
-    total: events.length,
-    freezes: available,
-  };
+	const buckets = bucketByLocalDay(events);
+	if (buckets.size === 0) return { current: 0, best: 0, total: events.length, freezes: 0 };
+	const { spent, available } = computeFreezeState(events, now);
+	return {
+		current: streakFrom(buckets, spent, now),
+		best: bestFrom(buckets, spent),
+		total: events.length,
+		freezes: available,
+	};
 }
 
 /** Local `YYYY-MM-DD` of `now`: a memo dependency so day-based values roll over at midnight. */
 export function todayKey(now: number = Date.now()): string {
-  return dayKey(now);
+	return dayKey(now);
 }
 
 /** All-time catch count. */
 export function totalCatches(events: CatchEvent[]): number {
-  return events.length;
+	return events.length;
 }
 
 // ──────────────────────────────────────────────────────────────────────────
@@ -259,27 +247,23 @@ export function totalCatches(events: CatchEvent[]): number {
  * Streak grid AND the 7-day Home week strip — just pass a different
  * `days` count.
  */
-export function calendarGrid(
-  events: CatchEvent[],
-  days: number,
-  now: number = Date.now(),
-): DayCell[] {
-  const buckets = bucketByLocalDay(events);
-  const { spent } = computeFreezeState(events, now);
-  const out: DayCell[] = [];
-  for (let i = days - 1; i >= 0; i--) {
-    const key = dayKeyOffset(now, i);
-    const count = buckets.get(key) ?? 0;
-    out.push({
-      daysAgo: i,
-      key,
-      count,
-      caught: count > 0,
-      freeze: spent.has(key),
-      isToday: i === 0,
-    });
-  }
-  return out;
+export function calendarGrid(events: CatchEvent[], days: number, now: number = Date.now()): DayCell[] {
+	const buckets = bucketByLocalDay(events);
+	const { spent } = computeFreezeState(events, now);
+	const out: DayCell[] = [];
+	for (let i = days - 1; i >= 0; i--) {
+		const key = dayKeyOffset(now, i);
+		const count = buckets.get(key) ?? 0;
+		out.push({
+			daysAgo: i,
+			key,
+			count,
+			caught: count > 0,
+			freeze: spent.has(key),
+			isToday: i === 0,
+		});
+	}
+	return out;
 }
 
 // ──────────────────────────────────────────────────────────────────────────
@@ -293,16 +277,16 @@ export function calendarGrid(
  * same bug shouldn't push earlier finds out of the strip.
  */
 export function recentBugIds(events: CatchEvent[], n: number): string[] {
-  const sorted = [...events].sort((a, b) => b.at - a.at);
-  const seen = new Set<string>();
-  const out: string[] = [];
-  for (const e of sorted) {
-    if (seen.has(e.id)) continue;
-    seen.add(e.id);
-    out.push(e.id);
-    if (out.length >= n) break;
-  }
-  return out;
+	const sorted = [...events].sort((a, b) => b.at - a.at);
+	const seen = new Set<string>();
+	const out: string[] = [];
+	for (const e of sorted) {
+		if (seen.has(e.id)) continue;
+		seen.add(e.id);
+		out.push(e.id);
+		if (out.length >= n) break;
+	}
+	return out;
 }
 
 /**
@@ -310,15 +294,13 @@ export function recentBugIds(events: CatchEvent[], n: number): string[] {
  * screen uses this to render real user catches as pins alongside the
  * synthetic `SIGHTINGS` dataset.
  */
-export function geotaggedCatches(
-  events: ReadonlyArray<CatchEvent>,
-): CatchEvent[] {
-  const out: CatchEvent[] = [];
-  for (const e of events) {
-    if (e.lat !== undefined && e.lng !== undefined) out.push(e);
-  }
-  out.sort((a, b) => b.at - a.at);
-  return out;
+export function geotaggedCatches(events: ReadonlyArray<CatchEvent>): CatchEvent[] {
+	const out: CatchEvent[] = [];
+	for (const e of events) {
+		if (e.lat !== undefined && e.lng !== undefined) out.push(e);
+	}
+	out.sort((a, b) => b.at - a.at);
+	return out;
 }
 
 /**
@@ -326,18 +308,15 @@ export function geotaggedCatches(
  * the catches for that bug carry a photo (e.g. the seeded history).
  * Used by Dex tile taps to deep-link into Result with the real picture.
  */
-export function latestPhotoFor(
-  events: ReadonlyArray<CatchEvent>,
-  bugId: string,
-): string | undefined {
-  let bestAt = -Infinity;
-  let bestUri: string | undefined;
-  for (const e of events) {
-    if (e.id !== bugId || !e.photoUri) continue;
-    if (e.at > bestAt) {
-      bestAt = e.at;
-      bestUri = e.photoUri;
-    }
-  }
-  return bestUri;
+export function latestPhotoFor(events: ReadonlyArray<CatchEvent>, bugId: string): string | undefined {
+	let bestAt = -Infinity;
+	let bestUri: string | undefined;
+	for (const e of events) {
+		if (e.id !== bugId || !e.photoUri) continue;
+		if (e.at > bestAt) {
+			bestAt = e.at;
+			bestUri = e.photoUri;
+		}
+	}
+	return bestUri;
 }

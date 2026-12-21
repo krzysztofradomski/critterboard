@@ -88,7 +88,7 @@ pnpm ios:sim
 pnpm run check
 ```
 
-`ios:sim` builds and opens the app in the iOS Simulator, and `check` runs the type check and the unit tests. For a physical iPhone, EAS builds, Android and the backend, follow [`docs/handoff.md`](docs/handoff.md).
+`ios:sim` builds and opens the app in the iOS Simulator, and `check` runs the lint (Biome, oxlint, knip), the type check and the unit tests. `pnpm run format` applies Biome's formatting and safe fixes. For a physical iPhone, EAS builds, Android and the backend, follow [`docs/handoff.md`](docs/handoff.md).
 
 ## Repository layout
 

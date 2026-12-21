@@ -1,0 +1,14 @@
+// Finds files, exports and dependencies nothing uses. The app starts at index.ts (Expo); tests are entries too.
+{
+	"$schema": "./node_modules/knip/schema-jsonc.json",
+	"entry": ["src/__tests__/**/*.{ts,tsx}", "src/**/*.{native,web,ios,android}.{ts,tsx}"],
+	"project": ["App.tsx", "src/**/*.{ts,tsx}"],
+	// React Native picks initExecutorch.native.ts or .web.ts at build time; knip only knows the plain name.
+	"ignoreUnresolved": ["@/lib/initExecutorch"],
+	"ignoreDependencies": [
+		// VisionCamera loads it itself for its frame processors.
+		"react-native-vision-camera-worklets",
+		// Android needs it for app.json's userInterfaceStyle. Not installed yet: see tasks/todo.md.
+		"expo-system-ui"
+	]
+}

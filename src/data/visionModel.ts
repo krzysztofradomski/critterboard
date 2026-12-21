@@ -5,10 +5,10 @@
  * pack (packs/models/<id>.pte); `sizeMb` is that file.
  */
 export const VISION_MODEL = {
-  name: 'BugNet',
-  id: 'eu-1k-field-v7',
-  sizeMb: 24,
-  species: 1004,
+	name: "BugNet",
+	id: "eu-1k-field-v7",
+	sizeMb: 24,
+	species: 1004,
 } as const;
 
 /** Name + exact model id, for places that cite the model (exports, licences). */

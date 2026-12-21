@@ -1,77 +1,77 @@
 {
-  "cli": {
-    "version": ">= 20.0.0",
-    "appVersionSource": "remote"
-  },
-  "build": {
-    "development": {
-      "developmentClient": true,
-      "distribution": "internal",
-      "channel": "development",
-      "ios": {
-        "simulator": true
-      },
-      "android": {
-        "buildType": "apk"
-      },
-      "env": {
-        "EXPO_PUBLIC_BACKEND_URL": "https://critterboard-api.stronginarm.workers.dev"
-      }
-    },
-    "development-device": {
-      "developmentClient": true,
-      "distribution": "internal",
-      "channel": "development",
-      "ios": {
-        "simulator": false
-      },
-      "android": {
-        "buildType": "apk"
-      },
-      "env": {
-        "EXPO_PUBLIC_BACKEND_URL": "https://critterboard-api.stronginarm.workers.dev"
-      }
-    },
-    "preview": {
-      "distribution": "internal",
-      "channel": "preview",
-      "ios": {
-        "simulator": false
-      },
-      "android": {
-        "buildType": "apk"
-      },
-      "env": {
-        "EXPO_PUBLIC_BACKEND_URL": "https://critterboard-api.stronginarm.workers.dev",
-        "EXPO_PUBLIC_MAYWIND_KEY": "pk_180d09604f353b3de2fc6e919bac38e27df4"
-      }
-    },
-    "production": {
-      "channel": "production",
-      "autoIncrement": true,
-      "ios": {
-        "image": "latest"
-      },
-      "android": {
-        "buildType": "app-bundle"
-      },
-      "env": {
-        "EXPO_PUBLIC_BACKEND_URL": "https://critterboard-api.stronginarm.workers.dev",
-        "EXPO_PUBLIC_MAYWIND_KEY": "pk_180d09604f353b3de2fc6e919bac38e27df4"
-      }
-    }
-  },
-  "submit": {
-    "production": {
-      "ios": {
-        "appleId": "stronginarm@gmail.com",
-        "ascAppId": "6818286407",
-        "appleTeamId": "8SWM3G63UR"
-      },
-      "android": {
-        "serviceAccountKeyPath": "./google-service-account.json",
-        "track": "internal"
-      }
-    }
-  }
+	"cli": {
+		"version": ">= 20.0.0",
+		"appVersionSource": "remote"
+	},
+	"build": {
+		"development": {
+			"developmentClient": true,
+			"distribution": "internal",
+			"channel": "development",
+			"ios": {
+				"simulator": true
+			},
+			"android": {
+				"buildType": "apk"
+			},
+			"env": {
+				"EXPO_PUBLIC_BACKEND_URL": "https://critterboard-api.stronginarm.workers.dev"
+			}
+		},
+		"development-device": {
+			"developmentClient": true,
+			"distribution": "internal",
+			"channel": "development",
+			"ios": {
+				"simulator": false
+			},
+			"android": {
+				"buildType": "apk"
+			},
+			"env": {
+				"EXPO_PUBLIC_BACKEND_URL": "https://critterboard-api.stronginarm.workers.dev"
+			}
+		},
+		"preview": {
+			"distribution": "internal",
+			"channel": "preview",
+			"ios": {
+				"simulator": false
+			},
+			"android": {
+				"buildType": "apk"
+			},
+			"env": {
+				"EXPO_PUBLIC_BACKEND_URL": "https://critterboard-api.stronginarm.workers.dev",
+				"EXPO_PUBLIC_MAYWIND_KEY": "pk_180d09604f353b3de2fc6e919bac38e27df4"
+			}
+		},
+		"production": {
+			"channel": "production",
+			"autoIncrement": true,
+			"ios": {
+				"image": "latest"
+			},
+			"android": {
+				"buildType": "app-bundle"
+			},
+			"env": {
+				"EXPO_PUBLIC_BACKEND_URL": "https://critterboard-api.stronginarm.workers.dev",
+				"EXPO_PUBLIC_MAYWIND_KEY": "pk_180d09604f353b3de2fc6e919bac38e27df4"
+			}
+		}
+	},
+	"submit": {
+		"production": {
+			"ios": {
+				"appleId": "stronginarm@gmail.com",
+				"ascAppId": "6818286407",
+				"appleTeamId": "8SWM3G63UR"
+			},
+			"android": {
+				"serviceAccountKeyPath": "./google-service-account.json",
+				"track": "internal"
+			}
+		}
+	}
 }

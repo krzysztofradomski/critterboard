@@ -1,0 +1,24 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": ["typescript", "unicorn", "oxc", "react", "import", "promise"],
+	"categories": { "correctness": "error" },
+	"rules": {
+		"typescript/no-explicit-any": "error",
+		// React Compiler rules: the app does not use the compiler.
+		"react/refs": "off",
+		"react/immutability": "off",
+		"react/set-state-in-effect": "off",
+		"react/purity": "off",
+		// Effects list only what should re-run them, on purpose; see biome.jsonc (useExhaustiveDependencies).
+		"react-hooks/exhaustive-deps": "off"
+	},
+	"overrides": [
+		{
+			// expect(mock.method) passes a vi.fn, which has no `this` to lose.
+			"files": ["src/__tests__/**"],
+			"rules": { "typescript/unbound-method": "off" }
+		}
+	],
+	// The worker is its own npm package with its own install; Biome still checks it.
+	"ignorePatterns": ["ios/**", "website/public/**", "worker/**", ".claude/**"]
+}

@@ -25,108 +25,105 @@
  *    safe to call when already in/out of state).
  */
 
-import type { ContributionMeta } from '@/lib/contributions';
 import type {
-  BackendUser,
-  FeedPage,
-  FriendScope,
-  FriendsPage,
-  LeaderboardPage,
-  LeaderboardScope,
-  ProfileSnapshot,
-  PublishCatchInput,
-  Sighting,
-  UserId,
-} from '@/backend/types';
+	BackendUser,
+	FeedPage,
+	FriendScope,
+	FriendsPage,
+	LeaderboardPage,
+	LeaderboardScope,
+	ProfileSnapshot,
+	PublishCatchInput,
+	Sighting,
+	UserId,
+} from "@/backend/types";
+import type { ContributionMeta } from "@/lib/contributions";
 
 /** Cursor + limit pagination opts. Both fields optional. */
 export type PageOpts = {
-  /** Opaque cursor from a previous `nextCursor`. Omit for first page. */
-  cursor?: string;
-  /** Soft cap on entries. Adapters may return fewer. Default 20. */
-  limit?: number;
+	/** Opaque cursor from a previous `nextCursor`. Omit for first page. */
+	cursor?: string;
+	/** Soft cap on entries. Adapters may return fewer. Default 20. */
+	limit?: number;
 };
 
 export interface BackendAdapter {
-  /**
-   * Resolve the caller's stable identity. The mock derives it from the
-   * persisted `backendUserId` slice; the real adapter exchanges the
-   * device-local id for a server-issued record on first call.
-   */
-  identity(): Promise<BackendUser>;
+	/**
+	 * Resolve the caller's stable identity. The mock derives it from the
+	 * persisted `backendUserId` slice; the real adapter exchanges the
+	 * device-local id for a server-issued record on first call.
+	 */
+	identity(): Promise<BackendUser>;
 
-  /**
-   * Push a profile snapshot to the server. Safe to call on every
-   * change — adapters are responsible for debouncing/coalescing.
-   */
-  syncProfile(snapshot: ProfileSnapshot): Promise<void>;
+	/**
+	 * Push a profile snapshot to the server. Safe to call on every
+	 * change — adapters are responsible for debouncing/coalescing.
+	 */
+	syncProfile(snapshot: ProfileSnapshot): Promise<void>;
 
-  /**
-   * Record a catch on the server. Server computes XP, fans out feed
-   * events to followers, and refreshes leaderboard rank. UI doesn't
-   * await fan-out — fire-and-forget after the local write.
-   */
-  publishCatch(input: PublishCatchInput): Promise<void>;
+	/**
+	 * Record a catch on the server. Server computes XP, fans out feed
+	 * events to followers, and refreshes leaderboard rank. UI doesn't
+	 * await fan-out — fire-and-forget after the local write.
+	 */
+	publishCatch(input: PublishCatchInput): Promise<void>;
 
-  /**
-   * Upload up to 100 earlier catches. Idempotent (a catch is keyed by species + time) and
-   * silent: followers are not notified about old catches.
-   */
-  publishCatches(catches: PublishCatchInput[]): Promise<void>;
+	/**
+	 * Upload up to 100 earlier catches. Idempotent (a catch is keyed by species + time) and
+	 * silent: followers are not notified about old catches.
+	 */
+	publishCatches(catches: PublishCatchInput[]): Promise<void>;
 
-  /** Remove the stored coordinates of every catch this user uploaded. */
-  clearLocations(): Promise<void>;
+	/** Remove the stored coordinates of every catch this user uploaded. */
+	clearLocations(): Promise<void>;
 
-  /** Delete this user and everything stored for them (profile, catches, follows, feed). */
-  deleteAccount(): Promise<void>;
+	/** Delete this user and everything stored for them (profile, catches, follows, feed). */
+	deleteAccount(): Promise<void>;
 
-  /**
-   * Share one labelled photo for training (CC BY 4.0). Resolves to the HTTP status, 0 when
-   * there was no answer, so the upload queue can tell retry from drop.
-   */
-  uploadContribution(meta: ContributionMeta, photoUri: string): Promise<number>;
+	/**
+	 * Share one labelled photo for training (CC BY 4.0). Resolves to the HTTP status, 0 when
+	 * there was no answer, so the upload queue can tell retry from drop.
+	 */
+	uploadContribution(meta: ContributionMeta, photoUri: string): Promise<number>;
 
-  /** How many photos this user has shared for training. */
-  fetchContributionCount(): Promise<number>;
+	/** How many photos this user has shared for training. */
+	fetchContributionCount(): Promise<number>;
 
-  /** Delete every photo this user shared for training. */
-  deleteContributions(): Promise<void>;
+	/** Delete every photo this user shared for training. */
+	deleteContributions(): Promise<void>;
 
-  /**
-   * Up to ~100 other players' shared catches nearest to a point, from the last 12 months
-   * (anonymous: species, spot, date). The point is rounded to ~1 km before it is sent.
-   */
-  fetchNearbySightings(lat: number, lng: number): Promise<Sighting[]>;
+	/**
+	 * Up to ~100 other players' shared catches nearest to a point, from the last 12 months
+	 * (anonymous: species, spot, date). The point is rounded to ~1 km before it is sent.
+	 */
+	fetchNearbySightings(lat: number, lng: number): Promise<Sighting[]>;
 
-  /**
-   * Fetch one page of a leaderboard scope. `'friends'` is computed
-   * server-side against the caller's follow set.
-   */
-  fetchLeaderboard(
-    scope: LeaderboardScope,
-    opts?: PageOpts,
-  ): Promise<LeaderboardPage>;
+	/**
+	 * Fetch one page of a leaderboard scope. `'friends'` is computed
+	 * server-side against the caller's follow set.
+	 */
+	fetchLeaderboard(scope: LeaderboardScope, opts?: PageOpts): Promise<LeaderboardPage>;
 
-  /** Fetch one page of the friend graph for the requested scope. */
-  fetchFriends(scope: FriendScope, opts?: PageOpts): Promise<FriendsPage>;
+	/** Fetch one page of the friend graph for the requested scope. */
+	fetchFriends(scope: FriendScope, opts?: PageOpts): Promise<FriendsPage>;
 
-  /**
-   * Fetch one page of the social feed (events from other users). The
-   * mock returns a deterministic mix of follow-graph events; the real
-   * adapter returns whatever the server's feed ranker decides.
-   */
-  fetchFeed(opts?: PageOpts): Promise<FeedPage>;
+	/**
+	 * Fetch one page of the social feed (events from other users). The
+	 * mock returns a deterministic mix of follow-graph events; the real
+	 * adapter returns whatever the server's feed ranker decides.
+	 */
+	fetchFeed(opts?: PageOpts): Promise<FeedPage>;
 
-  /** Follow a user. Idempotent. */
-  follow(userId: UserId): Promise<void>;
+	/** Follow a user. Idempotent. */
+	follow(userId: UserId): Promise<void>;
 
-  /** Unfollow a user. Idempotent. */
-  unfollow(userId: UserId): Promise<void>;
+	/** Unfollow a user. Idempotent. */
+	unfollow(userId: UserId): Promise<void>;
 
-  /**
-   * `true` once the adapter is warm and reachable. The mock is always
-   * ready; the real adapter returns `false` until the first successful
-   * `identity()` round-trip.
-   */
-  ready(): boolean;
+	/**
+	 * `true` once the adapter is warm and reachable. The mock is always
+	 * ready; the real adapter returns `false` until the first successful
+	 * `identity()` round-trip.
+	 */
+	ready(): boolean;
 }

@@ -17,14 +17,14 @@
  * averages the groups (see combineScores).
  */
 
-import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
+import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 
 type Size = { width: number; height: number };
 export type CropRect = { originX: number; originY: number; width: number; height: number };
 /** The reticle in view coordinates: centre and side length. */
 export type Reticle = { cx: number; cy: number; side: number };
 /** How the photo fills the view: like the camera preview (`cover`) or shown whole (`contain`). */
-export type Fit = 'cover' | 'contain';
+export type Fit = "cover" | "contain";
 /**
  * Where to look, in view coordinates. `reticle` is the on-screen reticle (camera shots); without
  * it the search area is the photo centre. `tap` is where the user marked the bug.
@@ -48,16 +48,16 @@ const CROP_PX = 320;
  * `cover` (scaled to fill, centred, overflow cut off), so that mapping holds whether or not the
  * photo was already cropped to the preview's aspect ratio. A gallery photo is shown `contain`.
  */
-export function reticleInPhoto(photo: Size, view: Size, reticle: Reticle, fit: Fit = 'cover'): Reticle {
-  const pick = fit === 'cover' ? Math.max : Math.min;
-  const scale = pick(view.width / photo.width, view.height / photo.height);
-  const offX = (view.width - photo.width * scale) / 2;
-  const offY = (view.height - photo.height * scale) / 2;
-  return {
-    cx: (reticle.cx - offX) / scale,
-    cy: (reticle.cy - offY) / scale,
-    side: reticle.side / scale,
-  };
+export function reticleInPhoto(photo: Size, view: Size, reticle: Reticle, fit: Fit = "cover"): Reticle {
+	const pick = fit === "cover" ? Math.max : Math.min;
+	const scale = pick(view.width / photo.width, view.height / photo.height);
+	const offX = (view.width - photo.width * scale) / 2;
+	const offY = (view.height - photo.height * scale) / 2;
+	return {
+		cx: (reticle.cx - offX) / scale,
+		cy: (reticle.cy - offY) / scale,
+		side: reticle.side / scale,
+	};
 }
 
 /**
@@ -66,79 +66,79 @@ export function reticleInPhoto(photo: Size, view: Size, reticle: Reticle, fit: F
  * gallery photo, which is searched at its centre.
  */
 export function aimFractions(
-  photo: Size,
-  aim: Aim | undefined,
+	photo: Size,
+	aim: Aim | undefined,
 ): { tap?: [number, number]; reticle?: [number, number, number] } {
-  if (!aim || photo.width <= 0 || photo.height <= 0) return {};
-  if (aim.tap) {
-    const p = reticleInPhoto(photo, aim.view, { cx: aim.tap.x, cy: aim.tap.y, side: 0 }, aim.fit);
-    return { tap: [p.cx / photo.width, p.cy / photo.height] };
-  }
-  if (aim.reticle) {
-    const p = reticleInPhoto(photo, aim.view, aim.reticle, aim.fit);
-    return { reticle: [p.cx / photo.width, p.cy / photo.height, p.side / Math.min(photo.width, photo.height)] };
-  }
-  return {};
+	if (!aim || photo.width <= 0 || photo.height <= 0) return {};
+	if (aim.tap) {
+		const p = reticleInPhoto(photo, aim.view, { cx: aim.tap.x, cy: aim.tap.y, side: 0 }, aim.fit);
+		return { tap: [p.cx / photo.width, p.cy / photo.height] };
+	}
+	if (aim.reticle) {
+		const p = reticleInPhoto(photo, aim.view, aim.reticle, aim.fit);
+		return { reticle: [p.cx / photo.width, p.cy / photo.height, p.side / Math.min(photo.width, photo.height)] };
+	}
+	return {};
 }
 
 /** A square of `side` centred on (cx, cy), shrunk to fit the image and shifted inside it. */
 export function squareAround(img: Size, cx: number, cy: number, side: number): CropRect {
-  const s = Math.round(Math.min(side, img.width, img.height));
-  const clamp = (v: number, max: number) => Math.round(Math.min(Math.max(v, 0), max));
-  return {
-    originX: clamp(cx - s / 2, img.width - s),
-    originY: clamp(cy - s / 2, img.height - s),
-    width: s,
-    height: s,
-  };
+	const s = Math.round(Math.min(side, img.width, img.height));
+	const clamp = (v: number, max: number) => Math.round(Math.min(Math.max(v, 0), max));
+	return {
+		originX: clamp(cx - s / 2, img.width - s),
+		originY: clamp(cy - s / 2, img.height - s),
+		width: s,
+		height: s,
+	};
 }
 
 /** The crop rectangles for a photo: reticle-sized squares, then the largest square. */
 export function cropRects(img: Size, target: Reticle): CropRect[] {
-  const sides = [...RETICLE_SCALES.map((k) => k * target.side), Math.min(img.width, img.height)];
-  return sides.map((side) => squareAround(img, target.cx, target.cy, side));
+	const sides = [...RETICLE_SCALES.map((k) => k * target.side), Math.min(img.width, img.height)];
+	return sides.map((side) => squareAround(img, target.cx, target.cy, side));
 }
 
 /** Squares around a tapped point, sized for anything from a fruit fly to a butterfly. */
 export function tapRects(img: Size, x: number, y: number): CropRect[] {
-  const short = Math.min(img.width, img.height);
-  return TAP_FRACS.map((f) => squareAround(img, x, y, f * short));
+	const short = Math.min(img.width, img.height);
+	return TAP_FRACS.map((f) => squareAround(img, x, y, f * short));
 }
 
 /** A grid of tiles covering the search area, for a small bug anywhere in it. */
 export function tileRects(img: Size, area: Reticle): CropRect[] {
-  const side = TILE * area.side;
-  const n = Math.round((1 - TILE) / TILE_STEP) + 1;
-  const x0 = area.cx - area.side / 2 + side / 2;
-  const y0 = area.cy - area.side / 2 + side / 2;
-  const rects: CropRect[] = [];
-  for (let i = 0; i < n; i++) {
-    for (let j = 0; j < n; j++) {
-      rects.push(squareAround(img, x0 + i * TILE_STEP * area.side, y0 + j * TILE_STEP * area.side, side));
-    }
-  }
-  return rects;
+	const side = TILE * area.side;
+	const n = Math.round((1 - TILE) / TILE_STEP) + 1;
+	const x0 = area.cx - area.side / 2 + side / 2;
+	const y0 = area.cy - area.side / 2 + side / 2;
+	const rects: CropRect[] = [];
+	for (let i = 0; i < n; i++) {
+		for (let j = 0; j < n; j++) {
+			rects.push(squareAround(img, x0 + i * TILE_STEP * area.side, y0 + j * TILE_STEP * area.side, side));
+		}
+	}
+	return rects;
 }
 
 /** Average several label → probability maps (one per crop) into one. */
 export function meanScores(maps: Record<string, number>[]): Record<string, number> {
-  const out: Record<string, number> = {};
-  for (const m of maps) {
-    for (const [label, p] of Object.entries(m)) out[label] = (out[label] ?? 0) + p / maps.length;
-  }
-  return out;
+	const out: Record<string, number> = {};
+	for (const m of maps) {
+		for (const [label, p] of Object.entries(m)) out[label] = (out[label] ?? 0) + p / maps.length;
+	}
+	return out;
 }
 
 const topScore = (m: Record<string, number>) => Math.max(0, ...Object.values(m));
 
 /** The most confident of several score maps. */
-export function mostConfident(maps: Record<string, number>[]): Record<string, number> {
-  return maps.reduce((best, m) => (topScore(m) > topScore(best) ? m : best));
+function mostConfident(maps: Record<string, number>[]): Record<string, number> {
+	return maps.reduce((best, m) => (topScore(m) > topScore(best) ? m : best));
 }
 
 /** Groups of per-crop scores → one map: the most confident crop of each group, averaged. */
 export function combineScores(groups: Record<string, number>[][]): Record<string, number> {
-  return meanScores(groups.filter((g) => g.length > 0).map(mostConfident));
+	return meanScores(groups.filter((g) => g.length > 0).map(mostConfident));
 }
 
 /**
@@ -148,39 +148,39 @@ export function combineScores(groups: Record<string, number>[][]): Record<string
  * returns `[[uri]]`, which is what Scan classified before crops existed.
  */
 export async function scanCrops(uri: string, aim?: Aim): Promise<string[][]> {
-  try {
-    // Loading through the manipulator applies EXIF orientation, so width/height and the crops
-    // are in upright pixels whatever the camera wrote.
-    const photo = await ImageManipulator.manipulate(uri).renderAsync();
-    const img = { width: photo.width, height: photo.height };
-    const save = async (rects: CropRect[]) => {
-      const uris: string[] = [];
-      for (const rect of rects) {
-        const crop = await ImageManipulator.manipulate(photo)
-          .crop(rect)
-          .resize({ width: Math.min(CROP_PX, rect.width) })
-          .renderAsync();
-        uris.push((await crop.saveAsync({ compress: 0.9, format: SaveFormat.JPEG })).uri);
-        crop.release();
-      }
-      return uris;
-    };
+	try {
+		// Loading through the manipulator applies EXIF orientation, so width/height and the crops
+		// are in upright pixels whatever the camera wrote.
+		const photo = await ImageManipulator.manipulate(uri).renderAsync();
+		const img = { width: photo.width, height: photo.height };
+		const save = async (rects: CropRect[]) => {
+			const uris: string[] = [];
+			for (const rect of rects) {
+				const crop = await ImageManipulator.manipulate(photo)
+					.crop(rect)
+					.resize({ width: Math.min(CROP_PX, rect.width) })
+					.renderAsync();
+				uris.push((await crop.saveAsync({ compress: 0.9, format: SaveFormat.JPEG })).uri);
+				crop.release();
+			}
+			return uris;
+		};
 
-    let groups: string[][];
-    if (aim?.tap) {
-      const p = reticleInPhoto(img, aim.view, { cx: aim.tap.x, cy: aim.tap.y, side: 0 }, aim.fit);
-      groups = [await save(tapRects(img, p.cx, p.cy))];
-    } else {
-      const area = aim?.reticle
-        ? reticleInPhoto(img, aim.view, aim.reticle, aim.fit)
-        : { cx: img.width / 2, cy: img.height / 2, side: CENTRE_FRAC * Math.min(img.width, img.height) };
-      const tiles = await save(tileRects(img, area));
-      const centred = await save(cropRects(img, area));
-      groups = [tiles, ...centred.map((u) => [u]), ...(aim?.reticle ? [] : [[uri]])];
-    }
-    photo.release();
-    return groups;
-  } catch {
-    return [[uri]];
-  }
+		let groups: string[][];
+		if (aim?.tap) {
+			const p = reticleInPhoto(img, aim.view, { cx: aim.tap.x, cy: aim.tap.y, side: 0 }, aim.fit);
+			groups = [await save(tapRects(img, p.cx, p.cy))];
+		} else {
+			const area = aim?.reticle
+				? reticleInPhoto(img, aim.view, aim.reticle, aim.fit)
+				: { cx: img.width / 2, cy: img.height / 2, side: CENTRE_FRAC * Math.min(img.width, img.height) };
+			const tiles = await save(tileRects(img, area));
+			const centred = await save(cropRects(img, area));
+			groups = [tiles, ...centred.map((u) => [u]), ...(aim?.reticle ? [] : [[uri]])];
+		}
+		photo.release();
+		return groups;
+	} catch {
+		return [[uri]];
+	}
 }

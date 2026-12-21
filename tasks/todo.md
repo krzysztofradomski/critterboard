@@ -10,7 +10,16 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 
 > Local runbook for everything below: [[docs/handoff]].
 
-## Usage statistics and errors with Maywind (2026-12-20)
+## Lint setup: Biome, oxlint, knip (2026-12-21)
+
+- [x] Biome (tabs, 120 columns, double quotes) formats and lints the app, the worker and the config files; JSON written by the Python tools is left to them (`biome.jsonc`).
+- [x] oxlint `--type-aware` with the correctness rules and no `any`; knip for unused files, exports and dependencies. `pnpm run lint` runs all three and is the first step of `pnpm run check`.
+- [x] Fixed on the way: `Btn` and `IconBtn` only wrapped a plain string in `<Text>`, so the quest dialog's `✨ {label}` and `✓ {label}` buttons put raw text in a `Pressable` (`components/isTextOnly.ts`); Result called three hooks after an early return; dead code and unused exports removed; `expo-device` and `react-native-screens` removed (nothing imported them).
+- [ ] Review the effect dependency lists: `useExhaustiveDependencies` (Biome) and `exhaustive-deps` (oxlint) are off; about 50 hooks leave out values, many on purpose. Each change needs a phone check.
+- [ ] Install `expo-system-ui`: Android needs it for app.json's `userInterfaceStyle` (knip ignores it until then).
+- [ ] The repo has no CI pipeline, so `pnpm run check` is only run by hand.
+
+
 
 - [x] Replace the Sentry crash switch with one opt-in for statistics and errors, off by default ([[docs/modules/analytics]]).
 - [x] Settings text, privacy policy, support page and site claims in four languages.

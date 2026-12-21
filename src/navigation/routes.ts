@@ -1,4 +1,5 @@
-import type { Aim as ScanAim } from '@/ai/scanCrops';
+import type { Aim as ScanAim } from "@/ai/scanCrops";
+
 /**
  * Type-safe route table for Critterboard.
  *
@@ -9,50 +10,51 @@ import type { Aim as ScanAim } from '@/ai/scanCrops';
  * compile-time error.
  */
 
-export type ScanHint = string;
+type ScanHint = string;
 
 export type RouteParamMap = {
-  onboarding: undefined;
-  permissions: undefined;
-  home: undefined;
-  scan: { hint?: ScanHint } | undefined;
-  /**
-   * top3/top3p: the model's guesses (bug ids) and their scores, offered first by "Name it yourself"
-   * and sent with a shared training photo; aim: where the scan looked (view coordinates).
-   */
-  result: { id: string; photoUri?: string; conf?: number; top3?: string[]; top3p?: number[]; aim?: ScanAim };
-  chat: { topic?: string } | undefined;
-  dex: undefined;
-  /** `focus`: open on this point (e.g. a catch from the species card) instead of framing all pins. */
-  map: { focus?: { lat: number; lng: number } } | undefined;
-  me: { sub?: MeSub; tab?: 'global' | 'weekly' | 'friends' } | undefined;
-  quests: undefined;
-  leaderboard: undefined;
-  settings: undefined;
-  disambiguate: { candidates?: string[]; confs?: number[]; photoUri?: string; top3?: string[]; top3p?: number[]; aim?: ScanAim } | undefined;
-  nomatch: { photoUri?: string; top3?: string[]; top3p?: number[]; aim?: ScanAim } | undefined;
-  activity: undefined;
-  region: { id: string };
-  streak: undefined;
-  openSourceLibraries: undefined;
-  help: undefined;
+	onboarding: undefined;
+	permissions: undefined;
+	home: undefined;
+	scan: { hint?: ScanHint } | undefined;
+	/**
+	 * top3/top3p: the model's guesses (bug ids) and their scores, offered first by "Name it yourself"
+	 * and sent with a shared training photo; aim: where the scan looked (view coordinates).
+	 */
+	result: { id: string; photoUri?: string; conf?: number; top3?: string[]; top3p?: number[]; aim?: ScanAim };
+	chat: { topic?: string } | undefined;
+	dex: undefined;
+	/** `focus`: open on this point (e.g. a catch from the species card) instead of framing all pins. */
+	map: { focus?: { lat: number; lng: number } } | undefined;
+	me: { sub?: MeSub; tab?: "global" | "weekly" | "friends" } | undefined;
+	quests: undefined;
+	leaderboard: undefined;
+	settings: undefined;
+	disambiguate:
+		| { candidates?: string[]; confs?: number[]; photoUri?: string; top3?: string[]; top3p?: number[]; aim?: ScanAim }
+		| undefined;
+	nomatch: { photoUri?: string; top3?: string[]; top3p?: number[]; aim?: ScanAim } | undefined;
+	activity: undefined;
+	region: { id: string };
+	streak: undefined;
+	openSourceLibraries: undefined;
+	help: undefined;
 };
 
 export type RouteName = keyof RouteParamMap;
-export type RouteParams<R extends RouteName> = RouteParamMap[R];
 
-export type MeSub = 'quests' | 'leaderboard' | 'settings';
+export type MeSub = "quests" | "leaderboard" | "settings";
 
 /**
  * Routes that live in the bottom tab bar. Navigating to one of these
  * resets the stack so that "back from a tab" returns to home (matches
  * the prototype's behavior).
  */
-export const MAIN_TABS = ['home', 'scan', 'dex', 'map', 'me'] as const;
+const MAIN_TABS = ["home", "scan", "dex", "map", "me"] as const;
 export type MainTab = (typeof MAIN_TABS)[number];
 
 export function isMainTab(name: RouteName): name is MainTab {
-  return (MAIN_TABS as readonly string[]).includes(name);
+	return (MAIN_TABS as readonly string[]).includes(name);
 }
 
 /**
@@ -60,7 +62,7 @@ export function isMainTab(name: RouteName): name is MainTab {
  * they're sub-screens of the Me tab selected by the `sub` param.
  */
 export const ME_SUB_ALIAS: Partial<Record<RouteName, MeSub>> = {
-  quests: 'quests',
-  leaderboard: 'leaderboard',
-  settings: 'settings',
+	quests: "quests",
+	leaderboard: "leaderboard",
+	settings: "settings",
 };

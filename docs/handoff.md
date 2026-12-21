@@ -35,7 +35,7 @@ What to run locally to finish Critterboard, in order. Everything below assumes t
 git checkout main && git pull
 pnpm install
 cp .env.example .env         # fill in only what you need, see below
-pnpm run check               # typecheck + tests, should be green
+pnpm run check               # lint + typecheck + tests, should be green
 ```
 
 `.env` keys (all optional):

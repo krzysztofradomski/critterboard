@@ -1,10 +1,10 @@
-import * as FileSystem from 'expo-file-system/legacy';
-import { backend } from '@/backend';
-import { resetBackendSession } from '@/backend/cloudflare';
-import type { PublishCatchInput } from '@/backend/types';
-import type { CatchEvent } from '@/lib/streak';
-import { EMPTY_ONLINE, newBackendIdentity, useAppStore } from '@/store/useAppStore';
-import { clearQueue, forgetShared } from '@/backend/trainingQueue';
+import * as FileSystem from "expo-file-system/legacy";
+import { backend } from "@/backend";
+import { resetBackendSession } from "@/backend/cloudflare";
+import { clearQueue, forgetShared } from "@/backend/trainingQueue";
+import type { PublishCatchInput } from "@/backend/types";
+import type { CatchEvent } from "@/lib/streak";
+import { EMPTY_ONLINE, newBackendIdentity, useAppStore } from "@/store/useAppStore";
 
 /**
  * Local -> server sync for catches, plus the two ways back out (hide, delete).
@@ -16,65 +16,65 @@ import { clearQueue, forgetShared } from '@/backend/trainingQueue';
 
 const BATCH = 50;
 
-export const catchKey = (c: Pick<CatchEvent, 'id' | 'at'>) => `${c.id}:${c.at}`;
+export const catchKey = (c: Pick<CatchEvent, "id" | "at">) => `${c.id}:${c.at}`;
 
 /** What would be uploaded now, and what is waiting for the user's say-so. */
 export function pendingCatches(state: ReturnType<typeof useAppStore.getState>): {
-  due: CatchEvent[];
-  older: CatchEvent[];
+	due: CatchEvent[];
+	older: CatchEvent[];
 } {
-  const { catchLog, online } = state;
-  const done = new Set(online.uploaded);
-  // Self-named species never go online: no leaderboard XP, no feed, no shared sighting.
-  const open = catchLog.filter((c) => c.source !== 'manual' && !done.has(catchKey(c)));
-  if (online.since === null) return { due: [], older: open };
-  const isOlder = (c: CatchEvent) => c.at < (online.since as number);
-  return {
-    due: open.filter((c) => online.backfill || !isOlder(c)),
-    older: online.backfill ? [] : open.filter(isOlder),
-  };
+	const { catchLog, online } = state;
+	const done = new Set(online.uploaded);
+	// Self-named species never go online: no leaderboard XP, no feed, no shared sighting.
+	const open = catchLog.filter((c) => c.source !== "manual" && !done.has(catchKey(c)));
+	if (online.since === null) return { due: [], older: open };
+	const isOlder = (c: CatchEvent) => c.at < (online.since as number);
+	return {
+		due: open.filter((c) => online.backfill || !isOlder(c)),
+		older: online.backfill ? [] : open.filter(isOlder),
+	};
 }
 
 function toInput(c: CatchEvent, shareLocation: boolean): PublishCatchInput {
-  const base: PublishCatchInput = { bugId: c.id, at: c.at };
-  if (shareLocation && c.lat !== undefined && c.lng !== undefined) {
-    return { ...base, lat: c.lat, lng: c.lng };
-  }
-  return base;
+	const base: PublishCatchInput = { bugId: c.id, at: c.at };
+	if (shareLocation && c.lat !== undefined && c.lng !== undefined) {
+		return { ...base, lat: c.lat, lng: c.lng };
+	}
+	return base;
 }
 
 let running: Promise<void> | null = null;
 
 /** Upload every due catch, reporting progress in the store. Never throws; failures show up as `phase: 'error'`. */
 export function syncCatches(): Promise<void> {
-  if (running) return running;
-  running = (async () => {
-    const store = useAppStore.getState();
-    if (!store.profile.networkOn) return;
-    const { due } = pendingCatches(store);
-    if (due.length === 0) {
-      store.setSyncStatus({ phase: 'idle', done: 0, total: 0 });
-      return;
-    }
-    const share = store.profile.locationShareOn;
-    store.setSyncStatus({ phase: 'syncing', done: 0, total: due.length });
-    let done = 0;
-    try {
-      for (let i = 0; i < due.length; i += BATCH) {
-        const chunk = due.slice(i, i + BATCH);
-        await backend.publishCatches(chunk.map((c) => toInput(c, share)));
-        useAppStore.getState().markUploaded(chunk.map(catchKey));
-        done += chunk.length;
-        useAppStore.getState().setSyncStatus({ phase: 'syncing', done, total: due.length });
-      }
-      useAppStore.getState().setSyncStatus({ phase: 'idle', done: 0, total: 0 });
-    } catch {
-      useAppStore.getState().setSyncStatus({ phase: 'error', done, total: due.length });
-    }
-  })().finally(() => {
-    running = null;
-  });
-  return running;
+	if (running) return running;
+	running = (async () => {
+		const store = useAppStore.getState();
+		if (!store.profile.networkOn) return;
+		const { due } = pendingCatches(store);
+		if (due.length === 0) {
+			store.setSyncStatus({ phase: "idle", done: 0, total: 0 });
+			return;
+		}
+		const share = store.profile.locationShareOn;
+		store.setSyncStatus({ phase: "syncing", done: 0, total: due.length });
+		let done = 0;
+		try {
+			for (let i = 0; i < due.length; i += BATCH) {
+				const chunk = due.slice(i, i + BATCH);
+				await backend.publishCatches(chunk.map((c) => toInput(c, share)));
+				useAppStore.getState().markUploaded(chunk.map(catchKey));
+				done += chunk.length;
+				useAppStore.getState().setSyncStatus({ phase: "syncing", done, total: due.length });
+			}
+			useAppStore.getState().setSyncStatus({ phase: "idle", done: 0, total: 0 });
+		} catch {
+			useAppStore.getState().setSyncStatus({ phase: "error", done, total: due.length });
+		}
+	})().finally(() => {
+		running = null;
+	});
+	return running;
 }
 
 /**
@@ -82,27 +82,27 @@ export function syncCatches(): Promise<void> {
  * A failure isn't dropped: it stays owed and `settleOwedCleanups` retries it.
  */
 export async function hideOnlineProfile(): Promise<boolean> {
-  const { profile } = useAppStore.getState();
-  try {
-    await backend.syncProfile({ displayName: profile.name, leaderboardVisible: false, country: 'private' });
-    useAppStore.getState().setOnline({ hideOwed: false });
-    return true;
-  } catch {
-    useAppStore.getState().setOnline({ hideOwed: true });
-    return false;
-  }
+	const { profile } = useAppStore.getState();
+	try {
+		await backend.syncProfile({ displayName: profile.name, leaderboardVisible: false, country: "private" });
+		useAppStore.getState().setOnline({ hideOwed: false });
+		return true;
+	} catch {
+		useAppStore.getState().setOnline({ hideOwed: true });
+		return false;
+	}
 }
 
 /** Remove stored catch coordinates from the server; owed on failure, like `hideOnlineProfile`. */
 export async function clearOnlineLocations(): Promise<boolean> {
-  try {
-    await backend.clearLocations();
-    useAppStore.getState().setOnline({ clearLocationsOwed: false });
-    return true;
-  } catch {
-    useAppStore.getState().setOnline({ clearLocationsOwed: true });
-    return false;
-  }
+	try {
+		await backend.clearLocations();
+		useAppStore.getState().setOnline({ clearLocationsOwed: false });
+		return true;
+	} catch {
+		useAppStore.getState().setOnline({ clearLocationsOwed: true });
+		return false;
+	}
 }
 
 /**
@@ -114,9 +114,9 @@ export async function clearOnlineLocations(): Promise<boolean> {
  * back on before it ran. It errs toward deleting; track a cut-off time if that ever bites.
  */
 export async function settleOwedCleanups(): Promise<void> {
-  const { online, profile } = useAppStore.getState();
-  if (online.hideOwed && !profile.networkOn) await hideOnlineProfile();
-  if (online.clearLocationsOwed) await clearOnlineLocations();
+	const { online, profile } = useAppStore.getState();
+	if (online.hideOwed && !profile.networkOn) await hideOnlineProfile();
+	if (online.clearLocationsOwed) await clearOnlineLocations();
 }
 
 /**
@@ -128,20 +128,20 @@ export async function settleOwedCleanups(): Promise<void> {
  * therefore starts under a fresh identity.
  */
 export async function deleteOnlineData(): Promise<boolean> {
-  try {
-    await backend.deleteAccount();
-  } catch {
-    return false;
-  }
-  useAppStore.setState(newBackendIdentity());
-  resetBackendSession();
-  const s = useAppStore.getState();
-  s.setOnline(EMPTY_ONLINE); // nothing is owed for an account that no longer exists
-  // Photos waiting to be shared would go up under the new identity: drop them, and sharing
-  // stays off until the player turns it on again.
-  s.setProfile({ trainingShareOn: false });
-  await clearQueue((u) => FileSystem.deleteAsync(u, { idempotent: true })).catch(() => undefined);
-  await forgetShared(); // the account's photos went with it
-  s.setSyncStatus({ phase: 'idle', done: 0, total: 0 });
-  return true;
+	try {
+		await backend.deleteAccount();
+	} catch {
+		return false;
+	}
+	useAppStore.setState(newBackendIdentity());
+	resetBackendSession();
+	const s = useAppStore.getState();
+	s.setOnline(EMPTY_ONLINE); // nothing is owed for an account that no longer exists
+	// Photos waiting to be shared would go up under the new identity: drop them, and sharing
+	// stays off until the player turns it on again.
+	s.setProfile({ trainingShareOn: false });
+	await clearQueue((u) => FileSystem.deleteAsync(u, { idempotent: true })).catch(() => undefined);
+	await forgetShared(); // the account's photos went with it
+	s.setSyncStatus({ phase: "idle", done: 0, total: 0 });
+	return true;
 }

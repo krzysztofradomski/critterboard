@@ -10,9 +10,9 @@
  * be authored / shipped from a remote pack manifest without TS having to
  * regenerate types between deploys.
  */
-export type LangId = 'en' | 'pl' | 'de' | 'es';
+export type LangId = "en" | "pl" | "de" | "es";
 
-export const DEFAULT_LANG: LangId = 'en';
+export const DEFAULT_LANG: LangId = "en";
 
 /**
  * Recursive string tree. Leaves are strings; intermediate nodes are
@@ -22,18 +22,18 @@ export const DEFAULT_LANG: LangId = 'en';
 export type Dict = { [key: string]: string | string[] | Dict };
 
 export type Pack = {
-  /** Pack format version. Bump if the key tree gains a breaking change. */
-  version: number;
-  /** ISO 639-1 code matching the filename. */
-  lang: LangId;
-  /** Native display name shown in the language picker. */
-  nativeName: string;
-  /** English display name shown under the native one. */
-  englishName: string;
-  /** Flag emoji shown in the language picker. */
-  flag: string;
-  /** Nested string tree. */
-  strings: Dict;
+	/** Pack format version. Bump if the key tree gains a breaking change. */
+	version: number;
+	/** ISO 639-1 code matching the filename. */
+	lang: LangId;
+	/** Native display name shown in the language picker. */
+	nativeName: string;
+	/** English display name shown under the native one. */
+	englishName: string;
+	/** Flag emoji shown in the language picker. */
+	flag: string;
+	/** Nested string tree. */
+	strings: Dict;
 };
 
 /**
@@ -44,31 +44,31 @@ export type Pack = {
  * best-effort enrichment.
  */
 export type RemotePackManifest = {
-  /** Manifest format. Currently `1`. */
-  manifest: number;
-  /** Per-language entries. Unknown LangIds are ignored. */
-  packs: Partial<
-    Record<
-      LangId,
-      {
-        version: number;
-        /** Absolute URL to a JSON file shaped like `Pack`. */
-        url: string;
-        /** Optional SHA-256 for integrity check. */
-        sha256?: string;
-      }
-    >
-  >;
+	/** Manifest format. Currently `1`. */
+	manifest: number;
+	/** Per-language entries. Unknown LangIds are ignored. */
+	packs: Partial<
+		Record<
+			LangId,
+			{
+				version: number;
+				/** Absolute URL to a JSON file shaped like `Pack`. */
+				url: string;
+				/** Optional SHA-256 for integrity check. */
+				sha256?: string;
+			}
+		>
+	>;
 };
 
 export const LANG_META: Array<{
-  id: LangId;
-  flag: string;
-  native: string;
-  english: string;
+	id: LangId;
+	flag: string;
+	native: string;
+	english: string;
 }> = [
-  { id: 'en', flag: '🇬🇧', native: 'English',  english: 'English' },
-  { id: 'pl', flag: '🇵🇱', native: 'Polski',   english: 'Polish'  },
-  { id: 'de', flag: '🇩🇪', native: 'Deutsch',  english: 'German'  },
-  { id: 'es', flag: '🇪🇸', native: 'Español',  english: 'Spanish' },
+	{ id: "en", flag: "🇬🇧", native: "English", english: "English" },
+	{ id: "pl", flag: "🇵🇱", native: "Polski", english: "Polish" },
+	{ id: "de", flag: "🇩🇪", native: "Deutsch", english: "German" },
+	{ id: "es", flag: "🇪🇸", native: "Español", english: "Spanish" },
 ];

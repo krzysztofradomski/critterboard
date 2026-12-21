@@ -1,94 +1,94 @@
 {
-  "expo": {
-    "name": "Critterboard",
-    "slug": "critterboard",
-    "scheme": "critterboard",
-    "version": "1.4.0",
-    "orientation": "portrait",
-    "userInterfaceStyle": "light",
-    "newArchEnabled": true,
-    "icon": "./assets/icons/icon-butterfly_1024x1024.png",
-    "splash": {
-      "image": "./assets/splashes/splash-stickerbug_1170x2532.png",
-      "resizeMode": "cover",
-      "backgroundColor": "#ffffff"
-    },
-    "locales": {
-      "de": "./locales/de.json",
-      "es": "./locales/es.json",
-      "pl": "./locales/pl.json"
-    },
-    "ios": {
-      "supportsTablet": false,
-      "bundleIdentifier": "app.critterboard.ios",
-      "infoPlist": {
-        "NSCameraUsageDescription": "Critterboard uses the camera to identify bugs on-device. Photos stay on your phone unless you choose to share one.",
-        "NSPhotoLibraryUsageDescription": "Pick an existing photo of a bug to identify it on-device. We never upload your library.",
-        "NSLocationWhenInUseUsageDescription": "Optional. Centres your map on you and prefers species that live near you. Stays on your phone unless you opt in to share.",
-        "ITSAppUsesNonExemptEncryption": false
-      }
-    },
-    "android": {
-      "package": "app.critterboard.android",
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/icons/icon-butterfly_1024x1024.png",
-        "backgroundColor": "#ffffff"
-      },
-      "permissions": [
-        "android.permission.CAMERA",
-        "android.permission.READ_EXTERNAL_STORAGE",
-        "android.permission.READ_MEDIA_IMAGES",
-        "android.permission.ACCESS_FINE_LOCATION",
-        "android.permission.ACCESS_COARSE_LOCATION",
-        "android.permission.POST_NOTIFICATIONS"
-      ]
-    },
-    "plugins": [
-      "./plugins/withSceneDelegate",
-      [
-        "expo-camera",
-        {
-          "cameraPermission": "Critterboard uses the camera to identify bugs on-device.",
-          "recordAudioAndroid": false
-        }
-      ],
-      [
-        "expo-image-picker",
-        {
-          "photosPermission": "Pick an existing photo of a bug to identify it on-device.",
-          "microphonePermission": false
-        }
-      ],
-      [
-        "expo-location",
-        {
-          "locationAlwaysAndWhenInUsePermission": "Lets Critterboard prefer species that live near you."
-        }
-      ],
-      [
-        "expo-build-properties",
-        {
-          "ios": {
-            "deploymentTarget": "17.0"
-          }
-        }
-      ],
-      "expo-notifications",
-      "expo-asset",
-      "expo-sharing",
-      "expo-status-bar",
-      "@maplibre/maplibre-react-native"
-    ],
-    "extra": {
-      "eas": {
-        "projectId": "994cdd33-0e47-46f8-863b-04f32014d983"
-      }
-    },
-    "runtimeVersion": {
-      "policy": "appVersion"
-    },
-    "updates": {
-      "url": "https://u.expo.dev/994cdd33-0e47-46f8-863b-04f32014d983"
-    }
-  }
+	"expo": {
+		"name": "Critterboard",
+		"slug": "critterboard",
+		"scheme": "critterboard",
+		"version": "1.4.0",
+		"orientation": "portrait",
+		"userInterfaceStyle": "light",
+		"newArchEnabled": true,
+		"icon": "./assets/icons/icon-butterfly_1024x1024.png",
+		"splash": {
+			"image": "./assets/splashes/splash-stickerbug_1170x2532.png",
+			"resizeMode": "cover",
+			"backgroundColor": "#ffffff"
+		},
+		"locales": {
+			"de": "./locales/de.json",
+			"es": "./locales/es.json",
+			"pl": "./locales/pl.json"
+		},
+		"ios": {
+			"supportsTablet": false,
+			"bundleIdentifier": "app.critterboard.ios",
+			"infoPlist": {
+				"NSCameraUsageDescription": "Critterboard uses the camera to identify bugs on-device. Photos stay on your phone unless you choose to share one.",
+				"NSPhotoLibraryUsageDescription": "Pick an existing photo of a bug to identify it on-device. We never upload your library.",
+				"NSLocationWhenInUseUsageDescription": "Optional. Centres your map on you and prefers species that live near you. Stays on your phone unless you opt in to share.",
+				"ITSAppUsesNonExemptEncryption": false
+			}
+		},
+		"android": {
+			"package": "app.critterboard.android",
+			"adaptiveIcon": {
+				"foregroundImage": "./assets/icons/icon-butterfly_1024x1024.png",
+				"backgroundColor": "#ffffff"
+			},
+			"permissions": [
+				"android.permission.CAMERA",
+				"android.permission.READ_EXTERNAL_STORAGE",
+				"android.permission.READ_MEDIA_IMAGES",
+				"android.permission.ACCESS_FINE_LOCATION",
+				"android.permission.ACCESS_COARSE_LOCATION",
+				"android.permission.POST_NOTIFICATIONS"
+			]
+		},
+		"plugins": [
+			"./plugins/withSceneDelegate",
+			[
+				"expo-camera",
+				{
+					"cameraPermission": "Critterboard uses the camera to identify bugs on-device.",
+					"recordAudioAndroid": false
+				}
+			],
+			[
+				"expo-image-picker",
+				{
+					"photosPermission": "Pick an existing photo of a bug to identify it on-device.",
+					"microphonePermission": false
+				}
+			],
+			[
+				"expo-location",
+				{
+					"locationAlwaysAndWhenInUsePermission": "Lets Critterboard prefer species that live near you."
+				}
+			],
+			[
+				"expo-build-properties",
+				{
+					"ios": {
+						"deploymentTarget": "17.0"
+					}
+				}
+			],
+			"expo-notifications",
+			"expo-asset",
+			"expo-sharing",
+			"expo-status-bar",
+			"@maplibre/maplibre-react-native"
+		],
+		"extra": {
+			"eas": {
+				"projectId": "994cdd33-0e47-46f8-863b-04f32014d983"
+			}
+		},
+		"runtimeVersion": {
+			"policy": "appVersion"
+		},
+		"updates": {
+			"url": "https://u.expo.dev/994cdd33-0e47-46f8-863b-04f32014d983"
+		}
+	}
 }

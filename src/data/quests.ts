@@ -1,8 +1,8 @@
-import type { BugTrait } from '@/data/bugs';
-import type { Rarity } from '@/tokens/pb';
-import { PB } from '@/tokens/pb';
+import type { BugTrait } from "@/data/bugs";
+import type { Rarity } from "@/tokens/pb";
+import { PB } from "@/tokens/pb";
 
-export type QuestKind = 'daily' | 'weekly';
+type QuestKind = "daily" | "weekly";
 
 /**
  * What does a quest count? Three flavours:
@@ -17,16 +17,13 @@ export type QuestKind = 'daily' | 'weekly';
  * The store consults this table inside `catchBug` to figure out which
  * counters to bump. Quests with no entry here are inert.
  */
-export type QuestRule =
-  | { kind: 'trait'; trait: BugTrait }
-  | { kind: 'rarity'; rarity: Rarity }
-  | { kind: 'streak' };
+export type QuestRule = { kind: "trait"; trait: BugTrait } | { kind: "rarity"; rarity: Rarity } | { kind: "streak" };
 
 export const QUEST_RULES: Record<string, QuestRule> = {
-  q1: { kind: 'trait',  trait: 'pollinator' },
-  q2: { kind: 'trait',  trait: 'beetle'     },
-  q3: { kind: 'rarity', rarity: 'legendary' },
-  q4: { kind: 'streak' },
+	q1: { kind: "trait", trait: "pollinator" },
+	q2: { kind: "trait", trait: "beetle" },
+	q3: { kind: "rarity", rarity: "legendary" },
+	q4: { kind: "streak" },
 };
 
 /**
@@ -38,18 +35,18 @@ export const QUEST_RULES: Record<string, QuestRule> = {
  *   • tip N  → `quests.details.<id>.tip<N>`
  */
 export type Quest = {
-  id: string;
-  progress: number;
-  total: number;
-  reward: number;
-  kind: QuestKind;
+	id: string;
+	progress: number;
+	total: number;
+	reward: number;
+	kind: QuestKind;
 };
 
 export const QUESTS: Quest[] = [
-  { id: 'q1', progress: 0, total: 3, reward: 75,  kind: 'daily'  },
-  { id: 'q2', progress: 0, total: 1, reward: 40,  kind: 'daily'  },
-  { id: 'q3', progress: 0, total: 1, reward: 500, kind: 'weekly' },
-  { id: 'q4', progress: 0, total: 7, reward: 200, kind: 'weekly' },
+	{ id: "q1", progress: 0, total: 3, reward: 75, kind: "daily" },
+	{ id: "q2", progress: 0, total: 1, reward: 40, kind: "daily" },
+	{ id: "q3", progress: 0, total: 1, reward: 500, kind: "weekly" },
+	{ id: "q4", progress: 0, total: 7, reward: 200, kind: "weekly" },
 ];
 
 /**
@@ -64,11 +61,11 @@ export const QUESTS: Quest[] = [
  *     via `Intl.DateTimeFormat` in the active language.
  */
 export type CompletedQuest = {
-  id: string;
-  reward: number;
-  kind: QuestKind;
-  icon: string;
-  completedAt?: number;
+	id: string;
+	reward: number;
+	kind: QuestKind;
+	icon: string;
+	completedAt?: number;
 };
 
 /** Nothing is pre-completed: the drawer lists only quests the user finished. */
@@ -79,15 +76,15 @@ export const COMPLETED_QUESTS: CompletedQuest[] = [];
  * The icon + accent are language-invariant.
  */
 export type QuestDetail = {
-  icon: string;
-  accent: string;
-  /** Number of tip strings to read from `quests.details.<id>.tip<N>`. */
-  tipCount: number;
+	icon: string;
+	accent: string;
+	/** Number of tip strings to read from `quests.details.<id>.tip<N>`. */
+	tipCount: number;
 };
 
 export const QUEST_DETAILS: Record<string, QuestDetail> = {
-  q1: { icon: '🌼', accent: PB.green,  tipCount: 2 },
-  q2: { icon: '🪲', accent: PB.green,  tipCount: 2 },
-  q3: { icon: '🌟', accent: PB.purple, tipCount: 2 },
-  q4: { icon: '🔥', accent: PB.purple, tipCount: 2 },
+	q1: { icon: "🌼", accent: PB.green, tipCount: 2 },
+	q2: { icon: "🪲", accent: PB.green, tipCount: 2 },
+	q3: { icon: "🌟", accent: PB.purple, tipCount: 2 },
+	q4: { icon: "🔥", accent: PB.purple, tipCount: 2 },
 };

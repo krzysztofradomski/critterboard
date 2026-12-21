@@ -13,10 +13,10 @@
  * docs/decisions/004-remove-cloud-gemini.md). See `docs/ml-roadmap.md`.
  */
 
-import { mockClassifier, type VisionClassifier } from '@/ai/vision';
-import { appleChatAdapter } from '@/ai/appleChat';
-import type { ChatAdapter } from '@/ai/chatAdapter';
-import { withGuardrails } from '@/ai/guardrails';
+import { appleChatAdapter } from "@/ai/appleChat";
+import type { ChatAdapter } from "@/ai/chatAdapter";
+import { withGuardrails } from "@/ai/guardrails";
+import { mockClassifier, type VisionClassifier } from "@/ai/vision";
 
 // The .pte is NOT bundled — Settings → Regional packs downloads the file named
 // in packs/eu-ce.json → modelUrl (e.g. packs/models/eu-1k-field-v7-256-int8dyn.pte).
@@ -28,17 +28,13 @@ export const vision: VisionClassifier = mockClassifier;
 // Guarded adapter used by Chat.tsx.
 export const guardedChatAdapter: ChatAdapter = withGuardrails(appleChatAdapter);
 
-export { mockClassifier, nativeClassifier } from '@/ai/vision';
-export { useExecutorchClassifier } from '@/ai/executorchVision';
-export { buildPrompt, chatAvailability, chatOffered, AppleChatError } from '@/ai/appleChat';
-export { withGuardrails, checkInput, redactPii } from '@/ai/guardrails';
-export type { GuardCode, GuardResult, GuardrailsConfig } from '@/ai/guardrails';
-export type { ChatAvailability } from '@/ai/appleChat';
-export type { Candidate, VisionClassifier, VisionFrame, ClassifyOptions } from '@/ai/vision';
-export type { ExecutorchState, ExecutorchClassifierConfig } from '@/ai/executorchVision';
+export type { ChatAvailability } from "@/ai/appleChat";
+export { AppleChatError } from "@/ai/appleChat";
 export type {
-  ChatAdapter,
-  ChatHistoryTurn,
-  ChatMemorySnippet,
-  ChatUserContext,
-} from '@/ai/chatAdapter';
+	ChatAdapter,
+	ChatHistoryTurn,
+} from "@/ai/chatAdapter";
+
+export { useExecutorchClassifier } from "@/ai/executorchVision";
+
+export type { Candidate, VisionClassifier } from "@/ai/vision";
