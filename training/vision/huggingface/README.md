@@ -51,6 +51,7 @@ for score, index in zip(*scores.topk(3)):
 |---|---|
 | `model.safetensors`, `config.json` | Weights and settings for `timm` |
 | `eu-1k-field-v7-256.pte` | The same model for phones: ExecuTorch, XNNPACK, fp32, exported with `executorch==1.0.1`. Input is a 1×3×256×256 float tensor scaled to 0–1 and normalised with the ImageNet mean and std; output is raw logits |
+| `eu-1k-field-v7-256-int8dyn.pte` | The file the app ships: the same model with dynamic int8 weights (XNNPACK quantizer), 24 MB instead of 88 MB. Same input and output; accuracy within 0.1 points of fp32 |
 | `labels.csv` | Class index, iNaturalist taxon ID and Latin name |
 | `species.csv` | Class, order and family of each species |
 | `LICENSE`, `NOTICE` | Apache 2.0 text and the attribution to keep |
@@ -68,7 +69,7 @@ It does well on clear, close photos and much worse on small bugs in ordinary pho
 | Simulated phone shot, **small bug**, cropped around it | **46.0%** | 59.6% |
 | Simulated phone shot, **small bug**, position unknown | **33.8%** | 44.0% |
 
-The simulated shots are 500 test photos, one per species, pasted onto plant backgrounds. "Position unknown" means the app's own search, which tries several crops and combines them. The same generator was used in training, so these numbers flatter the model. It has not been scored on a labelled set of real phone photos. All numbers were measured on the `.pte` file.
+The simulated shots are 500 test photos, one per species, pasted onto plant backgrounds. "Position unknown" means the app's own search, which tries several crops and combines them. The same generator was used in training, so these numbers flatter the model. It has not been scored on a labelled set of real phone photos. All numbers were measured on the fp32 `.pte` file; the int8 file scores 81.7% / 92.4% on the clean photos.
 
 **About the test photos.** The model was fine-tuned in several stages, and 6,969 of the 24,595 test photos had been used to train the first stage. The clean-photo row leaves them out; with them it would read 82.4% / 92.7%. The simulated shots use photos from the same list; re-run with only never-trained photos, they change by at most 1.6 points, which is within the noise of 500 shots.
 

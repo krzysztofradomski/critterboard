@@ -57,7 +57,7 @@ The first build takes a while (CocoaPods + MapLibre + ExecuTorch). After that, J
 **Smoke test in the simulator:**
 
 1. **Onboarding → Home** renders.
-2. **Vision:** Settings → On-device Brains → Regional packs → install **Central Europe**. It downloads the pack JSON, the 88 MB model and the 9.1 MB icon file from GitHub. Afterwards the **Dex** shows sticker icons: caught species in colour, the rest as ink silhouettes. Then open Scan and use the **photo picker**, because the simulator has no camera. Try a photo of a peacock butterfly, a ladybird or a bumblebee; the result should name the species. If it falls back to mock or "no match", check the Metro log for ExecuTorch load errors.
+2. **Vision:** Settings → On-device Brains → Regional packs → install **Central Europe**. It downloads the pack JSON, the 24 MB model and the 9.1 MB icon file from GitHub. Afterwards the **Dex** shows sticker icons: caught species in colour, the rest as ink silhouettes. Then open Scan and use the **photo picker**, because the simulator has no camera. Try a photo of a peacock butterfly, a ladybird or a bumblebee; the result should name the species. If it falls back to mock or "no match", check the Metro log for ExecuTorch load errors.
 3. **Map:** see §4.
 4. **Chat:** runs on Apple Intelligence. In the simulator it works only when Apple Intelligence is on in macOS (System Settings → Apple Intelligence & Siri) and the app is in English, German or Spanish. Otherwise Chat shows why it's off.
 5. **No pack installed:** Scan shows an "install the Central Europe pack" card instead of results.

@@ -300,24 +300,24 @@
   "modified": "2026-12-21"
  },
  "/": {
-  "hash": "f58ed0d78e31f3d5",
+  "hash": "b2d982141cad823b",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-21"
  },
  "/pl/": {
-  "hash": "9afd5e5acbdc9a62",
+  "hash": "2891828fdd2f7947",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-21"
  },
  "/de/": {
-  "hash": "f2978590f3094546",
+  "hash": "afff2c23b6a36fab",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-21"
  },
  "/es/": {
-  "hash": "a94ad478b7d75ef5",
+  "hash": "6e828e3202bfa6b7",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-21"
  },
  "/train-vision-model/": {
   "hash": "bfadc7e17d4822c1",

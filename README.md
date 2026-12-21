@@ -44,7 +44,7 @@ The app itself is small. Species and the map come as a **region pack**, download
 
 | Download | Size | Needed for |
 | --- | --- | --- |
-| Central Europe pack: species model | 88 MB | Scan |
+| Central Europe pack: species model | 24 MB | Scan |
 | Central Europe pack: offline map of Europe | 56 MB | Map |
 
 ### Optional social (opt-in)

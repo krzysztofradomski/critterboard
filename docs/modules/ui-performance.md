@@ -42,7 +42,7 @@ sequenceDiagram
 
 | What | Where | Lifetime |
 |---|---|---|
-| Vision model (`.pte`, ~88 MB) | `acquireModel` / `releaseModel` in `src/ai/executorchVision.ts` | Kept while Scan is used, freed 60 s after the last Scan leaves (so it doesn't sit in RAM next to the chat model). Reloaded when the model file or label map changes. |
+| Vision model (`.pte`, ~24 MB) | `acquireModel` / `releaseModel` in `src/ai/executorchVision.ts` | Kept while Scan is used, freed 60 s after the last Scan leaves (so it doesn't sit in RAM next to the chat model). Reloaded when the model file or label map changes. |
 | Latin name → species | `findBugByLatin` in `src/data/bugs.ts` | Rebuilt on each `mergeBugs`. A scan maps ~1,000 labels: this was a linear search per label. |
 | PMTiles header | `cachedPmtilesInfo` in `src/map/mapPack.ts` | Filled by the installed-map check that runs on every Map visit, so the map style is built once. |
 | Region pack JSON | `documents/packs/<id>.json` (`src/data/regionPacks.ts`) | A file, not one AsyncStorage value (Android can't read those back past ~2 MB). Old AsyncStorage copies move over on first read. |

@@ -16,6 +16,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 RUN = ROOT / "training/vision/results/field-v7"
 PTE = ROOT / "packs/models/eu-1k-field-v7-256.pte"
+PTE_INT8 = ROOT / "packs/models/eu-1k-field-v7-256-int8dyn.pte"  # what the app ships
 CKPT_SHA256 = "77eb33c0cea06324ab36187145680f64bab593ea07249396e2e7b485e2bc3c1a"
 ARCH, SIZE, OUT = "vit_small_patch16_224", 256, HERE / "out"
 
@@ -44,6 +45,7 @@ def build(ckpt, repo):
     for f in ("labels.csv", "species.csv", "ATTRIBUTION.md", "credits.csv.gz", "backgrounds.csv"):
         shutil.copy(RUN / f, OUT)
     shutil.copy(PTE, OUT)
+    shutil.copy(PTE_INT8, OUT)
 
 
 def check():
