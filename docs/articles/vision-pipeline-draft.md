@@ -10,7 +10,7 @@ I'm building [Critterboard](https://critterboard.app), an insect-collecting app 
 
 The app is still in development. I haven't prepared an Android test release yet. This document is an invitation to review the vision training and evaluation approach; you don't need to install the app to help.
 
-The current model covers 1,004 species. Its recorded top-1 score on the iNaturalist evaluation set is 82.4%, but that number needs an important qualification: while assembling this write-up, I found overlap between the later test manifest and an ancestor model's training manifest. I explain that below before interpreting the results.
+The current model covers 1,004 species. Its recorded top-1 score on the iNaturalist evaluation set is 82.4%, but that number needs an important qualification: while assembling this write-up, I found overlap between the later test manifest and an ancestor model's training manifest. I explain that below before interpreting the results. (Update, December 2026: measured since. On the 17,626 test photos that no model in the chain trained on, v7 scores 81.7% top-1 and 92.3% top-3, 0.8 points below the recorded figure; see the model card.)
 
 Phone testing also exposed a more visible problem. A model trained on closely framed insect photographs struggled when the insect occupied a small part of an ordinary phone photo. I tried additional training on synthetic scenes to address that mismatch. The synthetic benchmark improved, but I don't yet have a measured real-phone benchmark to establish how much of that improvement transfers.
 

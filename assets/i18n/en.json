@@ -77,7 +77,7 @@
       "takePhoto": "Take photo",
       "matching": "matching…",
       "needPackTitle": "Get the species pack",
-      "needPackBody": "Bug ID runs on your phone. Install the Central Europe pack (1,000+ species and the offline map, ~145 MB) once to start scanning.",
+      "needPackBody": "Bug ID runs on your phone. Install the Central Europe pack (1,000+ species and the offline map, ~80 MB) once to start scanning.",
       "needPackCta": "Open species packs",
       "modelNotReady": "The species model is still loading. Try again in a moment.",
       "modelFetching": "Fetching model… {pct}%",

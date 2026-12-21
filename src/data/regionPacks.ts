@@ -174,7 +174,7 @@ export async function downloadPackModel(
 /**
  * Does an updated pack need its model downloaded again? Only when the model
  * URL or its pinned checksum changed, or the file is missing (a pack update
- * may only add icons or names, and the model is ~90 MB).
+ * may only add icons or names, and the model is ~24 MB).
  */
 export async function needsModelDownload(
   documentDirectory: string,

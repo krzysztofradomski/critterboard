@@ -6,13 +6,13 @@ The successor of [`eu-1k-household-v3`](../household-v3/MODEL_CARD.md). It cover
 
 | | |
 |---|---|
-| File | **In the app since pack `eu-ce` v14 (model v7):** `packs/models/eu-1k-field-v7-256.pte` (256 px input, ExecuTorch, XNNPACK delegate, fp32, 88.5 MB) |
-| MD5 | `68c75780fadc704c29d6b923a2462f96` |
+| File | **In the app since pack `eu-ce` v17:** `packs/models/eu-1k-field-v7-256-int8dyn.pte` (256 px input, ExecuTorch, XNNPACK delegate, int8 weights for the Linear layers, 23.8 MB). Packs v14–v16 shipped the same model in fp32: `eu-1k-field-v7-256.pte`, 88.5 MB, MD5 `68c75780fadc704c29d6b923a2462f96` |
+| MD5 | `f2f40ce78894a103dc8cab7053faa92d` |
 | Architecture | ViT-S/16 (timm `vit_small_patch16_224`, 22M params), warm-started from household-v3 |
 | Classes | 1,004 species; `labels.csv` is identical to v3's, so the pack's `labelMap` is unchanged |
-| **Clean test** | **82.4% top-1 / 92.7% top-3** on 24,595 held-out iNaturalist photos, split by photographer (v3: 82.8% / 93.1%) |
+| **Clean test** | **81.7% top-1 / 92.3% top-3** on the 17,626 test photos no model in its warm-start chain trained on. On all 24,595 held-out photos: 82.4% / 92.7% (v3: 82.8% / 93.1%), which [includes leaked photos](#test-overlap) |
 | **Fake phone shots** | small bugs, tapped: **46.0%** top-1 (v3: 22.6%); small bugs, auto search: **33.8%** (v3: 14.4%). Table below |
-| Host latency | ~95 ms/image on an Apple M1 CPU (4 threads) |
+| Host latency | ~95 ms/image on an Apple M1 CPU (4 threads), fp32 and int8 alike |
 | Runtime | Exported with `executorch==1.0.1` (ET12), for `react-native-executorch` 0.9 / ExecuTorch ≥ 1.0 |
 
 ## Why
@@ -28,6 +28,35 @@ Code: `training/vision/` (`field_aug.py`, `field_eval.py`, `calibrate.py`, `scan
 3. **Field shots** (`--field-p 0.5`): half the training photos are pasted at 30–90% of the crop onto a random train background, with a wide feathered edge so there is no hard rectangle. 30% of all photos are also degraded: scaled down 1–3× and back up, slightly blurred, sensor noise, JPEG quality 55–92.
 4. **Fine-tune:** 2 epochs at 256 px from v3, AdamW lr 1e-4, label smoothing 0.1, drop-path 0.1, batch 48, on an Apple M1 (MPS, fp32), 5 h 51 min. Val top-1 went 79.8% → 81.9% across the two epochs.
 5. **Confidence:** a temperature was fitted on fake shots of **val** photos run through the app's crop search. It came out at **T = 1.00**, so v7's scores already match its accuracy there, and no scaling is baked in.
+
+## Int8 build
+
+`export.py --int8-dynamic` quantises the weights of every Linear layer to int8 (per channel) and the activations on the fly at each inference. In a ViT that is almost all of the weights, so the file shrinks from 88.5 MB to 23.8 MB. The non-delegated operators are the same five as in the fp32 file (LayerNorm, copies), so the app's runtime needs nothing new.
+
+Static int8 (weights and activations, calibrated on 512 train photos) was tried too and rejected: 22.9 MB, but 3.8 points lower top-1 on clean photos and 3–6 points lower on fake shots.
+
+| | fp32 | **dynamic int8 (ships)** | static int8 |
+|---|---|---|---|
+| Size | 88.5 MB | **23.8 MB** | 22.9 MB |
+| Clean test, unseen photos (17,626) | 81.65% / 92.31% | **81.65% / 92.39%** | 77.83% / 90.00% |
+| Clean test, all photos (24,595) | 82.43% / 92.72% | **82.44% / 92.77%** | 78.59% / 90.52% |
+| Fake shots: big auto / big tapped / small auto / small tapped | 78.4 / 81.0 / 33.8 / 46.0% | **78.6 / 80.8 / 33.6 / 45.8%** | 75.0 / 75.8 / 32.2 / 40.8% |
+
+Scored with `overlap_eval.py` and `field_eval.py synth` on the `.pte` files. The fake-shot run here gave 81.0% for big tapped bugs where the October run below gave 81.2%; the other fp32 numbers match it exactly.
+
+## Test overlap
+
+v7 was warm-started from household-v3, itself from `commercial-1k-v1`, whose split was different. 6,969 of the 24,595 test photos on disk were train photos of `commercial-1k-v1` (6,971 in the credits; two are missing). `overlap_eval.py` scores the two parts apart:
+
+| fp32 | Photos | Top-1 | Top-3 |
+|---|---|---|---|
+| Never trained on | 17,626 | **81.65%** | **92.31%** |
+| Trained on by `commercial-1k-v1` | 6,969 | 84.47% | 93.72% |
+| All | 24,595 | 82.43% | 92.72% |
+
+So the published 82.4% was 0.8 points too high. The leaked photos score 2.8 points higher, though they are not spread over species the same way as the rest, so not all of that gap is memory.
+
+The fake shots below use test photos from the same list. Re-run with `--exclude-trained` (500 shots, all from never-trained photos), fp32 gives 77.2 / 82.6 / 33.8 / 45.6% (big auto / big tapped / small auto / small tapped) and dynamic int8 77.2 / 82.4 / 33.8 / 45.6%, within about 1.5 points of the table below, which is within the noise of 500 shots.
 
 ## Fake phone shots
 
@@ -61,7 +90,7 @@ As v3 (see its "Licensing", "Obligations when you ship it" and "Residual risks")
 
 ## Known limitations
 
-- **The test set is not fully independent.** 6,971 of the 24,599 photos in the test list were in the training split of `commercial-1k-v1`, the first model in this one's warm-start chain. The scores are probably optimistic; by how much has not been measured. See `docs/articles/vision-pipeline-draft.md`.
+- **The test set was not fully independent.** 6,969 of the 24,595 test photos were in the training split of `commercial-1k-v1`, the first model in this one's warm-start chain. Measured in [Test overlap](#test-overlap): 81.7% on never-trained photos against the 82.4% first published.
 - **The fake shots flatter v7.** They come from the same generator v7 was trained with, though on held-out photos and backgrounds. Real phone photos are the honest test: `field_eval.py photos --dir <folder> --pte <v3> <v7>` compares models side by side.
 - **Auto-search confidence stays low** (45% mean on big bugs, which are right 78% of the time). Most of that comes from the app averaging its crop groups (`combineScores`), not from the model.
 - **Small bugs are still hard:** under half are right even when tapped. When the app goes straight to Result for a small tapped bug, it is wrong about 1 time in 8 (v3: 1 in 3).

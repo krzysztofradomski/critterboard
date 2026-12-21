@@ -1,23 +1,23 @@
 {
  "/support/": {
-  "hash": "d3ebfaff12cefa03",
+  "hash": "fab89992beb28dbe",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-21"
  },
  "/support/pl/": {
-  "hash": "67f09d52141adcb3",
+  "hash": "f9910b1e2bda62a4",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-21"
  },
  "/support/de/": {
-  "hash": "9b079fff76f6f1b2",
+  "hash": "fa295856f0361406",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-21"
  },
  "/support/es/": {
-  "hash": "1d315d1d0177d24f",
+  "hash": "b0abab620960adc8",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-21"
  },
  "/privacy/": {
   "hash": "1ba8e0f6ce2ca052",
@@ -260,44 +260,44 @@
   "modified": "2026-12-20"
  },
  "/open-source-insect-identification/": {
-  "hash": "c836bea2a3d5404a",
+  "hash": "69b6d3badbaed31a",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-21"
  },
  "/open-source-insect-identification/pl/": {
-  "hash": "276553f0224659e6",
+  "hash": "dfb43e56bc24bf5a",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-21"
  },
  "/open-source-insect-identification/de/": {
-  "hash": "528a4b174e33f709",
+  "hash": "40f667ccdaab8095",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-21"
  },
  "/open-source-insect-identification/es/": {
-  "hash": "12c83c34a3f85c2d",
+  "hash": "4efa7cd4e5184026",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-21"
  },
  "/offline-insect-identification/": {
-  "hash": "62ad2e2462b4f3bb",
+  "hash": "f78898ef43854b69",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-21"
  },
  "/offline-insect-identification/pl/": {
-  "hash": "c4a728f19ee5aa1a",
+  "hash": "2c5cc436db1c2d02",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-21"
  },
  "/offline-insect-identification/de/": {
-  "hash": "6eab91078b61322a",
+  "hash": "42496312e4054952",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-21"
  },
  "/offline-insect-identification/es/": {
-  "hash": "306ce6ab1d64c1fd",
+  "hash": "57f184484c24c236",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-21"
  },
  "/": {
   "hash": "f58ed0d78e31f3d5",
@@ -320,9 +320,9 @@
   "modified": "2026-12-20"
  },
  "/train-vision-model/": {
-  "hash": "6993c900156426dc",
+  "hash": "bfadc7e17d4822c1",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-21"
  },
  "/train-vision-model/pl/": {
   "hash": "b92980998ae75eef",

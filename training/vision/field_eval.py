@@ -24,6 +24,7 @@ from PIL import Image, ImageOps
 import scan_crops as sc
 from download import fetch_photo, rows_from_credits
 from field_aug import paste
+from overlap_eval import trained_ids
 
 MEAN = np.array([0.485, 0.456, 0.406], np.float32)
 STD = np.array([0.229, 0.224, 0.225], np.float32)
@@ -97,14 +98,21 @@ def cover(bg, size):
     return bg.crop((x, y, x + size[0], y + size[1]))
 
 
-def make_shots(data: Path, latin, n: int, split="test", backgrounds="test"):
-    """[(cond, label, shot, tap_xy)] and the search area; deterministic. The test uses test
-    photos on test backgrounds; calibrate.py uses val photos on train backgrounds."""
-    rng = random.Random(0)
+def photo_pools(credits: Path, species_csv: Path, split: str, exclude=frozenset()):
+    """{taxon: [photo_id]} of one split, minus excluded IDs."""
     by_taxon = {}
-    for pid, _ext, _lic, taxon, photo_split in rows_from_credits(CREDITS, data / "species.csv"):
-        if photo_split == split:
+    for pid, _ext, _lic, taxon, photo_split in rows_from_credits(credits, species_csv):
+        if photo_split == split and pid not in exclude:
             by_taxon.setdefault(taxon, []).append(pid)
+    return by_taxon
+
+
+def make_shots(data: Path, latin, n: int, split="test", backgrounds="test", exclude=frozenset()):
+    """[(cond, label, shot, tap_xy)] and the search area; deterministic. The test uses test
+    photos on test backgrounds; calibrate.py uses val photos on train backgrounds.
+    exclude: photo IDs to skip, e.g. ones an earlier model in the warm-start chain trained on."""
+    rng = random.Random(0)
+    by_taxon = photo_pools(CREDITS, data / "species.csv", split, exclude)
     with (data / "species.csv").open() as f:
         taxa = [(r["taxon_id"], r["latin"]) for r in csv.DictReader(f)]
     bgs = sorted((data / "backgrounds" / backgrounds).glob("*.jpg"))
@@ -158,7 +166,8 @@ def score(preds, labels):
 
 def synth(args):
     latin = read_labels(args.labels)
-    shots, area = make_shots(args.data, latin, args.n)
+    exclude = trained_ids(args.exclude_trained) if args.exclude_trained else frozenset()
+    shots, area = make_shots(args.data, latin, args.n, exclude=exclude)
     report = {}
     for pte in args.pte:
         m = load_method(pte)
@@ -218,6 +227,8 @@ def main():
     s.add_argument("--data", type=Path, required=True)
     s.add_argument("--n", type=int, default=500)
     s.add_argument("--out", type=Path, required=True)
+    s.add_argument("--exclude-trained", type=Path, nargs="+",
+                   help="credits.csv.gz of earlier runs: skip photos they trained on")
     p = sub.add_parser("photos")
     p.add_argument("--dir", type=Path, required=True)
     for q in (s, p):

@@ -66,7 +66,7 @@ export function labelToBugId(label: string): string | undefined {
 type Module = ClassificationModule<Record<string, number>>;
 
 /**
- * Loading the .pte (~88 MB) takes seconds, and Scan unmounts on every navigation, so the loaded
+ * Loading the .pte (~24 MB) takes seconds, and Scan unmounts on every navigation, so the loaded
  * model outlives the screen: Scan → Result → Scan reuses it. It is freed RELEASE_AFTER_MS after
  * the last user lets go, so it doesn't sit in RAM next to the chat model all session.
  */

@@ -193,3 +193,11 @@ def test_score_reports_the_apps_direct_to_result_rule():
     r = fe.score(preds, [0, 0, 2])
     assert np.isclose(r["direct_rate"], 2 / 3)
     assert np.isclose(r["direct_precision"], 0.5)
+
+
+def test_photo_pools_skip_excluded_ids(tmp_path):
+    cr, sp = _write(tmp_path)
+    with gzip.open(cr, "at", newline="") as f:
+        csv.writer(f).writerow(["4", "CC0", "D", "d", "Harmonia axyridis", "test", ""])
+    assert fe.photo_pools(cr, sp, "test") == {"48484": ["1", "4"]}
+    assert fe.photo_pools(cr, sp, "test", exclude={"1"}) == {"48484": ["4"]}

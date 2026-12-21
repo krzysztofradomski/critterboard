@@ -33,7 +33,7 @@ CONTENT = {
 "en": [
  ("start", "Getting started", [
    "Open the <b>Scan</b> tab, point the camera at an insect and take the photo. Critterboard identifies it on your phone, adds it to your <b>Dex</b> and gives you XP.",
-   "Identification needs a regional pack. Go to <b>Me → Brains</b>, pick your region and tap <b>Get</b>. The pack holds the species list and the BugNet vision model (about 88 MB) and is downloaded once.",
+   "Identification needs a regional pack. Go to <b>Me → Brains</b>, pick your region and tap <b>Get</b>. The pack holds the species list and the BugNet vision model (about 24 MB) and is downloaded once.",
  ]),
  ("regions", "Regional packs and the offline map", [
    "Only one regional pack is active at a time. It decides which species Critterboard can recognise and which map you see. Right now Central Europe is available; other regions are marked <i>soon</i>.",
@@ -89,7 +89,7 @@ CONTENT = {
 "pl": [
  ("start", "Pierwsze kroki", [
    "Otwórz zakładkę <b>Skan</b>, skieruj aparat na owada i zrób zdjęcie. Critterboard rozpoznaje go na telefonie, dodaje do twojego <b>Dexa</b> i przyznaje XP.",
-   "Rozpoznawanie wymaga pakietu regionalnego. Wejdź w <b>Ja → Mózg</b>, wybierz swój region i dotknij <b>Pobierz</b>. Pakiet zawiera listę gatunków i model wizji BugNet (ok. 88 MB) i pobiera się tylko raz.",
+   "Rozpoznawanie wymaga pakietu regionalnego. Wejdź w <b>Ja → Mózg</b>, wybierz swój region i dotknij <b>Pobierz</b>. Pakiet zawiera listę gatunków i model wizji BugNet (ok. 24 MB) i pobiera się tylko raz.",
  ]),
  ("regions", "Pakiety regionalne i mapa offline", [
    "Naraz aktywny jest tylko jeden pakiet regionalny. Decyduje, które gatunki Critterboard rozpozna i jaką mapę zobaczysz. Na razie dostępna jest Europa Środkowa; pozostałe regiony oznaczono jako <i>wkrótce</i>.",
@@ -145,7 +145,7 @@ CONTENT = {
 "de": [
  ("start", "Erste Schritte", [
    "Öffne den Tab <b>Scan</b>, richte die Kamera auf ein Insekt und mach das Foto. Critterboard erkennt es auf deinem Telefon, legt es in deinem <b>Dex</b> ab und gibt dir XP.",
-   "Für die Erkennung brauchst du ein Regionalpaket. Gehe zu <b>Ich → Hirn</b>, wähle deine Region und tippe auf <b>Laden</b>. Das Paket enthält die Artenliste und das Vision-Modell BugNet (etwa 88 MB) und wird nur einmal geladen.",
+   "Für die Erkennung brauchst du ein Regionalpaket. Gehe zu <b>Ich → Hirn</b>, wähle deine Region und tippe auf <b>Laden</b>. Das Paket enthält die Artenliste und das Vision-Modell BugNet (etwa 24 MB) und wird nur einmal geladen.",
  ]),
  ("regions", "Regionalpakete und Offline-Karte", [
    "Es ist immer nur ein Regionalpaket aktiv. Es bestimmt, welche Arten Critterboard erkennt und welche Karte du siehst. Derzeit gibt es Mitteleuropa; andere Regionen sind als <i>bald</i> markiert.",
@@ -201,7 +201,7 @@ CONTENT = {
 "es": [
  ("start", "Primeros pasos", [
    "Abre la pestaña <b>Escanear</b>, apunta la cámara a un insecto y haz la foto. Critterboard lo identifica en tu teléfono, lo añade a tu <b>Dex</b> y te da XP.",
-   "La identificación necesita un pack regional. Ve a <b>Yo → Cerebro</b>, elige tu región y toca <b>Descargar</b>. El pack incluye la lista de especies y el modelo de visión BugNet (unos 88 MB) y se descarga una sola vez.",
+   "La identificación necesita un pack regional. Ve a <b>Yo → Cerebro</b>, elige tu región y toca <b>Descargar</b>. El pack incluye la lista de especies y el modelo de visión BugNet (unos 24 MB) y se descarga una sola vez.",
  ]),
  ("regions", "Packs regionales y mapa sin conexión", [
    "Solo hay un pack regional activo a la vez. Decide qué especies reconoce Critterboard y qué mapa ves. Ahora mismo está disponible Europa Central; las demás regiones aparecen como <i>próximamente</i>.",

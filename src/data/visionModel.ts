@@ -7,7 +7,7 @@
 export const VISION_MODEL = {
   name: 'BugNet',
   id: 'eu-1k-field-v7',
-  sizeMb: 88,
+  sizeMb: 24,
   species: 1004,
 } as const;
 

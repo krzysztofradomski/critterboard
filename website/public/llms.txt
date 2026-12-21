@@ -5,7 +5,7 @@
 Key facts:
 
 - Identification runs entirely on the device, with no photo upload. A photo leaves the phone only if the user taps an online image search (Google Lens or Bing), or opts in to share it for training the next model (off by default).
-- Each region has its own pack, trained only on the species found there. The Central Europe pack is about 145 MB: an 88 MB species-recognition model and a 56 MB offline map of Europe. Download it once on Wi-Fi; after that the app works with no signal.
+- Each region has its own pack, trained only on the species found there. The Central Europe pack is about 80 MB: a 24 MB species-recognition model and a 56 MB offline map of Europe. Download it once on Wi-Fi; after that the app works with no signal.
 - Game loop: XP and levels (rarer species earn more), daily streaks with freezes, weekly quests, badges, species cards and an offline map of every catch.
 - Online features (global and weekly rankings, following friends, sharing sighting locations) are opt-in and off by default. There are still no accounts, and users can delete their online data at any time.
 - Usage statistics and error reports are a separate opt-in, off by default. When on, they go to maywind.app, a service run by Critterboard's developer, with a random ID and no name, photos, species or exact location.

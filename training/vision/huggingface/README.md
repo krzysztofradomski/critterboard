@@ -62,7 +62,7 @@ It does well on clear, close photos and much worse on small bugs in ordinary pho
 
 | Test | Top-1 | Top-3 |
 |---|---|---|
-| Clean iNaturalist photos (24,595) | 82.4% | 92.7% |
+| Clean iNaturalist photos never trained on (17,626) | 81.7% | 92.3% |
 | Simulated phone shot, large bug, cropped around it | 81.2% | 90.0% |
 | Simulated phone shot, large bug, position unknown | 78.4% | 89.0% |
 | Simulated phone shot, **small bug**, cropped around it | **46.0%** | 59.6% |
@@ -70,7 +70,7 @@ It does well on clear, close photos and much worse on small bugs in ordinary pho
 
 The simulated shots are 500 test photos, one per species, pasted onto plant backgrounds. "Position unknown" means the app's own search, which tries several crops and combines them. The same generator was used in training, so these numbers flatter the model. It has not been scored on a labelled set of real phone photos. All numbers were measured on the `.pte` file.
 
-**The clean-photo score is probably too high.** The model was fine-tuned in several stages, and 6,971 of the 24,599 photos in its test list had been used to train the first stage. The simulated shots use photos from the same list. How much this changes the scores has not been measured.
+**About the test photos.** The model was fine-tuned in several stages, and 6,969 of the 24,595 test photos had been used to train the first stage. The clean-photo row leaves them out; with them it would read 82.4% / 92.7%. The simulated shots use photos from the same list; re-run with only never-trained photos, they change by at most 1.6 points, which is within the noise of 500 shots.
 
 ## Limits
 

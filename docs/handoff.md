@@ -197,7 +197,7 @@ training/vision/stream_photos.sh && python training/vision/download.py --data $D
 ## Known risks
 
 - **Model not yet loaded on a device.** The exporter (`executorch` 1.0.1) was chosen to match the app's ET12 runtime, and all operators are supported kernels, but only a phone run proves it.
-- **88 MB model download** on pack install, plus the 9.1 MB icon file. A static-int8 build (22.8 MB) did not load in the ExecuTorch runtime.
+- **24 MB model download** on pack install (dynamic int8 since pack v17; it was 88 MB in fp32), plus the 9.1 MB icon file. An earlier static-int8 build (22.8 MB) did not load in the ExecuTorch runtime; static int8 also loses about 4 points.
 - **Icon split on the device** (1,000 small file writes) is untested on a phone; see §3.
 - **Chat** needs Apple Intelligence: iPhone 15 Pro or later, iOS 26+, turned on, app not in Polish (ADR 009). Nothing to download or license.
 - **Licence notices:** the model's Apache-2.0 notice and CC-BY photo credits are linked from Settings → Open source libraries → On-device models. Keep them there if you fork the app.

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import pack from '../../../../packs/eu-ce.json';
 import manifest from '../../../../packs/manifest.json';
 import { BUGS, type Bug } from '@/data/bugs';
+import { VISION_MODEL } from '@/data/visionModel';
 import { RARITY_COLOR } from '@/tokens/pb';
 
 const TRAITS = new Set(['pollinator', 'beetle', 'butterfly', 'wasp', 'damselfly', 'bug']);
@@ -13,6 +14,11 @@ describe('packs/eu-ce.json', () => {
     expect(manifest.packs['eu-ce'].version).toBe(pack.version);
     // A pack update may keep its model (e.g. v5 only added icons).
     expect(pack.modelVersion).toBeLessThanOrEqual(pack.version);
+  });
+
+  it('states the size of the model file it downloads', () => {
+    // Brains and Credits show VISION_MODEL.sizeMb as the download size.
+    expect(VISION_MODEL.sizeMb).toBe(Math.round(pack.modelBytes / 1e6));
   });
 
   it('has an icon for every species the model knows, packed back to back in the atlas', () => {

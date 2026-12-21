@@ -127,7 +127,9 @@ The measurement is now repeatable: `training/vision/field_eval.py synth` builds 
 | Small, tapped | 22.6% / 29.2% | **46.0% / 59.6%** | 15% → 27%, 64% → 87% |
 | Live guess (1× reticle crop), big | 59.2% / 74.2% | **71.8% / 84.4%** | auto-snap at ≥ 0.85: 19% → 28% of frames, right 96.8% → 97.9% |
 
-Clean iNaturalist test photos: 82.4% top-1 (v3: 82.8%).
+Clean iNaturalist test photos: 81.7% top-1 on the 17,626 that no earlier model trained on; 82.4% on all of them, leaked ones included (v3: 82.8%).
+
+Since pack v17 the app downloads v7 as dynamic int8: 23.8 MB instead of 88.5 MB, same scores (see the [model card](../training/vision/results/field-v7/MODEL_CARD.md#int8-build)).
 
 - **Confidence:** v7 needs no temperature. Fitted on fake val shots through the crop search, it comes out at T = 1.0. Fitting on clean photos instead (`calibrate.py` without `--field-pte`) would sharpen v3 (T = 0.75) and make small tapped bugs snap wrongly half the time.
 - **Auto search stays unsure** (45% mean confidence on big bugs that are right 78% of the time). The cause is `combineScores` averaging four groups, of which the wide crops often disagree. That is an app change, not done yet.

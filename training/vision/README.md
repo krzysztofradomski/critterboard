@@ -38,9 +38,10 @@ training/vision/stream_photos.sh
 
 ## Results — eu-1k-field-v7 (Oct 2026)
 
-In the app since pack `eu-ce` v14 (model v7): [`results/field-v7/MODEL_CARD.md`](results/field-v7/MODEL_CARD.md). It is household-v3 fine-tuned for 2 epochs on its own photos, half of them turned into **field shots** (`field_aug.py`: pasted small onto CC0 plant backgrounds, degraded like the app's phone crops).
+In the app since pack `eu-ce` v14 (model v7), as dynamic int8 (23.8 MB) since v17: [`results/field-v7/MODEL_CARD.md`](results/field-v7/MODEL_CARD.md). It is household-v3 fine-tuned for 2 epochs on its own photos, half of them turned into **field shots** (`field_aug.py`: pasted small onto CC0 plant backgrounds, degraded like the app's phone crops).
 
-- Clean test: 82.4% / 92.7% (v3: 82.8% / 93.1%).
+- Clean test: 81.7% / 92.3% on the 17,626 test photos no earlier model trained on (`overlap_eval.py`); 82.4% / 92.7% on all of them (v3: 82.8% / 93.1%).
+- Dynamic int8 (`export.py --int8-dynamic`): same scores, 23.8 MB instead of 88.5 MB. Static int8 lost 3.8 points.
 - Fake phone shots (`field_eval.py`): small bugs, tapped, 46.0% top-1 (v3: 22.6%); small bugs, auto search, 33.8% (v3: 14.4%).
 - Run files are on the branch `field-v7-results`.
 
@@ -55,6 +56,12 @@ python calibrate.py --data $DATA --arch vit_small_patch16_224 --ckpt runs/v7/bes
     --out runs/v7/temperature.json --field-pte runs/v7/model_fp32.pte   # T on fake val shots; v7: 1.0
 python field_eval.py synth --data $DATA --pte <v3.pte> runs/v7/model_fp32.pte --labels labels.csv --out field.json
 python field_eval.py photos --dir ~/critterboard-field --pte <v3.pte> runs/v7/model_fp32.pte --labels labels.csv
+# The shipped file (flatc comes with executorch: put the venv's bin on PATH)
+python export.py --data $DATA --arch vit_small_patch16_224 --ckpt runs/v7/best.pth --out runs/v7 --size 256 --int8-dynamic
+# Scores without the test photos commercial-1k-v1 trained on
+C="results/commercial-1k-v1/credits.csv.gz results/household-v3/credits.csv.gz"
+python overlap_eval.py --data $DATA --pte runs/v7/model_fp32.pte runs/v7/model_int8dyn.pte --credits $C
+python field_eval.py synth --data $DATA --pte runs/v7/model_int8dyn.pte --labels labels.csv --out field-unseen.json --exclude-trained $C
 ```
 
 (`best.pth` of v3 lives on the branch `household-v2-results`: `git show household-v2-results:training/vision/results/household-v3/best.pth > best.pth`.)
@@ -96,7 +103,7 @@ Previous model (v2): EfficientNetV2-S, 20 species, 77% top-1, no XNNPACK delegat
 
 **Resolution:** trained up to 192 px, evaluated at 224 px (+2.9 points: 80.9% → 83.7%). This is the "FixRes" train/test resolution effect.
 
-**Quantisation tried and rejected:** static int8 (15.6 MB) dropped to 74.8% top-1, because ConvNeXt's LayerNorm/GELU activations don't take PTQ well. Dynamic int8 on Linear layers kept accuracy (82.9% on 1k images) but produced no size saving with ExecuTorch 1.0.1. fp32 ships.
+**Quantisation tried and rejected:** static int8 (15.6 MB) dropped to 74.8% top-1, because ConvNeXt's LayerNorm/GELU activations don't take PTQ well. Dynamic int8 on Linear layers kept accuracy (82.9% on 1k images) but produced no size saving with ExecuTorch 1.0.1. fp32 ships. (This was ConvNeXt. On the ViT, whose weights are nearly all Linear, dynamic int8 cuts the file to a quarter and ships since `eu-ce` v17.)
 
 **Delegation:** all convolutions, GELU, add/mul and the classifier run on XNNPACK. The 19 LayerNorms and reshape/copy nodes run on the default kernels (ExecuTorch 1.0's XNNPACK backend doesn't delegate LayerNorm).
 

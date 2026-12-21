@@ -922,3 +922,15 @@ Purpose: assemble the existing training documentation into a technical draft tha
 
 - [ ] Follow-up: audit actual training-image lineage, reconcile run inventory counts, and update the older model-card evaluation claims accordingly; design an untouched evaluation set before a performance announcement.
 - [ ] Follow-up: author reviews the draft, then share the approved document and collect external technical feedback. No reviews have been solicited yet.
+
+## Int8 vision model and test-overlap scores (2026-12-21)
+
+- [x] Dynamic int8 export of `eu-1k-field-v7` (`export.py --int8-dynamic`): 23.8 MB instead of 88.5 MB; same non-delegated operators as fp32
+- [x] Scores on the `.pte`: clean test 82.44% / 92.77% (fp32 82.43% / 92.72%); fake shots within 0.2 points. Static int8 rejected (−3.8 points)
+- [x] `overlap_eval.py`: scores apart for the 6,969 test photos `commercial-1k-v1` trained on. fp32 on the 17,626 others: 81.65% / 92.31% (was published as 82.4%)
+- [x] `field_eval.py synth --exclude-trained`: fake shots from never-trained photos only; fp32 moves at most 1.6 points
+- [x] Pack `eu-ce` v17 points at `packs/models/eu-1k-field-v7-256-int8dyn.pte`; `VISION_MODEL.sizeMb` 24, checked against the pinned size by a test
+- [x] Model card, training README, roadmap, handoff, website copy and app text updated (pack now about 80 MB with the map)
+- [x] Load and classify with the int8 file in the app: Release build on the iPhone 17 simulator, int8 file swapped into Documents; same photo gives the same answer as fp32 (Harmonia axyridis, 76%)
+- [ ] Phone check on the 13 mini: load time and scan latency with int8
+- [ ] Ask: upload the int8 `.pte` and the corrected card to Hugging Face; deploy the website

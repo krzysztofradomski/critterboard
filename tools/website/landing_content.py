@@ -23,7 +23,7 @@ LANDING = {
        "Critterboard downloads a small image-recognition model once and runs it on your phone. The photo doesn't have to go to a server and back, so there is nothing to wait for and nothing to upload.",
        "The model is trained for one region. The first pack covers Central Europe and knows about 1,000 species, mostly insects, plus common spiders and their relatives."]),
      ("Before you set off", [
-       "Download the Central Europe pack on Wi-Fi. It is about 145 MB: 88 MB for the model and 56 MB for the map. After that you can switch the connection off."]),
+       "Download the Central Europe pack on Wi-Fi. It is about 80 MB: 24 MB for the model and 56 MB for the map. After that you can switch the connection off."]),
      ("What still needs internet", [
        ("ul", ["Downloading or updating a pack.",
                "Rankings, friends and shared sightings. They are optional and off by default.",
@@ -51,7 +51,7 @@ LANDING = {
        "Critterboard raz pobiera mały model rozpoznawania obrazu i uruchamia go w telefonie. Zdjęcie nie musi wędrować na serwer i z powrotem, więc nie ma na co czekać ani czego wysyłać.",
        "Model jest przygotowany dla konkretnego regionu. Pierwszy pakiet obejmuje Europę Środkową i zna około 1000 gatunków: głównie owady, a do tego pospolite pająki i ich krewnych."]),
      ("Zanim ruszysz w teren", [
-       "Pobierz pakiet Europy Środkowej przez Wi-Fi. Zajmuje około 145 MB: 88 MB to model, a 56 MB mapa. Potem możesz wyłączyć internet."]),
+       "Pobierz pakiet Europy Środkowej przez Wi-Fi. Zajmuje około 80 MB: 24 MB to model, a 56 MB mapa. Potem możesz wyłączyć internet."]),
      ("Do czego internet jest potrzebny", [
        ("ul", ["Do pobrania lub aktualizacji pakietu.",
                "Do rankingów, znajomych i wspólnych obserwacji. Są opcjonalne i domyślnie wyłączone.",
@@ -79,7 +79,7 @@ LANDING = {
        "Critterboard lädt einmal ein kleines Bilderkennungsmodell herunter und führt es auf dem Handy aus. Das Foto muss nicht erst zu einem Server und zurück. Du wartest also nicht und lädst nichts hoch.",
        "Das Modell ist auf eine Region zugeschnitten. Das erste Paket deckt Mitteleuropa ab und kennt rund 1.000 Arten: vor allem Insekten, dazu häufige Spinnen und ihre Verwandten."]),
      ("Bevor du losziehst", [
-       "Lade das Mitteleuropa-Paket im WLAN herunter. Es ist etwa 145 MB groß: 88 MB für das Modell und 56 MB für die Karte. Danach kannst du die Verbindung ausschalten."]),
+       "Lade das Mitteleuropa-Paket im WLAN herunter. Es ist etwa 80 MB groß: 24 MB für das Modell und 56 MB für die Karte. Danach kannst du die Verbindung ausschalten."]),
      ("Wofür du doch Internet brauchst", [
        ("ul", ["Zum Herunterladen oder Aktualisieren eines Pakets.",
                "Für Ranglisten, Freunde und geteilte Funde. Das ist optional und standardmäßig aus.",
@@ -107,7 +107,7 @@ LANDING = {
        "Critterboard descarga una sola vez un pequeño modelo de reconocimiento de imágenes y lo ejecuta en el móvil. La foto no tiene que ir a un servidor y volver, así que no hay esperas ni nada que subir.",
        "El modelo está preparado para una región. El primer paquete cubre Europa Central y conoce unas 1000 especies: sobre todo insectos, además de arañas comunes y sus parientes."]),
      ("Antes de salir", [
-       "Descarga el paquete de Europa Central con wifi. Ocupa unos 145 MB: 88 MB del modelo y 56 MB del mapa. Después puedes desconectarte."]),
+       "Descarga el paquete de Europa Central con wifi. Ocupa unos 80 MB: 24 MB del modelo y 56 MB del mapa. Después puedes desconectarte."]),
      ("Para qué sí necesitas internet", [
        ("ul", ["Para descargar o actualizar un paquete.",
                "Para los rankings, los amigos y los avistamientos compartidos. Son opcionales y vienen desactivados.",

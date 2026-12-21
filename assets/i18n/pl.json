@@ -77,7 +77,7 @@
       "takePhoto": "Zrób zdjęcie",
       "matching": "dopasowuję…",
       "needPackTitle": "Pobierz paczkę gatunków",
-      "needPackBody": "Rozpoznawanie działa na Twoim telefonie. Zainstaluj raz paczkę Europa Środkowa (1000+ gatunków i mapa offline, ok. 145 MB), aby zacząć skanować.",
+      "needPackBody": "Rozpoznawanie działa na Twoim telefonie. Zainstaluj raz paczkę Europa Środkowa (1000+ gatunków i mapa offline, ok. 80 MB), aby zacząć skanować.",
       "needPackCta": "Otwórz paczki gatunków",
       "modelNotReady": "Model gatunków wciąż się wczytuje. Spróbuj za chwilę.",
       "modelFetching": "Pobieranie modelu… {pct}%",
