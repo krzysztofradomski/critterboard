@@ -130,7 +130,7 @@ to install.
 | `preview` | internal | device build, ad-hoc | `.apk` | share a testable build over a link |
 | `production` | store | App Store / TestFlight | `.aab` (app bundle) | what gets submitted |
 
-`appVersionSource` is `remote` and `production` sets `autoIncrement: true`, so EAS owns the iOS **build number** and Android **versionCode** and bumps them every production build. The human-facing marketing version stays in `app.json` → `expo.version` (currently `1.4.0`) — bump it there for each release.
+`appVersionSource` is `remote` and `production` sets `autoIncrement: true`, so EAS owns the iOS **build number** and Android **versionCode** and bumps them every production build. The human-facing marketing version stays in `app.json` → `expo.version` (currently `1.5.0`) — bump it there for each release. It must change whenever native code does (an SDK upgrade, a new native module): `runtimeVersion` follows the app version, so an over-the-air update only reaches builds of the same version.
 
 Each profile has a matching `channel` for EAS Update OTA delivery if/when that gets wired up.
 

@@ -1,0 +1,2 @@
+# Only install versions published at least 7 days ago (in minutes), so a compromised release is usually pulled first.
+minimumReleaseAge: 10080

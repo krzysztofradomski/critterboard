@@ -2,6 +2,7 @@ import type React from "react";
 import { useEffect, useRef } from "react";
 import { Animated, Modal, Pressable, StyleSheet, View } from "react-native";
 
+import { ENTRANCE_NATIVE_DRIVER } from "@/lib/animation";
 import { PB } from "@/tokens/pb";
 
 /**
@@ -30,8 +31,8 @@ export function ModalShell({
 		ty.setValue(20);
 		opacity.setValue(0);
 		Animated.parallel([
-			Animated.spring(ty, { toValue: 0, useNativeDriver: true, friction: 8, tension: 90 }),
-			Animated.timing(opacity, { toValue: 1, duration: 200, useNativeDriver: true }),
+			Animated.spring(ty, { toValue: 0, useNativeDriver: ENTRANCE_NATIVE_DRIVER, friction: 8, tension: 90 }),
+			Animated.timing(opacity, { toValue: 1, duration: 200, useNativeDriver: ENTRANCE_NATIVE_DRIVER }),
 		]).start();
 	}, [visible, ty, opacity]);
 

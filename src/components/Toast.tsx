@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Animated, StyleSheet, Text, View } from "react-native";
 import { Sticker } from "@/components/Sticker";
+import { ENTRANCE_NATIVE_DRIVER } from "@/lib/animation";
 import { useAppStore } from "@/store/useAppStore";
 import { PB } from "@/tokens/pb";
 
@@ -15,8 +16,8 @@ export function Toast() {
 		scale.setValue(0.88);
 		opacity.setValue(0);
 		Animated.parallel([
-			Animated.spring(scale, { toValue: 1, useNativeDriver: true, friction: 6, tension: 110 }),
-			Animated.timing(opacity, { toValue: 1, duration: 200, useNativeDriver: true }),
+			Animated.spring(scale, { toValue: 1, useNativeDriver: ENTRANCE_NATIVE_DRIVER, friction: 6, tension: 110 }),
+			Animated.timing(opacity, { toValue: 1, duration: 200, useNativeDriver: ENTRANCE_NATIVE_DRIVER }),
 		]).start();
 	}, [toast, scale, opacity]);
 

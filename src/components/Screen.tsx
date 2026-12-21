@@ -2,7 +2,7 @@ import type React from "react";
 import { useEffect, useRef } from "react";
 import { Animated, StyleSheet } from "react-native";
 
-import { USE_NATIVE_DRIVER } from "@/lib/animation";
+import { ENTRANCE_NATIVE_DRIVER } from "@/lib/animation";
 
 /**
  * Fade-up wrapper used by every screen, ported from the prototype's
@@ -19,12 +19,12 @@ export function Screen({ children, keyName }: { children: React.ReactNode; keyNa
 			Animated.timing(opacity, {
 				toValue: 1,
 				duration: 220,
-				useNativeDriver: USE_NATIVE_DRIVER,
+				useNativeDriver: ENTRANCE_NATIVE_DRIVER,
 			}),
 			Animated.timing(ty, {
 				toValue: 0,
 				duration: 220,
-				useNativeDriver: USE_NATIVE_DRIVER,
+				useNativeDriver: ENTRANCE_NATIVE_DRIVER,
 			}),
 		]).start();
 	}, [keyName, opacity, ty]);

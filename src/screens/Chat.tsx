@@ -7,6 +7,7 @@ import {
 	Platform,
 	Pressable,
 	ScrollView,
+	type ScrollViewInstance,
 	StyleSheet,
 	Text,
 	TextInput,
@@ -70,7 +71,7 @@ export function Chat() {
 	);
 	const [input, setInput] = useState("");
 	const [typing, setTyping] = useState(false);
-	const scrollRef = useRef<ScrollView | null>(null);
+	const scrollRef = useRef<ScrollViewInstance | null>(null);
 	/** Cancellation token for the in-flight `complete()` iteration. */
 	const abortRef = useRef<AbortController | null>(null);
 

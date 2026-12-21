@@ -3,10 +3,9 @@
 		"name": "Critterboard",
 		"slug": "critterboard",
 		"scheme": "critterboard",
-		"version": "1.4.0",
+		"version": "1.5.0",
 		"orientation": "portrait",
 		"userInterfaceStyle": "light",
-		"newArchEnabled": true,
 		"icon": "./assets/icons/icon-butterfly_1024x1024.png",
 		"splash": {
 			"image": "./assets/splashes/splash-stickerbug_1170x2532.png",
