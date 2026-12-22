@@ -4,6 +4,15 @@
 
 How Critterboard ships to **iOS TestFlight** and **Google Play internal testing** via [EAS](https://docs.expo.dev/eas/) (Expo Application Services). Managed workflow — no `ios/` or `android/` folders are committed; EAS prebuilds in the cloud.
 
+## Expo SDK 59 TestFlight release — 22 December 2026
+
+- App version **1.5.0**, iOS build **29**; source commit `362e79fa4cc46844d2f77d7bf9d820f63ed7e827` on `main`. Expo SDK 59, React Native 0.89, the int8 vision model and confidence-weighted auto search ([[ml-roadmap]]).
+- [EAS build](https://expo.dev/accounts/stronginarm/projects/critterboard/builds/410451d5-027d-4f12-91ea-795cf9aee6af) finished successfully; the [submission](https://expo.dev/accounts/stronginarm/projects/critterboard/submissions/ff3f5c5f-f7a7-4d2b-a5b0-01cb841d0516) finished without errors. Apple's processing state was not checked from here (no App Store Connect key on this machine).
+- Build 28 (commit `4b55a6d`) failed in `Build ExpoModulesJSI xcframework`: expo-modules-jsi 59.0.1 can't be archived on Xcode 27. Expo's fix (expo/expo#55584, in 59.0.3) is applied as `patches/expo-modules-jsi@59.0.1.patch` because 59.0.3 is younger than the 7-day install rule. Drop the patch when upgrading.
+- Before the build: lint clean, typecheck clean, 1,038 of 1,039 unit tests (the known Google Lens upload test fails). Release simulator build checked by hand: Home, Scan, Chat, Dex, the lightbox, and a gallery scan straight to Result.
+- Still to do: a phone check of this build, and the App Store privacy answers for the Maywind opt-in before external review.
+- `runtimeVersion` follows the app version, so 1.4.0 builds don't get this JS. No save schema, model pack or backend migration. Internal build 26 (1.4.0) remains the rollback candidate.
+
 ## Visual search TestFlight release — 15 November 2026
 
 - App version **1.4.0**, iOS build **26**; source commit `03554511de063671a02598e3280f680073fb8bb5` on `main`.
