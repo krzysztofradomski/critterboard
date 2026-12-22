@@ -17,6 +17,8 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 - [x] Screens opened from Home came up blank and untappable on RN 0.89: its C++ native Animated (`cxxNativeAnimatedEnabled`, now on by default) sometimes dropped a fade started in the commit that mounts its view, leaving opacity 0. Entrance fades (screens, dialogs, toasts) now run on the JS driver (`ENTRANCE_NATIVE_DRIVER` in `src/lib/animation.ts`); try the native driver again after the next RN upgrade, on a simulator, Home → Scan.
 - [x] App version 1.5.0: `runtimeVersion` follows the app version, and the SDK change is native, so 1.4.0 builds must not get this JS.
 - [x] Auto search weights crop groups by confidence ([[docs/ml-roadmap]], *Combining*).
+- [x] EAS archive failed on Xcode 27 in `Build ExpoModulesJSI xcframework`: `patches/expo-modules-jsi@59.0.1.patch` is Expo's own fix (expo/expo#55584), since 59.0.3 is younger than the 7-day rule.
+- [ ] From 2026-12-24: upgrade expo-modules-jsi to 59.0.3 or later and delete the patch and its `patchedDependencies` entry.
 - [ ] App Store Connect: update the privacy answers for the Maywind opt-in before submitting (author).
 - [ ] Phone check of the 1.5.0 build: live guess and auto snap, a gallery scan, Chat while a reply streams, the lightbox, map, Maywind events with a key.
 

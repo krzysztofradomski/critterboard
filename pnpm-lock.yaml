@@ -22,6 +22,11 @@ overrides:
   tar@>=7.0.0 <7.5.21: ^7.5.21
   yaml@>=2.0.0 <2.8.3: ^2.8.3
 
+patchedDependencies:
+  expo-modules-jsi@59.0.1:
+    hash: 010777c434bdb270b4acca202254a9e348fbe778fc55f534bf949b05e2520634
+    path: patches/expo-modules-jsi@59.0.1.patch
+
 importers:
 
   .:
@@ -690,7 +695,7 @@ packages:
 
   '@expo/bunyan@4.0.1':
     resolution: {integrity: sha512-+Lla7nYSiHZirgK+U/uYzsLv/X+HaJienbD5AKX1UQZHYfWaP+9uuQluRB4GrEVWF0GZ7vEVp/jzaOT9k/SQlg==}
-    engines: {node: '>=0.10.0'}
+    engines: {'0': node >=0.10.0}
 
   '@expo/cli@59.0.1':
     resolution: {integrity: sha512-B1vPCeKyHs1Uob7ghJ0gX9tOXFbJIR+vdbLEWLxU84WgZmgyKNeucAnYEtU+0WOvEjFRoVVrdHJBHEoL1Ni0OQ==}
@@ -7996,7 +8001,7 @@ snapshots:
 
   expo-modules-core@59.0.1(react-native-worklets@0.14.1(@babel/core@7.29.19)(@react-native/metro-config@0.89.0(@babel/core@7.29.19))(react-native@0.89.0(@babel/core@7.29.19)(@react-native/metro-config@0.89.0(@babel/core@7.29.19))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0))(react-native@0.89.0(@babel/core@7.29.19)(@react-native/metro-config@0.89.0(@babel/core@7.29.19))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0):
     dependencies:
-      expo-modules-jsi: 59.0.1(react-native@0.89.0(@babel/core@7.29.19)(@react-native/metro-config@0.89.0(@babel/core@7.29.19))(@types/react@19.3.4)(react@19.3.0))
+      expo-modules-jsi: 59.0.1(patch_hash=010777c434bdb270b4acca202254a9e348fbe778fc55f534bf949b05e2520634)(react-native@0.89.0(@babel/core@7.29.19)(@react-native/metro-config@0.89.0(@babel/core@7.29.19))(@types/react@19.3.4)(react@19.3.0))
       expo-modules-macros: 0.48.0
       invariant: 2.2.4
       react: 19.3.0
@@ -8004,7 +8009,7 @@ snapshots:
     optionalDependencies:
       react-native-worklets: 0.14.1(@babel/core@7.29.19)(@react-native/metro-config@0.89.0(@babel/core@7.29.19))(react-native@0.89.0(@babel/core@7.29.19)(@react-native/metro-config@0.89.0(@babel/core@7.29.19))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
 
-  expo-modules-jsi@59.0.1(react-native@0.89.0(@babel/core@7.29.19)(@react-native/metro-config@0.89.0(@babel/core@7.29.19))(@types/react@19.3.4)(react@19.3.0)):
+  expo-modules-jsi@59.0.1(patch_hash=010777c434bdb270b4acca202254a9e348fbe778fc55f534bf949b05e2520634)(react-native@0.89.0(@babel/core@7.29.19)(@react-native/metro-config@0.89.0(@babel/core@7.29.19))(@types/react@19.3.4)(react@19.3.0)):
     dependencies:
       react-native: 0.89.0(@babel/core@7.29.19)(@react-native/metro-config@0.89.0(@babel/core@7.29.19))(@types/react@19.3.4)(react@19.3.0)
 
