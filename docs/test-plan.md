@@ -1,5 +1,14 @@
 # Critterboard Test Plan
 
+## What runs today
+
+- `pnpm run test:coverage` runs the unit tests once and measures them. CI runs it on every push.
+- `vitest.config.ts` names the **hot paths**: the files most players and requests go through (start, scan, adding and deleting a catch, region packs, going online, the server's API). Each must stay above 75% of lines, functions and branches on its own, or the run fails.
+- Screens run without a phone: `src/__tests__/screen.ts` stands in for React Native and `mount.ts` runs the real component. The camera, the model and the picture they give are faked, so a scan on a real phone still has to be tried by hand.
+- The API's code is measured in Node, with a real SQLite database. `npm run smoke` in `worker/` checks the same rules on Cloudflare's own runtime.
+
+The rest of this page is the original plan; not all of it was built.
+
 ## 1. Recommended Setup
 
 ### Test Frameworks

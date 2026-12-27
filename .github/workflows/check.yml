@@ -26,7 +26,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run lint
       - run: pnpm run typecheck
-      - run: pnpm run test
+      # Also fails when a hot-path file (listed in vitest.config.ts) drops below 75%.
+      - run: pnpm run test:coverage
 
   worker:
     runs-on: ubuntu-latest
