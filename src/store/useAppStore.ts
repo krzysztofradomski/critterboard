@@ -10,7 +10,7 @@ import { QUEST_RULES, QUESTS } from "@/data/quests";
 import { getPackData, removeAllPacks } from "@/data/regionPacks";
 import { coerceLang, DEFAULT_LANG, type LangId, t } from "@/i18n";
 import { buildConversationMemoryEntry, type ConversationMemoryEntry } from "@/lib/conversationMemory";
-import { deleteAllPhotos, photoFileUri, sweepPhotos } from "@/lib/photos";
+import { deleteAllPhotos, hasPhotos, photoFileUri, sweepPhotos } from "@/lib/photos";
 import { questsAdvancedBy } from "@/lib/quests";
 import { type CatchEvent, currentStreak } from "@/lib/streak";
 import { isMainTab, ME_SUB_ALIAS, type RouteName, type RouteParamMap } from "@/navigation/routes";
@@ -297,8 +297,11 @@ type Actions = {
 	 * indistinguishable from a fresh install.
 	 */
 	wipeAll: () => Promise<void>;
-	/** After a failed load: set the unreadable data aside and begin with an empty Dex. */
-	startFresh: () => Promise<void>;
+	/**
+	 * After a failed load: set the unreadable data aside and begin with an empty Dex. Resolves
+	 * false, changing nothing, if it couldn't be set aside.
+	 */
+	startFresh: () => Promise<boolean>;
 	/**
 	 * Delete every cached scan photo from disk and strip the URIs from
 	 * both `catchLog` and `activityLog` entries. Returns counts so the UI
@@ -449,7 +452,10 @@ type PersistedWire = {
 };
 
 const STORE_KEY = "critterboard:v1";
-/** Where `startFresh` puts saved state that couldn't be loaded. */
+/**
+ * Where `startFresh` puts saved state that couldn't be loaded, or a short note if it couldn't even
+ * be read. While this key exists, kept photos may belong to data the app can't see: never sweep them.
+ */
 const UNREADABLE_KEY = "critterboard:v1:unreadable";
 
 /**
@@ -537,14 +543,22 @@ export function flushPersistedState(): Promise<void> {
  * (e.g. the launch-time language seed) would save first-run defaults over the user's data.
  */
 let rehydrated = false;
+/** True only once a saved record was found and read: an absent one says nothing about which photos are in use. */
+let recordLoaded = false;
 
 /**
- * Delete photos no catch refers to (an earlier version could leave some behind). Call once the
- * saved state has loaded. Data set aside by `startFresh` still refers to its photos: then keep all.
+ * Delete photos no catch refers to (an earlier version could leave some behind). A photo deleted
+ * wrongly is gone, one left behind is harmless, so this only runs on a catch log that was really
+ * loaded and when nothing was set aside. Photos without any record are marked to be kept for good,
+ * because the next launch will find the new, empty record.
  */
 export async function sweepUnusedPhotos(): Promise<void> {
 	if (!rehydrated) return;
 	const before = Date.now();
+	if (!recordLoaded) {
+		if (await hasPhotos()) await AsyncStorage.setItem(UNREADABLE_KEY, "no record");
+		return;
+	}
 	if ((await AsyncStorage.getItem(UNREADABLE_KEY)) !== null) return;
 	const { catchLog, activityLog } = useAppStore.getState();
 	const inUse = [...catchLog, ...activityLog].flatMap((e) => ("photoUri" in e && e.photoUri ? [e.photoUri] : []));
@@ -592,6 +606,7 @@ const wireStorage: PersistStorage<Persisted> = {
 			},
 			version: wrapped.version,
 		};
+		recordLoaded = true;
 		return value;
 	},
 	setItem(name, value) {
@@ -1041,11 +1056,17 @@ export const useAppStore = create<AppStore>()(
 			},
 
 			startFresh: async () => {
-				// Copied first: from here on, saving overwrites the original.
+				// Copied first: from here on, saving overwrites the original. A record that can't be read
+				// at all can't be copied either; the note still keeps its photos.
 				const raw = await AsyncStorage.getItem(STORE_KEY).catch(() => null);
-				if (raw) await AsyncStorage.setItem(UNREADABLE_KEY, raw).catch(() => undefined);
+				try {
+					await AsyncStorage.setItem(UNREADABLE_KEY, raw ?? "not readable");
+				} catch {
+					return false;
+				}
 				rehydrated = true;
 				set({ hydrated: true, loadFailed: false });
+				return true;
 			},
 
 			wipeAll: async () => {

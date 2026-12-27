@@ -31,7 +31,7 @@ sequenceDiagram
 
 ## Navigation and screens
 
-- **Hydration gate.** The store's `hydrated` flag (not saved) turns true once the saved state was read, or failed to read. The Router renders nothing until then, so returning users don't see onboarding flash by.
+- **Hydration gate.** The store's `hydrated` flag (not saved) turns true once the saved state was read (or there is none). The Router renders nothing until then, so returning users don't see onboarding flash by. If reading fails, `loadFailed` is set instead: `LoadFailed` offers a retry or a fresh start, and nothing is saved until one of them succeeds.
 - **Kept tabs.** Home, Dex and Me stay mounted (hidden with `opacity: 0`, no touches, hidden from screen readers) after their first visit. Coming back is instant and keeps scroll and search. `display: none` was avoided: the layout collapses and a list loses its offset.
 - Kept screens are keyed by route name + params: new params remount (screens seed state from params, e.g. the Leaderboard tab).
 - **Route params via context.** `useCurrentRoute()` reads the entry its screen was rendered for (`RouteContext`), not the top of the stack, so a hidden tab doesn't see another screen's params.

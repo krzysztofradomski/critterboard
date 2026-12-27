@@ -38,6 +38,13 @@ export async function deleteAllPhotos(): Promise<void> {
 	if (doc) await FileSystem.deleteAsync(doc + PHOTO_DIR, { idempotent: true }).catch(() => undefined);
 }
 
+/** Is there any kept photo on this phone? */
+export async function hasPhotos(): Promise<boolean> {
+	const doc = FileSystem.documentDirectory;
+	if (!doc) return false;
+	return (await FileSystem.readDirectoryAsync(doc + PHOTO_DIR).catch(() => [])).length > 0;
+}
+
 /** The time a kept photo's name starts with (see `keepPhoto`); NaN for any other file. */
 const keptAt = (uriOrName: string): number => Number.parseInt(uriOrName.split("/").pop() ?? "", 10);
 

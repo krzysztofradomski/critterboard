@@ -1,6 +1,14 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+const { DOC, photos } = vi.hoisted(() => ({ DOC: "file:///app/Documents/", photos: new Set<string>() }));
+vi.mock("expo-file-system/legacy", () => ({
+	documentDirectory: DOC,
+	getInfoAsync: async () => ({ exists: false }),
+	readDirectoryAsync: async () => [...photos],
+	deleteAsync: async (uri: string) => void photos.delete(uri.slice(`${DOC}photos/`.length)),
+}));
+
 const KEY = "critterboard:v1";
 const BACKUP_KEY = "critterboard:v1:unreadable";
 const SAVED = JSON.stringify({
@@ -17,6 +25,8 @@ const SAVED = JSON.stringify({
 /** What is on the disk, and whether reading the app's state fails right now. */
 const disk = new Map<string, string>();
 let readFails = false;
+/** Whether writing the set-aside copy fails (a full disk). */
+let setAsideFails = false;
 
 async function launch() {
 	vi.resetModules();
@@ -31,11 +41,16 @@ async function launch() {
 beforeEach(() => {
 	disk.clear();
 	readFails = false;
+	setAsideFails = false;
+	photos.clear();
 	vi.mocked(AsyncStorage.getItem).mockImplementation(async (k) => {
 		if (readFails && k === KEY) throw new Error("Row too big to fit into CursorWindow");
 		return disk.get(k) ?? null;
 	});
-	vi.mocked(AsyncStorage.setItem).mockImplementation(async (k, v) => void disk.set(k, v));
+	vi.mocked(AsyncStorage.setItem).mockImplementation(async (k, v) => {
+		if (setAsideFails && k === BACKUP_KEY) throw new Error("disk full");
+		disk.set(k, v);
+	});
 	vi.mocked(AsyncStorage.removeItem).mockImplementation(async (k) => void disk.delete(k));
 });
 
@@ -76,5 +91,69 @@ describe("saved state that can't be read at launch", () => {
 	it("a first launch with nothing saved is not a failure", async () => {
 		const { useAppStore } = await launch();
 		expect(useAppStore.getState()).toMatchObject({ hydrated: true, loadFailed: false });
+	});
+});
+
+describe("photo cleanup at launch", () => {
+	it("removes unused photos when a saved record was loaded", async () => {
+		disk.set(KEY, SAVED);
+		photos.add("100-a.jpg");
+		const { sweepUnusedPhotos } = await launch();
+		await sweepUnusedPhotos();
+		expect([...photos]).toEqual([]);
+	});
+
+	it("keeps every photo when there was no saved record", async () => {
+		photos.add("100-a.jpg");
+		const first = await launch();
+		await first.sweepUnusedPhotos();
+		expect([...photos]).toEqual(["100-a.jpg"]);
+
+		// The next launch does find a record: the new, empty one.
+		first.useAppStore.getState().setLanguage("de");
+		await first.flushPersistedState();
+		const second = await launch();
+		await second.sweepUnusedPhotos();
+		expect([...photos]).toEqual(["100-a.jpg"]);
+	});
+
+	it("keeps every photo while the saved record can't be read", async () => {
+		disk.set(KEY, SAVED);
+		readFails = true;
+		photos.add("100-a.jpg");
+		const { sweepUnusedPhotos } = await launch();
+		await sweepUnusedPhotos();
+		expect([...photos]).toEqual(["100-a.jpg"]);
+	});
+
+	it("keeps every photo on later launches after starting over from a record that can't be read", async () => {
+		disk.set(KEY, SAVED);
+		readFails = true;
+		photos.add("100-a.jpg");
+		const first = await launch();
+		expect(await first.useAppStore.getState().startFresh()).toBe(true);
+		await first.sweepUnusedPhotos();
+		first.useAppStore.getState().catchBug("lady");
+		await first.flushPersistedState();
+
+		readFails = false;
+		const second = await launch();
+		expect([...second.useAppStore.getState().dex]).toEqual(["lady"]);
+		await second.sweepUnusedPhotos();
+		expect([...photos]).toEqual(["100-a.jpg"]);
+	});
+
+	it("does not start over, or save anything, when the old record can't be set aside", async () => {
+		disk.set(KEY, "{ not json");
+		setAsideFails = true;
+		photos.add("100-a.jpg");
+		const { useAppStore, flushPersistedState, sweepUnusedPhotos } = await launch();
+		expect(await useAppStore.getState().startFresh()).toBe(false);
+		expect(useAppStore.getState()).toMatchObject({ hydrated: false, loadFailed: true });
+		useAppStore.getState().catchBug("lady");
+		await flushPersistedState();
+		await sweepUnusedPhotos();
+		expect(disk.get(KEY)).toBe("{ not json");
+		expect([...photos]).toEqual(["100-a.jpg"]);
 	});
 });

@@ -1340,7 +1340,8 @@
       "title": "Dein Dex ließ sich nicht öffnen",
       "body": "Die App konnte die Daten auf diesem Telefon nicht lesen. Es wurde nichts geändert oder gelöscht. Versuch es erneut oder starte zuerst das Telefon neu.",
       "startOver": "Mit leerem Dex neu anfangen",
-      "startOverConfirm": "Nochmal tippen: Dein alter Dex kommt nicht zurück"
+      "startOverConfirm": "Nochmal tippen: Dein alter Dex kommt nicht zurück",
+      "startOverFailed": "Deine alten Daten konnten nicht gesichert werden, daher wurde nichts geändert. Gib Speicher frei und versuch es erneut."
     }
   }
 }

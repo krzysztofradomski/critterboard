@@ -1340,7 +1340,8 @@
       "title": "Your Dex didn't open",
       "body": "The app couldn't read what's saved on this phone. Nothing was changed or deleted. Try again, or restart the phone first.",
       "startOver": "Start over with an empty Dex",
-      "startOverConfirm": "Tap again: your old Dex won't come back"
+      "startOverConfirm": "Tap again: your old Dex won't come back",
+      "startOverFailed": "Couldn't set your old data aside, so nothing was changed. Free up some space and try again."
     }
   }
 }

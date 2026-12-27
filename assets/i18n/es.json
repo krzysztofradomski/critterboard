@@ -1340,7 +1340,8 @@
       "title": "Tu Dex no se abrió",
       "body": "La app no pudo leer lo que hay guardado en este teléfono. No se cambió ni se borró nada. Inténtalo de nuevo o reinicia antes el teléfono.",
       "startOver": "Empezar de cero con un Dex vacío",
-      "startOverConfirm": "Pulsa otra vez: tu Dex anterior no volverá"
+      "startOverConfirm": "Pulsa otra vez: tu Dex anterior no volverá",
+      "startOverFailed": "No se pudieron apartar tus datos anteriores, así que no se cambió nada. Libera espacio e inténtalo de nuevo."
     }
   }
 }

@@ -1340,7 +1340,8 @@
       "title": "Dex się nie otworzył",
       "body": "Aplikacja nie mogła odczytać danych zapisanych na tym telefonie. Nic nie zostało zmienione ani usunięte. Spróbuj ponownie albo najpierw uruchom telefon jeszcze raz.",
       "startOver": "Zacznij od nowa z pustym Dexem",
-      "startOverConfirm": "Dotknij ponownie: stary Dex nie wróci"
+      "startOverConfirm": "Dotknij ponownie: stary Dex nie wróci",
+      "startOverFailed": "Nie udało się odłożyć starych danych, więc nic nie zmieniono. Zwolnij trochę miejsca i spróbuj ponownie."
     }
   }
 }
