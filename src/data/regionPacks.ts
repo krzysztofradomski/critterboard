@@ -134,11 +134,12 @@ export async function removeAllPacks(): Promise<void> {
  * Called at app boot with the persisted list of installed region IDs.
  * Reads each pack's JSON from AsyncStorage and merges its species into
  * the in-memory bug registry so findBug() covers all installed regions.
- * Icons are registered (or fetched, if missing) in the background.
+ * Icons are registered in the background; missing ones are fetched only with `networkOn`.
  */
 export async function hydrateInstalledPacks(
 	installedIds: string[],
 	documentDirectory: string | null = null,
+	networkOn = false,
 ): Promise<void> {
 	const before = wipes;
 	await Promise.all(
@@ -147,7 +148,7 @@ export async function hydrateInstalledPacks(
 			if (!pack || wipes !== before) return;
 			_packs.set(id, pack);
 			mergeBugs(pack.bugs);
-			void ensurePackIcons(documentDirectory, pack);
+			void ensurePackIcons(documentDirectory, pack, networkOn);
 		}),
 	);
 }
@@ -294,7 +295,7 @@ export function subscribeInstalls(listener: () => void): () => void {
  * Install a region: pack and model, then icons, then the offline map. It doesn't belong to a
  * screen, so leaving Brains doesn't stop it. `onInstalled` runs as soon as the model is ready
  * (scanning works from there); what the app is closed in the middle of after that isn't lost:
- * icons are fetched at the next launch, and the Map tab offers the map again.
+ * icons are fetched at the next launch with Network on, and the Map tab offers the map again.
  */
 export function installPack(
 	region: { id: string; size: number; mapSize: number },

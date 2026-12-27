@@ -54,8 +54,10 @@ vi.mock("@/map/mapPack", async (importOriginal) => {
 	};
 });
 
+import { bugIconUri, ensurePackIcons } from "@/data/bugIcons";
 import {
 	getPackData,
+	hydrateInstalledPacks,
 	installPack,
 	installProgress,
 	type RegionPack,
@@ -74,6 +76,8 @@ const pack: RegionPack = {
 	labelMap: {},
 	mapUrl: MAP,
 };
+const ICONS = "https://x/icons.bin";
+const withIcons: RegionPack = { ...pack, icons: { url: ICONS, version: 1, index: { lady: [0, 1] } } };
 const region = { id: "na", size: 80, mapSize: 45 };
 const reach = (url: string) => vi.waitFor(() => expect(downloads.has(url)).toBe(true));
 
@@ -93,6 +97,46 @@ beforeEach(async () => {
 			json: async () => (isManifest ? { manifest: 1, packs: { na: { version: 6, url: "p" } } } : pack),
 		};
 	}) as unknown as typeof fetch; // only `ok` and `json` are read
+});
+
+describe("species icons at launch", () => {
+	const cachePack = () =>
+		vi.spyOn(FileSystem, "readAsStringAsync").mockResolvedValueOnce(JSON.stringify(withIcons)) &&
+		files.add(`${DOC}packs/na.json`);
+
+	it("missing ones are fetched only with Network on", async () => {
+		cachePack();
+		await hydrateInstalledPacks(["na"], DOC, false);
+		await new Promise((resolve) => setTimeout(resolve, 20));
+		expect(downloads.size).toBe(0);
+
+		cachePack();
+		await hydrateInstalledPacks(["na"], DOC, true);
+		await reach(ICONS);
+		downloads.get(ICONS)!.finish();
+		await vi.waitFor(() => expect(bugIconUri("lady")).toBeDefined());
+	});
+
+	it("those on the phone are shown with Network off", async () => {
+		cachePack();
+		files.add(`${DOC}icons/na/.v1`);
+		await hydrateInstalledPacks(["na"], DOC, false);
+		await vi.waitFor(() => expect(bugIconUri("lady")).toBeDefined());
+		expect(downloads.size).toBe(0);
+	});
+
+	it("an install fetches its icons with Network off, also when the launch check runs meanwhile", async () => {
+		cachePack();
+		await hydrateInstalledPacks(["na"], DOC, false);
+		const icons = ensurePackIcons(DOC, withIcons);
+		cachePack();
+		await hydrateInstalledPacks(["na"], DOC, false);
+		await reach(ICONS);
+		downloads.get(ICONS)!.finish();
+		expect(await icons).toBe(true);
+		expect(bugIconUri("lady")).toBeDefined();
+		expect(downloads.get(ICONS)!.starts).toBe(1);
+	});
 });
 
 describe("installPack", () => {

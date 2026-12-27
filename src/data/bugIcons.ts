@@ -68,22 +68,23 @@ function unregister(dir: string): void {
 const ICON_ID_RE = /^[a-z0-9-]{1,64}$/;
 
 /** The latest work on an icon folder. Work on the same folder runs one after another. */
-type Work = { wanted: string; stop: AbortController; done: Promise<boolean> };
+type Work = { wanted: string; fetchMissing: boolean; stop: AbortController; done: Promise<boolean> };
 const working = new Map<string, Work>();
 
 /** Queue `job` behind the folder's current work. */
-function enqueue(dir: string, wanted: string, stop: AbortController, job: () => Promise<boolean>): Promise<boolean> {
+function enqueue(dir: string, work: Omit<Work, "done">, job: () => Promise<boolean>): Promise<boolean> {
 	const before = working.get(dir)?.done ?? Promise.resolve(false);
 	const done = before.then(job).finally(() => {
 		if (working.get(dir)?.done === done) working.delete(dir);
 	});
-	working.set(dir, { wanted, stop, done });
+	working.set(dir, { ...work, done });
 	return done;
 }
 
 /**
  * Make a pack's icons available: register them if this icon version is
- * already on disk, otherwise download the atlas and split it. Best-effort:
+ * already on disk, otherwise download the atlas and split it (unless
+ * `fetchMissing` is false, for a check the player didn't ask for). Best-effort:
  * returns false (and leaves the emoji fallback) on any failure. A request for
  * the icons already on their way joins it (an install and the launch-time
  * check can overlap); removing the pack stops it and all that wait behind it.
@@ -91,18 +92,25 @@ function enqueue(dir: string, wanted: string, stop: AbortController, job: () => 
 export async function ensurePackIcons(
 	documentDirectory: string | null,
 	pack: { id: string; icons?: PackIcons },
+	fetchMissing = true,
 ): Promise<boolean> {
 	const icons = pack.icons;
 	if (!documentDirectory || !icons) return false;
 	const dir = iconDir(documentDirectory, pack.id);
 	const wanted = `${icons.version} ${icons.url}`;
 	const last = working.get(dir);
-	if (last && !last.stop.signal.aborted && last.wanted === wanted) return last.done;
+	const covered = last?.wanted === wanted && (last.fetchMissing || !fetchMissing);
+	if (last && covered && !last.stop.signal.aborted) return last.done;
 	const stop = last && !last.stop.signal.aborted ? last.stop : new AbortController();
-	return enqueue(dir, wanted, stop, () => prepareIcons(dir, icons, stop.signal));
+	return enqueue(dir, { wanted, fetchMissing, stop }, () => prepareIcons(dir, icons, fetchMissing, stop.signal));
 }
 
-async function prepareIcons(dir: string, icons: PackIcons, removed: AbortSignal): Promise<boolean> {
+async function prepareIcons(
+	dir: string,
+	icons: PackIcons,
+	fetchMissing: boolean,
+	removed: AbortSignal,
+): Promise<boolean> {
 	const marker = `${dir}.v${icons.version}`;
 	const checkWanted = () => {
 		if (removed.aborted) throw new Error("the pack was removed");
@@ -110,6 +118,7 @@ async function prepareIcons(dir: string, icons: PackIcons, removed: AbortSignal)
 	try {
 		checkWanted();
 		if (!(await FileSystem.getInfoAsync(marker)).exists) {
+			if (!fetchMissing) return false;
 			await FileSystem.deleteAsync(dir, { idempotent: true });
 			await FileSystem.makeDirectoryAsync(dir, { intermediates: true });
 			checkWanted();
@@ -165,7 +174,7 @@ export async function removePackIcons(documentDirectory: string | null, packId: 
 	// Queued like the rest, so icons asked for again right away are written after this.
 	const stop = new AbortController();
 	stop.abort();
-	await enqueue(dir, "", stop, async () => {
+	await enqueue(dir, { wanted: "", fetchMissing: false, stop }, async () => {
 		await FileSystem.deleteAsync(dir, { idempotent: true }).catch(() => undefined);
 		return false;
 	});

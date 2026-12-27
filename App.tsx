@@ -90,7 +90,7 @@ export default function App() {
 		// refresh any whose manifest version is newer — same pattern as the
 		// translation packs below. A bumped pack/model in packs/manifest.json thus
 		// reaches installed clients on the next launch without a reinstall.
-		void hydrateInstalledPacks(installedRegions, FileSystem.documentDirectory).then(() =>
+		void hydrateInstalledPacks(installedRegions, FileSystem.documentDirectory, networkOn).then(() =>
 			syncInstalledPacks({
 				networkOn,
 				installedIds: installedRegions,
