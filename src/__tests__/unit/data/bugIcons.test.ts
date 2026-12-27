@@ -1,3 +1,4 @@
+import * as FileSystem from "expo-file-system/legacy";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // In-memory stand-in for the legacy filesystem API: path → bytes (as a binary string).
@@ -99,6 +100,19 @@ describe("ensurePackIcons", () => {
 		expect(fs.downloads).toBe(1);
 		expect(bugIconUri("lady")).toBeUndefined();
 		expect([...fs.files.keys()]).toEqual([]);
+	});
+
+	it("is done with a failed split only when no icon is being written any more", async () => {
+		const read = vi.mocked(FileSystem.readAsStringAsync);
+		read.mockRejectedValueOnce(new Error("bad slice"));
+		const write = vi.mocked(FileSystem.writeAsStringAsync);
+		let written = false;
+		write.mockImplementationOnce(async () => {
+			await new Promise((resolve) => setTimeout(resolve, 20));
+			written = true;
+		});
+		expect(await ensurePackIcons(DOC, { id: "eu-ce", icons: icons(1) })).toBe(false);
+		expect(written).toBe(true);
 	});
 
 	it("a region installed again right after its removal gets its icons", async () => {

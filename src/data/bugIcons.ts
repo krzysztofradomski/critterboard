@@ -128,7 +128,7 @@ async function prepareIcons(
 			// Small batches: each slice is a native read + write of a few KB.
 			for (let i = 0; i < entries.length; i += 16) {
 				checkWanted();
-				await Promise.all(
+				const slices = await Promise.allSettled(
 					entries.slice(i, i + 16).map(async ([id, [position, length]]) => {
 						const b64 = await FileSystem.readAsStringAsync(atlas, {
 							encoding: FileSystem.EncodingType.Base64,
@@ -140,6 +140,8 @@ async function prepareIcons(
 						});
 					}),
 				);
+				// Fail only now that none of them is still writing.
+				if (slices.some((s) => s.status === "rejected")) throw new Error("an icon could not be written");
 			}
 			await FileSystem.deleteAsync(atlas, { idempotent: true });
 			await FileSystem.writeAsStringAsync(marker, "");
