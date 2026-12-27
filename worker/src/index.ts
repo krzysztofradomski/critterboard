@@ -28,6 +28,7 @@
  *   TRAINING     — R2: shared training photos (critterboard-training); index rows in D1 `contributions`
  */
 
+import { type BoardScope, dropBoards, readBoard, saveBoard } from "./boardCache";
 import { SPECIES_XP } from "./speciesXp";
 import {
 	deleteUserContributions,
@@ -339,10 +340,6 @@ async function recomputeXp(userId: string, env: Env): Promise<void> {
 	await env.DB.prepare("UPDATE users SET xp_total = ? WHERE id = ?").bind(xp, userId).run();
 }
 
-async function invalidateLeaderboards(env: Env): Promise<void> {
-	await Promise.all([env.LEADERBOARD.delete(boardKey("global")), env.LEADERBOARD.delete(boardKey("weekly"))]);
-}
-
 const BUG_ID_RE = /^[a-z0-9-]{1,64}$/;
 /** One catch is identified by user + species + time, so uploading it twice is harmless. */
 const catchId = (userId: string, bugId: string, at: number) => `${userId}:${bugId}:${at}`;
@@ -494,7 +491,7 @@ async function handleSyncProfile(userId: string, request: Request, env: Env): Pr
 		.bind(nameOk ? name : null, snap.avatarEmoji ?? null, snap.country ?? null, snap.leaderboardVisible ? 1 : 0, userId)
 		.run();
 	// Name, visibility and country are all in the cached boards: a user who hides must drop off now, not in 5 min.
-	await invalidateLeaderboards(env);
+	await dropBoards(env.LEADERBOARD);
 	return nameOk ? noContent() : json({ error: "display_name_not_allowed" }, 422);
 }
 
@@ -512,7 +509,7 @@ async function handlePublishCatch(userId: string, request: Request, env: Env): P
 	if (!ins.meta.changes) return noContent(); // already uploaded
 
 	await recomputeXp(userId, env);
-	await invalidateLeaderboards(env);
+	await dropBoards(env.LEADERBOARD);
 
 	// Fan out a catch event into each follower's inbox. Hidden players' catches stay out of feeds.
 	const catcher = await env.DB.prepare(
@@ -564,7 +561,7 @@ async function handleBatchCatches(userId: string, request: Request, env: Env): P
 	}
 	await env.DB.batch(stmts);
 	await recomputeXp(userId, env);
-	await invalidateLeaderboards(env); // no follower fan-out: these are old catches, not news
+	await dropBoards(env.LEADERBOARD); // no follower fan-out: these are old catches, not news
 	return noContent();
 }
 
@@ -660,7 +657,7 @@ async function handleDeleteAccount(userId: string, env: Env): Promise<Response> 
 		env.DB.prepare("DELETE FROM follows WHERE follower_id = ? OR followee_id = ?").bind(userId, userId),
 		env.DB.prepare("DELETE FROM users WHERE id = ?").bind(userId),
 	]);
-	await invalidateLeaderboards(env);
+	await dropBoards(env.LEADERBOARD);
 	return noContent();
 }
 
@@ -724,10 +721,7 @@ function toEntry(r: BoardRow, xp: number, rank: number, selfId?: string, catches
 
 type Board = { entries: LeaderboardEntry[]; fetchedAt: number };
 
-// New key names: the old `leaderboard:*` values had another shape and simply expire.
-const boardKey = (scope: "global" | "weekly") => `board:${scope}`;
-
-async function buildBoard(scope: "global" | "weekly", env: Env): Promise<Board> {
+async function buildBoard(scope: BoardScope, env: Env): Promise<Board> {
 	if (scope === "global") {
 		const rows = await env.DB.prepare(
 			`SELECT id, display_name, avatar_emoji, country, xp_total,
@@ -766,14 +760,14 @@ async function buildBoard(scope: "global" | "weekly", env: Env): Promise<Board> 
 	};
 }
 
-async function storeBoard(scope: "global" | "weekly", env: Env): Promise<Board> {
+async function storeBoard(scope: BoardScope, env: Env): Promise<Board> {
 	const board = await buildBoard(scope, env);
-	await env.LEADERBOARD.put(boardKey(scope), JSON.stringify(board), { expirationTtl: 3600 });
+	await saveBoard(env.LEADERBOARD, scope, board);
 	return board;
 }
 
-async function cachedBoard(scope: "global" | "weekly", env: Env): Promise<Board> {
-	return (await env.LEADERBOARD.get<Board>(boardKey(scope), "json")) ?? storeBoard(scope, env);
+async function cachedBoard(scope: BoardScope, env: Env): Promise<Board> {
+	return (await readBoard<Board>(env.LEADERBOARD, scope)) ?? storeBoard(scope, env);
 }
 
 async function handleFriends(userId: string, url: URL, env: Env): Promise<Response> {
