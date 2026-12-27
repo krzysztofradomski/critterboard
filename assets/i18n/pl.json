@@ -1335,6 +1335,12 @@
         "sharedA11y": "Zdjęcie udostępnione do nauki modelu",
         "waitingA11y": "Zdjęcie czeka na wysłanie do nauki modelu"
       }
+    },
+    "loadFailed": {
+      "title": "Dex się nie otworzył",
+      "body": "Aplikacja nie mogła odczytać danych zapisanych na tym telefonie. Nic nie zostało zmienione ani usunięte. Spróbuj ponownie albo najpierw uruchom telefon jeszcze raz.",
+      "startOver": "Zacznij od nowa z pustym Dexem",
+      "startOverConfirm": "Dotknij ponownie: stary Dex nie wróci"
     }
   }
 }

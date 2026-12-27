@@ -10,6 +10,7 @@ import { Dex } from "@/screens/Dex";
 import { Disambiguate } from "@/screens/Disambiguate";
 import { Help } from "@/screens/Help";
 import { Home } from "@/screens/Home";
+import { LoadFailed } from "@/screens/LoadFailed";
 import { MapScreen } from "@/screens/Map";
 import { MeHub } from "@/screens/MeHub";
 import { NoMatch } from "@/screens/NoMatch";
@@ -71,6 +72,7 @@ const RouteScreen = memo(function RouteScreen({ entry, active }: { entry: StackE
 
 export const Router = memo(function Router() {
 	const hydrated = useAppStore((s) => s.hydrated);
+	const loadFailed = useAppStore((s) => s.loadFailed);
 	const top = useAppStore((s) => s.stack[s.stack.length - 1] as StackEntry);
 	const [kept, setKept] = useState<StackEntry[]>([]);
 
@@ -88,6 +90,7 @@ export const Router = memo(function Router() {
 	// biome-ignore lint/correctness/useExhaustiveDependencies: dismisses the keyboard whenever the top screen changes.
 	useEffect(() => Keyboard.dismiss(), [top.name]);
 
+	if (loadFailed) return <LoadFailed />;
 	if (!hydrated) return null;
 
 	return (

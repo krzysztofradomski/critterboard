@@ -1335,6 +1335,12 @@
         "sharedA11y": "Foto fürs Training geteilt",
         "waitingA11y": "Foto wartet darauf, fürs Training geteilt zu werden"
       }
+    },
+    "loadFailed": {
+      "title": "Dein Dex ließ sich nicht öffnen",
+      "body": "Die App konnte die Daten auf diesem Telefon nicht lesen. Es wurde nichts geändert oder gelöscht. Versuch es erneut oder starte zuerst das Telefon neu.",
+      "startOver": "Mit leerem Dex neu anfangen",
+      "startOverConfirm": "Nochmal tippen: Dein alter Dex kommt nicht zurück"
     }
   }
 }

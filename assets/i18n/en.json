@@ -1335,6 +1335,12 @@
         "sharedA11y": "Photo shared for training",
         "waitingA11y": "Photo waiting to be shared for training"
       }
+    },
+    "loadFailed": {
+      "title": "Your Dex didn't open",
+      "body": "The app couldn't read what's saved on this phone. Nothing was changed or deleted. Try again, or restart the phone first.",
+      "startOver": "Start over with an empty Dex",
+      "startOverConfirm": "Tap again: your old Dex won't come back"
     }
   }
 }

@@ -12,9 +12,8 @@ import { hydrateInstalledPacks, syncInstalledPacks } from "@/data/regionPacks";
 import { hydrateCachedPacks, isKnownLang, syncRemotePacks } from "@/i18n";
 import { setAnalyticsEnabled, track } from "@/lib/analytics";
 import { syncStreakNudge } from "@/lib/notify";
-import { sweepPhotos } from "@/lib/photos";
 import { Router } from "@/navigation/Router";
-import { flushPersistedState, useAppStore } from "@/store/useAppStore";
+import { flushPersistedState, sweepUnusedPhotos, useAppStore } from "@/store/useAppStore";
 import { PB } from "@/tokens/pb";
 
 export default function App() {
@@ -56,12 +55,8 @@ export default function App() {
 		void settleOwedCleanups();
 	}, []);
 
-	// Photos no catch refers to (an earlier version could leave some behind) are deleted at launch.
 	useEffect(() => {
-		if (!hydrated) return;
-		const s = useAppStore.getState();
-		const inUse = [...s.catchLog, ...s.activityLog].flatMap((e) => ("photoUri" in e && e.photoUri ? [e.photoUri] : []));
-		void sweepPhotos(inUse);
+		if (hydrated) void sweepUnusedPhotos().catch(() => undefined);
 	}, [hydrated]);
 
 	// Chat now runs on Apple Intelligence: free the space an earlier build's chat model took.

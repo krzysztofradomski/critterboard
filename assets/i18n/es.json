@@ -1335,6 +1335,12 @@
         "sharedA11y": "Foto compartida para entrenar el modelo",
         "waitingA11y": "Foto pendiente de compartir para entrenar el modelo"
       }
+    },
+    "loadFailed": {
+      "title": "Tu Dex no se abrió",
+      "body": "La app no pudo leer lo que hay guardado en este teléfono. No se cambió ni se borró nada. Inténtalo de nuevo o reinicia antes el teléfono.",
+      "startOver": "Empezar de cero con un Dex vacío",
+      "startOverConfirm": "Pulsa otra vez: tu Dex anterior no volverá"
     }
   }
 }

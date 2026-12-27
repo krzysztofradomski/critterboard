@@ -10,7 +10,7 @@ import { QUEST_RULES, QUESTS } from "@/data/quests";
 import { getPackData, removeAllPacks } from "@/data/regionPacks";
 import { coerceLang, DEFAULT_LANG, type LangId, t } from "@/i18n";
 import { buildConversationMemoryEntry, type ConversationMemoryEntry } from "@/lib/conversationMemory";
-import { deleteAllPhotos, photoFileUri } from "@/lib/photos";
+import { deleteAllPhotos, photoFileUri, sweepPhotos } from "@/lib/photos";
 import { questsAdvancedBy } from "@/lib/quests";
 import { type CatchEvent, currentStreak } from "@/lib/streak";
 import { isMainTab, ME_SUB_ALIAS, type RouteName, type RouteParamMap } from "@/navigation/routes";
@@ -234,10 +234,15 @@ type State = {
 	/** Live upload progress (not persisted). */
 	syncStatus: SyncStatus;
 	/**
-	 * True once the saved state has been read (or failed to read) at launch. Not persisted.
+	 * True once the saved state has been read at launch (or there was none). Not persisted.
 	 * The Router renders nothing before, so returning users never see onboarding flash by.
 	 */
 	hydrated: boolean;
+	/**
+	 * The saved state exists but couldn't be read. Nothing is written until a retry succeeds or
+	 * the player starts over, so the old data stays as it is. Not persisted.
+	 */
+	loadFailed: boolean;
 	/** Persisted chat transcripts keyed by `persona::topic`. */
 	chatThreads: Record<string, ChatThread>;
 	/** Searchable conversation index for cross-thread memory retrieval. */
@@ -292,6 +297,8 @@ type Actions = {
 	 * indistinguishable from a fresh install.
 	 */
 	wipeAll: () => Promise<void>;
+	/** After a failed load: set the unreadable data aside and begin with an empty Dex. */
+	startFresh: () => Promise<void>;
 	/**
 	 * Delete every cached scan photo from disk and strip the URIs from
 	 * both `catchLog` and `activityLog` entries. Returns counts so the UI
@@ -441,6 +448,10 @@ type PersistedWire = {
 	installedPackVersions?: Record<string, number>;
 };
 
+const STORE_KEY = "critterboard:v1";
+/** Where `startFresh` puts saved state that couldn't be loaded. */
+const UNREADABLE_KEY = "critterboard:v1:unreadable";
+
 /**
  * Coalesce bursts of writes: the first `schedule` opens a `delayMs` window, later calls inside it
  * only replace the value, and the window's end writes the latest one. Writes run one at a time,
@@ -526,6 +537,19 @@ export function flushPersistedState(): Promise<void> {
  * (e.g. the launch-time language seed) would save first-run defaults over the user's data.
  */
 let rehydrated = false;
+
+/**
+ * Delete photos no catch refers to (an earlier version could leave some behind). Call once the
+ * saved state has loaded. Data set aside by `startFresh` still refers to its photos: then keep all.
+ */
+export async function sweepUnusedPhotos(): Promise<void> {
+	if (!rehydrated) return;
+	const before = Date.now();
+	if ((await AsyncStorage.getItem(UNREADABLE_KEY)) !== null) return;
+	const { catchLog, activityLog } = useAppStore.getState();
+	const inUse = [...catchLog, ...activityLog].flatMap((e) => ("photoUri" in e && e.photoUri ? [e.photoUri] : []));
+	await sweepPhotos(inUse, before);
+}
 
 const wireStorage: PersistStorage<Persisted> = {
 	async getItem(name) {
@@ -618,6 +642,7 @@ export const useAppStore = create<AppStore>()(
 			online: EMPTY_ONLINE,
 			syncStatus: { phase: "idle", done: 0, total: 0 },
 			hydrated: false,
+			loadFailed: false,
 			chatThreads: {},
 			conversationMemory: [],
 			installedRegions: [],
@@ -1015,6 +1040,14 @@ export const useAppStore = create<AppStore>()(
 				return { deleted, bytes };
 			},
 
+			startFresh: async () => {
+				// Copied first: from here on, saving overwrites the original.
+				const raw = await AsyncStorage.getItem(STORE_KEY).catch(() => null);
+				if (raw) await AsyncStorage.setItem(UNREADABLE_KEY, raw).catch(() => undefined);
+				rehydrated = true;
+				set({ hydrated: true, loadFailed: false });
+			},
+
 			wipeAll: async () => {
 				const keepLanguage = get().language;
 				if (toastTimer) {
@@ -1026,7 +1059,8 @@ export const useAppStore = create<AppStore>()(
 				await removeAllPacks();
 				// Drop a not-yet-written save of the old data before deleting it.
 				persistWriter.cancel();
-				await AsyncStorage.removeItem("critterboard:v1");
+				await AsyncStorage.removeItem(STORE_KEY);
+				await AsyncStorage.removeItem(UNREADABLE_KEY);
 				// Photos waiting to be shared for training go too (already-shared ones stay on the server
 				// unless deleted in Brains first; Delete account removes them).
 				await clearQueue((u) => FileSystem.deleteAsync(u, { idempotent: true })).catch(() => undefined);
@@ -1074,7 +1108,7 @@ export const useAppStore = create<AppStore>()(
 			},
 		}),
 		{
-			name: "critterboard:v1",
+			name: STORE_KEY,
 			storage: wireStorage,
 			partialize: (s): Persisted => ({
 				dex: s.dex,
@@ -1105,11 +1139,17 @@ export const useAppStore = create<AppStore>()(
 			 * would park them back at the welcome screen because the nav
 			 * stack is intentionally NOT persisted.
 			 */
-			onRehydrateStorage: () => (state) => {
-				// Runs after a read and after a failed one, so writes can't stay off forever.
+			onRehydrateStorage: () => (state, error) => {
+				// Writes stay off after a failed read, or first-run defaults would replace the saved data.
+				if (error) {
+					if (__DEV__) console.warn("[persist] load failed", error);
+					useAppStore.setState({ loadFailed: true });
+					return;
+				}
 				rehydrated = true;
 				useAppStore.setState({
 					hydrated: true,
+					loadFailed: false,
 					...(state?.hasOnboarded ? { stack: [{ name: "home", params: undefined }] } : {}),
 				});
 			},
