@@ -1,7 +1,7 @@
 import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
 
-import { allBugs, findBug } from "@/data/bugs";
+import { allBugs, type Bug, findBug } from "@/data/bugs";
 import { VISION_MODEL_LABEL } from "@/data/visionModel";
 import type { LangId } from "@/i18n";
 import { bugName } from "@/i18n/helpers";
@@ -148,22 +148,48 @@ const GBIF_COLUMNS = [
 	"identifiedBy",
 ] as const;
 
-function bugOrder(traits: readonly string[]): string {
-	if (traits.includes("beetle")) return "Coleoptera";
-	if (traits.includes("butterfly")) return "Lepidoptera";
-	if (traits.includes("wasp")) return "Hymenoptera";
-	if (traits.includes("damselfly")) return "Odonata";
-	if (traits.includes("bug")) return "Hemiptera";
-	if (traits.includes("pollinator")) return "Hymenoptera";
+/** Orders in the packs that aren't insects. */
+const NOT_INSECTS: Record<string, { phylum: string; class: string }> = {
+	Araneae: { phylum: "Arthropoda", class: "Arachnida" },
+	Ixodida: { phylum: "Arthropoda", class: "Arachnida" },
+	Opiliones: { phylum: "Arthropoda", class: "Arachnida" },
+	Scorpiones: { phylum: "Arthropoda", class: "Arachnida" },
+	Trombidiformes: { phylum: "Arthropoda", class: "Arachnida" },
+	Stylommatophora: { phylum: "Mollusca", class: "Gastropoda" },
+};
+
+/** The pack's order; without one (starter species, a few in the packs) only what is certain. */
+function orderOf(bug: Bug): string {
+	if (bug.facts?.o) return bug.facts.o;
+	if (bug.traits.includes("beetle")) return "Coleoptera";
+	if (bug.traits.includes("butterfly")) return "Lepidoptera";
+	if (bug.traits.includes("wasp") || /^(Apis|Bombus) /.test(bug.latin)) return "Hymenoptera";
+	if (bug.traits.includes("damselfly")) return "Odonata";
+	if (bug.traits.includes("bug")) return "Hemiptera";
 	return "";
+}
+
+/** Darwin Core taxonomy. Empty where unknown: GBIF then goes by the scientific name. */
+function taxonomy(bug: Bug | undefined): { rank: string; phylum: string; class: string; order: string } {
+	if (!bug) return { rank: "", phylum: "", class: "", order: "" };
+	const order = orderOf(bug);
+	const higher = NOT_INSECTS[order] ?? (order ? { phylum: "Arthropoda", class: "Insecta" } : { phylum: "", class: "" });
+	// Some pests are only told apart to a family, a genus or an order.
+	const rank = bug.latin.includes(" ")
+		? "SPECIES"
+		: bug.latin === order
+			? "ORDER"
+			: bug.latin.endsWith("idae")
+				? "FAMILY"
+				: "GENUS";
+	return { rank, ...higher, order };
 }
 
 /**
  * Darwin Core occurrence CSV compatible with GBIF's occurrence upload
- * format. One row per catch event. Coordinates are only included when the
- * user had locationShareOn at catch time (i.e. lat/lng are present on the
- * event). Uncertainty is set to 500 m to match the app's coarse-location
- * pledge.
+ * format. One row per catch event. Coordinates are included when the catch
+ * has them (the OS allowed location); their accuracy isn't recorded, so
+ * the uncertainty stays empty rather than claiming a figure.
  */
 export function buildGbifOccurrenceCsv(
 	catchLog: ReadonlyArray<CatchEvent>,
@@ -175,6 +201,7 @@ export function buildGbifOccurrenceCsv(
 	const sorted = [...catchLog].sort((a, b) => a.at - b.at);
 	for (const e of sorted) {
 		const bug = findBug(e.id);
+		const taxon = taxonomy(bug);
 		const hasCoords = typeof e.lat === "number" && typeof e.lng === "number";
 		lines.push(
 			[
@@ -183,18 +210,18 @@ export function buildGbifOccurrenceCsv(
 				new Date(e.at).toISOString(),
 				bug?.latin ?? e.id,
 				bugName(lang, e.id),
-				"SPECIES",
+				taxon.rank,
 				"Animalia",
-				"Arthropoda",
-				"Insecta",
-				bug ? bugOrder(bug.traits) : "",
+				taxon.phylum,
+				taxon.class,
+				taxon.order,
 				hasCoords ? String(e.lat) : "",
 				hasCoords ? String(e.lng) : "",
-				hasCoords ? "500" : "",
+				"",
 				hasCoords ? "WGS84" : "",
 				"Critterboard",
 				trainerName,
-				`Critterboard ${VISION_MODEL_LABEL}`,
+				e.source === "manual" ? trainerName : `Critterboard ${VISION_MODEL_LABEL}`,
 			]
 				.map(csvField)
 				.join(","),
