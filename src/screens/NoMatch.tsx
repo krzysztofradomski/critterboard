@@ -6,7 +6,6 @@ import { NameItSheet } from "@/components/NameItSheet";
 import { Sticker } from "@/components/Sticker";
 import { WiderLine } from "@/components/WiderLine";
 import { PHOTO_TIPS } from "@/data/photoTips";
-import { VISION_MODEL } from "@/data/visionModel";
 import { useT } from "@/i18n/helpers";
 import type { RouteParamMap } from "@/navigation/routes";
 import { usePersona } from "@/personas/hooks";
@@ -37,7 +36,7 @@ export function NoMatch() {
 				<Sticker bg={PB.red} rotate={-2} style={{ paddingVertical: 22, paddingHorizontal: 18, alignItems: "center" }}>
 					<Text style={{ fontSize: 60 }}>🤷</Text>
 					<Text style={styles.heroTitle}>{t("noMatch.heroTitle")}</Text>
-					<Text style={styles.heroSub}>{t("noMatch.heroSub", { model: VISION_MODEL.name })}</Text>
+					<Text style={styles.heroSub}>{t("noMatch.heroSub")}</Text>
 				</Sticker>
 
 				{/* The companion's line jokes that nothing was found. */}

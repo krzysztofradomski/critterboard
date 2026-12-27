@@ -59,7 +59,7 @@ describe("a scan that isn't sure of the species", () => {
 
 	it.each([
 		["en", "It's a ground beetle"],
-		["pl", "To biegacz"],
+		["pl", "To chrząszcz z rodziny biegaczowatych"],
 		["de", "Das ist ein Laufkäfer"],
 		["es", "Es un escarabajo de tierra"],
 	] as const)("says it in the player's language (%s)", async (language, line) => {
@@ -85,6 +85,18 @@ describe("a scan that isn't sure of the species", () => {
 		await unmount();
 		await open("nomatch", { ...SCAN, wider: FAMILY });
 		expect(shows(joke)).toBe(false);
+	});
+
+	it.each([
+		["en", "species"],
+		["pl", "gatunku"],
+		["de", "Art"],
+		["es", "especie"],
+	] as const)("says only that the species isn't known, without a made-up threshold (%s)", async (language, species) => {
+		useAppStore.setState({ language });
+		await open("nomatch", { ...SCAN, wider: FAMILY });
+		expect(t(language, "noMatch.heroTitle")).toContain(species);
+		expect(shows("%")).toBe(false);
 	});
 
 	it("only shows it: nothing is caught, and it isn't in what a player may share", async () => {

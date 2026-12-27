@@ -272,8 +272,8 @@
     },
     "noMatch": {
       "headTitle": "NO MATCH",
-      "heroTitle": "Couldn't ID this one.",
-      "heroSub": "{model} returned all candidates below 15%.",
+      "heroTitle": "Couldn't tell the species.",
+      "heroSub": "Another photo may help.",
       "tryThis": "TRY THIS",
       "tip": {
         "lightTitle": "Brighter light",

@@ -272,8 +272,8 @@
     },
     "noMatch": {
       "headTitle": "SIN COINCIDENCIA",
-      "heroTitle": "No pude identificar este.",
-      "heroSub": "{model} devolvió todos los candidatos por debajo del 15%.",
+      "heroTitle": "No pude identificar la especie.",
+      "heroSub": "Otra foto puede ayudar.",
       "tryThis": "PRUEBA ESTO",
       "tip": {
         "lightTitle": "Más luz",

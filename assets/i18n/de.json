@@ -272,8 +272,8 @@
     },
     "noMatch": {
       "headTitle": "KEIN TREFFER",
-      "heroTitle": "Konnte das nicht bestimmen.",
-      "heroSub": "{model} lieferte alle Kandidaten unter 15%.",
+      "heroTitle": "Konnte die Art nicht bestimmen.",
+      "heroSub": "Ein weiteres Foto kann helfen.",
       "tryThis": "PROBIER DAS",
       "tip": {
         "lightTitle": "Mehr Licht",

@@ -272,8 +272,8 @@
     },
     "noMatch": {
       "headTitle": "BRAK DOPASOWANIA",
-      "heroTitle": "Nie udało się rozpoznać.",
-      "heroSub": "{model} zwrócił wszystkich kandydatów poniżej 15%.",
+      "heroTitle": "Nie udało się rozpoznać gatunku.",
+      "heroSub": "Kolejne zdjęcie może pomóc.",
       "tryThis": "SPRÓBUJ TAK",
       "tip": {
         "lightTitle": "Więcej światła",
