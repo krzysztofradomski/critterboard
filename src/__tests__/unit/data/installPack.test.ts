@@ -77,14 +77,22 @@ const pack: RegionPack = {
 const region = { id: "na", size: 80, mapSize: 45 };
 const reach = (url: string) => vi.waitFor(() => expect(downloads.has(url)).toBe(true));
 
+/** The pack list is answered once this resolves. */
+let manifestReady = Promise.resolve();
+
 beforeEach(async () => {
+	manifestReady = Promise.resolve();
 	await removeAllPacks();
 	files.clear();
 	downloads.clear();
-	globalThis.fetch = vi.fn(async (url: string) => ({
-		ok: true,
-		json: async () => (url.endsWith("manifest.json") ? { manifest: 1, packs: { na: { version: 6, url: "p" } } } : pack),
-	})) as unknown as typeof fetch; // only `ok` and `json` are read
+	globalThis.fetch = vi.fn(async (url: string) => {
+		const isManifest = url.endsWith("manifest.json");
+		if (isManifest) await manifestReady;
+		return {
+			ok: true,
+			json: async () => (isManifest ? { manifest: 1, packs: { na: { version: 6, url: "p" } } } : pack),
+		};
+	}) as unknown as typeof fetch; // only `ok` and `json` are read
 });
 
 describe("installPack", () => {
@@ -116,16 +124,11 @@ describe("installPack", () => {
 		expect(installProgress()).toEqual({});
 	});
 
-	/** Answers the pack list only when the test says so. */
+	/** Makes the pack list wait until the returned function is called. */
 	function holdManifest(): () => void {
-		const { fetch: answer } = globalThis;
 		let release = () => {};
-		const held = new Promise<void>((resolve) => {
+		manifestReady = new Promise((resolve) => {
 			release = resolve;
-		});
-		vi.spyOn(globalThis, "fetch").mockImplementation(async (url) => {
-			if (String(url).endsWith("manifest.json")) await held;
-			return answer(url);
 		});
 		return release;
 	}
