@@ -4,7 +4,7 @@ import { resetBackendSession } from "@/backend/cloudflare";
 import { clearQueue, forgetShared } from "@/backend/trainingQueue";
 import type { PublishCatchInput } from "@/backend/types";
 import type { CatchEvent } from "@/lib/streak";
-import { EMPTY_ONLINE, lostOnlineAccount, newBackendIdentity, useAppStore } from "@/store/useAppStore";
+import { EMPTY_ONLINE, lostOnlineAccount, newBackendIdentity, storeLoaded, useAppStore } from "@/store/useAppStore";
 
 /**
  * Local -> server sync for catches, plus the two ways back out (hide, delete).
@@ -114,6 +114,7 @@ export async function clearOnlineLocations(): Promise<boolean> {
  * back on before it ran. It errs toward deleting; track a cut-off time if that ever bites.
  */
 export async function settleOwedCleanups(): Promise<void> {
+	await storeLoaded(); // called at launch: before that, nothing looks owed
 	const { online, profile } = useAppStore.getState();
 	if (online.hideOwed && !profile.networkOn) await hideOnlineProfile();
 	if (online.clearLocationsOwed) await clearOnlineLocations();

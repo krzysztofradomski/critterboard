@@ -176,6 +176,17 @@ describe("owed privacy cleanups", () => {
 		expect(useAppStore.getState().online.clearLocationsOwed).toBe(false);
 	});
 
+	it("called at launch before the saved state is loaded, waits for it and then settles", async () => {
+		useAppStore.setState({ hydrated: false, online: EMPTY_ONLINE });
+		const clear = vi.spyOn(backend, "clearLocations").mockResolvedValue();
+		const settled = settleOwedCleanups();
+		setup({ catchLog: [], online: { hasData: true, clearLocationsOwed: true } });
+		useAppStore.setState({ hydrated: true });
+		await settled;
+		expect(clear).toHaveBeenCalledOnce();
+		expect(useAppStore.getState().online.clearLocationsOwed).toBe(false);
+	});
+
 	it("drops an owed hide once Network is back on: the profile sync sends the real settings", async () => {
 		setup({ catchLog: [], online: { hasData: true, hideOwed: true }, networkOn: true });
 		const hide = vi.spyOn(backend, "syncProfile").mockResolvedValue();

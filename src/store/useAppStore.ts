@@ -1208,6 +1208,18 @@ export const useAppStore = create<AppStore>()(
 	),
 );
 
+/** Resolves once the saved state has loaded (after a failed load: once a retry works). */
+export function storeLoaded(): Promise<void> {
+	return new Promise((resolve) => {
+		if (useAppStore.getState().hydrated) return resolve();
+		const stop = useAppStore.subscribe((s) => {
+			if (!s.hydrated) return;
+			stop();
+			resolve();
+		});
+	});
+}
+
 /**
  * The stack entry a screen was rendered for, provided by the Router. A main tab kept mounted in
  * the background keeps its own entry (and params) instead of seeing whatever route is on top.
