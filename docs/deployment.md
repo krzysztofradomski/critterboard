@@ -4,6 +4,14 @@
 
 How Critterboard ships to **iOS TestFlight** and **Google Play internal testing** via [EAS](https://docs.expo.dev/eas/) (Expo Application Services). Managed workflow — no `ios/` or `android/` folders are committed; EAS prebuilds in the cloud.
 
+## Northern Hemisphere model TestFlight release — 27 December 2026
+
+- App version **1.6.0**, iOS build **31**; source commit `3d1d559adf27ee080812f368cfde7184b266ff91` on `main`. The `nh-2k-v1` model, the North America pack, stricter cutoffs for naming a species (80% automatic, 85% after a tap) and wider answers when the species isn't sure ([[ml-roadmap]]).
+- [EAS build](https://expo.dev/accounts/stronginarm/projects/critterboard/builds/f548b0ab-92c0-4fea-aabc-a78ac1030448) and [submission](https://expo.dev/accounts/stronginarm/projects/critterboard/submissions/d6b6de96-e680-4d21-a483-5a228a06be49) finished without errors. Apple's processing state was not checked from here.
+- Build 30 (commit `92d9fbd`) was built but never submitted: it lacks the stricter cutoffs and wider answers.
+- Before the build: CI green on this commit (lint, typecheck, unit tests).
+- Still to do: a phone check of this build, above all loading the model and a scan. Build 29 (1.5.0) remains the rollback candidate.
+
 ## Expo SDK 59 TestFlight release — 22 December 2026
 
 - App version **1.5.0**, iOS build **29**; source commit `362e79fa4cc46844d2f77d7bf9d820f63ed7e827` on `main`. Expo SDK 59, React Native 0.89, the int8 vision model and confidence-weighted auto search ([[ml-roadmap]]).
