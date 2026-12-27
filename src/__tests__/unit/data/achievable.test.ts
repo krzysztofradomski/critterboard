@@ -22,7 +22,11 @@ describe.each(PACKS)("with only the species of region %s", (region) => {
 	it("every quest can be finished", () => {
 		for (const q of QUESTS) {
 			const rule = QUEST_RULES[q.id]!;
-			if (rule.kind !== "streak") expect(ids.some((id) => catchSatisfiesRule(rule, id)), q.id).toBe(true);
+			if (rule.kind !== "streak")
+				expect(
+					ids.some((id) => catchSatisfiesRule(rule, id)),
+					q.id,
+				).toBe(true);
 		}
 	});
 

@@ -7,8 +7,7 @@ import { useT } from "@/i18n/helpers";
 import { haptics } from "@/lib/haptics";
 import { keepPhoto } from "@/lib/photos";
 import { shareForTraining } from "@/lib/shareTraining";
-import { useAppStore } from "@/store/useAppStore";
-import { useNav } from "@/store/useNav";
+import { isOnTop, useAppStore } from "@/store/useAppStore";
 import { PB } from "@/tokens/pb";
 
 export type AddCatchOpts = {
@@ -20,82 +19,81 @@ export type AddCatchOpts = {
 	share?: { kind: "manual" | "confirmed"; top3?: string[]; top3p?: number[]; aim?: Aim };
 };
 
+type Deps = {
+	t: ReturnType<typeof useT>;
+	publish: (bugId: string, at: number, lat?: number, lng?: number) => void;
+};
+
+/** How long publishing a catch waits for the position. */
+const FIX_WAIT_MS = 2500;
+/** Time to read the toast before the Dex opens. */
+const TOAST_MS = 900;
+
+/** An add is on its way to the Dex: more taps on any add button do nothing. */
+let adding = false;
+
+/** The phone's position if the OS allows it and it comes soon, else null. Never rejects. */
+async function currentPosition(): Promise<{ lat: number; lng: number } | null> {
+	try {
+		if (!(await Location.getForegroundPermissionsAsync()).granted) return null;
+		const pos = await Promise.race([
+			Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }),
+			new Promise<null>((resolve) => setTimeout(() => resolve(null), FIX_WAIT_MS)),
+		]);
+		return pos && { lat: pos.coords.latitude, lng: pos.coords.longitude };
+	} catch {
+		return null;
+	}
+}
+
 /**
- * Add a scanned bug to the Dex: toast, back to the Dex, then (in the background) keep the photo
- * out of the cache folder, read the location if the OS allows it, store the catch and, for a
- * model catch, publish it. Shared by Result's Add to Dex and "Name it yourself".
+ * Add a scanned bug to the Dex: toast, save it at once, then back to the Dex. In the background
+ * the catch gets its position (pinned on the player's own, private map whenever the OS allows
+ * location) and, for a model catch, is published. Shared by Result's Add to Dex and "Name it yourself".
  */
-export function useAddCatch(): (bug: Bug, photoUri: string | null, opts?: AddCatchOpts) => void {
-	const { go } = useNav();
-	const t = useT();
-	const catchBug = useAppStore((s) => s.catchBug);
-	const showToast = useAppStore((s) => s.showToast);
-	const locationShareOn = useAppStore((s) => s.profile.locationShareOn);
-	const publishCatch = usePublishCatch();
-
-	return useCallback(
-		(bug, photoUri, opts = {}) => {
-			const manual = opts.source === "manual";
-			haptics.success();
-			showToast(
-				manual
-					? { text: t("nameIt.addedToast", { name: opts.name ?? bug.name }), icon: bug.emoji, bg: PB.green }
-					: { text: t("result.caughtToast", { xp: bug.xp, tier: bug.tier }), icon: bug.emoji, bg: PB.green },
-			);
-			setTimeout(() => go("dex"), 900);
-
-			// Never block the catch on a slow GPS fix: store it once the position is in, or after
-			// a short timeout. The catch is pinned on the player's own (private) map whenever the
-			// OS allows location; coordinates are only published for players who share them.
-			const finalize = async (coords?: { lat: number; lng: number }) => {
-				const at = Date.now();
-				const keptUri = photoUri ? await keepPhoto(photoUri) : null;
-				catchBug(bug.id, {
-					at,
-					...(keptUri ? { photoUri: keptUri } : {}),
-					...(coords ? { lat: coords.lat, lng: coords.lng } : {}),
-					...(manual ? { source: "manual" as const } : {}),
-				});
-				if (opts.share && photoUri) {
-					void shareForTraining({ bugId: bug.id, latin: bug.latin, photoUri: keptUri ?? photoUri, ...opts.share });
-				}
-				if (!manual) {
-					publishCatch(
-						bug.id,
-						at,
-						locationShareOn ? coords?.lat : undefined,
-						locationShareOn ? coords?.lng : undefined,
-					);
-				}
-			};
-
-			void (async () => {
-				const perm = await Location.getForegroundPermissionsAsync().catch(() => null);
-				if (!perm?.granted) {
-					void finalize();
-					return;
-				}
-				let settled = false;
-				const timer = setTimeout(() => {
-					if (settled) return;
-					settled = true;
-					void finalize();
-				}, 2500);
-				Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced })
-					.then((pos) => {
-						if (settled) return;
-						settled = true;
-						clearTimeout(timer);
-						void finalize({ lat: pos.coords.latitude, lng: pos.coords.longitude });
-					})
-					.catch(() => {
-						if (settled) return;
-						settled = true;
-						clearTimeout(timer);
-						void finalize();
-					});
-			})();
-		},
-		[catchBug, go, locationShareOn, publishCatch, showToast, t],
+export function addCatch(bug: Bug, photoUri: string | null, opts: AddCatchOpts = {}, { t, publish }: Deps): void {
+	if (adding) return;
+	adding = true;
+	const { showToast, stack } = useAppStore.getState();
+	const manual = opts.source === "manual";
+	haptics.success();
+	showToast(
+		manual
+			? { text: t("nameIt.addedToast", { name: opts.name ?? bug.name }), icon: bug.emoji, bg: PB.green }
+			: { text: t("result.caughtToast", { xp: bug.xp, tier: bug.tier }), icon: bug.emoji, bg: PB.green },
 	);
+	const from = stack[stack.length - 1];
+	setTimeout(() => {
+		adding = false;
+		if (isOnTop(from)) useAppStore.getState().go("dex");
+	}, TOAST_MS);
+
+	void (async () => {
+		const at = Date.now();
+		const position = currentPosition();
+		const keptUri = photoUri ? await keepPhoto(photoUri) : null;
+		useAppStore.getState().catchBug(bug.id, {
+			at,
+			...(keptUri ? { photoUri: keptUri } : {}),
+			...(manual ? { source: "manual" as const } : {}),
+		});
+		if (opts.share && photoUri) {
+			void shareForTraining({ bugId: bug.id, latin: bug.latin, photoUri: keptUri ?? photoUri, ...opts.share });
+		}
+
+		const coords = await position;
+		const { catchLog, profile, setCatchLocation } = useAppStore.getState();
+		if (!catchLog.some((c) => c.id === bug.id && c.at === at)) return; // removed again meanwhile
+		if (coords) setCatchLocation(at, coords);
+		if (manual) return;
+		// Coordinates are only published for players who share them.
+		const shared = profile.locationShareOn ? coords : null;
+		publish(bug.id, at, shared?.lat, shared?.lng);
+	})();
+}
+
+export function useAddCatch(): (bug: Bug, photoUri: string | null, opts?: AddCatchOpts) => void {
+	const t = useT();
+	const publish = usePublishCatch();
+	return useCallback((bug, photoUri, opts) => addCatch(bug, photoUri, opts, { t, publish }), [publish, t]);
 }

@@ -39,7 +39,7 @@ import { track } from "@/lib/analytics";
 import { haptics } from "@/lib/haptics";
 import { isScanDoubleTap, type Point, type ScanTap } from "@/lib/scanTap";
 import { usePersona } from "@/personas/hooks";
-import { useAppStore, useCurrentRoute } from "@/store/useAppStore";
+import { isOnTop, useAppStore, useCurrentRoute } from "@/store/useAppStore";
 import { useNav } from "@/store/useNav";
 import { PB } from "@/tokens/pb";
 
@@ -308,6 +308,7 @@ export function Scan() {
 			setTimeout(
 				() => {
 					track("scan:complete"); // that a scan finished, never what it found
+					if (!isOnTop(route)) return; // the player left Scan meanwhile
 					// Anything under the user's floor can't be added to the Dex at all.
 					const floor = minConfidence / 100;
 					const viable = candidates.filter((c) => c.confidence >= floor);

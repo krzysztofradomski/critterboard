@@ -321,6 +321,8 @@ type Actions = {
 	 * Identified by the event's `at` timestamp (unique per session).
 	 */
 	removeMapPin: (catchAt: number) => void;
+	/** Pin a catch, identified by its `at`, once the phone's position is known. */
+	setCatchLocation: (catchAt: number, coords: { lat: number; lng: number }) => void;
 	/** Remove a species from the Dex: its catches, activity entries and kept photos. Collected quest rewards stay. */
 	removeFromDex: (bugId: string) => Promise<void>;
 };
@@ -964,6 +966,9 @@ export const useAppStore = create<AppStore>()(
 					}),
 				})),
 
+			setCatchLocation: (catchAt, { lat, lng }) =>
+				set((s) => ({ catchLog: s.catchLog.map((e) => (e.at === catchAt ? { ...e, lat, lng } : e)) })),
+
 			removeFromDex: async (bugId) => {
 				for (const e of get().catchLog) {
 					if (e.id !== bugId || !e.photoUri) continue;
@@ -1157,6 +1162,12 @@ export function storeLoaded(): Promise<void> {
  * the background keeps its own entry (and params) instead of seeing whatever route is on top.
  */
 export const RouteContext = createContext<StackEntry | null>(null);
+
+/** Is the player still on the screen this entry was opened for? Asked before a delayed navigation. */
+export function isOnTop(entry: StackEntry | undefined): boolean {
+	const { stack } = useAppStore.getState();
+	return stack[stack.length - 1] === entry;
+}
 
 export function useCurrentRoute(): StackEntry {
 	const entry = useContext(RouteContext);

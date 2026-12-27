@@ -59,6 +59,7 @@ export function Result() {
 	const [shareTraining, setShareTraining] = React.useState(true);
 	const canShare = useCanShareTraining();
 	const addCatch = useAddCatch();
+	const [added, setAdded] = React.useState(false);
 	const P = usePersona(persona);
 	const language = useAppStore((s) => s.language);
 	if (!bug) return null;
@@ -77,7 +78,8 @@ export function Result() {
 	const namedOnly = manualOnly && conf === undefined;
 	// Only on a Dex entry: a fresh scan's photo isn't the one that was shared.
 	const trainingMark = alreadyCaught && conf === undefined ? trainingMarkFor(bug.id) : null;
-	const action = resultAction({ inDex: alreadyCaught, manualOnly, fresh: conf !== undefined });
+	// Just added: the button stays as it was until the Dex opens, so a second tap can't hit "Share".
+	const action = added ? "add" : resultAction({ inDex: alreadyCaught, manualOnly, fresh: conf !== undefined });
 	const shownPhoto = photoUri ?? (alreadyCaught ? (latestPhotoFor(catchLog, bug.id) ?? null) : null);
 
 	const share = () => {
@@ -99,6 +101,7 @@ export function Result() {
 			showToast({ text: t("result.tooUnsure", { min: minConfidence }), icon: "🤔", bg: PB.yellow });
 			return;
 		}
+		setAdded(true);
 		addCatch(
 			bug,
 			photoUri,
