@@ -1,3 +1,4 @@
+import * as FileSystem from "expo-file-system/legacy";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 /** Files on the phone, and the downloads under way: each finishes when the test says so. */
@@ -53,7 +54,14 @@ vi.mock("@/map/mapPack", async (importOriginal) => {
 	};
 });
 
-import { installPack, installProgress, type RegionPack, removeAllPacks } from "@/data/regionPacks";
+import {
+	getPackData,
+	installPack,
+	installProgress,
+	type RegionPack,
+	removeAllPacks,
+	syncInstalledPacks,
+} from "@/data/regionPacks";
 
 const MODEL = "https://x/m.pte";
 const MAP = "https://x/m.pmtiles";
@@ -106,6 +114,65 @@ describe("installPack", () => {
 		await first;
 		expect(downloads.get(MODEL)!.starts).toBe(1);
 		expect(installProgress()).toEqual({});
+	});
+
+	/** Answers the pack list only when the test says so. */
+	function holdManifest(): () => void {
+		const { fetch: answer } = globalThis;
+		let release = () => {};
+		const held = new Promise<void>((resolve) => {
+			release = resolve;
+		});
+		vi.spyOn(globalThis, "fetch").mockImplementation(async (url) => {
+			if (String(url).endsWith("manifest.json")) await held;
+			return answer(url);
+		});
+		return release;
+	}
+
+	it("a wipe while the pack list is still loading stops the install before any download", async () => {
+		const release = holdManifest();
+		const onInstalled = vi.fn();
+		const job = installPack(region, onInstalled);
+		await removeAllPacks();
+		release();
+		await expect(Promise.race([job, reach(MODEL)])).rejects.toThrow("wiped");
+		expect(downloads.size).toBe(0);
+		expect(onInstalled).not.toHaveBeenCalled();
+	});
+
+	it("a wipe while the pack list is still loading stops an update too", async () => {
+		const release = holdManifest();
+		const onUpdated = vi.fn();
+		const job = syncInstalledPacks({
+			networkOn: true,
+			installedIds: ["na"],
+			installedVersions: { na: 5 },
+			documentDirectory: DOC,
+			onUpdated,
+		});
+		await removeAllPacks();
+		release();
+		await Promise.race([job, reach(MODEL)]);
+		expect(downloads.size).toBe(0);
+		expect(onUpdated).not.toHaveBeenCalled();
+	});
+
+	it("a wipe while the finished pack is being saved leaves nothing behind", async () => {
+		const onInstalled = vi.fn();
+		const job = installPack(region, onInstalled);
+		const failed = expect(job).rejects.toThrow("wiped");
+		await reach(MODEL);
+		const write = vi.spyOn(FileSystem, "writeAsStringAsync").mockImplementationOnce(async (path) => {
+			await removeAllPacks();
+			files.add(path);
+		});
+		downloads.get(MODEL)!.finish();
+		await failed;
+		expect(write).toHaveBeenCalled();
+		expect(onInstalled).not.toHaveBeenCalled();
+		expect(getPackData("na")).toBeNull();
+		expect([...files]).toEqual([]);
 	});
 
 	it("a wipe stops the install: nothing is marked installed and no file is left", async () => {

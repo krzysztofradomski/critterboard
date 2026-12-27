@@ -108,6 +108,14 @@ export async function removeCachedPack(id: string): Promise<void> {
 /** Goes up on every wipe: an install or update started before it must not carry on. */
 let wipes = 0;
 
+/** Call before the first wait; the returned check throws once everything has been wiped since. */
+function wipeCheck(): () => void {
+	const before = wipes;
+	return () => {
+		if (wipes !== before) throw new Error("everything was wiped meanwhile");
+	};
+}
+
 /** Delete everything downloaded for any region: models, maps, pack JSON and icons (Wipe everything). */
 export async function removeAllPacks(): Promise<void> {
 	wipes += 1;
@@ -132,10 +140,11 @@ export async function hydrateInstalledPacks(
 	installedIds: string[],
 	documentDirectory: string | null = null,
 ): Promise<void> {
+	const before = wipes;
 	await Promise.all(
 		installedIds.map(async (id) => {
 			const pack = await readCached(id);
-			if (!pack) return;
+			if (!pack || wipes !== before) return;
 			_packs.set(id, pack);
 			mergeBugs(pack.bugs);
 			void ensurePackIcons(documentDirectory, pack);
@@ -231,15 +240,23 @@ export function updatePack(
 ): Promise<RegionPack> {
 	const running = updating.get(id);
 	if (running) return running;
-	const wipesBefore = wipes;
+	const checkWiped = wipeCheck();
 	const job = (async () => {
 		const pack = await fetchPack(url);
 		if (!pack) throw new Error(`pack fetch failed: ${id}`);
-		if (await needsModelDownload(documentDirectory, getPackData(id), pack)) {
-			await downloadPackModel(documentDirectory, pack, onProgress);
+		const download = await needsModelDownload(documentDirectory, getPackData(id), pack);
+		checkWiped();
+		if (download) await downloadPackModel(documentDirectory, pack, onProgress);
+		try {
+			checkWiped();
+			await cachePackData(pack); // overwrite cached JSON + merge bugs
+			checkWiped();
+		} catch (e) {
+			// Written after the wipe had cleared the folders.
+			await removeCachedPack(id);
+			await FileSystem.deleteAsync(getModelPath(documentDirectory, id), { idempotent: true }).catch(() => undefined);
+			throw e;
 		}
-		if (wipes !== wipesBefore) throw new Error("everything was wiped meanwhile");
-		await cachePackData(pack); // overwrite cached JSON + merge bugs
 		void ensurePackIcons(documentDirectory, pack);
 		return pack;
 	})().finally(() => updating.delete(id));
@@ -286,14 +303,17 @@ export function installPack(
 	const { id } = region;
 	const current = installing.get(id);
 	if (current) return current;
+	const checkWiped = wipeCheck();
 	const job = (async () => {
 		const dir = FileSystem.documentDirectory;
 		if (!dir) throw new Error("no documentDirectory");
 		const entry = (await fetchPackManifest())?.packs[id];
+		checkWiped();
 		if (!entry) throw new Error(`no pack entry for ${id}`);
 		// One progress bar for the whole install: the model's share, then the map's.
 		const modelShare = (region.size - region.mapSize) / region.size;
 		const pack = await updatePack(dir, id, entry.url, (pct) => setInstallProgress(id, Math.floor(pct * modelShare)));
+		checkWiped();
 		onInstalled(pack);
 		await ensurePackIcons(dir, pack);
 		// No map to fetch, or the region was removed again meanwhile.
@@ -334,6 +354,7 @@ export async function syncInstalledPacks(opts: {
 	const { installedIds, installedVersions, documentDirectory, onUpdated } = opts;
 	if (!opts.networkOn || installedIds.length === 0 || !documentDirectory) return;
 
+	const checkWiped = wipeCheck();
 	const manifest = await fetchPackManifest();
 	if (!manifest) return;
 
@@ -341,7 +362,10 @@ export async function syncInstalledPacks(opts: {
 		const entry = manifest.packs[id];
 		if (!entry || !isPackOutdated(installedVersions[id], entry.version)) continue;
 		try {
-			onUpdated({ id, pack: await updatePack(documentDirectory, id, entry.url) });
+			checkWiped();
+			const pack = await updatePack(documentDirectory, id, entry.url);
+			checkWiped();
+			onUpdated({ id, pack });
 		} catch {
 			// best-effort: leave the existing installed version untouched
 		}
