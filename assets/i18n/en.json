@@ -256,7 +256,7 @@
     },
     "disambiguate": {
       "headTitle": "NOT QUITE SURE",
-      "lowConfidence": "LOW CONFIDENCE · {pct}%",
+      "bestGuess": "BEST GUESS · {pct}%",
       "topCandidates": "TOP CANDIDATES",
       "tapToConfirm": "tap to confirm",
       "askForHelp": "Ask {name} for help →",
@@ -1056,7 +1056,7 @@
           "common": "\"It's a {name}. Yes. You really needed me for this?\"",
           "legendary": "\"A {name}. Okay fine, I'm impressed. Don't tell the cicadas.\""
         },
-        "uncertain": "Three options. The model is, technically, vibes.",
+        "uncertain": "Not certain. The model is, technically, vibes.",
         "noMatch": "Nothing. I see leaves. Are you photographing leaves?",
         "streakSass": "Don't break it. I keep score.",
         "badgeLocked": "Don't get excited. You haven't earned it yet.",
@@ -1083,7 +1083,7 @@
           "common": "\"A {name}. A lovely common visitor — the kind of bug that teaches you to look closely.\"",
           "legendary": "\"A {name}. Pause a moment with this one. They are not often seen.\""
         },
-        "uncertain": "A few candidates. Look closely — you'll know which.",
+        "uncertain": "I'm not sure. Look closely — you'll know.",
         "noMatch": "No match this time. The light or the angle may be the issue — let's try again together.",
         "streakSass": "A lovely rhythm. Tomorrow, again, gently.",
         "badgeLocked": "Patience. It will come when it comes.",
@@ -1110,7 +1110,7 @@
           "common": "\"A {name}! Classic crowd-pleaser. Ten out of ten, would identify again.\"",
           "legendary": "\"OH MY GOSH a {name}! I'm writing this in the notebook in BIG LETTERS.\""
         },
-        "uncertain": "Ooh, a puzzle! I narrowed it to three. Help me pick!",
+        "uncertain": "Ooh, a puzzle! I narrowed it down. Help me pick!",
         "noMatch": "Hmm! Came up empty. New angle, brighter light, and we'll nail it!",
         "streakSass": "A STREAK! Tomorrow keeps it going — you've got this!",
         "badgeLocked": "Ooh, this one's GREAT — you're gonna love unlocking it!",

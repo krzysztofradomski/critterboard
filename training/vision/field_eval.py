@@ -30,7 +30,7 @@ MEAN = np.array([0.485, 0.456, 0.406], np.float32)
 STD = np.array([0.229, 0.224, 0.225], np.float32)
 CANVAS = (1512, 2016)  # half an iPhone 12 MP frame, portrait: the ≤500 px test photos stay sharp
 SNAP = 0.85  # Scan.tsx AUTO_SNAP: live preview guesses only (twice in a row)
-DIRECT, MARGIN = {"auto": 0.8, "tap": 0.85}, 0.15  # scanOutcome.ts: straight to Result from this score, 0.15 ahead
+DIRECT, MARGIN = {"auto": 0.8, "tap": 0.85}, 0.15  # scanOutcome.ts: straight to Result from this score (the lead matters only below 0.58)
 CREDITS = Path(__file__).parent / "results/household-v3/credits.csv.gz"
 
 

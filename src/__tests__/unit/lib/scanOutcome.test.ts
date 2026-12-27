@@ -23,10 +23,10 @@ describe("where a finished scan leads", () => {
 		});
 	});
 
-	it("two close guesses above the threshold ask the player, however high the first", () => {
-		expect(scanOutcome(guesses(0.75, 0.65, 0.1), 33, shot)).toMatchObject({
+	it("two guesses above the threshold ask the player", () => {
+		expect(scanOutcome(guesses(0.5, 0.4, 0.1), 33, shot)).toMatchObject({
 			name: "disambiguate",
-			params: { candidates: ["bug0", "bug1"], confs: [75, 65], top3: ["bug0", "bug1", "bug2"] },
+			params: { candidates: ["bug0", "bug1"], confs: [50, 40], top3: ["bug0", "bug1", "bug2"] },
 		});
 	});
 

@@ -78,6 +78,18 @@ describe("a scan that isn't sure of the species", () => {
 		expect(shows("order Coleoptera")).toBe(true);
 	});
 
+	it("falls back to the order's name for a family that only an older pack knows", async () => {
+		const wider = { level: "genus", latin: "Polistes", family: "Eumenidae", order: "Hymenoptera" } as const;
+		await open("nomatch", { ...SCAN, wider });
+		expect(shows("Probably a bee, wasp, ant or sawfly")).toBe(true);
+	});
+
+	it("doesn't call a 79% guess low, or count choices that aren't there", async () => {
+		await open("disambiguate", { ...CHOICE, candidates: ["lady"], confs: [79] });
+		expect(shows("BEST GUESS · 79%")).toBe(true);
+		expect(shows("Three options")).toBe(false);
+	});
+
 	it("has the companion joke about finding nothing only when nothing was found", async () => {
 		const joke = t("en", "personas.larva.noMatch");
 		await open("nomatch", SCAN);

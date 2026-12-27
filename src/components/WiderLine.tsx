@@ -16,8 +16,9 @@ export function WiderLine({ wider }: { wider: WiderAnswer | undefined }) {
 	const t = useT();
 	const language = useAppStore((s) => s.language);
 	if (!wider) return null;
-	const name = NAMES[wider.level === "order" ? wider.order : wider.family]?.[language];
-	if (!name) return null; // a group from a newer pack than this app
+	// An older or newer pack than this app can have a family without a name here: then the order's will do.
+	const name = ((wider.level !== "order" && NAMES[wider.family]) || NAMES[wider.order])?.[language];
+	if (!name) return null;
 	const latin = [t(`wider.${wider.level}`, { latin: wider.latin })];
 	if (wider.level === "genus") latin.push(t("wider.family", { latin: wider.family }));
 	return (

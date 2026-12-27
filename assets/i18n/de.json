@@ -256,7 +256,7 @@
     },
     "disambiguate": {
       "headTitle": "NICHT GANZ SICHER",
-      "lowConfidence": "GERINGE SICHERHEIT · {pct}%",
+      "bestGuess": "BESTER TIPP · {pct}%",
       "topCandidates": "TOP-KANDIDATEN",
       "tapToConfirm": "tippen zum Bestätigen",
       "askForHelp": "{name} um Hilfe fragen →",
@@ -1056,7 +1056,7 @@
           "common": "\"Ein {name}. Ja. Hast du mich wirklich dafür gebraucht?\"",
           "legendary": "\"Ein {name}. Okay, ich bin beeindruckt. Sag's den Zikaden nicht.\""
         },
-        "uncertain": "Drei Optionen. Das Modell folgt technisch gesehen einem Gefühl.",
+        "uncertain": "Nicht sicher. Das Modell folgt technisch gesehen einem Gefühl.",
         "noMatch": "Nichts. Ich sehe Blätter. Fotografierst du Blätter?",
         "streakSass": "Brich sie nicht. Ich zähle mit.",
         "badgeLocked": "Reg dich nicht auf. Du hast es noch nicht verdient.",
@@ -1083,7 +1083,7 @@
           "common": "\"Ein {name}. Ein freundlicher häufiger Besucher — der Käfer, der dich genaues Hinsehen lehrt.\"",
           "legendary": "\"Ein {name}. Halte bei diesem kurz inne. Sie werden selten gesehen.\""
         },
-        "uncertain": "Ein paar Kandidaten. Schau genau hin — du wirst wissen, welcher.",
+        "uncertain": "Ich bin nicht sicher. Schau genau hin — du wirst es wissen.",
         "noMatch": "Diesmal kein Treffer. Vielleicht Licht oder Winkel — versuchen wir es noch einmal zusammen.",
         "streakSass": "Ein schöner Rhythmus. Morgen wieder, sanft.",
         "badgeLocked": "Geduld. Es kommt, wenn es kommt.",
@@ -1110,7 +1110,7 @@
           "common": "\"Ein {name}! Klassischer Liebling. Zehn von zehn, würde wieder bestimmen.\"",
           "legendary": "\"OH MEIN GOTT ein {name}! Ich schreib das in GROSSBUCHSTABEN ins Notizbuch.\""
         },
-        "uncertain": "Ooh, ein Rätsel! Ich hab's auf drei eingegrenzt. Hilf mir wählen!",
+        "uncertain": "Ooh, ein Rätsel! Ich hab's eingegrenzt. Hilf mir wählen!",
         "noMatch": "Hmm! Leer ausgegangen. Neuer Winkel, mehr Licht — und wir packen das!",
         "streakSass": "EINE SERIE! Morgen geht's weiter — du schaffst das!",
         "badgeLocked": "Ooh, das hier ist GROSSARTIG — du wirst es lieben, das freizuschalten!",

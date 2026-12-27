@@ -256,7 +256,7 @@
     },
     "disambiguate": {
       "headTitle": "NIE JESTEM PEWIEN",
-      "lowConfidence": "NISKA PEWNOŚĆ · {pct}%",
+      "bestGuess": "NAJLEPSZY TYP · {pct}%",
       "topCandidates": "TOP KANDYDACI",
       "tapToConfirm": "naciśnij, by potwierdzić",
       "askForHelp": "Zapytaj {name} o pomoc →",
@@ -1056,7 +1056,7 @@
           "common": "\"To {name}. Tak. Naprawdę byłem ci do tego potrzebny?\"",
           "legendary": "\"{name}. No dobra, jestem pod wrażeniem. Nie mów cykadom.\""
         },
-        "uncertain": "Trzy opcje. Model technicznie kieruje się intuicją.",
+        "uncertain": "Pewności brak. Model technicznie kieruje się intuicją.",
         "noMatch": "Nic. Widzę liście. Fotografujesz liście?",
         "streakSass": "Nie zepsuj jej. Liczę.",
         "badgeLocked": "Nie ekscytuj się. Jeszcze nie zasłużyłeś.",
@@ -1083,7 +1083,7 @@
           "common": "\"{name}. Urocza, pospolita osoba — owad, który uczy patrzeć uważnie.\"",
           "legendary": "\"{name}. Zatrzymaj się przy nim na chwilę. Rzadko bywają widywane.\""
         },
-        "uncertain": "Kilku kandydatów. Przyjrzyj się — będziesz wiedzieć który.",
+        "uncertain": "Nie mam pewności. Przyjrzyj się — będziesz wiedzieć.",
         "noMatch": "Tym razem bez dopasowania. Może światło lub kąt — spróbujmy razem jeszcze raz.",
         "streakSass": "Miły rytm. Jutro, znów, delikatnie.",
         "badgeLocked": "Cierpliwości. Przyjdzie, kiedy przyjdzie.",
@@ -1110,7 +1110,7 @@
           "common": "\"{name}! Klasyczny ulubieniec. Dziesięć na dziesięć, identyfikowałabym ponownie.\"",
           "legendary": "\"O MÓJ BOŻE {name}! Zapisuję to w notesie WIELKIMI LITERAMI.\""
         },
-        "uncertain": "Ooo, zagadka! Zawęziłam do trzech. Pomóż mi wybrać!",
+        "uncertain": "Ooo, zagadka! Zawęziłam wybór. Pomóż mi wybrać!",
         "noMatch": "Hmm! Wyszło na zero. Nowy kąt, więcej światła i damy radę!",
         "streakSass": "SERIA! Jutro ciąg dalszy — dasz radę!",
         "badgeLocked": "Ooo, ta jest ŚWIETNA — pokochasz jej odblokowanie!",

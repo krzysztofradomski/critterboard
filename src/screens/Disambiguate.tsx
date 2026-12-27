@@ -68,7 +68,7 @@ export function Disambiguate() {
 						<View style={styles.fuzz} pointerEvents="none" />
 						{candidates[0] && (
 							<View style={styles.lowBadge}>
-								<Text style={styles.lowText}>{t("disambiguate.lowConfidence", { pct: candidates[0].conf })}</Text>
+								<Text style={styles.lowText}>{t("disambiguate.bestGuess", { pct: candidates[0].conf })}</Text>
 							</View>
 						)}
 					</View>

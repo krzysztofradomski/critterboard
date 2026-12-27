@@ -256,7 +256,7 @@
     },
     "disambiguate": {
       "headTitle": "NO MUY SEGURO",
-      "lowConfidence": "POCA CONFIANZA · {pct}%",
+      "bestGuess": "MEJOR OPCIÓN · {pct}%",
       "topCandidates": "MEJORES CANDIDATOS",
       "tapToConfirm": "pulsa para confirmar",
       "askForHelp": "Pide ayuda a {name} →",
@@ -1056,7 +1056,7 @@
           "common": "\"Es una {name}. Sí. ¿De verdad me necesitabas para esto?\"",
           "legendary": "\"Una {name}. Vale, me impresiona. No se lo digas a las cigarras.\""
         },
-        "uncertain": "Tres opciones. El modelo se guía técnicamente por intuición.",
+        "uncertain": "No es seguro. El modelo se guía técnicamente por intuición.",
         "noMatch": "Nada. Veo hojas. ¿Estás fotografiando hojas?",
         "streakSass": "No la rompas. Yo llevo la cuenta.",
         "badgeLocked": "No te emociones. Aún no la has ganado.",
@@ -1083,7 +1083,7 @@
           "common": "\"Una {name}. Una visita común muy querida — del tipo que enseña a mirar de cerca.\"",
           "legendary": "\"Una {name}. Detente un instante con esta. No se ven a menudo.\""
         },
-        "uncertain": "Unos candidatos. Mira de cerca — sabrás cuál es.",
+        "uncertain": "No lo sé seguro. Mira de cerca — lo sabrás.",
         "noMatch": "Sin coincidencia esta vez. Quizá la luz o el ángulo — intentémoslo de nuevo.",
         "streakSass": "Un ritmo precioso. Mañana, otra vez, con calma.",
         "badgeLocked": "Paciencia. Llegará cuando llegue.",
@@ -1110,7 +1110,7 @@
           "common": "\"¡Una {name}! Clásica favorita. Diez sobre diez, la identificaría de nuevo.\"",
           "legendary": "\"¡AY POR DIOS una {name}! Lo escribo en MAYÚSCULAS en la libreta.\""
         },
-        "uncertain": "¡Ooh, un puzle! Lo reduje a tres. ¡Ayúdame a elegir!",
+        "uncertain": "¡Ooh, un puzle! Ya lo acoté. ¡Ayúdame a elegir!",
         "noMatch": "¡Hmm! Salió vacío. ¡Otro ángulo, más luz y lo clavamos!",
         "streakSass": "¡UNA RACHA! Mañana sigue — ¡tú puedes!",
         "badgeLocked": "¡Ooh, esta es GENIAL — te va a encantar desbloquearla!",
