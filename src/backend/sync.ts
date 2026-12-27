@@ -37,9 +37,12 @@ export function pendingCatches(state: ReturnType<typeof useAppStore.getState>): 
 
 /** Uploads on their way. One may still carry coordinates the player has removed since it was sent. */
 const uploading = new Set<Promise<void>>();
+/** The account is being deleted: a catch sent now would arrive after that and stay behind. */
+let deleting = false;
 
 /** Every catch goes up through here, so a cleanup can wait for what was sent before it. */
 async function upload(send: () => Promise<void>): Promise<void> {
+	if (deleting) throw new Error("the online account is being deleted");
 	const { online, setOnline } = useAppStore.getState();
 	// Noted before sending: if the answer gets lost, the catch may be on the server all the same.
 	if (!online.hasData) setOnline({ hasData: true });
@@ -181,15 +184,18 @@ export async function settleOwedCleanups(): Promise<void> {
  * therefore starts under a fresh identity.
  */
 export async function deleteOnlineData(): Promise<boolean> {
+	deleting = true;
 	try {
+		await uploadsDone();
 		await backend.deleteAccount();
+		useAppStore.setState({ ...newBackendIdentity(), online: EMPTY_ONLINE }); // nothing is owed for an account that no longer exists
+		resetBackendSession();
 	} catch {
 		return false;
+	} finally {
+		deleting = false;
 	}
-	useAppStore.setState(newBackendIdentity());
-	resetBackendSession();
 	const s = useAppStore.getState();
-	s.setOnline(EMPTY_ONLINE); // nothing is owed for an account that no longer exists
 	// Photos waiting to be shared would go up under the new identity: drop them, and sharing
 	// stays off until the player turns it on again.
 	s.setProfile({ trainingShareOn: false });

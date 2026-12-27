@@ -165,6 +165,21 @@ describe("removing locations while an upload is on its way", () => {
 		expect(got.some((x) => x.startsWith("plain"))).toBe(true);
 	});
 
+	it("deletes the account after the upload under way, and sends nothing more", async () => {
+		setup({ catchLog: log(60, 10_000), online: { since: 1, hasData: true }, share: true });
+		const { got, arrive } = server();
+		const uploaded = syncCatches();
+		const deleted = deleteOnlineData();
+		await Promise.resolve();
+		arrive[0]!();
+		expect(await deleted).toBe(true);
+		await uploaded;
+		expect(got).toHaveLength(2);
+		expect(got[1]).toBe("delete");
+		expect(arrive).toHaveLength(1);
+		expect(useAppStore.getState().online).toEqual(EMPTY_ONLINE);
+	});
+
 	it("a later batch doesn't bring back a pin removed meanwhile", async () => {
 		const catches = log(51, 10_000);
 		setup({ catchLog: catches, online: { since: 1, hasData: true }, share: true });
