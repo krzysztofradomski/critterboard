@@ -56,7 +56,7 @@ The `class_map.json` keys are taxon IDs; map them to `BUGS[].id` in `src/data/cl
 - Shutter currently calls `nav.go('result', { id: hint })`.
 - After this change: shutter awaits `vision.classify(frame)` → routes to `Result` ("IDENTIFIED!") only when it is sure: at least 80% after the automatic search or 85% after a tap (so far ahead of #2). Any other guess above the player's threshold goes to `Disambiguate` ("NOT QUITE SURE"), even a single one (`src/lib/scanOutcome.ts`).
 - When the species isn't sure, `src/lib/widerAnswer.ts` adds up all scores by genus, family and order, and the narrowest group that reaches the same cutoff (80% automatic, 85% tapped; the player's own match threshold doesn't change it) is named on `Disambiguate` and `NoMatch`: "Probably a ground beetle · family Carabidae". It is only shown: no Dex entry, XP or quest progress, and it isn't part of a shared photo. Labels of species outside the installed packs aren't counted, so it may stay silent but doesn't claim more than it knows.
-- Why these cutoffs (December 2026, 1,999 fresh photos of animals the model has no class for and 1,248 of known species; before, both were 70%). The numbers come from the original checkpoint, until the shipped model files confirm them:
+- Why these cutoffs (December 2026, 1,999 fresh photos of animals the model has no class for and 1,248 of known species; before, both were 70%). The numbers come from the original checkpoint. The shipped model files gave the same decision on 99.7% of these photos or more (unknown animals named: 2.6% and 3.4%):
 
   | | Automatic search, 70% → 80% | Tapped, 70% → 85% |
   |---|---|---|

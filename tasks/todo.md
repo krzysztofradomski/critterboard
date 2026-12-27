@@ -986,7 +986,7 @@ Purpose: assemble the existing training documentation into a technical draft tha
 - [x] `groupNames.json`: 245 families and 26 orders in 4 languages, with a test over both packs
 - [x] "Probably a ground beetle · family Carabidae" on Disambiguate and NoMatch (there instead of the companion's joke)
 - [x] Cutoffs from the measurements on fresh photos: 80% automatic, 85% tapped, the same for species and wider groups
-- [ ] Confirm the measured numbers with the shipped model files (they come from the original checkpoint)
+- [x] Confirm the measured numbers with the shipped model files (same decision on 99.7% of the photos or more)
 - [ ] Phone check: a real scan that ends in a wider answer
 
 ## Correct families in the packs (2026-12-27)

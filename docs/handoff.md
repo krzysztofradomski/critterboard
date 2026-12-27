@@ -178,7 +178,7 @@ Needs the Apple Developer Program, and the app record created in App Store Conne
 | 12 | Phone check: icon download/split time, Dex scrolling (§3) | You → me | If the split is slow, I'll batch it or ship per-species files |
 | 13 | Chat on Apple Intelligence: replies in EN/DE/ES, Polish shows "not available yet", an older iPhone shows no chat buttons (§3) | You → me | Needs an iPhone 15 Pro+ tester or the simulator with Apple Intelligence on |
 | 14 | Better icons for bumblebees and mining bees | Me | Weakest group: fuzzy outlines come out as blobs |
-| 8 | `react-native-executorch` 0.10 migration | Me | 0.10 rewrote the API; pinned to 0.9.3 until then |
+| 8 | `react-native-executorch` 1.x migration | Me | Wait for a stable 1.1. 1.0.0 (7 Dec 2026) needs `react-native-worklets` below 0.14, and Reanimated 4.8 needs 0.14; only the 1.1 nightlies accept it. The 0.9 API is gone in 1.x: replace `ClassificationModule` in `src/ai/executorchVision.ts` with `createClassifier` (or `loadModel`), decode photos ourselves, drop `initExecutorch` and the Expo fetcher, add `react-native-blob-util`, and call `setTelemetryEnabled(false)`, as 1.x reports model downloads by default. The current `.pte` files need no new export: on 40 photos, ExecuTorch 1.0.1 and 1.6 gave the same scores (Python on a Mac, 27 Dec 2026). Check on a phone before release |
 | 9 | Fill `eas.json` submit config, store listings | You | Needs your Apple / Google accounts |
 
 ## 8. Retraining the vision model (optional)
