@@ -207,7 +207,9 @@ export function Activity() {
 	return (
 		<View style={styles.root}>
 			<View style={styles.head}>
-				<IconBtn onPress={back}>←</IconBtn>
+				<IconBtn onPress={back} accessibilityLabel={t("common.back")}>
+					←
+				</IconBtn>
 				<View style={{ flex: 1 }}>
 					<Text style={styles.title}>{t("activity.title")}</Text>
 					<Text style={styles.sub}>{t("activity.sub", { n: activityLog.length })}</Text>

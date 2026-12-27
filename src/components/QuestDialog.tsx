@@ -56,7 +56,7 @@ export function QuestDialog({
 						</View>
 						<Text style={styles.title}>{t(`quests.labels.${quest.id}`)}</Text>
 					</View>
-					<IconBtn onPress={onClose} size={32} fs={14}>
+					<IconBtn onPress={onClose} size={32} fs={14} accessibilityLabel={t("common.close")}>
 						✕
 					</IconBtn>
 				</View>

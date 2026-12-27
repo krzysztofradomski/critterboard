@@ -29,6 +29,9 @@ export function TabBar({ active }: { active: MainTab }) {
 							go(tabDef.id);
 						}}
 						style={styles.cell}
+						accessibilityRole="tab"
+						accessibilityLabel={t(`tabs.${tabDef.id}`)}
+						accessibilityState={{ selected: isActive }}
 					>
 						<View
 							style={[

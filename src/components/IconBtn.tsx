@@ -13,8 +13,8 @@ export type IconBtnProps = {
 	size?: number;
 	fs?: number;
 	style?: StyleProp<ViewStyle>;
-	/** Screen-reader label, for icon-only buttons. */
-	accessibilityLabel?: string;
+	/** Screen-reader label: required, as the button only shows an icon. */
+	accessibilityLabel: string;
 };
 
 export function IconBtn({

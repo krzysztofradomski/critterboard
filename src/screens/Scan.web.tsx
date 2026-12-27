@@ -12,7 +12,9 @@ export function Scan() {
 	const t = useT();
 	return (
 		<View style={styles.root}>
-			<IconBtn onPress={back}>←</IconBtn>
+			<IconBtn onPress={back} accessibilityLabel={t("common.back")}>
+				←
+			</IconBtn>
 			<Sticker bg={PB.cream} rotate={-1} style={styles.card}>
 				<Text style={styles.title}>{t("scan.webOnlyTitle")}</Text>
 				<Text style={styles.body}>{t("scan.webOnlyBody")}</Text>

@@ -54,7 +54,9 @@ export function Streak() {
 	return (
 		<View style={styles.root}>
 			<View style={styles.head}>
-				<IconBtn onPress={back}>←</IconBtn>
+				<IconBtn onPress={back} accessibilityLabel={t("common.back")}>
+					←
+				</IconBtn>
 				<Text style={styles.title}>{t("streak.headTitle")}</Text>
 				<View style={{ width: 38 }} />
 			</View>

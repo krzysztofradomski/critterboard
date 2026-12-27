@@ -82,7 +82,9 @@ export function Help() {
 	return (
 		<View style={styles.root}>
 			<View style={styles.head}>
-				<IconBtn onPress={back}>←</IconBtn>
+				<IconBtn onPress={back} accessibilityLabel={t("common.back")}>
+					←
+				</IconBtn>
 				<View style={{ flex: 1 }}>
 					<Text style={styles.title}>{t("help.title")}</Text>
 					<Text style={styles.sub}>{t("help.sub")}</Text>

@@ -117,7 +117,9 @@ export function Result() {
 	return (
 		<View style={[styles.root, { backgroundColor: bg }]}>
 			<View style={styles.head}>
-				<IconBtn onPress={back}>←</IconBtn>
+				<IconBtn onPress={back} accessibilityLabel={t("common.back")}>
+					←
+				</IconBtn>
 				<Text style={[styles.headTitle, { color: titleColor }]}>{t("result.headTitle")}</Text>
 				<View style={{ width: 38 }} />
 			</View>

@@ -153,7 +153,9 @@ export function OpenSourceLibraries() {
 	return (
 		<View style={styles.root}>
 			<View style={styles.head}>
-				<IconBtn onPress={back}>←</IconBtn>
+				<IconBtn onPress={back} accessibilityLabel={t("common.back")}>
+					←
+				</IconBtn>
 				<View style={{ flex: 1 }}>
 					<Text style={styles.title}>{t("openSource.title")}</Text>
 					<Text style={styles.sub}>{t("openSource.sub")}</Text>

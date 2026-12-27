@@ -28,6 +28,8 @@ export function MeHub() {
 				{SUBTABS.map((id) => (
 					<Pressable
 						key={id}
+						accessibilityRole="tab"
+						accessibilityState={{ selected: sub === id }}
 						onPress={() => {
 							haptics.select();
 							go("me", { sub: id });

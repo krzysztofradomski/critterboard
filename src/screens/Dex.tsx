@@ -148,7 +148,12 @@ export function Dex() {
 							style={styles.searchInput}
 						/>
 						{query.length > 0 && (
-							<Pressable onPress={() => setQuery("")} style={styles.clearBtn}>
+							<Pressable
+								accessibilityRole="button"
+								accessibilityLabel={t("dex.clearSearch")}
+								onPress={() => setQuery("")}
+								style={styles.clearBtn}
+							>
 								<Text style={styles.clearText}>✕</Text>
 							</Pressable>
 						)}

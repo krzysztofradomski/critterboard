@@ -89,7 +89,8 @@
       "modelMissingBody": "Tu paquete está instalado, pero falta el archivo del modelo. Vuelve a bajarlo en la página del paquete.",
       "modelMissingCta": "Abrir el paquete",
       "webOnlyTitle": "El escaneo funciona en la app del teléfono",
-      "webOnlyBody": "Identificar bichos necesita la cámara del teléfono y el modelo en el dispositivo. Abre Critterboard en iPhone o Android para escanear; el resto de la vista web funciona como siempre."
+      "webOnlyBody": "Identificar bichos necesita la cámara del teléfono y el modelo en el dispositivo. Abre Critterboard en iPhone o Android para escanear; el resto de la vista web funciona como siempre.",
+      "fromGallery": "Elegir una foto de la galería"
     },
     "result": {
       "headTitle": "¡IDENTIFICADO!",
@@ -309,7 +310,8 @@
         "halfSub": "{caught} de {total} especies. Sigue así.",
         "fullTitle": "¡Dex completo!",
         "fullSub": "Todas las especies capturadas. Leyenda."
-      }
+      },
+      "clearSearch": "Borrar búsqueda"
     },
     "chat": {
       "localStatus": "● local · {title}",
@@ -333,7 +335,8 @@
         "language": "De momento solo puedo chatear en inglés, alemán o español.",
         "context": "Esta conversación se ha hecho demasiado larga para mí. Bórrala con 🗑 y empieza de nuevo.",
         "other": "Algo salió mal. Inténtalo de nuevo en un momento."
-      }
+      },
+      "send": "Enviar"
     },
     "activity": {
       "title": "Zumbido",
@@ -487,7 +490,10 @@
       "retryCta": "Reintentar",
       "sightingSub": "Visto cerca · {when}",
       "stackOf": "{n} de {total}",
-      "viewInsect": "Ver insecto →"
+      "viewInsect": "Ver insecto →",
+      "recenter": "Centrar en mí",
+      "previousPin": "Pin anterior",
+      "nextPin": "Pin siguiente"
     },
     "permissions": {
       "title": "Tres preguntas rápidas.",

@@ -89,7 +89,8 @@
       "modelMissingBody": "Paczka jest zainstalowana, ale nie ma pliku modelu. Pobierz go ponownie na stronie paczki.",
       "modelMissingCta": "Otwórz paczkę",
       "webOnlyTitle": "Skanowanie działa w aplikacji na telefon",
-      "webOnlyBody": "Rozpoznawanie owadów potrzebuje aparatu telefonu i modelu w urządzeniu. Aby skanować, otwórz Critterboard na iPhonie lub Androidzie; reszta podglądu w przeglądarce działa normalnie."
+      "webOnlyBody": "Rozpoznawanie owadów potrzebuje aparatu telefonu i modelu w urządzeniu. Aby skanować, otwórz Critterboard na iPhonie lub Androidzie; reszta podglądu w przeglądarce działa normalnie.",
+      "fromGallery": "Wybierz zdjęcie z galerii"
     },
     "result": {
       "headTitle": "ROZPOZNANO!",
@@ -309,7 +310,8 @@
         "halfSub": "{caught} z {total} gatunków. Tak trzymaj.",
         "fullTitle": "Dex pełny!",
         "fullSub": "Wszystkie gatunki złapane. Legenda."
-      }
+      },
+      "clearSearch": "Wyczyść wyszukiwanie"
     },
     "chat": {
       "localStatus": "● lokalnie · {title}",
@@ -333,7 +335,8 @@
         "language": "Na razie mogę czatować tylko po angielsku, niemiecku lub hiszpańsku.",
         "context": "Ta rozmowa jest dla mnie za długa. Wyczyść ją przyciskiem 🗑 i zacznij od nowa.",
         "other": "Coś poszło nie tak. Spróbuj za chwilę."
-      }
+      },
+      "send": "Wyślij"
     },
     "activity": {
       "title": "Brzęczenie",
@@ -487,7 +490,10 @@
       "downloadCta": "↓ Pobierz mapę · {mb} MB",
       "downloadingSub": "Pobieranie mapy… {pct}%",
       "errorSub": "Nie udało się pobrać mapy. Sprawdź połączenie i spróbuj ponownie.",
-      "retryCta": "Spróbuj ponownie"
+      "retryCta": "Spróbuj ponownie",
+      "recenter": "Wyśrodkuj na mnie",
+      "previousPin": "Poprzedni pin",
+      "nextPin": "Następny pin"
     },
     "permissions": {
       "title": "Trzy szybkie prośby.",

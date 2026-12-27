@@ -38,6 +38,8 @@ export function Btn({
 	return (
 		<Pressable
 			disabled={disabled}
+			accessibilityRole="button"
+			accessibilityState={{ disabled: !!disabled }}
 			onPress={
 				disabled
 					? undefined

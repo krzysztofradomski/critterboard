@@ -54,7 +54,7 @@ export function PersonModal({
 							{p.badge ? ` ${p.badge}` : ""}
 						</Text>
 					</View>
-					<IconBtn onPress={onClose} size={30} fs={13} bg={PB.cream}>
+					<IconBtn onPress={onClose} size={30} fs={13} bg={PB.cream} accessibilityLabel={t("common.close")}>
 						✕
 					</IconBtn>
 				</View>

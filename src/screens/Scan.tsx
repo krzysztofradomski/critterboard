@@ -521,7 +521,7 @@ export function Scan() {
 			{flash && <View style={styles.flash} />}
 
 			<View style={styles.topbar}>
-				<IconBtn onPress={back} size={42} fs={18}>
+				<IconBtn onPress={back} size={42} fs={18} accessibilityLabel={t("common.close")}>
 					✕
 				</IconBtn>
 				<View style={[styles.statusPill, { backgroundColor: phase === "analyzing" ? PB.yellow : PB.green }]}>
@@ -644,7 +644,7 @@ export function Scan() {
 			)}
 
 			<View style={styles.bottomRow}>
-				<IconBtn size={48} fs={22} onPress={pickFromGallery}>
+				<IconBtn size={48} fs={22} onPress={pickFromGallery} accessibilityLabel={t("scan.fromGallery")}>
 					🖼️
 				</IconBtn>
 				<Pressable

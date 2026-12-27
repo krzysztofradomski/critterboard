@@ -89,7 +89,8 @@
       "modelMissingBody": "Your pack is installed, but its model file is missing. Download it again in the pack's page.",
       "modelMissingCta": "Open the pack",
       "webOnlyTitle": "Scanning runs in the phone app",
-      "webOnlyBody": "Identifying bugs needs the phone's camera and the on-device model. Open Critterboard on iPhone or Android to scan; the rest of the web preview works as usual."
+      "webOnlyBody": "Identifying bugs needs the phone's camera and the on-device model. Open Critterboard on iPhone or Android to scan; the rest of the web preview works as usual.",
+      "fromGallery": "Pick a photo from your gallery"
     },
     "result": {
       "headTitle": "IDENTIFIED!",
@@ -309,7 +310,8 @@
         "halfSub": "{caught} of {total} species. Keep going.",
         "fullTitle": "Full dex!",
         "fullSub": "Every species caught. Legend."
-      }
+      },
+      "clearSearch": "Clear search"
     },
     "chat": {
       "localStatus": "● on-device · {title}",
@@ -333,7 +335,8 @@
         "language": "I can only chat in English, German or Spanish for now.",
         "context": "This chat got too long for me. Clear it with 🗑 and start again.",
         "other": "Something went wrong. Try again in a moment."
-      }
+      },
+      "send": "Send"
     },
     "activity": {
       "title": "Buzz",
@@ -487,7 +490,10 @@
       "downloadCta": "↓ Download map · {mb} MB",
       "downloadingSub": "Downloading the map… {pct}%",
       "errorSub": "Couldn't download the map. Check your connection and try again.",
-      "retryCta": "Try again"
+      "retryCta": "Try again",
+      "recenter": "Center on me",
+      "previousPin": "Previous pin",
+      "nextPin": "Next pin"
     },
     "permissions": {
       "title": "Three quick asks.",

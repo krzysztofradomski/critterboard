@@ -150,7 +150,7 @@ export function RegionDetail() {
 		<View style={styles.root}>
 			<View style={[styles.header, { backgroundColor: r.color }]}>
 				<View style={styles.headRow}>
-					<IconBtn onPress={back} bg={PB.cream}>
+					<IconBtn onPress={back} bg={PB.cream} accessibilityLabel={t("common.back")}>
 						←
 					</IconBtn>
 					<Text style={styles.headLabel}>{t("regions.detail.headLabel")}</Text>

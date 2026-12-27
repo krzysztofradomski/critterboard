@@ -52,7 +52,7 @@ export function BadgeDialog({
 						</View>
 						<Text style={styles.title}>{isHidden ? t("badges.hiddenName") : localizedName}</Text>
 					</View>
-					<IconBtn onPress={onClose} size={32} fs={14}>
+					<IconBtn onPress={onClose} size={32} fs={14} accessibilityLabel={t("common.close")}>
 						✕
 					</IconBtn>
 				</View>

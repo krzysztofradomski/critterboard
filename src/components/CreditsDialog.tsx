@@ -47,7 +47,7 @@ export function CreditsDialog({ visible, onClose }: { visible: boolean; onClose:
 					<Text style={styles.title}>{t("help.appName")}</Text>
 					<Text style={styles.sub}>{t("credits.build", { version: appJson.expo.version })}</Text>
 				</View>
-				<IconBtn onPress={onClose} size={32} fs={14} bg={PB.cream}>
+				<IconBtn onPress={onClose} size={32} fs={14} bg={PB.cream} accessibilityLabel={t("common.close")}>
 					✕
 				</IconBtn>
 			</View>

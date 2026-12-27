@@ -220,7 +220,9 @@ export function Chat() {
 	return (
 		<KeyboardAvoidingView style={styles.root} behavior={Platform.OS === "ios" ? "padding" : undefined}>
 			<View style={styles.head}>
-				<IconBtn onPress={back}>←</IconBtn>
+				<IconBtn onPress={back} accessibilityLabel={t("common.back")}>
+					←
+				</IconBtn>
 				{width >= 360 ? (
 					<View style={[styles.headAvatar, { backgroundColor: P.avatarBg }]}>
 						<Text style={{ fontSize: 22 }}>{P.emoji}</Text>
@@ -248,6 +250,9 @@ export function Chat() {
 					{PERSONA_IDS.map((pid) => (
 						<Pressable
 							key={pid}
+							accessibilityRole="button"
+							accessibilityLabel={t(`personas.${pid}.name`)}
+							accessibilityState={{ selected: persona === pid }}
 							onPress={() => {
 								haptics.select();
 								setPersona(pid);
@@ -286,7 +291,12 @@ export function Chat() {
 						placeholderTextColor={`${PB.ink}80`}
 						style={styles.input}
 					/>
-					<Pressable onPress={send} style={[styles.sendBtn, { backgroundColor: input.trim() ? PB.green : PB.cream2 }]}>
+					<Pressable
+						accessibilityRole="button"
+						accessibilityLabel={t("chat.send")}
+						onPress={send}
+						style={[styles.sendBtn, { backgroundColor: input.trim() ? PB.green : PB.cream2 }]}
+					>
 						<Text style={[styles.sendText, { color: input.trim() ? PB.cream : PB.ink }]}>→</Text>
 					</Pressable>
 				</View>

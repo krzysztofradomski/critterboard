@@ -165,7 +165,7 @@ export function MapScreen() {
 							<Text style={styles.locName}>{headerLocName}</Text>
 							<Text style={styles.locSub}>{t("map.locSub", { n: userPins.length })}</Text>
 						</View>
-						<IconBtn bg={PB.yellow} onPress={recenter}>
+						<IconBtn bg={PB.yellow} onPress={recenter} accessibilityLabel={t("map.recenter")}>
 							⌖
 						</IconBtn>
 					</View>
@@ -187,7 +187,13 @@ export function MapScreen() {
 									</Text>
 									{stack.length > 1 ? (
 										<View style={styles.stackRow}>
-											<Pressable onPress={() => cycle(-1)} hitSlop={8} style={styles.stackBtn}>
+											<Pressable
+												accessibilityRole="button"
+												accessibilityLabel={t("map.previousPin")}
+												onPress={() => cycle(-1)}
+												hitSlop={8}
+												style={styles.stackBtn}
+											>
 												<Text style={styles.stackBtnText}>‹</Text>
 											</Pressable>
 											<Text style={styles.cardWhere}>
@@ -196,7 +202,13 @@ export function MapScreen() {
 													total: stack.length,
 												})}
 											</Text>
-											<Pressable onPress={() => cycle(1)} hitSlop={8} style={styles.stackBtn}>
+											<Pressable
+												accessibilityRole="button"
+												accessibilityLabel={t("map.nextPin")}
+												onPress={() => cycle(1)}
+												hitSlop={8}
+												style={styles.stackBtn}
+											>
 												<Text style={styles.stackBtnText}>›</Text>
 											</Pressable>
 										</View>
@@ -217,7 +229,12 @@ export function MapScreen() {
 									>
 										<Text style={styles.removePillText}>{t("map.pinRemove")}</Text>
 									</Pressable>
-									<Pressable onPress={() => setSelectedPin(null)} style={styles.closePill}>
+									<Pressable
+										accessibilityRole="button"
+										accessibilityLabel={t("common.close")}
+										onPress={() => setSelectedPin(null)}
+										style={styles.closePill}
+									>
 										<Text style={styles.closePillText}>✕</Text>
 									</Pressable>
 								</View>
@@ -243,7 +260,12 @@ export function MapScreen() {
 									<Pressable onPress={() => go("result", { id: selectedSighting.bugId })} style={styles.huntPill}>
 										<Text style={styles.huntPillText}>{t("map.viewInsect")}</Text>
 									</Pressable>
-									<Pressable onPress={() => setSelectedSighting(null)} style={styles.closePill}>
+									<Pressable
+										accessibilityRole="button"
+										accessibilityLabel={t("common.close")}
+										onPress={() => setSelectedSighting(null)}
+										style={styles.closePill}
+									>
 										<Text style={styles.closePillText}>✕</Text>
 									</Pressable>
 								</View>

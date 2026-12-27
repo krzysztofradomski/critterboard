@@ -25,6 +25,10 @@ export function SettingToggle({ icon, color, label, desc, value, onChange, disab
 			</View>
 			<Pressable
 				disabled={disabled}
+				accessibilityRole="switch"
+				accessibilityLabel={label}
+				accessibilityHint={desc}
+				accessibilityState={{ checked: value, disabled: !!disabled }}
 				onPress={() => {
 					haptics.select();
 					onChange(!value);

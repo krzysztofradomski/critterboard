@@ -61,12 +61,16 @@ export function Home() {
 	return (
 		<View style={styles.root}>
 			<View style={styles.topbar}>
-				<IconBtn onPress={() => go("activity")}>🔔</IconBtn>
+				<IconBtn onPress={() => go("activity")} accessibilityLabel={t("activity.title")}>
+					🔔
+				</IconBtn>
 				<Pressable onPress={() => go("streak")} style={styles.streakPill}>
 					<Text style={{ fontSize: 14 }}>🔥</Text>
 					<Text style={styles.streakText}>{t("home.streakPill", { days: streakDays })}</Text>
 				</Pressable>
-				<IconBtn onPress={() => go("settings")}>⚙</IconBtn>
+				<IconBtn onPress={() => go("settings")} accessibilityLabel={t("meSub.settings")}>
+					⚙
+				</IconBtn>
 			</View>
 
 			<ScrollView contentContainerStyle={styles.scroll}>

@@ -18,7 +18,7 @@ export function PhotoTipsDialog({ visible, onClose }: { visible: boolean; onClos
 						<Text style={styles.title}>{t("scan.tipsTitle")}</Text>
 						<Text style={styles.sub}>{t("scan.tipsSub")}</Text>
 					</View>
-					<IconBtn onPress={onClose} size={32} fs={14}>
+					<IconBtn onPress={onClose} size={32} fs={14} accessibilityLabel={t("common.close")}>
 						✕
 					</IconBtn>
 				</View>
