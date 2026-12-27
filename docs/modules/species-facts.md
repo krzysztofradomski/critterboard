@@ -19,7 +19,8 @@ Top to bottom:
 
 ```mermaid
 flowchart LR
-  GBIF[GBIF: taxonomy + record regions] --> T[taxa.json]
+  IN[iNaturalist: order + family, from the model's species.csv] --> T[taxa.json]
+  GBIF[GBIF: record regions] --> T
   GM[GBIF: records per month, per continent] --> S[season.json]
   WP[English Wikipedia text] --> W[wiki_en.json]
   WI[Wikipedia intros en/pl/de/es] --> AB[about.json]
@@ -41,7 +42,7 @@ flowchart LR
 | Size / wingspan | First length or wingspan sentence in the English Wikipedia article (~75% of species) | Good; mm/cm range, otherwise the tile shows the family |
 | Habitat | Rules by order/family in `build_facts.py` | **Typical for the family**, not species research |
 | Diet | Same rules | **Typical for the family**; texts say "mostly" where families differ |
-| Family | GBIF taxonomy | Good |
+| Order, family | iNaturalist, as listed in `training/vision/results/*/species.csv`; the exceptions are in `SETTLED` in `fetch_taxonomy.py` | Good. Checked in December 2026 for all 2,065 species against GBIF's Catalogue of Life; where those two differ, Wikidata or the species' Wikipedia article decided. A genus is in one family and a family in one order (tested) |
 | Season (`m`) | GBIF records per month, 0–9 relative to the busiest month | Good; shows when people *record* it, which follows when it's active. Europe, except species only the `na` pack has (`na: true`) |
 | About (`ab`) | First two sentences of the Wikipedia intro per language; kept only when the intro names the binomial | Good; missing where that language has no article |
 
@@ -105,4 +106,4 @@ python3 tools/facts/fetch_about.py      # Wikipedia intros in 4 languages, ~5 mi
 python3 tools/facts/build_facts.py      # writes every pack in packs/, bumps their versions
 ```
 
-The fetch scripts only ask for species that are not in their file yet. Then bump `packs/manifest.json` to the new pack versions. Related: [[i18n]], [[backend-adapter]].
+The fetch scripts only ask for species that are not in their file yet. `fetch_taxonomy.py` sets the order and family of every species again on each run, without the network. Then bump `packs/manifest.json` to the new pack versions. Related: [[i18n]], [[backend-adapter]].

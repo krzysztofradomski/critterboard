@@ -1,6 +1,6 @@
 {
   "id": "na",
-  "version": 6,
+  "version": 7,
   "mapUrl": "https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/maps/north-america.pmtiles",
   "mapBytes": 45212445,
   "mapMd5": "db9979f8cf212576b0fedf0cd75c881f",
@@ -1083,7 +1083,7 @@
       "traits": [],
       "facts": {
         "o": "Blattodea",
-        "fa": "Ectobiidae",
+        "fa": "Blattellidae",
         "h": "leaflitter",
         "d": "detritus",
         "sz": [
@@ -1546,7 +1546,7 @@
       ],
       "facts": {
         "o": "Coleoptera",
-        "fa": "Anobiidae",
+        "fa": "Ptinidae",
         "h": "flowery",
         "d": "varied",
         "sz": [
@@ -2282,9 +2282,9 @@
       },
       "facts": {
         "o": "Hymenoptera",
-        "fa": "Eumenidae",
+        "fa": "Vespidae",
         "h": "flowery",
-        "d": "varied",
+        "d": "wasp",
         "r": [
           "EUROPE",
           "NORTH_AMERICA",
@@ -3015,7 +3015,7 @@
       },
       "facts": {
         "o": "Hymenoptera",
-        "fa": "Cynipidae",
+        "fa": "Diplolepididae",
         "h": "flowery",
         "d": "gall",
         "sz": [
@@ -3712,7 +3712,7 @@
       },
       "facts": {
         "o": "Lepidoptera",
-        "fa": "Erebidae",
+        "fa": "Noctuidae",
         "h": "flowery",
         "d": "lepi",
         "r": [
@@ -3892,6 +3892,10 @@
         "pl": "Złotka jasnotowa"
       },
       "facts": {
+        "o": "Coleoptera",
+        "fa": "Chrysomelidae",
+        "h": "flowery",
+        "d": "leaves",
         "sz": [
           5.1,
           6.9
@@ -9198,7 +9202,7 @@
       },
       "facts": {
         "o": "Hemiptera",
-        "fa": "Margarodidae",
+        "fa": "Monophlebidae",
         "h": "plants",
         "d": "sap",
         "sz": [
@@ -11393,9 +11397,9 @@
       },
       "facts": {
         "o": "Hymenoptera",
-        "fa": "Eumenidae",
+        "fa": "Vespidae",
         "h": "flowery",
-        "d": "varied",
+        "d": "wasp",
         "sz": [
           17.0,
           17.0
@@ -13481,7 +13485,7 @@
       },
       "facts": {
         "o": "Araneae",
-        "fa": "Pisauridae",
+        "fa": "Dolomedidae",
         "h": "vegetation",
         "d": "spiders",
         "r": [
@@ -14698,9 +14702,9 @@
       },
       "facts": {
         "o": "Hymenoptera",
-        "fa": "Eumenidae",
+        "fa": "Vespidae",
         "h": "flowery",
-        "d": "varied",
+        "d": "wasp",
         "sz": [
           13.0,
           16.5
@@ -15026,9 +15030,9 @@
       },
       "facts": {
         "o": "Hymenoptera",
-        "fa": "Eumenidae",
+        "fa": "Vespidae",
         "h": "flowery",
-        "d": "varied",
+        "d": "wasp",
         "r": [
           "NORTH_AMERICA"
         ],
@@ -17548,7 +17552,7 @@
       ],
       "facts": {
         "o": "Hemiptera",
-        "fa": "Cercopidae",
+        "fa": "Ischnorhinidae",
         "h": "plants",
         "d": "sap",
         "sz": [
@@ -19253,9 +19257,9 @@
       ],
       "facts": {
         "o": "Hymenoptera",
-        "fa": "Eumenidae",
+        "fa": "Vespidae",
         "h": "flowery",
-        "d": "varied",
+        "d": "wasp",
         "sz": [
           18.0,
           18.0
@@ -20062,7 +20066,7 @@
       },
       "facts": {
         "o": "Araneae",
-        "fa": "Pisauridae",
+        "fa": "Dolomedidae",
         "h": "vegetation",
         "d": "spiders",
         "sz": [
@@ -24317,9 +24321,9 @@
       },
       "facts": {
         "o": "Hymenoptera",
-        "fa": "Eumenidae",
+        "fa": "Vespidae",
         "h": "flowery",
-        "d": "varied",
+        "d": "wasp",
         "sz": [
           11.0,
           17.0
@@ -26982,7 +26986,7 @@
       },
       "facts": {
         "o": "Blattodea",
-        "fa": "Rhinotermitidae",
+        "fa": "Heterotermitidae",
         "h": "leaflitter",
         "d": "detritus",
         "r": [
@@ -27139,6 +27143,10 @@
         "beetle"
       ],
       "facts": {
+        "o": "Coleoptera",
+        "fa": "Chrysomelidae",
+        "h": "flowery",
+        "d": "leaves",
         "ab": {
           "en": "Paropsis atomaria is a common leaf beetle in the subfamily Chrysomelinae. The specific name, atomaria, translates to mean \"speckled\" or \"freckled\"."
         }
@@ -27432,7 +27440,7 @@
       "traits": [],
       "facts": {
         "o": "Araneae",
-        "fa": "Pisauridae",
+        "fa": "Dolomedidae",
         "h": "vegetation",
         "d": "spiders",
         "r": [
@@ -27546,7 +27554,7 @@
       },
       "facts": {
         "o": "Araneae",
-        "fa": "Pisauridae",
+        "fa": "Dolomedidae",
         "h": "vegetation",
         "d": "spiders",
         "r": [
@@ -29731,7 +29739,7 @@
       "traits": [],
       "facts": {
         "o": "Orthoptera",
-        "fa": "Gryllidae",
+        "fa": "Oecanthidae",
         "h": "grassland",
         "d": "plants_insects",
         "r": [
@@ -29944,9 +29952,9 @@
       },
       "facts": {
         "o": "Hymenoptera",
-        "fa": "Eumenidae",
+        "fa": "Vespidae",
         "h": "flowery",
-        "d": "varied",
+        "d": "wasp",
         "r": [
           "NORTH_AMERICA",
           "LATIN_AMERICA"
@@ -31001,7 +31009,7 @@
       "traits": [],
       "facts": {
         "o": "Orthoptera",
-        "fa": "Gryllidae",
+        "fa": "Oecanthidae",
         "h": "grassland",
         "d": "plants_insects",
         "r": [
@@ -31823,7 +31831,7 @@
       "traits": [],
       "facts": {
         "o": "Lepidoptera",
-        "fa": "Peleopodidae",
+        "fa": "Depressariidae",
         "h": "flowery",
         "d": "lepi",
         "sz": [
@@ -33228,6 +33236,10 @@
         "es": "Mariposa jaspeada"
       },
       "facts": {
+        "o": "Lepidoptera",
+        "fa": "Riodinidae",
+        "h": "flowery",
+        "d": "lepi",
         "ab": {
           "en": "Apodemia virgulti, or Behr's metalmark, is a species of metalmark in the butterfly family Riodinidae."
         }
@@ -34146,6 +34158,12 @@
       "traits": [],
       "names": {
         "es": "Cucaracha café ahumada"
+      },
+      "facts": {
+        "o": "Blattodea",
+        "fa": "Blattidae",
+        "h": "leaflitter",
+        "d": "detritus"
       }
     },
     {
@@ -35025,9 +35043,9 @@
       ],
       "facts": {
         "o": "Hymenoptera",
-        "fa": "Eumenidae",
+        "fa": "Vespidae",
         "h": "flowery",
-        "d": "varied",
+        "d": "wasp",
         "r": [
           "NORTH_AMERICA"
         ],
@@ -35055,6 +35073,10 @@
         "es": "Mariposa marcas de metal fatal"
       },
       "facts": {
+        "o": "Lepidoptera",
+        "fa": "Riodinidae",
+        "h": "flowery",
+        "d": "lepi",
         "sz": [
           20.0,
           25.0
@@ -35471,9 +35493,9 @@
       },
       "facts": {
         "o": "Hymenoptera",
-        "fa": "Eumenidae",
+        "fa": "Vespidae",
         "h": "flowery",
-        "d": "varied",
+        "d": "wasp",
         "sz": [
           25.0,
           32.0
@@ -35772,7 +35794,13 @@
       "tier": "★★★",
       "emoji": "🕷️",
       "color": "#6b5a4a",
-      "traits": []
+      "traits": [],
+      "facts": {
+        "o": "Araneae",
+        "fa": "Trachelidae",
+        "h": "vegetation",
+        "d": "spiders"
+      }
     },
     {
       "id": "chelinidea-vittiger",
@@ -35959,7 +35987,7 @@
       "traits": [],
       "facts": {
         "o": "Orthoptera",
-        "fa": "Gryllidae",
+        "fa": "Oecanthidae",
         "h": "grassland",
         "d": "plants_insects",
         "r": [
@@ -37450,9 +37478,9 @@
       },
       "facts": {
         "o": "Hymenoptera",
-        "fa": "Eumenidae",
+        "fa": "Vespidae",
         "h": "flowery",
-        "d": "varied",
+        "d": "wasp",
         "r": [
           "NORTH_AMERICA"
         ],

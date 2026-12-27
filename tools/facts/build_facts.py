@@ -53,7 +53,7 @@ def diet(order, fam):
         if fam in BEES: return "nectar_pollen"
         if fam == "Vespidae": return "wasp"
         if fam == "Formicidae": return "omnivore_ant"
-        if fam == "Cynipidae": return "gall"
+        if fam in ("Cynipidae", "Diplolepididae"): return "gall"
         if fam in PARASITOID_HYM: return "parasitoid"
         if fam == "Tenthredinidae": return "leaves"
         return "varied"
@@ -114,6 +114,6 @@ for path in sorted((ROOT / "packs").glob("*.json")):
         else:
             b.pop("facts", None)
     pack["version"] += 1
-    json.dump(pack, open(path, "w"), ensure_ascii=False, indent=2)
+    path.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n")
     count = lambda k: sum(1 for b in pack["bugs"] if k in b.get("facts", {}))
     print(pack["id"], "species with facts", n, "size", count("sz"), "season", count("m"), "about", count("ab"), "version", pack["version"])

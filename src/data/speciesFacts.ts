@@ -211,7 +211,7 @@ export type Safety = "danger" | "sting" | "bite" | "tick" | "irritant" | "harmle
 const DANGER_GENERA = new Set(["Latrodectus", "Loxosceles", "Megalopyge"]);
 const STING_FAMILIES = new Set([
 	"Vespidae",
-	"Eumenidae", // GBIF files Polistes here
+	"Eumenidae", // Polistes in packs before eu-ce v27 and na v7
 	"Apidae",
 	"Pompilidae",
 	"Mutillidae",

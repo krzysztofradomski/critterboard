@@ -2,15 +2,17 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // regionPacks pulls in the filesystem-backed download path via the legacy
 // expo-file-system entrypoint, which the shared setup does not stub.
-const modelOnDisk = vi.hoisted(() => ({ exists: false }));
+const modelOnDisk = vi.hoisted(() => ({ exists: false, size: 1, md5: "" }));
 vi.mock("expo-file-system/legacy", () => ({
+	documentDirectory: "/docs/",
 	makeDirectoryAsync: vi.fn().mockResolvedValue(undefined),
 	// A finished download's `.part` file is there; the model itself as the test says.
-	getInfoAsync: vi.fn(async (p: string) => ({ exists: p.endsWith(".part") || modelOnDisk.exists, size: 1 })),
+	getInfoAsync: vi.fn(async (p: string) => ({ ...modelOnDisk, exists: p.endsWith(".part") || modelOnDisk.exists })),
 	createDownloadResumable: vi.fn(() => ({
 		downloadAsync: vi.fn().mockResolvedValue({ status: 200 }),
 	})),
 	deleteAsync: vi.fn().mockResolvedValue(undefined),
+	writeAsStringAsync: vi.fn().mockResolvedValue(undefined),
 	moveAsync: vi.fn().mockResolvedValue(undefined),
 }));
 
@@ -21,6 +23,7 @@ import {
 	syncInstalledPacks,
 	updatePack,
 } from "@/data/regionPacks";
+import europe from "../../../../packs/eu-ce.json";
 
 describe("isPackOutdated", () => {
 	it("is true when the manifest advertises a newer version", () => {
@@ -73,6 +76,33 @@ describe("syncInstalledPacks", () => {
 		});
 
 		expect(onUpdated).toHaveBeenCalledWith({ id: "eu-ce", pack });
+	});
+
+	it("downloads only the pack file when just its facts changed", async () => {
+		// Real packs: v27 corrected families and kept the model, map and icons.
+		const next = { ...(europe as unknown as RegionPack), version: europe.version + 1 }; // JSON types are wider than RegionPack's
+		Object.assign(modelOnDisk, { exists: true, size: europe.modelBytes, md5: europe.modelMd5 });
+		const fetched = vi.fn((url: string) =>
+			Promise.resolve({
+				ok: true,
+				json: async () => (url === "pack" ? next : { packs: { "eu-ce": { version: next.version, url: "pack" } } }),
+			}),
+		);
+		globalThis.fetch = fetched as unknown as typeof fetch; // only the parts of a Response the app reads
+		const { createDownloadResumable } = await import("expo-file-system/legacy");
+		await updatePack("/docs/", "eu-ce", "pack");
+		vi.mocked(createDownloadResumable).mockClear();
+		fetched.mockClear();
+		await syncInstalledPacks({
+			networkOn: true,
+			installedIds: ["eu-ce"],
+			installedVersions: { "eu-ce": europe.version },
+			documentDirectory: "/docs/",
+			onUpdated: vi.fn(),
+		});
+		await new Promise((done) => setTimeout(done)); // the icons follow in the background
+		expect(fetched.mock.calls.map(([url]) => url)).toEqual([expect.stringContaining("manifest.json"), "pack"]);
+		expect(createDownloadResumable).not.toHaveBeenCalled();
 	});
 
 	it("does nothing when the installed version is already current", async () => {

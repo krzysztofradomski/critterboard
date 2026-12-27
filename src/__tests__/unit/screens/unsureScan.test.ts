@@ -61,7 +61,7 @@ describe("a scan that isn't sure of the species", () => {
 		["en", "It's a ground beetle"],
 		["pl", "To chrząszcz z rodziny biegaczowatych"],
 		["de", "Das ist ein Laufkäfer"],
-		["es", "Es un escarabajo de tierra"],
+		["es", "Es un escarabajo"],
 	] as const)("says it in the player's language (%s)", async (language, line) => {
 		useAppStore.setState({ language });
 		await open("nomatch", { ...SCAN, wider: FAMILY });

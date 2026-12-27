@@ -983,7 +983,13 @@ Purpose: assemble the existing training documentation into a technical draft tha
 
 - [x] `widerAnswer`: adds up all scores by genus, family and order; the narrowest group with 80% wins
 - [x] Scan passes every score on; the three guesses shown and shared stay the same
-- [x] `groupNames.json`: 240 families and 26 orders in 4 languages, with a test over both packs
+- [x] `groupNames.json`: 245 families and 26 orders in 4 languages, with a test over both packs
 - [x] "It's a ground beetle · family Carabidae" on Disambiguate and NoMatch (there instead of the companion's joke)
 - [ ] Set the cutoffs (`WIDER_SURE`, `SURE.tap`, `SURE.search`) from the measurements on fresh photos
 - [ ] Phone check: a real scan that ends in a wider answer
+
+## Correct families in the packs (2026-12-27)
+
+- [x] Checked order and family of all 2,065 species against iNaturalist and GBIF's Catalogue of Life; 38 corrected (paper wasps are Vespidae again, 8 species had none)
+- [x] Families come from the model's own species list, so a rebuild keeps them; test: a genus has one family, a family one order
+- [x] Packs eu-ce v27 and na v7: only facts changed, so an update downloads just the pack file

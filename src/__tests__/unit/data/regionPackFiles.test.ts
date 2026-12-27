@@ -82,6 +82,47 @@ describe.each([
 	});
 });
 
+describe("the taxonomy of both packs", () => {
+	// The wider answer adds up scores by genus, family and order, and names the family.
+	const species = [...europe.bugs, ...northAmerica.bugs] as Bug[];
+	const groups = (key: (b: Bug) => string | undefined, value: (b: Bug) => string | undefined) => {
+		const found = new Map<string, Set<string>>();
+		for (const b of species) {
+			const [k, v] = [key(b), value(b)];
+			if (k && v) found.set(k, (found.get(k) ?? new Set()).add(v));
+		}
+		return [...found].filter(([, values]) => values.size > 1).map(([k, values]) => [k, ...values]);
+	};
+
+	it("puts a genus in one family and a family in one order", () => {
+		expect(
+			groups(
+				(b) => b.latin.split(" ")[0],
+				(b) => b.facts?.fa,
+			),
+		).toEqual([]);
+		expect(
+			groups(
+				(b) => b.facts?.fa,
+				(b) => b.facts?.o,
+			),
+		).toEqual([]);
+	});
+
+	it("knows the order and family of every species", () => {
+		const missing = species.filter((b) => b.latin.includes(" ") && !(b.facts?.o && b.facts.fa));
+		expect(missing.map((b) => b.latin)).toEqual([]);
+	});
+
+	it.each([
+		["Polistes dominula", "Vespidae"], // GBIF's old backbone: Eumenidae
+		["Brintesia circe", "Nymphalidae"], // Lycaenidae
+		["Petrophora chlorosata", "Geometridae"], // Pterophoridae
+	])("files %s under %s", (latin, family) => {
+		expect(species.find((b) => b.latin === latin)?.facts?.fa).toBe(family);
+	});
+});
+
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 

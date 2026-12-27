@@ -1,6 +1,6 @@
 {
   "id": "eu-ce",
-  "version": 26,
+  "version": 27,
   "mapUrl": "https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/maps/europe.pmtiles",
   "mapBytes": 55624156,
   "mapMd5": "ddba235fc14911cbb519a40eec19771f",
@@ -1538,7 +1538,7 @@
       "traits": [],
       "facts": {
         "o": "Blattodea",
-        "fa": "Ectobiidae",
+        "fa": "Blattellidae",
         "h": "leaflitter",
         "d": "detritus",
         "sz": [
@@ -2040,7 +2040,7 @@
       ],
       "facts": {
         "o": "Coleoptera",
-        "fa": "Anobiidae",
+        "fa": "Ptinidae",
         "h": "flowery",
         "d": "varied",
         "sz": [
@@ -4208,9 +4208,9 @@
       },
       "facts": {
         "o": "Hymenoptera",
-        "fa": "Eumenidae",
+        "fa": "Vespidae",
         "h": "flowery",
-        "d": "varied",
+        "d": "wasp",
         "r": [
           "EUROPE",
           "NORTH_AMERICA",
@@ -6370,7 +6370,7 @@
       },
       "facts": {
         "o": "Hymenoptera",
-        "fa": "Cynipidae",
+        "fa": "Diplolepididae",
         "h": "flowery",
         "d": "gall",
         "sz": [
@@ -10104,7 +10104,7 @@
       },
       "facts": {
         "o": "Lepidoptera",
-        "fa": "Lycaenidae",
+        "fa": "Nymphalidae",
         "h": "flowery",
         "d": "lepi",
         "sz": [
@@ -10176,7 +10176,7 @@
       },
       "facts": {
         "o": "Lepidoptera",
-        "fa": "Erebidae",
+        "fa": "Noctuidae",
         "h": "flowery",
         "d": "lepi",
         "r": [
@@ -11145,6 +11145,10 @@
         "pl": "Złotka jasnotowa"
       },
       "facts": {
+        "o": "Coleoptera",
+        "fa": "Chrysomelidae",
+        "h": "flowery",
+        "d": "leaves",
         "sz": [
           5.1,
           6.9
@@ -19637,7 +19641,7 @@
       ],
       "facts": {
         "o": "Coleoptera",
-        "fa": "Dasytidae",
+        "fa": "Melyridae",
         "h": "flowery",
         "d": "varied",
         "sz": [
@@ -24606,7 +24610,7 @@
       },
       "facts": {
         "o": "Lepidoptera",
-        "fa": "Pterophoridae",
+        "fa": "Geometridae",
         "h": "flowery",
         "d": "lepi",
         "sz": [
@@ -29481,9 +29485,9 @@
       ],
       "facts": {
         "o": "Hymenoptera",
-        "fa": "Eumenidae",
+        "fa": "Vespidae",
         "h": "flowery",
-        "d": "varied",
+        "d": "wasp",
         "r": [
           "EUROPE"
         ],
@@ -30497,6 +30501,10 @@
         "pl": "Żagnica ruda"
       },
       "facts": {
+        "o": "Odonata",
+        "fa": "Aeshnidae",
+        "h": "water",
+        "d": "predator_flying",
         "ab": {
           "de": "Die Keilflecklibelle oder auch Keilfleck-Mosaikjungfer ist eine Libellenart aus der Familie der Edellibellen, welche der Unterordnung der Großlibellen angehören. Sie ist von Nordafrika über Süd-, Mittel- und Osteuropa bis in die Türkei verbreitet."
         }
@@ -32089,7 +32097,7 @@
       },
       "facts": {
         "o": "Orthoptera",
-        "fa": "Gryllidae",
+        "fa": "Oecanthidae",
         "h": "grassland",
         "d": "plants_insects",
         "sz": [
@@ -36132,7 +36140,7 @@
       },
       "facts": {
         "o": "Hemiptera",
-        "fa": "Margarodidae",
+        "fa": "Monophlebidae",
         "h": "plants",
         "d": "sap",
         "sz": [
@@ -36403,6 +36411,10 @@
         "de": "Pflaumenwickler"
       },
       "facts": {
+        "o": "Lepidoptera",
+        "fa": "Tortricidae",
+        "h": "flowery",
+        "d": "lepi",
         "r": [
           "EUROPE",
           "NORTH_AMERICA",

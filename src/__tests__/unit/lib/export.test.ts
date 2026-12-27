@@ -53,8 +53,8 @@ describe("GBIF export", () => {
 	});
 
 	it("leaves the taxonomy empty when it isn't known", () => {
-		const id = PACK.find((b) => b.latin === "Isoaeschna isoceles")!.id;
-		expect(rows([{ id, at: 1 }])[0]).toMatchObject({ phylum: "", class: "", order: "" });
+		mergeBugs([{ ...inOrder("Odonata"), id: "no-facts", latin: "Nomen nescio", traits: [], facts: undefined }]);
+		expect(rows([{ id: "no-facts", at: 1 }])[0]).toMatchObject({ phylum: "", class: "", order: "" });
 	});
 
 	it("claims no position accuracy, as none was recorded", () => {

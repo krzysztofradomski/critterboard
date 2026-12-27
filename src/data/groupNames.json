@@ -70,12 +70,6 @@
 		"es": "una abeja"
 	},
 	"Anisolabididae": { "en": "an earwig", "pl": "skorek", "de": "ein Ohrwurm", "es": "una tijereta" },
-	"Anobiidae": {
-		"en": "a beetle",
-		"pl": "chrząszcz z rodziny kołatkowatych",
-		"de": "ein Nagekäfer",
-		"es": "un escarabajo"
-	},
 	"Anthocoridae": {
 		"en": "a minute pirate bug",
 		"pl": "pluskwiak z rodziny dziubałkowatych",
@@ -164,6 +158,12 @@
 	},
 	"Blaberidae": { "en": "a cockroach", "pl": "karaczan", "de": "eine Schabe", "es": "una cucaracha" },
 	"Blastobasidae": { "en": "a moth", "pl": "motyl", "de": "ein Schmetterling", "es": "una polilla" },
+	"Blattellidae": {
+		"en": "a cockroach",
+		"pl": "karaczan z rodziny prusakowatych",
+		"de": "eine Schabe",
+		"es": "una cucaracha"
+	},
 	"Blattidae": { "en": "a cockroach", "pl": "karaczan", "de": "eine Schabe", "es": "una cucaracha" },
 	"Blattodea": {
 		"en": "a cockroach or termite",
@@ -213,7 +213,7 @@
 		"en": "a ground beetle",
 		"pl": "chrząszcz z rodziny biegaczowatych",
 		"de": "ein Laufkäfer",
-		"es": "un escarabajo de tierra"
+		"es": "un escarabajo"
 	},
 	"Cecidomyiidae": {
 		"en": "a gall midge",
@@ -351,12 +351,7 @@
 		"de": "eine Gallwespe",
 		"es": "una avispa de las agallas"
 	},
-	"Dasytidae": {
-		"en": "a soft-winged flower beetle",
-		"pl": "chrząszcz",
-		"de": "ein Wollhaarkäfer",
-		"es": "un escarabajo"
-	},
+	"Depressariidae": { "en": "a moth", "pl": "motyl", "de": "ein Schmetterling", "es": "una polilla" },
 	"Dermaptera": { "en": "an earwig", "pl": "skorek", "de": "ein Ohrwurm", "es": "una tijereta" },
 	"Dermestidae": {
 		"en": "a dermestid beetle",
@@ -377,8 +372,15 @@
 		"de": "eine Kräuselspinne",
 		"es": "una araña"
 	},
+	"Diplolepididae": {
+		"en": "a gall wasp",
+		"pl": "błonkówka",
+		"de": "eine Gallwespe",
+		"es": "una avispa de las agallas"
+	},
 	"Diptera": { "en": "a fly", "pl": "muchówka", "de": "ein Zweiflügler", "es": "una mosca o un mosquito" },
 	"Dolichopodidae": { "en": "a long-legged fly", "pl": "muchówka", "de": "eine Langbeinfliege", "es": "una mosca" },
+	"Dolomedidae": { "en": "a fishing spider", "pl": "pająk", "de": "eine Fischerspinne", "es": "una araña" },
 	"Drepanidae": { "en": "a moth", "pl": "motyl z rodziny wycinkowatych", "de": "ein Nachtfalter", "es": "una polilla" },
 	"Drosophilidae": {
 		"en": "a vinegar fly",
@@ -393,12 +395,7 @@
 		"de": "eine Sechsaugenspinne",
 		"es": "una araña"
 	},
-	"Ectobiidae": {
-		"en": "a cockroach",
-		"pl": "karaczan z rodziny prusakowatych",
-		"de": "eine Schabe",
-		"es": "una cucaracha"
-	},
+	"Ectobiidae": { "en": "a cockroach", "pl": "karaczan", "de": "eine Schabe", "es": "una cucaracha" },
 	"Elateridae": { "en": "a click beetle", "pl": "sprężyk", "de": "ein Schnellkäfer", "es": "un escarabajo de resorte" },
 	"Empididae": {
 		"en": "a dagger fly",
@@ -419,7 +416,6 @@
 	"Eremiaphilidae": { "en": "a praying mantis", "pl": "modliszka", "de": "eine Fangschrecke", "es": "una mantis" },
 	"Eriophyidae": { "en": "a gall mite", "pl": "roztocz", "de": "eine Gallmilbe", "es": "un ácaro" },
 	"Ethmiidae": { "en": "a moth", "pl": "motyl", "de": "ein Schmetterling", "es": "una polilla" },
-	"Eumenidae": { "en": "a wasp", "pl": "błonkówka", "de": "eine Faltenwespe", "es": "una avispa" },
 	"Evaniidae": { "en": "an ensign wasp", "pl": "błonkówka", "de": "eine Hungerwespe", "es": "una avispa" },
 	"Fanniidae": { "en": "a fly", "pl": "muchówka z rodziny zgniłówkowatych", "de": "eine Fliege", "es": "una mosca" },
 	"Flatidae": { "en": "a planthopper", "pl": "pluskwiak", "de": "eine Zikade", "es": "un hemíptero" },
@@ -495,6 +491,7 @@
 		"de": "ein Dickkopffalter",
 		"es": "una mariposa"
 	},
+	"Heterotermitidae": { "en": "a termite", "pl": "termit", "de": "eine Termite", "es": "una termita" },
 	"Hydrometridae": {
 		"en": "a water measurer",
 		"pl": "pluskwiak z rodziny poślizgowatych",
@@ -513,6 +510,7 @@
 		"de": "eine Schlupfwespe",
 		"es": "una avispa"
 	},
+	"Ischnorhinidae": { "en": "a froghopper", "pl": "pluskwiak", "de": "eine Zikade", "es": "un hemíptero" },
 	"Issidae": {
 		"en": "a planthopper",
 		"pl": "pluskwiak z rodziny owoszczowatych",
@@ -616,12 +614,6 @@
 	"Lypusidae": { "en": "a moth", "pl": "motyl", "de": "ein Schmetterling", "es": "una polilla" },
 	"Mantidae": { "en": "a praying mantis", "pl": "modliszka", "de": "eine Fangschrecke", "es": "una mantis" },
 	"Mantodea": { "en": "a praying mantis", "pl": "modliszka", "de": "eine Fangschrecke", "es": "una mantis" },
-	"Margarodidae": {
-		"en": "a scale insect",
-		"pl": "pluskwiak z rodziny czerwcowatych",
-		"de": "eine Schildlaus",
-		"es": "una cochinilla"
-	},
 	"Mecoptera": { "en": "a scorpionfly", "pl": "wojsiłka", "de": "eine Schnabelfliege", "es": "una mosca escorpión" },
 	"Megachilidae": {
 		"en": "a bee",
@@ -657,6 +649,7 @@
 		"de": "eine Weichwanze",
 		"es": "una chinche"
 	},
+	"Monophlebidae": { "en": "a scale insect", "pl": "pluskwiak", "de": "eine Schildlaus", "es": "una cochinilla" },
 	"Muscidae": {
 		"en": "a fly of the house fly family",
 		"pl": "muchówka z rodziny muchowatych",
@@ -721,6 +714,7 @@
 		"de": "eine Libelle",
 		"es": "una libélula o un caballito del diablo"
 	},
+	"Oecanthidae": { "en": "a cricket", "pl": "świerszcz", "de": "eine Grille", "es": "un grillo" },
 	"Oecophoridae": {
 		"en": "a concealer moth",
 		"pl": "motyl z rodziny płożkowatych",
@@ -859,6 +853,7 @@
 		"de": "eine Federmotte",
 		"es": "una polilla"
 	},
+	"Ptinidae": { "en": "a beetle", "pl": "chrząszcz", "de": "ein Nagekäfer", "es": "un escarabajo" },
 	"Pulicidae": { "en": "a flea", "pl": "pchła", "de": "ein Floh", "es": "una pulga" },
 	"Pyralidae": {
 		"en": "a snout moth",
@@ -897,7 +892,6 @@
 		"de": "eine Höhlenschrecke",
 		"es": "un saltamontes o un grillo"
 	},
-	"Rhinotermitidae": { "en": "a termite", "pl": "termit", "de": "eine Termite", "es": "una termita" },
 	"Rhopalidae": {
 		"en": "a scentless plant bug",
 		"pl": "pluskwiak z rodziny wysysowatych",
@@ -1111,6 +1105,7 @@
 		"de": "ein Wickler",
 		"es": "una polilla"
 	},
+	"Trachelidae": { "en": "a spider", "pl": "pająk", "de": "eine Spinne", "es": "una araña" },
 	"Trichoptera": { "en": "a caddisfly", "pl": "chruścik", "de": "eine Köcherfliege", "es": "un tricóptero" },
 	"Trigonidiidae": { "en": "a cricket", "pl": "świerszcz", "de": "eine Grille", "es": "un grillo" },
 	"Trombidiformes": { "en": "a mite", "pl": "roztocz", "de": "eine Milbe", "es": "un ácaro" },

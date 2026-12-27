@@ -1564,9 +1564,9 @@
   "order": "Lepidoptera"
  },
  "Apodemia virgulti": {
-  "class": null,
-  "family": null,
-  "order": null
+  "class": "Insecta",
+  "family": "Riodinidae",
+  "order": "Lepidoptera"
  },
  "Apoderus coryli": {
   "class": "Insecta",
@@ -2080,8 +2080,8 @@
    "OCEANIA",
    "AFRICA"
   ],
-  "family": null,
-  "order": null
+  "family": "Tortricidae",
+  "order": "Lepidoptera"
  },
  "Aspitates ochrearia": {
   "class": "Insecta",
@@ -2405,7 +2405,7 @@
    "AFRICA",
    "OCEANIA"
   ],
-  "family": "Ectobiidae",
+  "family": "Blattellidae",
   "order": "Blattodea"
  },
  "Blepharomastix ranalis": {
@@ -2842,7 +2842,7 @@
   "continents": [
    "EUROPE"
   ],
-  "family": "Lycaenidae",
+  "family": "Nymphalidae",
   "order": "Lepidoptera"
  },
  "Bryophila domestica": {
@@ -2946,13 +2946,13 @@
   "order": "Lepidoptera"
  },
  "Calephelis nemesis": {
-  "class": null,
+  "class": "Insecta",
   "continents": [
    "NORTH_AMERICA",
    "LATIN_AMERICA"
   ],
-  "family": null,
-  "order": null
+  "family": "Riodinidae",
+  "order": "Lepidoptera"
  },
  "Callima argenticinctella": {
   "class": "Insecta",
@@ -5635,7 +5635,7 @@
    "EUROPE",
    "NORTH_AMERICA"
   ],
-  "family": "Cynipidae",
+  "family": "Diplolepididae",
   "order": "Hymenoptera"
  },
  "Disclisioprocta stellata": {
@@ -5734,7 +5734,7 @@
   "continents": [
    "NORTH_AMERICA"
   ],
-  "family": "Pisauridae",
+  "family": "Dolomedidae",
   "order": "Araneae"
  },
  "Dolomedes scriptus": {
@@ -5742,7 +5742,7 @@
   "continents": [
    "NORTH_AMERICA"
   ],
-  "family": "Pisauridae",
+  "family": "Dolomedidae",
   "order": "Araneae"
  },
  "Dolomedes tenebrosus": {
@@ -5750,7 +5750,7 @@
   "continents": [
    "NORTH_AMERICA"
   ],
-  "family": "Pisauridae",
+  "family": "Dolomedidae",
   "order": "Araneae"
  },
  "Dolomedes triton": {
@@ -5758,7 +5758,7 @@
   "continents": [
    "NORTH_AMERICA"
   ],
-  "family": "Pisauridae",
+  "family": "Dolomedidae",
   "order": "Araneae"
  },
  "Dolycoris baccarum": {
@@ -6921,7 +6921,7 @@
   "continents": [
    "NORTH_AMERICA"
   ],
-  "family": "Eumenidae",
+  "family": "Vespidae",
   "order": "Hymenoptera"
  },
  "Eupeodes corollae": {
@@ -7387,9 +7387,9 @@
   "order": "Diptera"
  },
  "Fasta fastuosa": {
-  "class": null,
-  "family": null,
-  "order": null
+  "class": "Insecta",
+  "family": "Chrysomelidae",
+  "order": "Coleoptera"
  },
  "Favonius quercus": {
   "class": "Insecta",
@@ -7897,7 +7897,7 @@
   "continents": [
    "NORTH_AMERICA"
   ],
-  "family": "Gryllidae",
+  "family": "Oecanthidae",
   "order": "Orthoptera"
  },
  "Haploa clymene": {
@@ -8699,7 +8699,7 @@
    "LATIN_AMERICA",
    "ASIA"
   ],
-  "family": "Margarodidae",
+  "family": "Monophlebidae",
   "order": "Hemiptera"
  },
  "Idaea aversata": {
@@ -8952,9 +8952,9 @@
   "order": "Odonata"
  },
  "Isoaeschna isoceles": {
-  "class": null,
-  "family": null,
-  "order": null
+  "class": "Insecta",
+  "family": "Aeshnidae",
+  "order": "Odonata"
  },
  "Isodontia mexicana": {
   "class": "Insecta",
@@ -10364,7 +10364,7 @@
   "continents": [
    "NORTH_AMERICA"
   ],
-  "family": "Peleopodidae",
+  "family": "Depressariidae",
   "order": "Lepidoptera"
  },
  "Macrodactylus subspinosus": {
@@ -11206,7 +11206,7 @@
   "continents": [
    "NORTH_AMERICA"
   ],
-  "family": "Eumenidae",
+  "family": "Vespidae",
   "order": "Hymenoptera"
  },
  "Monochamus galloprovincialis": {
@@ -11518,9 +11518,9 @@
   "order": "Lepidoptera"
  },
  "Neochelas tranquillus": {
-  "class": null,
-  "family": null,
-  "order": null
+  "class": "Arachnida",
+  "family": "Trachelidae",
+  "order": "Araneae"
  },
  "Neoconocephalus triops": {
   "class": "Insecta",
@@ -11620,7 +11620,7 @@
   "continents": [
    "NORTH_AMERICA"
   ],
-  "family": "Gryllidae",
+  "family": "Oecanthidae",
   "order": "Orthoptera"
  },
  "Nepa cinerea": {
@@ -11975,7 +11975,7 @@
   "continents": [
    "NORTH_AMERICA"
   ],
-  "family": "Gryllidae",
+  "family": "Oecanthidae",
   "order": "Orthoptera"
  },
  "Oecanthus pellucens": {
@@ -11983,7 +11983,7 @@
   "continents": [
    "EUROPE"
   ],
-  "family": "Gryllidae",
+  "family": "Oecanthidae",
   "order": "Orthoptera"
  },
  "Oedemera femorata": {
@@ -12878,9 +12878,9 @@
   "order": "Lepidoptera"
  },
  "Paropsis atomaria": {
-  "class": null,
-  "family": null,
-  "order": null
+  "class": "Insecta",
+  "family": "Chrysomelidae",
+  "order": "Coleoptera"
  },
  "Pasiphila rectangulata": {
   "class": "Insecta",
@@ -13033,7 +13033,7 @@
   "continents": [
    "EUROPE"
   ],
-  "family": "Pterophoridae",
+  "family": "Geometridae",
   "order": "Lepidoptera"
  },
  "Peucetia viridans": {
@@ -13877,7 +13877,7 @@
   "continents": [
    "NORTH_AMERICA"
   ],
-  "family": "Eumenidae",
+  "family": "Vespidae",
   "order": "Hymenoptera"
  },
  "Polistes aurifer": {
@@ -13886,7 +13886,7 @@
    "NORTH_AMERICA",
    "LATIN_AMERICA"
   ],
-  "family": "Eumenidae",
+  "family": "Vespidae",
   "order": "Hymenoptera"
  },
  "Polistes carolina": {
@@ -13894,7 +13894,7 @@
   "continents": [
    "NORTH_AMERICA"
   ],
-  "family": "Eumenidae",
+  "family": "Vespidae",
   "order": "Hymenoptera"
  },
  "Polistes dominula": {
@@ -13904,7 +13904,7 @@
    "NORTH_AMERICA",
    "OCEANIA"
   ],
-  "family": "Eumenidae",
+  "family": "Vespidae",
   "order": "Hymenoptera"
  },
  "Polistes dorsalis": {
@@ -13913,7 +13913,7 @@
    "NORTH_AMERICA",
    "LATIN_AMERICA"
   ],
-  "family": "Eumenidae",
+  "family": "Vespidae",
   "order": "Hymenoptera"
  },
  "Polistes exclamans": {
@@ -13922,7 +13922,7 @@
    "NORTH_AMERICA",
    "LATIN_AMERICA"
   ],
-  "family": "Eumenidae",
+  "family": "Vespidae",
   "order": "Hymenoptera"
  },
  "Polistes fuscatus": {
@@ -13930,7 +13930,7 @@
   "continents": [
    "NORTH_AMERICA"
   ],
-  "family": "Eumenidae",
+  "family": "Vespidae",
   "order": "Hymenoptera"
  },
  "Polistes metricus": {
@@ -13938,7 +13938,7 @@
   "continents": [
    "NORTH_AMERICA"
   ],
-  "family": "Eumenidae",
+  "family": "Vespidae",
   "order": "Hymenoptera"
  },
  "Polistes nimpha": {
@@ -13946,7 +13946,7 @@
   "continents": [
    "EUROPE"
   ],
-  "family": "Eumenidae",
+  "family": "Vespidae",
   "order": "Hymenoptera"
  },
  "Polites egeremet": {
@@ -14263,7 +14263,7 @@
   "continents": [
    "NORTH_AMERICA"
   ],
-  "family": "Cercopidae",
+  "family": "Ischnorhinidae",
   "order": "Hemiptera"
  },
  "Protaetia cuprea": {
@@ -14403,7 +14403,7 @@
   "continents": [
    "EUROPE"
   ],
-  "family": "Dasytidae",
+  "family": "Melyridae",
   "order": "Coleoptera"
  },
  "Psyche casta": {
@@ -14708,7 +14708,7 @@
    "EUROPE",
    "LATIN_AMERICA"
   ],
-  "family": "Rhinotermitidae",
+  "family": "Heterotermitidae",
   "order": "Blattodea"
  },
  "Rhabdomiris striatellus": {
@@ -15739,7 +15739,7 @@
    "OCEANIA",
    "ASIA"
   ],
-  "family": "Anobiidae",
+  "family": "Ptinidae",
   "order": "Coleoptera"
  },
  "Stenobothrus lineatus": {
@@ -16843,7 +16843,7 @@
    "EUROPE",
    "NORTH_AMERICA"
   ],
-  "family": "Erebidae",
+  "family": "Noctuidae",
   "order": "Lepidoptera"
  },
  "Tytthaspis sedecimpunctata": {
@@ -16943,9 +16943,9 @@
   "order": "Coleoptera"
  },
  "Validiblatta fuliginosa": {
-  "class": null,
-  "family": null,
-  "order": null
+  "class": "Insecta",
+  "family": "Blattidae",
+  "order": "Blattodea"
  },
  "Vanessa annabella": {
   "class": "Insecta",
