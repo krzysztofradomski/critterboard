@@ -71,10 +71,10 @@
 	},
 	"Anisolabididae": { "en": "an earwig", "pl": "skorek", "de": "ein Ohrwurm", "es": "una tijereta" },
 	"Anobiidae": {
-		"en": "a deathwatch or spider beetle",
+		"en": "a beetle",
 		"pl": "chrząszcz z rodziny kołatkowatych",
 		"de": "ein Nagekäfer",
-		"es": "una carcoma"
+		"es": "un escarabajo"
 	},
 	"Anthocoridae": {
 		"en": "a minute pirate bug",
@@ -104,7 +104,7 @@
 		"de": "eine Schaumzikade",
 		"es": "un hemíptero"
 	},
-	"Apidae": { "en": "a bee", "pl": "pszczoła lub trzmiel", "de": "eine Biene", "es": "una abeja" },
+	"Apidae": { "en": "a bee", "pl": "pszczoła z rodziny pszczołowatych", "de": "eine Biene", "es": "una abeja" },
 	"Araneae": { "en": "a spider", "pl": "pająk", "de": "eine Spinne", "es": "una araña" },
 	"Araneidae": {
 		"en": "an orb-weaver spider",
@@ -119,7 +119,12 @@
 		"es": "una avispa sínfita"
 	},
 	"Ariolimacidae": { "en": "a slug", "pl": "ślimak", "de": "eine Nacktschnecke", "es": "una babosa" },
-	"Arionidae": { "en": "a roundback slug", "pl": "ślinik", "de": "eine Wegschnecke", "es": "una babosa" },
+	"Arionidae": {
+		"en": "a roundback slug",
+		"pl": "ślimak z rodziny ślinikowatych",
+		"de": "eine Wegschnecke",
+		"es": "una babosa"
+	},
 	"Ascalaphidae": {
 		"en": "an owlfly",
 		"pl": "sieciarka z rodziny żupałkowatych",
@@ -136,7 +141,7 @@
 		"en": "a weevil",
 		"pl": "chrząszcz z rodziny podryjowatych",
 		"de": "ein Blattroller",
-		"es": "un gorgojo enrollador de hojas"
+		"es": "un gorgojo"
 	},
 	"Attevidae": { "en": "a moth", "pl": "motyl", "de": "ein Schmetterling", "es": "una polilla" },
 	"Baetidae": {
@@ -190,7 +195,7 @@
 		"en": "a blowfly",
 		"pl": "muchówka z rodziny plujkowatych",
 		"de": "eine Schmeißfliege",
-		"es": "una moscarda"
+		"es": "una mosca"
 	},
 	"Calopterygidae": {
 		"en": "a broad-winged damselfly",
@@ -204,7 +209,12 @@
 		"de": "ein Weichkäfer",
 		"es": "un escarabajo"
 	},
-	"Carabidae": { "en": "a ground beetle", "pl": "biegacz", "de": "ein Laufkäfer", "es": "un escarabajo de tierra" },
+	"Carabidae": {
+		"en": "a ground beetle",
+		"pl": "chrząszcz z rodziny biegaczowatych",
+		"de": "ein Laufkäfer",
+		"es": "un escarabajo de tierra"
+	},
 	"Cecidomyiidae": {
 		"en": "a gall midge",
 		"pl": "muchówka z rodziny pryszczarkowatych",
@@ -229,7 +239,7 @@
 		"de": "eine Büschelmücke",
 		"es": "una mosca o un mosquito"
 	},
-	"Cheiracanthiidae": { "en": "a spider", "pl": "pająk", "de": "eine Dornfingerspinne", "es": "una araña" },
+	"Cheiracanthiidae": { "en": "a spider", "pl": "pająk", "de": "eine Spinne", "es": "una araña" },
 	"Choreutidae": {
 		"en": "a metalmark moth",
 		"pl": "motyl z rodziny wznosikowatych",
@@ -263,10 +273,10 @@
 		"es": "una avispa sínfita"
 	},
 	"Cimicidae": {
-		"en": "a bed bug",
+		"en": "a true bug",
 		"pl": "pluskwiak z rodziny pluskwowatych",
 		"de": "eine Plattwanze",
-		"es": "una chinche de cama"
+		"es": "una chinche"
 	},
 	"Cleridae": {
 		"en": "a checkered beetle",
@@ -320,18 +330,13 @@
 		"es": "un megalóptero"
 	},
 	"Cossidae": {
-		"en": "a carpenter miller moth",
+		"en": "a moth",
 		"pl": "motyl z rodziny trociniarkowatych",
 		"de": "ein Holzbohrer",
-		"es": "una polilla de la madera"
-	},
-	"Crabronidae": { "en": "a wasp", "pl": "błonkówka", "de": "eine Grabwespe", "es": "una avispa" },
-	"Crambidae": {
-		"en": "a grass moth",
-		"pl": "motyl z rodziny wachlarzykowatych",
-		"de": "ein Rüsselzünsler",
 		"es": "una polilla"
 	},
+	"Crabronidae": { "en": "a wasp", "pl": "błonkówka", "de": "eine Grabwespe", "es": "una avispa" },
+	"Crambidae": { "en": "a moth", "pl": "motyl z rodziny wachlarzykowatych", "de": "ein Zünsler", "es": "una polilla" },
 	"Culicidae": { "en": "a mosquito", "pl": "komar", "de": "eine Stechmücke", "es": "un mosquito" },
 	"Curculionidae": { "en": "a weevil", "pl": "ryjkowiec", "de": "ein Rüsselkäfer", "es": "un gorgojo" },
 	"Cydnidae": {
@@ -354,7 +359,7 @@
 	},
 	"Dermaptera": { "en": "an earwig", "pl": "skorek", "de": "ein Ohrwurm", "es": "una tijereta" },
 	"Dermestidae": {
-		"en": "a skin or carpet beetle",
+		"en": "a dermestid beetle",
 		"pl": "chrząszcz z rodziny skórnikowatych",
 		"de": "ein Speckkäfer",
 		"es": "un escarabajo"
@@ -374,12 +379,7 @@
 	},
 	"Diptera": { "en": "a fly", "pl": "muchówka", "de": "ein Zweiflügler", "es": "una mosca o un mosquito" },
 	"Dolichopodidae": { "en": "a long-legged fly", "pl": "muchówka", "de": "eine Langbeinfliege", "es": "una mosca" },
-	"Drepanidae": {
-		"en": "a moth",
-		"pl": "motyl z rodziny wycinkowatych",
-		"de": "ein Eulenspinner oder Sichelflügler",
-		"es": "una polilla"
-	},
+	"Drepanidae": { "en": "a moth", "pl": "motyl z rodziny wycinkowatych", "de": "ein Nachtfalter", "es": "una polilla" },
 	"Drosophilidae": {
 		"en": "a vinegar fly",
 		"pl": "muchówka z rodziny wywilżnowatych",
@@ -388,7 +388,7 @@
 	},
 	"Dryophthoridae": { "en": "a weevil", "pl": "ryjkowiec", "de": "ein Rüsselkäfer", "es": "un gorgojo" },
 	"Dysderidae": {
-		"en": "a woodlouse hunter",
+		"en": "a spider",
 		"pl": "pająk z rodziny komórczakowatych",
 		"de": "eine Sechsaugenspinne",
 		"es": "una araña"
@@ -419,7 +419,7 @@
 	"Eremiaphilidae": { "en": "a praying mantis", "pl": "modliszka", "de": "eine Fangschrecke", "es": "una mantis" },
 	"Eriophyidae": { "en": "a gall mite", "pl": "roztocz", "de": "eine Gallmilbe", "es": "un ácaro" },
 	"Ethmiidae": { "en": "a moth", "pl": "motyl", "de": "ein Schmetterling", "es": "una polilla" },
-	"Eumenidae": { "en": "a potter wasp", "pl": "błonkówka", "de": "eine Faltenwespe", "es": "una avispa alfarera" },
+	"Eumenidae": { "en": "a wasp", "pl": "błonkówka", "de": "eine Faltenwespe", "es": "una avispa" },
 	"Evaniidae": { "en": "an ensign wasp", "pl": "błonkówka", "de": "eine Hungerwespe", "es": "una avispa" },
 	"Fanniidae": { "en": "a fly", "pl": "muchówka z rodziny zgniłówkowatych", "de": "eine Fliege", "es": "una mosca" },
 	"Flatidae": { "en": "a planthopper", "pl": "pluskwiak", "de": "eine Zikade", "es": "un hemíptero" },
@@ -484,7 +484,7 @@
 	},
 	"Hemiptera": { "en": "a true bug", "pl": "pluskwiak", "de": "ein Schnabelkerf", "es": "un hemíptero" },
 	"Hepialidae": {
-		"en": "a ghost moth",
+		"en": "a swift or ghost moth",
 		"pl": "motyl z rodziny niesobkowatych",
 		"de": "ein Wurzelbohrer",
 		"es": "una polilla"
@@ -521,10 +521,10 @@
 	},
 	"Ixodida": { "en": "a tick", "pl": "kleszcz", "de": "eine Zecke", "es": "una garrapata" },
 	"Ixodidae": { "en": "a hard tick", "pl": "kleszcz", "de": "eine Schildzecke", "es": "una garrapata dura" },
-	"Lampyridae": { "en": "a firefly", "pl": "świetlik", "de": "ein Leuchtkäfer", "es": "una luciérnaga" },
+	"Lampyridae": { "en": "a firefly or glow-worm", "pl": "świetlik", "de": "ein Leuchtkäfer", "es": "una luciérnaga" },
 	"Largidae": { "en": "a bordered plant bug", "pl": "pluskwiak", "de": "eine Wanze", "es": "una chinche" },
 	"Lasiocampidae": {
-		"en": "an eggar or lappet moth",
+		"en": "a moth",
 		"pl": "motyl z rodziny barczatkowatych",
 		"de": "ein Falter aus der Familie der Glucken",
 		"es": "una polilla"
@@ -535,7 +535,12 @@
 		"de": "ein Schmetterling",
 		"es": "una mariposa o una polilla"
 	},
-	"Lepismatidae": { "en": "a silverfish", "pl": "rybik", "de": "ein Fischchen", "es": "un pececillo de plata" },
+	"Lepismatidae": {
+		"en": "a silverfish or firebrat",
+		"pl": "rybik",
+		"de": "ein Fischchen",
+		"es": "un pececillo de plata o un insecto de fuego"
+	},
 	"Leptoceridae": {
 		"en": "a long-horned caddisfly",
 		"pl": "chruścik",
@@ -554,7 +559,12 @@
 		"de": "eine Segellibelle",
 		"es": "una libélula"
 	},
-	"Limacidae": { "en": "a keelback slug", "pl": "pomrów", "de": "ein Schnegel", "es": "una babosa" },
+	"Limacidae": {
+		"en": "a keelback slug",
+		"pl": "ślimak z rodziny pomrowiowatych",
+		"de": "ein Schnegel",
+		"es": "una babosa"
+	},
 	"Limacodidae": {
 		"en": "a slug moth",
 		"pl": "motyl z rodziny pomrowicowatych",
@@ -577,7 +587,7 @@
 		"en": "a stag beetle",
 		"pl": "chrząszcz z rodziny jelonkowatych",
 		"de": "ein Schröter",
-		"es": "un ciervo volante"
+		"es": "un escarabajo"
 	},
 	"Lycaenidae": {
 		"en": "a gossamer-winged butterfly",
@@ -614,7 +624,7 @@
 	},
 	"Mecoptera": { "en": "a scorpionfly", "pl": "wojsiłka", "de": "eine Schnabelfliege", "es": "una mosca escorpión" },
 	"Megachilidae": {
-		"en": "a leafcutter or mason bee",
+		"en": "a bee",
 		"pl": "pszczoła z rodziny miesierkowatych",
 		"de": "eine Bauchsammlerbiene",
 		"es": "una abeja"
@@ -631,7 +641,7 @@
 		"en": "a blister beetle",
 		"pl": "chrząszcz z rodziny oleicowatych",
 		"de": "ein Ölkäfer",
-		"es": "una carraleja"
+		"es": "un escarabajo"
 	},
 	"Melyridae": { "en": "a soft-winged flower beetle", "pl": "chrząszcz", "de": "ein Käfer", "es": "un escarabajo" },
 	"Membracidae": {
@@ -647,7 +657,12 @@
 		"de": "eine Weichwanze",
 		"es": "una chinche"
 	},
-	"Muscidae": { "en": "a fly of the house fly family", "pl": "mucha", "de": "eine Fliege", "es": "una mosca" },
+	"Muscidae": {
+		"en": "a fly of the house fly family",
+		"pl": "muchówka z rodziny muchowatych",
+		"de": "eine Fliege",
+		"es": "una mosca"
+	},
 	"Mutillidae": {
 		"en": "a velvet ant",
 		"pl": "błonkówka z rodziny żronkowatych",
@@ -687,12 +702,7 @@
 		"de": "ein Eulenfalter",
 		"es": "una polilla"
 	},
-	"Nolidae": {
-		"en": "a tuft moth",
-		"pl": "motyl z rodziny rezeliowatych",
-		"de": "ein Kahneulchen",
-		"es": "una polilla"
-	},
+	"Nolidae": { "en": "a moth", "pl": "motyl z rodziny rezeliowatych", "de": "ein Kahneulchen", "es": "una polilla" },
 	"Notodontidae": {
 		"en": "a moth",
 		"pl": "motyl z rodziny garbatkowatych",
@@ -744,7 +754,7 @@
 	},
 	"Panorpidae": { "en": "a scorpionfly", "pl": "wojsiłka", "de": "eine Skorpionsfliege", "es": "una mosca escorpión" },
 	"Papilionidae": {
-		"en": "a swallowtail butterfly",
+		"en": "a butterfly",
 		"pl": "motyl z rodziny paziowatych",
 		"de": "ein Ritterfalter",
 		"es": "una mariposa"
@@ -756,10 +766,15 @@
 		"en": "a stink bug",
 		"pl": "pluskwiak z rodziny tarczówkowatych",
 		"de": "eine Baumwanze",
-		"es": "una chinche hedionda"
+		"es": "una chinche"
 	},
 	"Phalangiidae": { "en": "a harvestman", "pl": "kosarz", "de": "ein Weberknecht", "es": "un opilión" },
-	"Phasmida": { "en": "a stick insect", "pl": "straszyk", "de": "eine Gespenstschrecke", "es": "un insecto palo" },
+	"Phasmida": {
+		"en": "a stick or leaf insect",
+		"pl": "straszyk",
+		"de": "eine Gespenstschrecke",
+		"es": "un insecto palo o un insecto hoja"
+	},
 	"Philodromidae": {
 		"en": "a running crab spider",
 		"pl": "pająk z rodziny ślizgunowatych",
@@ -779,7 +794,7 @@
 		"es": "un pariente de los pulgones"
 	},
 	"Pieridae": {
-		"en": "a white or sulphur butterfly",
+		"en": "a butterfly",
 		"pl": "motyl z rodziny bielinkowatych",
 		"de": "ein Weißling",
 		"es": "una mariposa"
@@ -803,7 +818,7 @@
 		"es": "un caballito del diablo"
 	},
 	"Plutellidae": {
-		"en": "a diamondback moth",
+		"en": "a moth",
 		"pl": "motyl z rodziny tantnisiowatych",
 		"de": "eine Schleier- oder Halbmotte",
 		"es": "una polilla"
@@ -821,8 +836,8 @@
 		"es": "un insecto palo"
 	},
 	"Psocodea": {
-		"en": "a barklouse or louse",
-		"pl": "psotnik lub wesz",
+		"en": "a barklouse, booklouse or louse",
+		"pl": "owad z rzędu psotników",
 		"de": "eine Staublaus oder Laus",
 		"es": "un psocóptero o un piojo"
 	},
@@ -836,7 +851,7 @@
 		"en": "a moth fly",
 		"pl": "muchówka z rodziny ćmiankowatych",
 		"de": "eine Schmetterlingsmücke",
-		"es": "una mosca de la humedad"
+		"es": "una mosca"
 	},
 	"Pterophoridae": {
 		"en": "a plume moth",
@@ -864,7 +879,7 @@
 		"es": "un escarabajo"
 	},
 	"Pyrrhocoridae": {
-		"en": "a red bug",
+		"en": "a true bug",
 		"pl": "pluskwiak z rodziny kowalowatych",
 		"de": "eine Feuerwanze",
 		"es": "una chinche"
@@ -873,7 +888,7 @@
 		"en": "an assassin bug",
 		"pl": "pluskwiak z rodziny zajadkowatych",
 		"de": "eine Raubwanze",
-		"es": "una chinche asesina"
+		"es": "una chinche"
 	},
 	"Rhagionidae": { "en": "a snipe fly", "pl": "muchówka", "de": "eine Schnepfenfliege", "es": "una mosca" },
 	"Rhaphidophoridae": {
@@ -926,24 +941,24 @@
 		"es": "un escarabajo"
 	},
 	"Scathophagidae": {
-		"en": "a dung fly",
+		"en": "a fly",
 		"pl": "muchówka z rodziny kłośnicowatych",
 		"de": "eine Dungfliege",
 		"es": "una mosca"
 	},
 	"Sclerosomatidae": { "en": "a harvestman", "pl": "kosarz", "de": "ein Weberknecht", "es": "un opilión" },
 	"Scoliidae": {
-		"en": "a mammoth wasp",
+		"en": "a scoliid wasp",
 		"pl": "błonkówka z rodziny smukwowatych",
 		"de": "eine Dolchwespe",
 		"es": "una avispa escólida"
 	},
 	"Scorpiones": { "en": "a scorpion", "pl": "skorpion", "de": "ein Skorpion", "es": "un escorpión" },
 	"Scutelleridae": {
-		"en": "a jewel bug",
+		"en": "a shield-backed bug",
 		"pl": "pluskwiak z rodziny żółwinkowatych",
 		"de": "eine Schildwanze",
-		"es": "una chinche metálica"
+		"es": "una chinche"
 	},
 	"Scytodidae": {
 		"en": "a spitting spider",
@@ -958,12 +973,7 @@
 		"de": "ein Glasflügler",
 		"es": "una mariposa de alas transparentes"
 	},
-	"Sicariidae": {
-		"en": "a recluse or sand spider",
-		"pl": "pająk",
-		"de": "eine sechsäugige Sandspinne",
-		"es": "una araña"
-	},
+	"Sicariidae": { "en": "a spider", "pl": "pająk", "de": "eine Spinne", "es": "una araña" },
 	"Siphonaptera": { "en": "a flea", "pl": "pchła", "de": "ein Floh", "es": "una pulga" },
 	"Siricidae": {
 		"en": "a horntail",
@@ -990,9 +1000,9 @@
 		"es": "una polilla esfinge"
 	},
 	"Staphylinidae": {
-		"en": "a rove beetle",
+		"en": "a beetle",
 		"pl": "chrząszcz z rodziny kusakowatych",
-		"de": "ein Kurzflügler",
+		"de": "ein Käfer",
 		"es": "un escarabajo"
 	},
 	"Stenopsocidae": { "en": "a barklouse", "pl": "psotnik", "de": "eine Staublaus", "es": "un psocóptero" },
@@ -1087,7 +1097,7 @@
 		"es": "una araña cangrejo"
 	},
 	"Thysanoptera": { "en": "a thrips", "pl": "wciornastek", "de": "ein Fransenflügler", "es": "un trips" },
-	"Tineidae": { "en": "a fungus moth", "pl": "motyl z rodziny molowatych", "de": "eine Motte", "es": "una polilla" },
+	"Tineidae": { "en": "a moth", "pl": "motyl z rodziny molowatych", "de": "eine Motte", "es": "una polilla" },
 	"Tingidae": { "en": "a lace bug", "pl": "pluskwiak", "de": "eine Netzwanze", "es": "una chinche de encaje" },
 	"Tipulidae": {
 		"en": "a crane fly",
@@ -1096,7 +1106,7 @@
 		"es": "una típula"
 	},
 	"Tortricidae": {
-		"en": "a leafroller moth",
+		"en": "a tortrix moth",
 		"pl": "motyl z rodziny zwójkowatych",
 		"de": "ein Wickler",
 		"es": "una polilla"
@@ -1113,11 +1123,11 @@
 		"es": "una polilla"
 	},
 	"Zoropsidae": { "en": "a false wolf spider", "pl": "pająk", "de": "eine Kräuseljagdspinne", "es": "una araña" },
-	"Zygaenidae": {
-		"en": "a burnet or forester moth",
-		"pl": "motyl z rodziny kraśnikowatych",
-		"de": "ein Widderchen",
-		"es": "una polilla"
-	},
-	"Zygentoma": { "en": "a silverfish", "pl": "rybik", "de": "ein Fischchen", "es": "un pececillo de plata" }
+	"Zygaenidae": { "en": "a moth", "pl": "motyl z rodziny kraśnikowatych", "de": "ein Widderchen", "es": "una polilla" },
+	"Zygentoma": {
+		"en": "a silverfish or firebrat",
+		"pl": "rybik",
+		"de": "ein Fischchen",
+		"es": "un pececillo de plata o un insecto de fuego"
+	}
 }
