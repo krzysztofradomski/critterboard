@@ -7,7 +7,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const PORT = 8799;
+const PORT = Number(process.env.SMOKE_PORT ?? 8799);
 const BASE = `http://127.0.0.1:${PORT}`;
 const persist = mkdtempSync(join(tmpdir(), "critterboard-smoke-"));
 const wrangler = (...args) => execFileSync("npx", ["wrangler", ...args], { stdio: "pipe" });
@@ -189,6 +189,16 @@ try {
 		await call(method, `/v1/follows/${ben.id}`, ann.token);
 	const benFeed = await call("GET", "/v1/feed", ben.token);
 	assert.equal(benFeed.body.events.filter((e) => e.kind === "follow" && e.actor.userId === ann.id).length, 1);
+
+	// A follower hears about a visible player's catch, not about one made while hidden.
+	const caught = async (at) => (await call("GET", "/v1/feed", ann.token)).body.events.some((e) => e.at === at);
+	const benCatches = (at) => call("POST", "/v1/catches", ben.token, { bugId: "adalia-bipunctata", at });
+	await benCatches(NOW - 20_001);
+	assert.ok(await caught(NOW - 20_001), "a visible player's catch reaches followers");
+	await call("POST", "/v1/profile", ben.token, { displayName: "Ben", leaderboardVisible: false });
+	await benCatches(NOW - 20_000);
+	assert.ok(!(await caught(NOW - 20_000)), "a hidden player's catch does not");
+	await call("POST", "/v1/profile", ben.token, { displayName: "Ben", leaderboardVisible: true });
 
 	// Shared sightings: other players' located catches near a point, nearest first, without user ids.
 	// Own, unlocated, older than a year and far-away catches never show; cleared locations vanish.

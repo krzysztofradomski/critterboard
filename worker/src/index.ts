@@ -513,8 +513,10 @@ async function handlePublishCatch(userId: string, request: Request, env: Env): P
 	await recomputeXp(userId, env);
 	await invalidateLeaderboards(env);
 
-	// Fan out a catch event into each follower's inbox.
-	const catcher = await env.DB.prepare("SELECT id, display_name, avatar_emoji FROM users WHERE id = ?")
+	// Fan out a catch event into each follower's inbox. Hidden players' catches stay out of feeds.
+	const catcher = await env.DB.prepare(
+		"SELECT id, display_name, avatar_emoji FROM users WHERE id = ? AND leaderboard_visible = 1",
+	)
 		.bind(userId)
 		.first<Pick<UserRow, "id" | "display_name" | "avatar_emoji">>();
 
