@@ -10,3 +10,15 @@ declare module "node:fs" {
 declare module "node:crypto" {
 	export function createHash(algorithm: string): { update(data: Uint8Array): { digest(encoding: "hex"): string } };
 }
+
+declare module "node:sqlite" {
+	export type SqlValue = string | number | null;
+	export class DatabaseSync {
+		constructor(path: string);
+		exec(sql: string): void;
+		prepare(sql: string): {
+			all(...values: SqlValue[]): Record<string, SqlValue>[];
+			run(...values: SqlValue[]): { changes: number };
+		};
+	}
+}

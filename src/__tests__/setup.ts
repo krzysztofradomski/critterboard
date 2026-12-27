@@ -45,6 +45,9 @@ vi.mock("expo-location", () => ({
 vi.mock("expo-haptics", () => ({
 	impactAsync: vi.fn().mockResolvedValue(undefined),
 	ImpactFeedbackStyle: { Light: "light", Medium: "medium", Heavy: "heavy" },
+	selectionAsync: vi.fn().mockResolvedValue(undefined),
+	notificationAsync: vi.fn().mockResolvedValue(undefined),
+	NotificationFeedbackType: { Success: "success", Warning: "warning" },
 }));
 
 vi.mock("expo-sharing", () => ({

@@ -1,12 +1,56 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("expo-image-manipulator", () => ({}));
+/** The photo on the phone, every crop saved from it (size in px), and what is still held in memory. */
+const { photo, saved, inMemory } = vi.hoisted(() => ({
+	photo: { width: 3000, height: 4000, broken: false },
+	saved: [] as { side: number; savedAs: number }[],
+	inMemory: { images: 0 },
+}));
+vi.mock("expo-image-manipulator", () => {
+	const image = (width: number, height: number) => {
+		inMemory.images += 1;
+		return {
+			width,
+			height,
+			release: () => {
+				inMemory.images -= 1;
+			},
+			saveAsync: async () => ({ uri: `crop${saved.length}` }),
+		};
+	};
+	return {
+		SaveFormat: { JPEG: "jpeg" },
+		ImageManipulator: {
+			manipulate: (source: string | object) => {
+				const work = { side: 0, savedAs: 0 };
+				const context = {
+					crop: (r: { width: number }) => {
+						work.side = r.width;
+						return context;
+					},
+					resize: (r: { width: number }) => {
+						work.savedAs = r.width;
+						return context;
+					},
+					renderAsync: async () => {
+						if (photo.broken) throw new Error("not an image");
+						if (typeof source === "string") return image(photo.width, photo.height);
+						saved.push(work);
+						return image(work.savedAs, work.savedAs);
+					},
+				};
+				return context;
+			},
+		},
+	};
+});
 
 import {
 	combineScores,
 	cropRects,
 	meanScores,
 	reticleInPhoto,
+	scanCrops,
 	squareAround,
 	tapRects,
 	tileRects,
@@ -140,5 +184,47 @@ describe("aimFractions", () => {
 	});
 	it("is empty without an aim (gallery photo searched at its centre)", () => {
 		expect(aimFractions(photo, undefined)).toEqual({});
+	});
+});
+
+describe("the crops a scan looks at", () => {
+	const view = { width: 300, height: 400 }; // the preview shows the whole photo, 10 px to a point
+	const reticle = { cx: 150, cy: 200, side: 100 };
+
+	beforeEach(() => {
+		saved.length = 0;
+		inMemory.images = 0;
+		photo.broken = false;
+	});
+
+	it("without a tap: a grid of tiles over the reticle as one group, then each centred crop on its own", async () => {
+		const groups = await scanCrops("photo.jpg", { view, fit: "cover", reticle });
+		expect(groups.map((g) => g.length)).toEqual([9, 1, 1, 1]);
+		expect(saved.map((c) => c.side)).toEqual([...Array.from({ length: 9 }, () => 400), 1000, 1600, 3000]);
+		expect(new Set(groups.flat()).size).toBe(12);
+	});
+
+	it("with a tap: only crops around it, all in one group", async () => {
+		const groups = await scanCrops("photo.jpg", { view, fit: "cover", reticle, tap: { x: 10, y: 10 } });
+		expect(groups.map((g) => g.length)).toEqual([3]);
+		expect(saved.map((c) => c.side)).toEqual([360, 750, 1500]);
+	});
+
+	it("a gallery photo is searched around its centre, and looked at whole as well", async () => {
+		const groups = await scanCrops("photo.jpg", { view, fit: "contain" });
+		expect(groups.map((g) => g.length)).toEqual([9, 1, 1, 1, 1]);
+		expect(groups[4]).toEqual(["photo.jpg"]);
+	});
+
+	it("shrinks each crop for the model, never enlarges it, and keeps none in memory", async () => {
+		await scanCrops("photo.jpg", { view, fit: "cover", reticle: { ...reticle, side: 10 } });
+		expect(saved[0]).toEqual({ side: 40, savedAs: 40 });
+		expect(saved[11]).toEqual({ side: 3000, savedAs: 320 });
+		expect(inMemory.images).toBe(0);
+	});
+
+	it("falls back to the whole photo when it can't be cropped", async () => {
+		photo.broken = true;
+		expect(await scanCrops("photo.jpg")).toEqual([["photo.jpg"]]);
 	});
 });

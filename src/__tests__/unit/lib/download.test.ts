@@ -5,16 +5,39 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const fs = vi.hoisted(() => ({
 	files: new Map<string, string>(),
 	net: { body: "MODEL", status: 200 as number | null },
+	/** Set to keep a download waiting until it is paused. */
+	hold: false,
+	report: (_written: number, _expected: number) => {},
 }));
 
 vi.mock("expo-file-system/legacy", () => ({
-	createDownloadResumable: vi.fn((_url: string, path: string) => ({
-		downloadAsync: vi.fn(async () => {
-			if (fs.net.status === null) return undefined;
-			fs.files.set(path, fs.net.body);
-			return { status: fs.net.status };
-		}),
-	})),
+	createDownloadResumable: vi.fn(
+		(
+			_url: string,
+			path: string,
+			_opts: object,
+			onProgress: (p: { totalBytesWritten: number; totalBytesExpectedToWrite: number }) => void,
+		) => {
+			let pause = () => {};
+			const paused = new Promise<void>((resolve) => {
+				pause = resolve;
+			});
+			fs.report = (written, expected) =>
+				onProgress({ totalBytesWritten: written, totalBytesExpectedToWrite: expected });
+			return {
+				downloadAsync: vi.fn(async () => {
+					if (fs.hold) {
+						await paused;
+						return undefined;
+					}
+					if (fs.net.status === null) return undefined;
+					fs.files.set(path, fs.net.body);
+					return { status: fs.net.status };
+				}),
+				pauseAsync: vi.fn(async () => pause()),
+			};
+		},
+	),
 	getInfoAsync: vi.fn(async (p: string, o?: { md5?: boolean }) => {
 		const body = fs.files.get(p);
 		if (body === undefined) return { exists: false };
@@ -27,7 +50,7 @@ vi.mock("expo-file-system/legacy", () => ({
 	}),
 }));
 
-import { downloadFile } from "@/lib/download";
+import { cancelDownloads, downloadFile, isDownloading } from "@/lib/download";
 
 const DEST = "file:///docs/model.pte";
 const URL = "https://example.com/model.pte";
@@ -37,6 +60,7 @@ describe("downloadFile", () => {
 		fs.files.clear();
 		fs.files.set(DEST, "OLD");
 		fs.net = { body: "MODEL", status: 200 };
+		fs.hold = false;
 	});
 
 	it("replaces the file once the download checks out", async () => {
@@ -74,6 +98,35 @@ describe("downloadFile", () => {
 		await Promise.all([downloadFile(URL, DEST), downloadFile(`${URL}?v2`, DEST)]);
 		expect(vi.mocked(FileSystem.createDownloadResumable).mock.lastCall?.[0]).toBe(`${URL}?v2`);
 		expect(fs.files.get(DEST)).toBe("MODEL");
+		expect(fs.files.has(`${DEST}.part`)).toBe(false);
+	});
+
+	it("tells everyone waiting for the file how far it is, once the size is known", async () => {
+		fs.hold = true;
+		const [first, second] = [vi.fn(), vi.fn()];
+		const jobs = [downloadFile(URL, DEST, { onProgress: first }), downloadFile(URL, DEST, { onProgress: second })];
+		fs.report(10, -1); // the server didn't say how big it is
+		expect(first).not.toHaveBeenCalled();
+		fs.report(1, 3);
+		expect(first).toHaveBeenCalledExactlyOnceWith(33);
+		expect(second).toHaveBeenCalledExactlyOnceWith(33);
+		await cancelDownloads(DEST);
+		await Promise.allSettled(jobs);
+	});
+
+	it.each([
+		["the file", DEST],
+		["its folder", "file:///docs/"],
+	])("deleting %s stops its download and leaves nothing half written", async (_label, path) => {
+		fs.hold = true;
+		const job = downloadFile(URL, DEST);
+		const failed = expect(job).rejects.toThrow("cancelled");
+		expect(isDownloading(DEST)).toBe(true);
+		await cancelDownloads("file:///docs/other.pte"); // someone else's file
+		expect(isDownloading(DEST)).toBe(true);
+		await cancelDownloads(path);
+		await failed;
+		expect(isDownloading(DEST)).toBe(false);
 		expect(fs.files.has(`${DEST}.part`)).toBe(false);
 	});
 });
