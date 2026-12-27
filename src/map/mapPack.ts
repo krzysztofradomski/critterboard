@@ -1,6 +1,6 @@
 import * as FileSystem from "expo-file-system/legacy";
 
-import { downloadFile } from "@/lib/download";
+import { cancelDownloads, downloadFile, isDownloading } from "@/lib/download";
 
 /**
  * Offline maps: one PMTiles file per region pack, downloaded on demand into
@@ -35,6 +35,7 @@ export async function removeMapPack(id: string): Promise<void> {
 	const dir = FileSystem.documentDirectory;
 	if (!dir) return;
 	infoByPath.delete(mapPackPath(dir, id));
+	await cancelDownloads(mapPackPath(dir, id));
 	await FileSystem.deleteAsync(mapPackPath(dir, id), { idempotent: true }).catch(() => {});
 }
 
@@ -66,6 +67,12 @@ export async function installedMapPack(id: string): Promise<string | null> {
 	}
 	infoByPath.set(path, header);
 	return path;
+}
+
+/** Is this region's map on its way (started here, by an install, or on an earlier visit)? */
+export function mapDownloading(id: string): boolean {
+	const dir = FileSystem.documentDirectory;
+	return !!dir && isDownloading(mapPackPath(dir, id));
 }
 
 type MapSource = { mapUrl?: string; mapBytes?: number; mapMd5?: string };

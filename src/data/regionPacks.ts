@@ -3,8 +3,9 @@ import * as FileSystem from "expo-file-system/legacy";
 
 import { clearBugIcons, ensurePackIcons, type PackIcons } from "@/data/bugIcons";
 import { type Bug, mergeBugs } from "@/data/bugs";
-import { downloadFile } from "@/lib/download";
+import { cancelDownloads, downloadFile } from "@/lib/download";
 import type { UpdateManifest } from "@/lib/updates";
+import { downloadMapPack, resolveMapUrl } from "@/map/mapPack";
 
 export type RegionPack = {
 	id: string;
@@ -30,8 +31,7 @@ export type RegionPack = {
 /** packs/manifest.json: pack versions, plus the chat model entry (see src/lib/updates.ts). */
 export type PackManifest = UpdateManifest;
 
-export const PACK_MANIFEST_URL =
-	"https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/manifest.json";
+const PACK_MANIFEST_URL = "https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/manifest.json";
 
 const STORAGE_PREFIX = "critterboard:regionpack:";
 
@@ -81,7 +81,7 @@ async function writePackFile(file: string, json: string): Promise<void> {
 	await FileSystem.moveAsync({ from: `${file}.part`, to: file });
 }
 
-export async function cachePackData(pack: RegionPack): Promise<void> {
+async function cachePackData(pack: RegionPack): Promise<void> {
 	try {
 		const json = JSON.stringify(pack);
 		const file = packFile(pack.id);
@@ -105,13 +105,18 @@ export async function removeCachedPack(id: string): Promise<void> {
 	}
 }
 
+/** Goes up on every wipe: an install or update started before it must not carry on. */
+let wipes = 0;
+
 /** Delete everything downloaded for any region: models, maps, pack JSON and icons (Wipe everything). */
 export async function removeAllPacks(): Promise<void> {
+	wipes += 1;
 	const ids = [..._packs.keys()];
 	_packs.clear();
 	clearBugIcons();
 	const dir = FileSystem.documentDirectory;
 	for (const folder of dir ? ["models/", "maps/", "packs/", "icons/"] : []) {
+		await cancelDownloads(dir + folder);
 		await FileSystem.deleteAsync(dir + folder, { idempotent: true }).catch(() => undefined);
 	}
 	for (const id of ids) await AsyncStorage.removeItem(STORAGE_PREFIX + id).catch(() => undefined);
@@ -171,7 +176,6 @@ export async function downloadPackModel(
 	documentDirectory: string,
 	pack: RegionPack,
 	onProgress?: (pct: number) => void,
-	onStart?: (dl: FileSystem.DownloadResumable) => void,
 ): Promise<void> {
 	await FileSystem.makeDirectoryAsync(`${documentDirectory}models/packs/`, {
 		intermediates: true,
@@ -179,7 +183,6 @@ export async function downloadPackModel(
 	await downloadFile(pack.modelUrl, getModelPath(documentDirectory, pack.id), {
 		expect: { bytes: pack.modelBytes, md5: pack.modelMd5 },
 		onProgress,
-		onStart,
 	});
 }
 
@@ -215,8 +218,8 @@ export type PackUpdate = { id: string; pack: RegionPack };
 const updating = new Map<string, Promise<RegionPack>>();
 
 /**
- * Refresh one installed pack from its URL: pack JSON, the model (only if it
- * changed) and icons. The new model is swapped in only once complete, so a
+ * Fetch one pack from its URL (an install or a refresh): pack JSON and the model
+ * (only if it changed). Its icons follow in the background. The new model is swapped in only once complete, so a
  * failed update leaves the old one working. Concurrent calls for the same pack
  * (boot sync + the Update button) share one download.
  */
@@ -228,17 +231,87 @@ export function updatePack(
 ): Promise<RegionPack> {
 	const running = updating.get(id);
 	if (running) return running;
+	const wipesBefore = wipes;
 	const job = (async () => {
 		const pack = await fetchPack(url);
 		if (!pack) throw new Error(`pack fetch failed: ${id}`);
 		if (await needsModelDownload(documentDirectory, getPackData(id), pack)) {
 			await downloadPackModel(documentDirectory, pack, onProgress);
 		}
+		if (wipes !== wipesBefore) throw new Error("everything was wiped meanwhile");
 		await cachePackData(pack); // overwrite cached JSON + merge bugs
-		await ensurePackIcons(documentDirectory, pack);
+		void ensurePackIcons(documentDirectory, pack);
 		return pack;
 	})().finally(() => updating.delete(id));
 	updating.set(id, job);
+	return job;
+}
+
+// ── Install ──────────────────────────────────────────────────────────────────
+
+type InstallResult = { mapFailed: boolean };
+
+const installing = new Map<string, Promise<InstallResult>>();
+let _progress: Readonly<Record<string, number>> = {};
+const _progressListeners = new Set<() => void>();
+
+function setInstallProgress(id: string, pct: number | null): void {
+	const { [id]: _old, ...rest } = _progress;
+	_progress = pct === null ? rest : { ...rest, [id]: pct };
+	for (const l of _progressListeners) l();
+}
+
+/** Installs under way: region id → percent. A new object on every change. */
+export function installProgress(): Readonly<Record<string, number>> {
+	return _progress;
+}
+
+export function subscribeInstalls(listener: () => void): () => void {
+	_progressListeners.add(listener);
+	return () => {
+		_progressListeners.delete(listener);
+	};
+}
+
+/**
+ * Install a region: pack and model, then icons, then the offline map. It doesn't belong to a
+ * screen, so leaving Brains doesn't stop it. `onInstalled` runs as soon as the model is ready
+ * (scanning works from there); what the app is closed in the middle of after that isn't lost:
+ * icons are fetched at the next launch, and the Map tab offers the map again.
+ */
+export function installPack(
+	region: { id: string; size: number; mapSize: number },
+	onInstalled: (pack: RegionPack) => void,
+): Promise<InstallResult> {
+	const { id } = region;
+	const current = installing.get(id);
+	if (current) return current;
+	const job = (async () => {
+		const dir = FileSystem.documentDirectory;
+		if (!dir) throw new Error("no documentDirectory");
+		const entry = (await fetchPackManifest())?.packs[id];
+		if (!entry) throw new Error(`no pack entry for ${id}`);
+		// One progress bar for the whole install: the model's share, then the map's.
+		const modelShare = (region.size - region.mapSize) / region.size;
+		const pack = await updatePack(dir, id, entry.url, (pct) => setInstallProgress(id, Math.floor(pct * modelShare)));
+		onInstalled(pack);
+		await ensurePackIcons(dir, pack);
+		// No map to fetch, or the region was removed again meanwhile.
+		if (!resolveMapUrl(pack) || !getPackData(id)) return { mapFailed: false };
+		try {
+			await downloadMapPack(id, pack, (pct) =>
+				setInstallProgress(id, Math.floor(modelShare * 100 + pct * (1 - modelShare))),
+			);
+			return { mapFailed: false };
+		} catch {
+			return { mapFailed: true };
+		}
+	})().finally(() => {
+		installing.delete(id);
+		setInstallProgress(id, null);
+	});
+	installing.set(id, job);
+	setInstallProgress(id, 0);
 	return job;
 }
 

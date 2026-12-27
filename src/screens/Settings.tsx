@@ -1,5 +1,4 @@
-import * as FileSystem from "expo-file-system/legacy";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useOnlineActions } from "@/backend/useOnlineActions";
 import { CreditsDialog } from "@/components/CreditsDialog";
@@ -9,15 +8,8 @@ import { Sticker } from "@/components/Sticker";
 import { SyncPanel } from "@/components/SyncPanel";
 import { TrainingCard } from "@/components/TrainingCard";
 import { UpdatesCard } from "@/components/UpdatesCard";
-import { ensurePackIcons } from "@/data/bugIcons";
-import {
-	cachePackData,
-	downloadPackModel,
-	PACK_MANIFEST_URL,
-	type PackManifest,
-	type RegionPack,
-} from "@/data/regionPacks";
-import { AVAILABLE_REGION_IDS, REGIONS, type Region, type RegionStatus, suggestedRegionId } from "@/data/regions";
+import { installPack, installProgress, subscribeInstalls } from "@/data/regionPacks";
+import { AVAILABLE_REGION_IDS, REGIONS, type Region, suggestedRegionId } from "@/data/regions";
 import { VISION_MODEL } from "@/data/visionModel";
 import { LANG_META, type LangId } from "@/i18n";
 import { useT } from "@/i18n/helpers";
@@ -25,7 +17,6 @@ import { analyticsAvailable } from "@/lib/analytics";
 import { haptics } from "@/lib/haptics";
 import { isOffensiveName } from "@/lib/moderation";
 import { useChatAvailability } from "@/lib/useChatAvailability";
-import { downloadMapPack, resolveMapUrl } from "@/map/mapPack";
 import { PERSONA_IDS } from "@/personas";
 import { usePersona } from "@/personas/hooks";
 import { useAppStore } from "@/store/useAppStore";
@@ -60,35 +51,11 @@ export function Settings() {
 	const [confirmMemoryWipe, setConfirmMemoryWipe] = useState(false);
 	const [nameDraft, setNameDraft] = useState(profile.name);
 	const [nameError, setNameError] = useState(false);
-	const [regions, setRegions] = useState<Record<string, RegionStatus>>(() =>
-		Object.fromEntries(REGIONS.map((r) => [r.id, installedRegions.includes(r.id) ? "installed" : "available"])),
-	);
-	const packDownloadHandles = useRef<Record<string, FileSystem.DownloadResumable | null>>({});
-
-	// A pack removed on the region screen (this screen stays mounted underneath).
-	useEffect(() => {
-		setRegions((prev) =>
-			Object.fromEntries(
-				Object.entries(prev).map(([id, st]) => [
-					id,
-					typeof st === "object" ? st : installedRegions.includes(id) ? "installed" : "available",
-				]),
-			),
-		);
-	}, [installedRegions]);
+	const progress = useSyncExternalStore(subscribeInstalls, installProgress);
 
 	useEffect(() => {
 		setNameDraft(profile.name);
 	}, [profile.name]);
-
-	useEffect(
-		() => () => {
-			Object.values(packDownloadHandles.current).forEach((h) => {
-				h?.pauseAsync().catch(() => {});
-			});
-		},
-		[],
-	);
 
 	const commitName = () => {
 		const v = nameDraft.trim().slice(0, 18) || t("common.you");
@@ -101,68 +68,15 @@ export function Settings() {
 	};
 
 	const startDownload = async (region: Region) => {
-		const status = regions[region.id];
-		if (typeof status === "object") return; // already in progress
-
-		if (status === "installed") return; // removed from the region screen
-
-		setRegions((r) => ({ ...r, [region.id]: { downloading: 0 } }));
-
+		if (progress[region.id] !== undefined || installedRegions.includes(region.id)) return;
 		try {
-			// Step 1: Fetch the pack manifest to resolve the pack JSON URL.
-			const manifestRes = await fetch(PACK_MANIFEST_URL);
-			if (!manifestRes.ok) throw new Error(`manifest ${manifestRes.status}`);
-			const manifest = (await manifestRes.json()) as PackManifest;
-			const packEntry = manifest.packs[region.id];
-			if (!packEntry?.url) throw new Error(`no pack entry for ${region.id}`);
-
-			// Step 2: Fetch the pack JSON (bugs + labelMap + modelUrl).
-			const packRes = await fetch(packEntry.url);
-			if (!packRes.ok) throw new Error(`pack fetch ${packRes.status}`);
-			const pack = (await packRes.json()) as RegionPack;
-
-			// Cache the pack data in AsyncStorage and merge bugs into the registry.
-			await cachePackData(pack);
-
-			// Step 3: Download the .pte model file to the filesystem (checked, swapped in whole).
-			if (!FileSystem.documentDirectory) throw new Error("no documentDirectory");
-
-			// One progress bar for the whole install: the model's share is its
-			// slice of the total download, the map takes the rest.
-			const mapUrl = region.mapSize > 0 ? resolveMapUrl(pack) : null;
-			const modelShare = mapUrl ? (region.size - region.mapSize) / region.size : 1;
-			await downloadPackModel(
-				FileSystem.documentDirectory,
-				pack,
-				(pct) => setRegions((prev) => ({ ...prev, [region.id]: { downloading: Math.floor(pct * modelShare) } })),
-				(dl) => (packDownloadHandles.current[region.id] = dl),
-			);
-			packDownloadHandles.current[region.id] = null;
-
-			// Species icons: one small atlas, split on the device. Best-effort,
-			// species without an icon show their emoji.
-			await ensurePackIcons(FileSystem.documentDirectory, pack);
-
-			// The region's offline map. Not fatal: the region still works for
-			// scanning, and the Map tab offers the download again.
-			if (mapUrl) {
-				try {
-					await downloadMapPack(region.id, pack, (pct) =>
-						setRegions((prev) => ({
-							...prev,
-							[region.id]: { downloading: Math.floor(modelShare * 100 + pct * (1 - modelShare)) },
-						})),
-					);
-				} catch {
-					showToast({ text: t("settings.mapDownloadFailed"), icon: "🗺️", bg: PB.cream2 });
-				}
+			const { mapFailed } = await installPack(region, (pack) => installRegion(region.id, pack.labelMap, pack.version));
+			// Not fatal: scanning works, and the Map tab offers the download again.
+			if (mapFailed && useAppStore.getState().installedRegions.includes(region.id)) {
+				showToast({ text: t("settings.mapDownloadFailed"), icon: "🗺️", bg: PB.cream2 });
 			}
-
-			// Step 4: Persist installed state (version drives boot-time refresh).
-			installRegion(region.id, pack.labelMap, pack.version);
-			setRegions((r) => ({ ...r, [region.id]: "installed" }));
 		} catch {
-			setRegions((r) => ({ ...r, [region.id]: "available" }));
+			if (!useAppStore.getState().hasOnboarded) return; // wiped meanwhile
 			showToast({
 				text: t("settings.packDownloadFailed", { name: t(`regions.list.${region.id}.name`) }),
 				bg: "#e53935",
@@ -368,7 +282,7 @@ export function Settings() {
 							</Text>
 						</View>
 					</View>
-					{!activeRegion && !Object.values(regions).some((r) => typeof r === "object") && (
+					{!activeRegion && Object.keys(progress).length === 0 && (
 						<View style={{ paddingHorizontal: 10, paddingTop: 10, gap: 8 }}>
 							<Text style={styles.regionFoot}>{t("settings.packHint")}</Text>
 							<Pressable onPress={() => startDownload(suggested)} style={styles.packCta}>
@@ -386,12 +300,11 @@ export function Settings() {
 					</Text>
 					<View style={{ padding: 10, gap: 8 }}>
 						{REGIONS.map((region) => {
-							const status = regions[region.id];
 							const available = AVAILABLE_REGION_IDS.has(region.id);
-							const isInstalled = status === "installed";
+							const isInstalled = installedRegions.includes(region.id);
 							const isActive = isInstalled && activeRegion === region.id;
-							const isDownloading = typeof status === "object";
-							const downloadPct = isDownloading ? (status as { downloading: number }).downloading : 0;
+							const downloadPct = progress[region.id] ?? 0;
+							const isDownloading = progress[region.id] !== undefined;
 
 							return (
 								<Pressable

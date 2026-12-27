@@ -1,7 +1,5 @@
 import { PB } from "@/tokens/pb";
 
-export type RegionStatus = "installed" | "available" | { downloading: number };
-
 /**
  * Static region descriptor. The display strings (`name`, `sub`,
  * `tagline`, family labels, why-blurbs, model notes) all live in the

@@ -1,3 +1,4 @@
+import * as FileSystem from "expo-file-system/legacy";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // path → contents; a download writes `net.body` with `net.status`, or resolves undefined when cancelled.
@@ -60,5 +61,19 @@ describe("downloadFile", () => {
 	it("refuses plain HTTP outside development", async () => {
 		await expect(downloadFile("http://example.com/model.pte", DEST)).rejects.toThrow(/HTTPS/);
 		expect(fs.files.get(DEST)).toBe("OLD");
+	});
+
+	it("shares one download between callers asking for the same file", async () => {
+		const starts = vi.mocked(FileSystem.createDownloadResumable).mock.calls.length;
+		await Promise.all([downloadFile(URL, DEST), downloadFile(URL, DEST)]);
+		expect(vi.mocked(FileSystem.createDownloadResumable).mock.calls.length - starts).toBe(1);
+		expect(fs.files.get(DEST)).toBe("MODEL");
+	});
+
+	it("runs a different version of the file after the one under way, never beside it", async () => {
+		await Promise.all([downloadFile(URL, DEST), downloadFile(`${URL}?v2`, DEST)]);
+		expect(vi.mocked(FileSystem.createDownloadResumable).mock.lastCall?.[0]).toBe(`${URL}?v2`);
+		expect(fs.files.get(DEST)).toBe("MODEL");
+		expect(fs.files.has(`${DEST}.part`)).toBe(false);
 	});
 });

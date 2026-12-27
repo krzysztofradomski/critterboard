@@ -1,6 +1,6 @@
 import * as FileSystem from "expo-file-system/legacy";
 
-import { downloadFile } from "@/lib/download";
+import { cancelDownloads, downloadFile } from "@/lib/download";
 
 /**
  * Photo-based sticker icons for pack species.
@@ -67,10 +67,13 @@ function unregister(dir: string): void {
 /** Ids come from the downloaded pack and become file names: plain species ids only, never a path. */
 const ICON_ID_RE = /^[a-z0-9-]{1,64}$/;
 
+const preparing = new Map<string, Promise<boolean>>();
+
 /**
  * Make a pack's icons available: register them if this icon version is
  * already on disk, otherwise download the atlas and split it. Best-effort:
- * returns false (and leaves the emoji fallback) on any failure.
+ * returns false (and leaves the emoji fallback) on any failure. Runs one at a
+ * time per pack (an install and the launch-time check can overlap).
  */
 export async function ensurePackIcons(
 	documentDirectory: string | null,
@@ -79,6 +82,12 @@ export async function ensurePackIcons(
 	const icons = pack.icons;
 	if (!documentDirectory || !icons) return false;
 	const dir = iconDir(documentDirectory, pack.id);
+	const job = (preparing.get(dir) ?? Promise.resolve(false)).then(() => prepareIcons(dir, icons));
+	preparing.set(dir, job);
+	return job;
+}
+
+async function prepareIcons(dir: string, icons: PackIcons): Promise<boolean> {
 	const marker = `${dir}.v${icons.version}`;
 	try {
 		if (!(await FileSystem.getInfoAsync(marker)).exists) {
@@ -121,6 +130,7 @@ export async function removePackIcons(documentDirectory: string | null, packId: 
 	if (!documentDirectory) return;
 	const dir = iconDir(documentDirectory, packId);
 	unregister(dir);
+	await cancelDownloads(dir);
 	await FileSystem.deleteAsync(dir, { idempotent: true }).catch(() => undefined);
 }
 
