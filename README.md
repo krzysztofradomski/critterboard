@@ -66,7 +66,7 @@ Status lives in [`tasks/todo.md`](tasks/todo.md), the living checklist of what's
 
 | Area | What |
 | --- | --- |
-| App | Expo SDK 57, React Native 0.86 (New Architecture), TypeScript, Zustand |
+| App | Expo SDK 59, React Native 0.89 (New Architecture), TypeScript, Zustand |
 | On-device ML | `react-native-executorch` (vision `.pte`), Apple Foundation Models (chat, `modules/apple-chat`) |
 | Map | `@maplibre/maplibre-react-native` + PMTiles (Protomaps basemap) |
 | Backend | Cloudflare Workers + D1 + KV + Durable Objects ([`worker/`](worker/)) |

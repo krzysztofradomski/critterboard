@@ -78,7 +78,7 @@ pnpm android:device # same for an Android phone / emulator
 
 ## Local device development
 
-Critterboard targets Expo SDK 57. Use a **development client** for iPhone testing:
+Critterboard targets Expo SDK 59. Use a **development client** for iPhone testing:
 
 ```bash
 pnpm run build:dev-device
@@ -97,7 +97,7 @@ code from that app. The App Store Expo Go binary is not the target for this
 project. Expo Go is a fixed native app and can only open projects for the SDK
 version bundled inside that installed Expo Go build; on iPhone, older or
 alternate Expo Go binaries cannot be side-loaded. If Expo Go shows "Project is
-incompatible with this version of Expo Go", keep SDK 57 and use the dev client
+incompatible with this version of Expo Go", keep SDK 59 and use the dev client
 above.
 
 `pnpm run start:go` is kept as an explicit escape hatch for quick web/plain
@@ -116,13 +116,13 @@ The iOS deployment target is pinned through `expo-build-properties`:
 ["expo-build-properties", { "ios": { "deploymentTarget": "17.0" } }]
 ```
 
-Expo SDK 57 targets iOS 16.4+, but `react-native-executorch` declares
+Expo SDK 59 targets iOS 16.4+, but `react-native-executorch` declares
 `s.platforms = { :ios => '17.0' }` in its podspec. EAS prebuild must therefore
 generate a Podfile at iOS 17.0 or CocoaPods rejects the native dependency set.
 
-`react-native-reanimated@4.5.x` also requires `react-native-worklets@0.10.x` as
-a direct dependency for dev-client/runtime builds. `@expo/dom-webview@57.0.0`
-is pinned to satisfy Expo 57's log-box peer graph; `expo-modules-core` should
+`react-native-reanimated@4.8.x` also requires `react-native-worklets@0.14.x` as
+a direct dependency for dev-client/runtime builds. `@expo/dom-webview@59.0.0`
+is pinned to satisfy Expo 59's log-box peer graph; `expo-modules-core` should
 stay transitive through Expo modules rather than being listed directly.
 
 Chat is our own local Expo module, `modules/apple-chat` (Apple's Foundation

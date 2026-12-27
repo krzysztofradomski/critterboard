@@ -2,7 +2,7 @@
 
 `#architecture` `#index`
 
-Critterboard is an Expo (SDK 57) React Native app, TypeScript throughout. It runs on iOS, Android and web from one codebase. It is local-first: bug ID, chat and all game state live on the device. The only optional server is a Cloudflare Worker for social features, and it is gated behind the Network toggle in Settings.
+Critterboard is an Expo (SDK 59) React Native app, TypeScript throughout. It runs on iOS, Android and web from one codebase. It is local-first: bug ID, chat and all game state live on the device. The only optional server is a Cloudflare Worker for social features, and it is gated behind the Network toggle in Settings.
 
 > See also: [[deployment]] (EAS builds), [[modules/backend-adapter]] (Cloudflare seam), [[ml-roadmap]] (on-device models), [[i18n]] (language packs).
 
