@@ -9,7 +9,7 @@ most modern Linux distros, the system Python is "externally managed" (PEP 668),
 so install everything into a project-local virtual environment:
 
 ```bash
-# One-time: create the venv (Python 3.10+ recommended)
+# One-time: create the venv (Python 3.11 or newer)
 python3 -m venv .venv
 
 # Activate it (do this in every new shell)
