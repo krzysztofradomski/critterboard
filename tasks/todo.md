@@ -10,6 +10,16 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 
 > Local runbook for everything below: [[docs/handoff]].
 
+## Test coverage and security updates (2026-12-27)
+
+- [x] CI measures coverage. Every hot-path file named in `vitest.config.ts` stays above 75% of lines, functions and branches ([[docs/test-plan]]).
+- [x] `src/i18n/loader.ts` is not on that list: `PACK_MANIFEST_URL` is `null`, so most of it can't run yet. Add it when translations are downloaded.
+- [x] App tooling: vite, css-select, glob, node-forge, semver, uuid, ws and tar updated. Worker: `wrangler` 4.176.
+- [x] `training/local`: patched versions; executorch 1.4.1, torchvision 0.28 and torchao 0.18 now fit torch 2.13 (the old set could not be installed). Export and runtime checked.
+- [x] The packages `nh-2k-v1` was trained with are now a record (`environment.md`), not a file to install from.
+- [ ] Left open: `tar` needs version 8, but `eas-cli` calls version 7. `expo-doctor` advises against having `eas-cli` in the project; running it with `pnpm dlx` would clear these.
+- [ ] Left open: `minimatch` needs version 11, but `babel-plugin-module-resolver` needs glob 9, which can't use it.
+
 ## Northern Hemisphere model and a North America pack (2026-12-27)
 
 - [x] Model `nh-2k-v1`: 1,949 species and 14 groups, trained on CC0 and CC-BY photos from both continents, with a "No animal" class ([[docs/ml-roadmap]], `training/vision/results/nh-2k-v1/MODEL_CARD.md`).
