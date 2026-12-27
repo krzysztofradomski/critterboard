@@ -8,10 +8,11 @@ set -euo pipefail
 DATA="${DATA:?set DATA to a working directory}"
 cd "$DATA"
 mkdir -p commercial
-# obs_uuid -> taxon, grade for all observations of the species in species.csv
-mawk -F'\t' 'NR==FNR { want[$1]=1; next } ($3 in want) { print $1"\t"$3"\t"$4 }' \
+# obs_uuid -> taxon, grade for all observations of the species in species.csv (and the "unknown"
+# test observations of select_garden.py, which select_commercial.py ignores)
+mawk -F'\t' 'NR==FNR { want[$1]=1; next } ($3 in want) || $3=="unknown" { print $1"\t"$3"\t"$4 }' \
   <(cut -d, -f1 species.csv | tail -n +2) eu_obs.tsv > commercial/obs_all.tsv
-curl -sS https://inaturalist-open-data.s3.amazonaws.com/photos.csv.gz | gzip -dc | \
+curl -fsS --retry 5 https://inaturalist-open-data.s3.amazonaws.com/photos.csv.gz | gzip -dc | \
 mawk -F'\t' -v OFS='\t' '
   NR==FNR { tax[$1]=$2; grade[$1]=$3; next }
   $9=="0" && ($3 in tax) && $6 !~ /NC/ { print $2, $5, $6, $3, $4, tax[$3], grade[$3] }' commercial/obs_all.tsv - > commercial/cand.tsv

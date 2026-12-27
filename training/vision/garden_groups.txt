@@ -1,0 +1,17 @@
+# Classes for garden animals too small, or too alike, to tell apart by species in a photo:
+# "taxon, name in English". Every observation inside the taxon counts, except those of species
+# that have a class of their own. Observations are taken worldwide.
+Aphididae, aphids
+Aleyrodidae, whiteflies
+Pseudococcidae, mealybugs
+Coccidae, soft scales
+Tetranychidae, spider mites
+Thysanoptera, thrips
+Anthomyiidae, root and leaf-mining flies
+Liriomyza, leaf miners
+Phyllotreta, flea beetles (brassicas)
+Epitrix, flea beetles (nightshades)
+Agriotes, click beetles and wireworms
+Phyllophaga, May beetles and white grubs
+Corythucha, lace bugs
+Cotesia, parasitoid wasps

@@ -3,7 +3,8 @@
 Reads sampled.tsv + photos.tsv (or a run's credits.csv.gz with --credits), fetches `photos/<id>/medium.<ext>` (≤500 px),
 resizes so the short side is 256 px and writes
   images/<split>/<taxon_id>/<photo_id>.jpg
-plus images/manifest.csv (photo_id, taxon_id, split, license) for attribution.
+plus images/manifest.csv (photo_id, taxon_id, split, license) for attribution. "unknown" test photos
+go to images/test/unknown and stay out of the manifest: nothing trains on them.
 
 Usage:
   python download.py --data /path/to/vdata --threads 48
@@ -62,6 +63,15 @@ def rows_from_credits(credits_gz: Path, species_csv: Path):
                 for r in csv.DictReader(f) if r["species"] in taxon]
 
 
+def unknown_rows(cand: Path):
+    """Test photos of animals without a class (select_garden.py --unknown); see eval_garden.py."""
+    if not cand.exists():
+        return []
+    rows = (line.rstrip("\n").split("\t") for line in cand.open())
+    return [(pid, ext, lic, "unknown", "test") for pid, ext, lic, _u, _o, taxon, _g in rows
+            if taxon == "unknown" and lic in ("CC0", "CC-BY")]
+
+
 def process(row, out_root: Path, short_side: int):
     photo_id, ext, _lic, taxon_id, split = row
     dest = out_root / split / taxon_id / f"{photo_id}.jpg"
@@ -110,14 +120,14 @@ def main():
     out_root = args.data / "images"
     ok = failed = 0
     with ThreadPoolExecutor(args.threads) as pool:
-        futures = {pool.submit(process, r, out_root, args.short_side): r for r in rows}
+        futures = {pool.submit(process, r, out_root, args.short_side): r for r in [*rows, *unknown_rows(args.data / "cand.tsv")]}
         for i, fut in enumerate(as_completed(futures), 1):
             if fut.result():
                 ok += 1
             else:
                 failed += 1
             if i % 2000 == 0:
-                print(f"{i}/{len(rows)}  ok={ok} failed={failed}", flush=True)
+                print(f"{i}/{len(futures)}  ok={ok} failed={failed}", flush=True)
 
     with (out_root / "manifest.csv").open("w", newline="") as f:
         w = csv.writer(f)

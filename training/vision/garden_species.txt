@@ -1,0 +1,45 @@
+# Garden animals always included in the Northern Hemisphere model (select_garden.py), whatever
+# their observation rank. Names as in iNaturalist's taxa.csv (active taxa), one per line.
+# Species already in eu-1k-field-v7 or in North America's top 1,000 need no entry here.
+
+# Slugs and snails
+Arion vulgaris
+Arion ater
+Arion subfuscus
+Deroceras reticulatum
+Deroceras laeve
+Limax maximus
+Limacus maculatus
+Cornu aspersum
+Cepaea nemoralis
+Cepaea hortensis
+Helix pomatia
+Theba pisana
+Otala lactea
+Ariolimax columbianus
+# Pests
+Icerya purchasi
+Drosophila suzukii
+Diabrotica virgifera
+Diabrotica balteata
+Oulema melanopus
+Pyrrhalta viburni
+Trichoplusia ni
+Phymatocera aterrima
+Gryllotalpa gryllotalpa
+Neoscapteriscus borellii
+Anasa tristis
+Euschistus servus
+Macrodactylus subspinosus
+Evergestis rimosalis
+Lema daturaphila
+Cerotoma trifurcata
+Conotrachelus nenuphar
+Eichlinia cucurbitae
+Malacosoma americana
+Manduca quinquemaculatus
+Aspila molesta
+Aspila funebrana
+# Beneficials
+Chrysoperla rufilabris
+Podisus maculiventris

@@ -1,0 +1,65 @@
+"""Join v7's photos, the new garden classes and a "no animal" class into one training folder.
+
+Only symlinks, no copies. The no-animal class (taxon id 0) is the plant photos of
+fetch_backgrounds.py; its train part is also the background folder for field shots.
+
+  python merge_garden.py --old ~/vdata-v7 --new $DATA/commercial \
+      --backgrounds ~/vdata-v7/backgrounds $DATA/backgrounds --out $DATA/merged
+"""
+
+import argparse
+import csv
+from pathlib import Path
+
+NO_ANIMAL = {"taxon_id": "0", "latin": "No animal", "class": "", "order": "", "family": "", "obs_count": "0", "forced": "1"}
+
+
+def link(dest, src):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.unlink(missing_ok=True)
+    dest.symlink_to(src.resolve())
+
+
+def merge(old, new, backgrounds, out):
+    rows = []
+    for root in (old, new):
+        with (root / "species.csv").open() as f:
+            rows += list(csv.DictReader(f))
+    rows.append(NO_ANIMAL)
+    for key in ("taxon_id", "latin"):
+        seen = set()
+        if twice := [r[key] for r in rows if r[key] in seen or seen.add(r[key])]:
+            raise ValueError(f"classes present twice: {twice}")
+
+    known = {r["taxon_id"] for r in rows}
+    for root in (old, new):
+        for d in (root / "images").glob("*/*"):
+            if d.is_dir() and d.name in known:
+                link(out / "images" / d.parent.name / d.name, d)
+    for root in backgrounds:
+        for p in root.glob("*/*.jpg"):
+            link(out / "images" / p.parent.name / "0" / p.name, p)
+
+    with (out / "species.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(NO_ANIMAL))
+        w.writeheader()
+        w.writerows(rows)
+    return rows
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--old", type=Path, required=True)
+    ap.add_argument("--new", type=Path, required=True)
+    ap.add_argument("--backgrounds", type=Path, nargs="*", default=[])
+    ap.add_argument("--out", type=Path, required=True)
+    args = ap.parse_args()
+    rows = merge(args.old, args.new, args.backgrounds, args.out)
+    for split in ("train", "val", "test"):
+        dirs = [d for d in (args.out / "images" / split).iterdir()]
+        print(split, len(dirs), "classes,", sum(len(list(d.glob("*.jpg"))) for d in dirs), "photos")
+    print(len(rows), "classes")
+
+
+if __name__ == "__main__":
+    main()
