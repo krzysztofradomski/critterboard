@@ -1,3 +1,9 @@
+# What this model was trained with
+
+A record of the exact Python packages, kept as they were. Don't install from it: some of these versions have known
+security problems. New environments install from [`training/vision/requirements.txt`](../../requirements.txt).
+
+```
 antlr4-python3-runtime==4.9.3
 anyio==4.15.1
 attrs==26.1.0
@@ -68,3 +74,4 @@ torchvision==0.24.1
 tqdm==4.70.1
 typing-extensions==4.16.0
 urllib3==2.8.0
+```
