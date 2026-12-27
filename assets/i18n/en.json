@@ -866,7 +866,7 @@
     "regions": {
       "list": {
         "eu-ce": {
-          "name": "Central Europe",
+          "name": "Europe",
           "sub": "1,000+ species · most-seen in Europe"
         },
         "na": {
@@ -926,7 +926,7 @@
             "bdam": "common waterside damselfly"
           },
           "notes": [
-            "1,000+ species from gardens, meadows and woodland across Central and Western Europe.",
+            "1,000+ species from gardens, meadows and woodland across Europe.",
             "BugNet: a vision model fine-tuned on iNaturalist photos (CC BY / CC0).",
             "Works fully offline once downloaded: model, species list, icons and map."
           ]

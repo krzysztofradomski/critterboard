@@ -866,7 +866,7 @@
     "regions": {
       "list": {
         "eu-ce": {
-          "name": "Europa Central",
+          "name": "Europa",
           "sub": "1.000+ especies · las más observadas de Europa"
         },
         "na": {
@@ -950,7 +950,7 @@
             "bdam": "caballito del diablo común junto al agua"
           },
           "notes": [
-            "1.000+ especies de jardines, prados y bosques de Europa central y occidental.",
+            "1.000+ especies de jardines, prados y bosques de toda Europa.",
             "BugNet: un modelo de visión entrenado con fotos de iNaturalist (CC BY / CC0).",
             "Funciona sin conexión una vez descargado: modelo, lista de especies, iconos y mapa."
           ]

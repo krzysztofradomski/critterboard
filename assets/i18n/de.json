@@ -866,7 +866,7 @@
     "regions": {
       "list": {
         "eu-ce": {
-          "name": "Mitteleuropa",
+          "name": "Europa",
           "sub": "1.000+ Arten · die meistbeobachteten Europas"
         },
         "na": {
@@ -950,7 +950,7 @@
             "bdam": "häufige Libelle am Wasser"
           },
           "notes": [
-            "1.000+ Arten aus Gärten, Wiesen und Wäldern in Mittel- und Westeuropa.",
+            "1.000+ Arten aus Gärten, Wiesen und Wäldern in ganz Europa.",
             "BugNet: ein Bildmodell, trainiert mit iNaturalist-Fotos (CC BY / CC0).",
             "Funktioniert nach dem Download komplett offline: Modell, Artenliste, Icons und Karte."
           ]

@@ -866,7 +866,7 @@
     "regions": {
       "list": {
         "eu-ce": {
-          "name": "Europa Środkowa",
+          "name": "Europa",
           "sub": "1000+ gatunków · najczęściej obserwowane w Europie"
         },
         "na": {
@@ -950,7 +950,7 @@
             "bdam": "pospolita ważka nad wodą"
           },
           "notes": [
-            "1000+ gatunków z ogrodów, łąk i lasów Europy Środkowej i Zachodniej.",
+            "1000+ gatunków z ogrodów, łąk i lasów całej Europy.",
             "BugNet: model wizyjny wytrenowany na zdjęciach z iNaturalist (CC BY / CC0).",
             "Po pobraniu działa w pełni offline: model, lista gatunków, ikony i mapa."
           ]

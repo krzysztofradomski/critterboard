@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import { AVAILABLE_REGION_IDS, REGION_DETAILS, REGIONS, suggestedRegionId } from "@/data/regions";
+import de from "../../../../assets/i18n/de.json";
 import en from "../../../../assets/i18n/en.json";
+import es from "../../../../assets/i18n/es.json";
+import pl from "../../../../assets/i18n/pl.json";
 import europe from "../../../../packs/eu-ce.json";
 import manifest from "../../../../packs/manifest.json";
 import northAmerica from "../../../../packs/na.json";
@@ -50,6 +53,18 @@ describe.each([
 			expect(ids.has(s.id), s.id).toBe(true);
 			expect(why[s.whyKey], s.whyKey).toBeTruthy();
 		}
+	});
+});
+
+describe("the Europe pack's name", () => {
+	it.each([
+		["Europe", en],
+		["Europa", pl],
+		["Europa", de],
+		["Europa", es],
+	])("is the whole continent, as on its map (%s)", (name, { strings }) => {
+		expect(strings.regions.list["eu-ce"].name).toBe(name);
+		expect(strings.regions.detail["eu-ce"].notes[0]).not.toMatch(/central|środkow|mittel/i);
 	});
 });
 
