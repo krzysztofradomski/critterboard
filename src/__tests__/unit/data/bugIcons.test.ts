@@ -9,6 +9,8 @@ const fs = vi.hoisted(() => {
 		atlas,
 		downloads: 0,
 		failDownload: false,
+		/** Set to keep downloads waiting: call the entries to let them finish. */
+		held: null as (() => void)[] | null,
 	};
 });
 
@@ -21,14 +23,30 @@ vi.mock("expo-file-system/legacy", () => ({
 		for (const k of Array.from(fs.files.keys()))
 			if (k === p || (p.endsWith("/") && k.startsWith(p))) fs.files.delete(k);
 	}),
-	createDownloadResumable: vi.fn((_url: string, p: string) => ({
-		downloadAsync: vi.fn(async () => {
-			if (fs.failDownload) throw new Error("offline");
-			fs.downloads += 1;
-			fs.files.set(p, fs.atlas);
-			return { status: 200 };
-		}),
-	})),
+	createDownloadResumable: vi.fn((_url: string, p: string) => {
+		let paused = false;
+		let release = () => {};
+		return {
+			downloadAsync: vi.fn(async () => {
+				fs.downloads += 1;
+				if (fs.failDownload) throw new Error("offline");
+				const { held } = fs;
+				if (held) {
+					await new Promise<void>((resolve) => {
+						release = resolve;
+						held.push(resolve);
+					});
+				}
+				if (paused) return undefined;
+				fs.files.set(p, fs.atlas);
+				return { status: 200 };
+			}),
+			pauseAsync: vi.fn(async () => {
+				paused = true;
+				release();
+			}),
+		};
+	}),
 	moveAsync: vi.fn(async ({ from, to }: { from: string; to: string }) => {
 		fs.files.set(to, fs.files.get(from)!);
 		fs.files.delete(from);
@@ -41,7 +59,7 @@ vi.mock("expo-file-system/legacy", () => ({
 	}),
 }));
 
-import { bugIconUri, ensurePackIcons, type PackIcons, removePackIcons } from "@/data/bugIcons";
+import { bugIconUri, clearBugIcons, ensurePackIcons, type PackIcons, removePackIcons } from "@/data/bugIcons";
 
 const DOC = "file:///docs/";
 const DIR = `${DOC}icons/eu-ce/`;
@@ -57,6 +75,43 @@ describe("ensurePackIcons", () => {
 		fs.files.clear();
 		fs.downloads = 0;
 		fs.failDownload = false;
+		fs.held = null;
+	});
+
+	it("asks once when the same icons are wanted twice at the same time", async () => {
+		fs.failDownload = true;
+		const pack = { id: "eu-ce", icons: icons(1) };
+		expect(await Promise.all([ensurePackIcons(DOC, pack), ensurePackIcons(DOC, pack)])).toEqual([false, false]);
+		expect(fs.downloads).toBe(1);
+	});
+
+	it.each([
+		["a removed region", () => removePackIcons(DOC, "eu-ce")],
+		["a wipe", () => clearBugIcons()],
+	])("%s stops the icons under way and those waiting behind them", async (_name, remove) => {
+		fs.held = [];
+		const first = ensurePackIcons(DOC, { id: "eu-ce", icons: icons(1) });
+		const next = ensurePackIcons(DOC, { id: "eu-ce", icons: icons(2) });
+		await vi.waitFor(() => expect(fs.held).toHaveLength(1));
+		fs.held = null;
+		await remove();
+		expect(await Promise.all([first, next])).toEqual([false, false]);
+		expect(fs.downloads).toBe(1);
+		expect(bugIconUri("lady")).toBeUndefined();
+		expect([...fs.files.keys()]).toEqual([]);
+	});
+
+	it("a region installed again right after its removal gets its icons", async () => {
+		fs.held = [];
+		const pack = { id: "eu-ce", icons: icons(1) };
+		void ensurePackIcons(DOC, pack);
+		await vi.waitFor(() => expect(fs.held).toHaveLength(1));
+		fs.held = null;
+		const removed = removePackIcons(DOC, "eu-ce");
+		expect(await ensurePackIcons(DOC, pack)).toBe(true);
+		await removed;
+		expect(fs.files.has(`${DIR}lady.webp`)).toBe(true);
+		expect(bugIconUri("lady")).toBeDefined();
 	});
 
 	it("downloads the atlas, splits it into one file per species and registers them", async () => {

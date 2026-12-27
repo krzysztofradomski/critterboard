@@ -113,7 +113,7 @@ export async function removeAllPacks(): Promise<void> {
 	wipes += 1;
 	const ids = [..._packs.keys()];
 	_packs.clear();
-	clearBugIcons();
+	await clearBugIcons();
 	const dir = FileSystem.documentDirectory;
 	for (const folder of dir ? ["models/", "maps/", "packs/", "icons/"] : []) {
 		await cancelDownloads(dir + folder);

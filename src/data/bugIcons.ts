@@ -67,13 +67,26 @@ function unregister(dir: string): void {
 /** Ids come from the downloaded pack and become file names: plain species ids only, never a path. */
 const ICON_ID_RE = /^[a-z0-9-]{1,64}$/;
 
-const preparing = new Map<string, Promise<boolean>>();
+/** The latest work on an icon folder. Work on the same folder runs one after another. */
+type Work = { wanted: string; stop: AbortController; done: Promise<boolean> };
+const working = new Map<string, Work>();
+
+/** Queue `job` behind the folder's current work. */
+function enqueue(dir: string, wanted: string, stop: AbortController, job: () => Promise<boolean>): Promise<boolean> {
+	const before = working.get(dir)?.done ?? Promise.resolve(false);
+	const done = before.then(job).finally(() => {
+		if (working.get(dir)?.done === done) working.delete(dir);
+	});
+	working.set(dir, { wanted, stop, done });
+	return done;
+}
 
 /**
  * Make a pack's icons available: register them if this icon version is
  * already on disk, otherwise download the atlas and split it. Best-effort:
- * returns false (and leaves the emoji fallback) on any failure. Runs one at a
- * time per pack (an install and the launch-time check can overlap).
+ * returns false (and leaves the emoji fallback) on any failure. A request for
+ * the icons already on their way joins it (an install and the launch-time
+ * check can overlap); removing the pack stops it and all that wait behind it.
  */
 export async function ensurePackIcons(
 	documentDirectory: string | null,
@@ -82,22 +95,30 @@ export async function ensurePackIcons(
 	const icons = pack.icons;
 	if (!documentDirectory || !icons) return false;
 	const dir = iconDir(documentDirectory, pack.id);
-	const job = (preparing.get(dir) ?? Promise.resolve(false)).then(() => prepareIcons(dir, icons));
-	preparing.set(dir, job);
-	return job;
+	const wanted = `${icons.version} ${icons.url}`;
+	const last = working.get(dir);
+	if (last && !last.stop.signal.aborted && last.wanted === wanted) return last.done;
+	const stop = last && !last.stop.signal.aborted ? last.stop : new AbortController();
+	return enqueue(dir, wanted, stop, () => prepareIcons(dir, icons, stop.signal));
 }
 
-async function prepareIcons(dir: string, icons: PackIcons): Promise<boolean> {
+async function prepareIcons(dir: string, icons: PackIcons, removed: AbortSignal): Promise<boolean> {
 	const marker = `${dir}.v${icons.version}`;
+	const checkWanted = () => {
+		if (removed.aborted) throw new Error("the pack was removed");
+	};
 	try {
+		checkWanted();
 		if (!(await FileSystem.getInfoAsync(marker)).exists) {
 			await FileSystem.deleteAsync(dir, { idempotent: true });
 			await FileSystem.makeDirectoryAsync(dir, { intermediates: true });
+			checkWanted();
 			const atlas = `${dir}atlas.bin`;
 			await downloadFile(icons.url, atlas, { expect: { bytes: icons.bytes, md5: icons.md5 } });
 			const entries = Object.entries(icons.index).filter(([id]) => ICON_ID_RE.test(id));
 			// Small batches: each slice is a native read + write of a few KB.
 			for (let i = 0; i < entries.length; i += 16) {
+				checkWanted();
 				await Promise.all(
 					entries.slice(i, i + 16).map(async ([id, [position, length]]) => {
 						const b64 = await FileSystem.readAsStringAsync(atlas, {
@@ -114,6 +135,7 @@ async function prepareIcons(dir: string, icons: PackIcons): Promise<boolean> {
 			await FileSystem.deleteAsync(atlas, { idempotent: true });
 			await FileSystem.writeAsStringAsync(marker, "");
 		}
+		checkWanted();
 		register(
 			dir,
 			Object.keys(icons.index).filter((id) => ICON_ID_RE.test(id)),
@@ -125,16 +147,33 @@ async function prepareIcons(dir: string, icons: PackIcons): Promise<boolean> {
 	}
 }
 
+/** Stop a folder's work, running and waiting, and resolve once none of it writes any more. */
+async function stopWork(dir: string): Promise<void> {
+	const work = working.get(dir);
+	if (!work) return;
+	work.stop.abort();
+	await cancelDownloads(dir);
+	await work.done;
+}
+
 /** Delete a pack's icons (on uninstall). */
 export async function removePackIcons(documentDirectory: string | null, packId: string): Promise<void> {
 	if (!documentDirectory) return;
 	const dir = iconDir(documentDirectory, packId);
 	unregister(dir);
-	await cancelDownloads(dir);
-	await FileSystem.deleteAsync(dir, { idempotent: true }).catch(() => undefined);
+	const stopped = stopWork(dir);
+	// Queued like the rest, so icons asked for again right away are written after this.
+	const stop = new AbortController();
+	stop.abort();
+	await enqueue(dir, "", stop, async () => {
+		await FileSystem.deleteAsync(dir, { idempotent: true }).catch(() => undefined);
+		return false;
+	});
+	await stopped;
 }
 
-/** Forget every registered icon (their files are deleted with the packs, on wipe). */
-export function clearBugIcons(): void {
+/** Forget every registered icon and stop fetching more (on wipe; the files are deleted with the packs). */
+export async function clearBugIcons(): Promise<void> {
 	publish(new Map());
+	await Promise.all([...working.keys()].map(stopWork));
 }
