@@ -42,3 +42,9 @@ describe.each([
 		expect(bad).toEqual([]);
 	});
 });
+
+it.each([en, de, es, pl])("names the photo licences the model was trained on (CC0 and CC BY)", (pack) => {
+	const text = JSON.stringify(pack.strings);
+	expect(text).not.toMatch(/BY-NC/);
+	expect(pack.strings.help.faq.faq5.a).toMatch(/CC0.*CC BY/);
+});

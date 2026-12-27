@@ -1142,7 +1142,7 @@
         },
         "faq5": {
           "q": "Where do reference images come from?",
-          "a": "iNaturalist (CC-BY-NC) for photos; GBIF for ranges. We train only on photos you choose to share; model updates ship from our side only."
+          "a": "From iNaturalist: photos their authors released under CC0 or CC BY. The model is trained on such photos too, and ranges come from GBIF. Your photos are used for training only if you choose to share them; model updates ship from our side only."
         },
         "faq6": {
           "q": "How do I delete my data?",
