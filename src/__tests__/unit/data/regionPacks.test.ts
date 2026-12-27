@@ -94,8 +94,8 @@ describe("syncInstalledPacks", () => {
 	});
 
 	it("doesn't check for updates while Network is off", async () => {
-		const fetchSpy = vi.fn();
-		globalThis.fetch = fetchSpy as unknown as typeof fetch;
+		const fetchSpy = vi.fn<typeof fetch>();
+		globalThis.fetch = fetchSpy;
 		await syncInstalledPacks({
 			networkOn: false,
 			installedIds: ["eu-ce"],
