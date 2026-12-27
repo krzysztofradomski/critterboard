@@ -485,6 +485,9 @@ async function handleSyncProfile(userId: string, request: Request, env: Env): Pr
 	// hiding has to work whatever the name.
 	const name = typeof snap.displayName === "string" ? snap.displayName.trim() : "";
 	const nameOk = name.length > 0 && name.length <= NAME_MAX && !isOffensiveName(name);
+	const before = await env.DB.prepare("SELECT leaderboard_visible FROM users WHERE id = ?")
+		.bind(userId)
+		.first<Pick<UserRow, "leaderboard_visible">>();
 	await env.DB.prepare(
 		`UPDATE users
      SET display_name = COALESCE(?, display_name), avatar_emoji = ?, country = ?, leaderboard_visible = ?
@@ -494,6 +497,10 @@ async function handleSyncProfile(userId: string, request: Request, env: Env): Pr
 		.run();
 	// Name, visibility and country are all in the cached boards: a user who hides must drop off now, not in 5 min.
 	await invalidateLeaderboards(env);
+	// Only on the change: the profile syncs often. The hide itself is already saved, so a failure here doesn't undo it.
+	if (before?.leaderboard_visible === 1 && !snap.leaderboardVisible) {
+		await purgeFromFeeds(userId, env).catch(() => console.warn("[feeds] purge failed"));
+	}
 	return nameOk ? noContent() : json({ error: "display_name_not_allowed" }, 422);
 }
 
@@ -624,11 +631,11 @@ async function handleNearbySightings(userId: string, url: URL, env: Env): Promis
 	});
 }
 
-async function handleDeleteAccount(userId: string, env: Env): Promise<Response> {
-	// Shared training photos go too (R2 objects and their rows).
-	await deleteUserContributions(userId, env);
-	// Feed events naming this user sit in their followers' inboxes (catches) and in the inboxes of
-	// the people they followed ("followed you"): scrub both first, while we still know who they are.
+/**
+ * Feed events naming this user sit in their followers' inboxes (catches) and in the inboxes of
+ * the people they followed ("followed you"): scrub both.
+ */
+async function purgeFromFeeds(userId: string, env: Env): Promise<void> {
 	const linked = await env.DB.prepare(
 		"SELECT follower_id AS id FROM follows WHERE followee_id = ? UNION SELECT followee_id FROM follows WHERE follower_id = ?",
 	)
@@ -643,6 +650,12 @@ async function handleDeleteAccount(userId: string, env: Env): Promise<Response> 
 			}),
 		),
 	);
+}
+
+async function handleDeleteAccount(userId: string, env: Env): Promise<Response> {
+	// Shared training photos go too (R2 objects and their rows).
+	await deleteUserContributions(userId, env);
+	await purgeFromFeeds(userId, env); // while we still know who they are
 	await env.FEED_INBOX.get(env.FEED_INBOX.idFromName(userId)).fetch("https://inbox/clear", { method: "POST" });
 
 	await env.DB.batch([

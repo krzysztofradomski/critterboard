@@ -196,6 +196,7 @@ try {
 	await benCatches(NOW - 20_001);
 	assert.ok(await caught(NOW - 20_001), "a visible player's catch reaches followers");
 	await call("POST", "/v1/profile", ben.token, { displayName: "Ben", leaderboardVisible: false });
+	assert.ok(!(await caught(NOW - 20_001)), "hiding takes earlier catches out of followers' feeds");
 	await benCatches(NOW - 20_000);
 	assert.ok(!(await caught(NOW - 20_000)), "a hidden player's catch does not");
 	await call("POST", "/v1/profile", ben.token, { displayName: "Ben", leaderboardVisible: true });
