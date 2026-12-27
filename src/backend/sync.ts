@@ -4,7 +4,7 @@ import { resetBackendSession } from "@/backend/cloudflare";
 import { clearQueue, forgetShared } from "@/backend/trainingQueue";
 import type { PublishCatchInput } from "@/backend/types";
 import type { CatchEvent } from "@/lib/streak";
-import { EMPTY_ONLINE, newBackendIdentity, useAppStore } from "@/store/useAppStore";
+import { EMPTY_ONLINE, lostOnlineAccount, newBackendIdentity, useAppStore } from "@/store/useAppStore";
 
 /**
  * Local -> server sync for catches, plus the two ways back out (hide, delete).
@@ -144,4 +144,17 @@ export async function deleteOnlineData(): Promise<boolean> {
 	await forgetShared(); // the account's photos went with it
 	s.setSyncStatus({ phase: "idle", done: 0, total: 0 });
 	return true;
+}
+
+/**
+ * Wipe everything: the online data first, because once the identity is rotated there is no way to
+ * reach it again. "offline" means nothing was wiped; "wiped-online-unknown" that an earlier account
+ * may still be on the server, because its key was lost with saved data that couldn't be loaded.
+ */
+export async function wipeEverything(): Promise<"wiped" | "offline" | "wiped-online-unknown"> {
+	const { online, wipeAll } = useAppStore.getState();
+	if (online.hasData && !(await deleteOnlineData())) return "offline";
+	const lost = await lostOnlineAccount();
+	await wipeAll();
+	return lost ? "wiped-online-unknown" : "wiped";
 }

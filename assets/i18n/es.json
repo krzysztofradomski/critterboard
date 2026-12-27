@@ -1339,7 +1339,9 @@
       "body": "La app no pudo leer lo que hay guardado en este teléfono. No se cambió ni se borró nada. Inténtalo de nuevo o reinicia antes el teléfono.",
       "startOver": "Empezar de cero con un Dex vacío",
       "startOverConfirm": "Pulsa otra vez: tu Dex anterior no volverá",
-      "startOverFailed": "No se pudieron apartar tus datos anteriores, así que no se cambió nada. Libera espacio e inténtalo de nuevo."
+      "startOverFailed": "No se pudieron copiar tus datos anteriores, así que no se cambió nada. Libera espacio, reinicia el teléfono e inténtalo de nuevo.",
+      "onlineTitle": "Puede que queden datos en línea",
+      "onlineBody": "La app no pudo abrir una vez tus datos guardados y perdió la clave de cualquier perfil en línea anterior. Si tenías uno, sigue en nuestro servidor. Escribe a {email}."
     }
   }
 }

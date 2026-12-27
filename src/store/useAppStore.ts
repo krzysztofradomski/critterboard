@@ -459,6 +459,33 @@ const STORE_KEY = "critterboard:v1";
 const UNREADABLE_KEY = "critterboard:v1:unreadable";
 
 /**
+ * The online account in a record that couldn't be loaded, read straight from its text because the
+ * record may be cut off. `writeWire` always writes these three fields next to each other. Without
+ * a readable `online` part, assume there is something on the server: then deleting still tries.
+ */
+function accountIn(record: string): Pick<Persisted, "backendUserId" | "backendSecret" | "online"> | null {
+	const m = /"backendUserId":"([\w-]+)","backendSecret":"([\w-]+)"(?:,"online":(\{[^{}]*\}))?/.exec(record);
+	if (!m) return null;
+	const on = (flag: keyof OnlineState) => !!m[3]?.includes(`"${flag}":true`);
+	return {
+		backendUserId: m[1]!,
+		backendSecret: m[2]!,
+		online: {
+			...EMPTY_ONLINE,
+			hasData: !m[3] || on("hasData"),
+			hideOwed: on("hideOwed"),
+			clearLocationsOwed: on("clearLocationsOwed"),
+		},
+	};
+}
+
+/** Was a record set aside whose online account couldn't be carried over? Then it may still be on the server. */
+export async function lostOnlineAccount(): Promise<boolean> {
+	const aside = await AsyncStorage.getItem(UNREADABLE_KEY).catch(() => "");
+	return !!aside?.split("\n").some((record) => !accountIn(record));
+}
+
+/**
  * Coalesce bursts of writes: the first `schedule` opens a `delayMs` window, later calls inside it
  * only replace the value, and the window's end writes the latest one. Writes run one at a time,
  * in order, so a slow write can never land after a newer one.
@@ -1057,15 +1084,18 @@ export const useAppStore = create<AppStore>()(
 
 			startFresh: async () => {
 				// Only once the old record is safely copied may saving overwrite it.
+				let account: ReturnType<typeof accountIn>;
 				try {
-					const copies = [await AsyncStorage.getItem(UNREADABLE_KEY), await AsyncStorage.getItem(STORE_KEY)];
-					const kept = copies.filter((c) => c !== null);
+					const old = await AsyncStorage.getItem(STORE_KEY);
+					const kept = [await AsyncStorage.getItem(UNREADABLE_KEY), old].filter((c) => c !== null);
 					if (kept.length > 0) await AsyncStorage.setItem(UNREADABLE_KEY, kept.join("\n"));
+					account = accountIn(old ?? "");
 				} catch {
 					return false;
 				}
 				rehydrated = true;
-				set({ hydrated: true, loadFailed: false });
+				// The online account stays theirs: "Delete my online data" and wiping must still reach it.
+				set({ hydrated: true, loadFailed: false, ...account });
 				return true;
 			},
 
@@ -1163,7 +1193,7 @@ export const useAppStore = create<AppStore>()(
 			onRehydrateStorage: () => (state, error) => {
 				// Writes stay off after a failed read, or first-run defaults would replace the saved data.
 				if (error) {
-					if (__DEV__) console.warn("[persist] load failed", error);
+					if (__DEV__) console.warn("[persist] load failed");
 					useAppStore.setState({ loadFailed: true });
 					return;
 				}

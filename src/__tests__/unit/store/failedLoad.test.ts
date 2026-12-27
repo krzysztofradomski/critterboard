@@ -178,3 +178,54 @@ describe("photo cleanup at launch", () => {
 		expect([...photos]).toEqual(["100-a.jpg"]);
 	});
 });
+
+describe("the online account after starting over", () => {
+	const account = { backendUserId: "old-user-id", backendSecret: "a".repeat(64) };
+	/** A record cut off partway, as after a failed write. */
+	const cutOff = (online: object) =>
+		JSON.stringify({ state: { dex: ["hcat"], ...account, online, chatThreads: {} } }).slice(0, -10);
+
+	async function startOverFrom(record: string) {
+		disk.set(KEY, record);
+		const { useAppStore } = await launch();
+		expect(await useAppStore.getState().startFresh()).toBe(true);
+		const { backend } = await import("@/backend");
+		const { wipeEverything } = await import("@/backend/sync");
+		const deletedAs: string[] = [];
+		const deleteAccount = vi.spyOn(backend, "deleteAccount").mockImplementation(async () => {
+			deletedAs.push(useAppStore.getState().backendUserId);
+		});
+		return { useAppStore, wipeEverything, deleteAccount, deletedAs };
+	}
+
+	it("is carried over, so wiping deletes it on the server", async () => {
+		const { useAppStore, wipeEverything, deletedAs } = await startOverFrom(
+			cutOff({ since: 1, hasData: true, uploaded: ["hcat:1"], hideOwed: true }),
+		);
+		expect(useAppStore.getState()).toMatchObject({ ...account, online: { hasData: true, hideOwed: true } });
+		expect(useAppStore.getState().profile.networkOn).toBe(false);
+		expect(await wipeEverything()).toBe("wiped");
+		expect(deletedAs).toEqual(["old-user-id"]);
+		expect(disk.has(BACKUP_KEY)).toBe(false);
+	});
+
+	it("nothing is wiped, and it is not forgotten, when the server can't be reached", async () => {
+		const { useAppStore, wipeEverything, deleteAccount } = await startOverFrom(cutOff({ hasData: true }));
+		deleteAccount.mockRejectedValue(new Error("offline"));
+		expect(await wipeEverything()).toBe("offline");
+		expect(useAppStore.getState()).toMatchObject({ ...account, online: { hasData: true } });
+		expect(disk.has(BACKUP_KEY)).toBe(true);
+	});
+
+	it("a player who never went online needs no connection to wipe", async () => {
+		const { wipeEverything, deleteAccount } = await startOverFrom(cutOff({ hasData: false }));
+		expect(await wipeEverything()).toBe("wiped");
+		expect(deleteAccount).not.toHaveBeenCalled();
+	});
+
+	it("is reported as possibly still online when it can't be recovered", async () => {
+		const { wipeEverything, deleteAccount } = await startOverFrom("{ not json");
+		expect(await wipeEverything()).toBe("wiped-online-unknown");
+		expect(deleteAccount).not.toHaveBeenCalled();
+	});
+});

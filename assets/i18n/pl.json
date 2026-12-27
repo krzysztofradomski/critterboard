@@ -1339,7 +1339,9 @@
       "body": "Aplikacja nie mogła odczytać danych zapisanych na tym telefonie. Nic nie zostało zmienione ani usunięte. Spróbuj ponownie albo najpierw uruchom telefon jeszcze raz.",
       "startOver": "Zacznij od nowa z pustym Dexem",
       "startOverConfirm": "Dotknij ponownie: stary Dex nie wróci",
-      "startOverFailed": "Nie udało się odłożyć starych danych, więc nic nie zmieniono. Zwolnij trochę miejsca i spróbuj ponownie."
+      "startOverFailed": "Nie udało się skopiować starych danych, więc nic nie zmieniono. Zwolnij trochę miejsca, uruchom telefon ponownie i spróbuj jeszcze raz.",
+      "onlineTitle": "Dane online mogły zostać",
+      "onlineBody": "Aplikacja kiedyś nie mogła otworzyć zapisanych danych i straciła klucz do wcześniejszego profilu online. Jeśli go miałeś lub miałaś, nadal jest na naszym serwerze. Napisz w tej sprawie na {email}."
     }
   }
 }

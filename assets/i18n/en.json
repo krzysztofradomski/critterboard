@@ -1339,7 +1339,9 @@
       "body": "The app couldn't read what's saved on this phone. Nothing was changed or deleted. Try again, or restart the phone first.",
       "startOver": "Start over with an empty Dex",
       "startOverConfirm": "Tap again: your old Dex won't come back",
-      "startOverFailed": "Couldn't set your old data aside, so nothing was changed. Free up some space and try again."
+      "startOverFailed": "Couldn't copy your old data to keep it, so nothing was changed. Free up some space, restart the phone and try again.",
+      "onlineTitle": "Online data may remain",
+      "onlineBody": "The app once couldn't open your saved data and lost the key to any online profile from before that. If you had one, it is still on our server. Write to {email} about it."
     }
   }
 }

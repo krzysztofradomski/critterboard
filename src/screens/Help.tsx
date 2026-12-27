@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { deleteOnlineData } from "@/backend/sync";
+import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { wipeEverything } from "@/backend/sync";
 import { DataRow } from "@/components/DataRow";
 import { IconBtn } from "@/components/IconBtn";
 import { Sticker } from "@/components/Sticker";
@@ -25,7 +25,6 @@ export function Help() {
 	const language = useAppStore((s) => s.language);
 	const showToast = useAppStore((s) => s.showToast);
 	const { exportBackup, importBackup } = useBackupActions();
-	const wipeAll = useAppStore((s) => s.wipeAll);
 	const clearScanCache = useAppStore((s) => s.clearScanCache);
 	const backendUserId = useAppStore((s) => s.backendUserId);
 	const t = useT();
@@ -226,13 +225,18 @@ export function Help() {
 									// this call the next render starts at onboarding.
 									setConfirmWipe(false);
 									void (async () => {
-										// Online data first: once the identity is rotated there is no way to reach it again.
-										if (useAppStore.getState().online.hasData && !(await deleteOnlineData())) {
+										const outcome = await wipeEverything();
+										if (outcome === "offline") {
 											showToast({ text: t("help.data.wipeOnlineFailed"), icon: "⚠️", bg: PB.red });
 											return;
 										}
-										void wipeAll();
 										showToast({ text: t("help.data.wipeToast"), icon: "🔥", bg: PB.red });
+										if (outcome === "wiped-online-unknown") {
+											Alert.alert(
+												t("loadFailed.onlineTitle"),
+												t("loadFailed.onlineBody", { email: t("help.contactEmail") }),
+											);
+										}
 									})();
 								} else {
 									setConfirmWipe(true);

@@ -3,7 +3,7 @@ import { Alert } from "react-native";
 
 import { clearOnlineLocations, deleteOnlineData, hideOnlineProfile, pendingCatches, syncCatches } from "@/backend/sync";
 import { useT } from "@/i18n/helpers";
-import { useAppStore } from "@/store/useAppStore";
+import { lostOnlineAccount, useAppStore } from "@/store/useAppStore";
 import { PB } from "@/tokens/pb";
 
 /**
@@ -22,6 +22,9 @@ export function useOnlineActions() {
 				? { text: t("settings.sync.deleted"), icon: "🗑️", bg: PB.green }
 				: { text: t("settings.sync.deleteFailed"), icon: "⚠️", bg: PB.red },
 		);
+		if (ok && (await lostOnlineAccount())) {
+			Alert.alert(t("loadFailed.onlineTitle"), t("loadFailed.onlineBody", { email: t("help.contactEmail") }));
+		}
 		return ok;
 	}, [showToast, t]);
 

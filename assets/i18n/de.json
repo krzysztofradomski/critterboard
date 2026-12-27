@@ -1339,7 +1339,9 @@
       "body": "Die App konnte die Daten auf diesem Telefon nicht lesen. Es wurde nichts geändert oder gelöscht. Versuch es erneut oder starte zuerst das Telefon neu.",
       "startOver": "Mit leerem Dex neu anfangen",
       "startOverConfirm": "Nochmal tippen: Dein alter Dex kommt nicht zurück",
-      "startOverFailed": "Deine alten Daten konnten nicht gesichert werden, daher wurde nichts geändert. Gib Speicher frei und versuch es erneut."
+      "startOverFailed": "Deine alten Daten konnten nicht gesichert werden, daher wurde nichts geändert. Gib Speicher frei, starte das Telefon neu und versuch es erneut.",
+      "onlineTitle": "Online-Daten sind evtl. noch da",
+      "onlineBody": "Die App konnte deine gespeicherten Daten einmal nicht öffnen und hat den Schlüssel zu einem früheren Online-Profil verloren. Falls du eines hattest, liegt es noch auf unserem Server. Schreib dazu an {email}."
     }
   }
 }
