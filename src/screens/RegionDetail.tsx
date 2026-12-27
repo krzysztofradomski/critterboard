@@ -35,6 +35,7 @@ export function RegionDetail() {
 	const installed = useAppStore((s) => s.installedRegions.includes(r.id));
 	const installedVersion = useAppStore((s) => s.installedPackVersions[r.id]);
 	const installRegion = useAppStore((s) => s.installRegion);
+	const networkOn = useAppStore((s) => s.profile.networkOn);
 	const uninstallRegion = useAppStore((s) => s.uninstallRegion);
 	const showToast = useAppStore((s) => s.showToast);
 	const region = REGIONS.find((x) => x.id === r.id);
@@ -100,7 +101,7 @@ export function RegionDetail() {
 		modelFile === null ? [] : visionModelActions({ installed, fileExists: modelFile, loaded: modelLoaded });
 
 	useEffect(() => {
-		if (!installed) return;
+		if (!installed || !networkOn) return;
 		let live = true;
 		void fetchPackManifest().then((m) => {
 			const entry = m?.packs[r.id];
@@ -109,7 +110,7 @@ export function RegionDetail() {
 		return () => {
 			live = false;
 		};
-	}, [installed, installedVersion, r.id]);
+	}, [installed, installedVersion, networkOn, r.id]);
 
 	const update = async () => {
 		const dir = FileSystem.documentDirectory;

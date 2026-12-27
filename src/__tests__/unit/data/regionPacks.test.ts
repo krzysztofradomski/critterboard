@@ -65,6 +65,7 @@ describe("syncInstalledPacks", () => {
 
 		const onUpdated = vi.fn();
 		await syncInstalledPacks({
+			networkOn: true,
 			installedIds: ["eu-ce"],
 			installedVersions: { "eu-ce": 1 },
 			documentDirectory: "/docs/",
@@ -82,6 +83,7 @@ describe("syncInstalledPacks", () => {
 
 		const onUpdated = vi.fn();
 		await syncInstalledPacks({
+			networkOn: true,
 			installedIds: ["eu-ce"],
 			installedVersions: { "eu-ce": 2 },
 			documentDirectory: "/docs/",
@@ -91,12 +93,26 @@ describe("syncInstalledPacks", () => {
 		expect(onUpdated).not.toHaveBeenCalled();
 	});
 
+	it("doesn't check for updates while Network is off", async () => {
+		const fetchSpy = vi.fn();
+		globalThis.fetch = fetchSpy as unknown as typeof fetch;
+		await syncInstalledPacks({
+			networkOn: false,
+			installedIds: ["eu-ce"],
+			installedVersions: { "eu-ce": 1 },
+			documentDirectory: "/docs/",
+			onUpdated: vi.fn(),
+		});
+		expect(fetchSpy).not.toHaveBeenCalled();
+	});
+
 	it("no-ops on web (null documentDirectory) without touching the network", async () => {
 		const fetchSpy = vi.fn();
 		globalThis.fetch = fetchSpy as unknown as typeof fetch;
 		const onUpdated = vi.fn();
 
 		await syncInstalledPacks({
+			networkOn: true,
 			installedIds: ["eu-ce"],
 			installedVersions: {},
 			documentDirectory: null,

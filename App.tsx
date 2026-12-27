@@ -83,23 +83,23 @@ export default function App() {
 	// registry so findBug() covers all downloaded packs after every cold
 	// launch. Runs again after store rehydration (installedRegions dependency)
 	// in case the store wasn't ready on the first render.
-	// biome-ignore lint/correctness/useExhaustiveDependencies: re-runs when the installed regions change; the versions are read fresh on each run and the store actions never change.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: re-runs when the installed regions or the Network switch change; the versions are read fresh on each run and the store actions never change.
 	useEffect(() => {
 		if (installedRegions.length === 0) return;
-		// Replay cached packs immediately (cheap, offline), then opportunistically
+		// Replay cached packs immediately (cheap, offline), then, with Network on,
 		// refresh any whose manifest version is newer — same pattern as the
 		// translation packs below. A bumped pack/model in packs/manifest.json thus
 		// reaches installed clients on the next launch without a reinstall.
 		void hydrateInstalledPacks(installedRegions, FileSystem.documentDirectory).then(() =>
 			syncInstalledPacks({
+				networkOn,
 				installedIds: installedRegions,
 				installedVersions: installedPackVersions,
 				documentDirectory: FileSystem.documentDirectory,
 				onUpdated: ({ id, pack }) => installRegion(id, pack.labelMap, pack.version),
 			}),
 		);
-		// installedRegions is the trigger; the rest are stable store refs.
-	}, [installedRegions]);
+	}, [installedRegions, networkOn]);
 
 	// Replay any cached remote translation packs before first paint
 	// (cheap — AsyncStorage reads in parallel) then opportunistically

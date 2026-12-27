@@ -324,13 +324,15 @@ export function installPack(
  * stays in place.
  */
 export async function syncInstalledPacks(opts: {
+	/** The player's Network switch: off means the app doesn't go online by itself. */
+	networkOn: boolean;
 	installedIds: string[];
 	installedVersions: Record<string, number>;
 	documentDirectory: string | null;
 	onUpdated: (update: PackUpdate) => void;
 }): Promise<void> {
 	const { installedIds, installedVersions, documentDirectory, onUpdated } = opts;
-	if (installedIds.length === 0 || !documentDirectory) return;
+	if (!opts.networkOn || installedIds.length === 0 || !documentDirectory) return;
 
 	const manifest = await fetchPackManifest();
 	if (!manifest) return;
