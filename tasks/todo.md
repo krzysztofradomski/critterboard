@@ -29,7 +29,7 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 - [x] Worker species table covers both packs.
 - [x] Published on Hugging Face: `radomski-dev/critterboard-northern-hemisphere`.
 - [x] Website copy in four languages: one model, two region packs, accuracy from the model card. A test fails if the Europe-only model comes back.
-- [ ] Deploy the website (ask first: the North America pack needs an app build newer than TestFlight 1.5.0 (29)).
+- [x] Deploy the website: live since 27 December 2026, version `a5a4b78f`. The North America pack it describes needs an app build newer than TestFlight 1.5.0 (29).
 - [ ] Phone check: install the North America pack, scan a few photos, compare the time per scan with 1.5.0.
 - [ ] Missed targets, for the next round: unknown animals named at 70% (6.9%, target 3%) and small animals in the frame (34% right with the automatic search).
 
