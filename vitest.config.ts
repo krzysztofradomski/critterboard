@@ -14,6 +14,7 @@ const hotPaths = [
 	"src/ai/scanClassifier.ts",
 	"src/ai/executorchVision.ts",
 	"src/lib/scanOutcome.ts",
+	"src/lib/widerAnswer.ts",
 	"src/lib/scanTap.ts",
 	"src/screens/Result.tsx",
 	// Adding a catch and deleting it.

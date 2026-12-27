@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import type { Candidate } from "@/ai";
+import { BUGS, type Bug, mergeBugs } from "@/data/bugs";
 import { scanOutcome } from "@/lib/scanOutcome";
 
 const guesses = (...confidences: number[]) =>
@@ -46,5 +47,49 @@ describe("where a finished scan leads", () => {
 	it("follows the player's own threshold", () => {
 		expect(scanOutcome(guesses(0.85), 90, shot).name).toBe("nomatch");
 		expect(scanOutcome(guesses(0.5, 0.3), 25, shot).name).toBe("disambiguate");
+	});
+
+	describe("with every species the model scored", () => {
+		const ground = (n: number): Bug => ({
+			...BUGS[0]!,
+			id: `ground${n}`,
+			latin: `Carabus sp${n}`,
+			facts: { fa: "Carabidae", o: "Coleoptera" },
+		});
+		beforeAll(() => mergeBugs([0, 1, 2, 3, 4].map(ground)));
+		const scores = (...confidences: number[]) =>
+			confidences.map((confidence, i) => ({ bugId: `ground${i}`, confidence }));
+		const wider = { level: "genus", latin: "Carabus", family: "Carabidae", order: "Coleoptera" };
+
+		it("offers and shares the best three, and says what the rest adds up to", () => {
+			const { name, params } = scanOutcome(scores(0.4, 0.2, 0.1, 0.1, 0.1), 10, shot);
+			expect(name).toBe("disambiguate");
+			expect(params).toMatchObject({
+				candidates: ["ground0", "ground1", "ground2"],
+				top3: ["ground0", "ground1", "ground2"],
+				top3p: [0.4, 0.2, 0.1],
+				wider,
+			});
+		});
+
+		it("says it too when no species reaches the player's threshold", () => {
+			expect(scanOutcome(scores(0.3, 0.2, 0.2, 0.1, 0.1), 33, shot)).toMatchObject({
+				name: "nomatch",
+				params: { top3: ["ground0", "ground1", "ground2"], wider },
+			});
+		});
+
+		it("leaves a sure species, and a scan that knows nothing, as they are", () => {
+			expect(scanOutcome(scores(0.75, 0.1), 33, shot).params).not.toHaveProperty("wider");
+			expect(scanOutcome(scores(0.4, 0.2), 33, shot).params).not.toHaveProperty("wider");
+		});
+	});
+
+	it("a tap and the automatic search are sure at the same score for now", () => {
+		const tap = { ...shot, aim: { view: { width: 400, height: 800 }, fit: "cover", tap: { x: 1, y: 1 } } as const };
+		for (const s of [shot, tap]) {
+			expect(scanOutcome(guesses(0.7, 0.1), 33, s).name).toBe("result");
+			expect(scanOutcome(guesses(0.69, 0.1), 33, s).name).toBe("disambiguate");
+		}
 	});
 });

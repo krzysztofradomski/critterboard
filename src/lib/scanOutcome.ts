@@ -1,45 +1,59 @@
 import type { Candidate } from "@/ai";
 import type { Aim } from "@/ai/scanCrops";
+import { widerAnswer } from "@/lib/widerAnswer";
 import type { RouteParamMap } from "@/navigation/routes";
 
-/** Sure enough for one answer: at least this confident, and this far ahead of the runner-up. */
-const SURE = 0.7;
+/**
+ * Sure enough for one answer: at least this confident, and this far ahead of the runner-up.
+ * Crops around a tap and the automatic search are sure in different ways, so each has its own.
+ */
+const SURE = { tap: 0.7, search: 0.7 };
 const LEAD = 0.15;
+/** Species the player chooses from. */
+const CHOICES = 3;
 
 export type ScanOutcome =
 	| { name: "result"; params: RouteParamMap["result"] }
 	| { name: "disambiguate"; params: NonNullable<RouteParamMap["disambiguate"]> }
 	| { name: "nomatch"; params: NonNullable<RouteParamMap["nomatch"]> };
 
-/** Which screen a finished scan opens. `minConfidence` is the player's match threshold in percent. */
+/**
+ * Which screen a finished scan opens. `scores` is every species the model scored, best first;
+ * `minConfidence` is the player's match threshold in percent.
+ */
 export function scanOutcome(
-	candidates: readonly Candidate[],
+	scores: readonly Candidate[],
 	minConfidence: number,
 	shot: { photoUri: string | null; aim?: Aim },
 ): ScanOutcome {
 	// Anything under the user's floor can't be added to the Dex at all.
 	const floor = minConfidence / 100;
+	const candidates = scores.slice(0, CHOICES);
 	const viable = candidates.filter((c) => c.confidence >= floor);
 	const [top, second] = viable;
 	// The model's guesses go along, for "Name it yourself" ("The model thought: …").
 	const extras = {
-		top3: candidates.slice(0, 3).map((c) => c.bugId),
-		top3p: candidates.slice(0, 3).map((c) => c.confidence),
+		top3: candidates.map((c) => c.bugId),
+		top3p: candidates.map((c) => c.confidence),
 		...(shot.aim ? { aim: shot.aim } : {}),
 		...(shot.photoUri ? { photoUri: shot.photoUri } : {}),
 	};
-	if (!top) return { name: "nomatch", params: extras };
-	const sure = top.confidence >= Math.max(SURE, floor) && (!second || top.confidence - second.confidence >= LEAD);
+	const bar = Math.max(shot.aim?.tap ? SURE.tap : SURE.search, floor);
+	const sure = top && top.confidence >= bar && (!second || top.confidence - second.confidence >= LEAD);
 	if (sure) {
 		return { name: "result", params: { id: top.bugId, conf: Math.round(top.confidence * 100), sure, ...extras } };
 	}
-	// Not sure, even of a single plausible species: the player confirms it.
+	// Not sure of the species: say what is known, such as the family.
+	const wider = widerAnswer(scores);
+	const unsure = { ...extras, ...(wider ? { wider } : {}) };
+	if (!top) return { name: "nomatch", params: unsure };
+	// Not even a single plausible species is taken for granted: the player confirms it.
 	return {
 		name: "disambiguate",
 		params: {
 			candidates: viable.map((c) => c.bugId),
 			confs: viable.map((c) => Math.round(c.confidence * 100)),
-			...extras,
+			...unsure,
 		},
 	};
 }

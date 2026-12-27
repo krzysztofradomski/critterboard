@@ -301,7 +301,8 @@ export function Scan() {
 						: undefined;
 				aimRef.current = aim;
 				const frame = photoUri && !isWeb ? await scanCrops(photoUri, aim) : photoUri;
-				candidates = await classifyFn(frame, { hint, topK: 3 });
+				// Every score, not only the best: a wider answer adds them up (see widerAnswer).
+				candidates = await classifyFn(frame, { hint, topK: Number.POSITIVE_INFINITY });
 			} catch {
 				candidates = [];
 			}

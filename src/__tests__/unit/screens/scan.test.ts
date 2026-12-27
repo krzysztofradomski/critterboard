@@ -11,7 +11,7 @@ const { phone, capture, classify, focusTo, requestPermission } = vi.hoisted(() =
 		guess: null as { bugId: string; confidence: number } | null,
 	},
 	capture: vi.fn<() => Promise<{ filePath: string }>>(),
-	classify: vi.fn<(frame: unknown, opts?: object) => Promise<{ bugId: string; confidence: number }[]>>(),
+	classify: vi.fn<(frame: unknown, opts: { topK?: number }) => Promise<{ bugId: string; confidence: number }[]>>(),
 	focusTo: vi.fn(async (_point: object) => undefined),
 	requestPermission: vi.fn(),
 }));
@@ -60,6 +60,7 @@ vi.mock("@/lib/haptics", () => ({
 }));
 
 import { scanCrops } from "@/ai/scanCrops";
+import { findBug, mergeBugs } from "@/data/bugs";
 import { t } from "@/i18n";
 import { haptics } from "@/lib/haptics";
 import { Scan } from "@/screens/Scan";
@@ -169,6 +170,27 @@ describe("taking a photo", () => {
 		await press(say("scan.takePhoto"));
 		await finish();
 		expect(top().name).toBe(screenName);
+	});
+
+	it("adds up every score, not only the best three, to say which group it is", async () => {
+		const spiders = ["a", "b", "c", "d", "e"].map((id) => ({
+			...findBug("lady")!,
+			id: `spider-${id}`,
+			latin: `${id} spider`,
+			facts: { fa: "Salticidae", o: "Araneae" },
+		}));
+		mergeBugs(spiders);
+		// Like the model: as many of the best as it is asked for.
+		classify.mockImplementation(async (_frame, { topK }) =>
+			spiders.map((b) => ({ bugId: b.id, confidence: 0.18 })).slice(0, topK),
+		);
+		await open();
+		await press(say("scan.takePhoto"));
+		await finish();
+		expect(top().params).toMatchObject({
+			top3: ["spider-a", "spider-b", "spider-c"],
+			wider: { level: "family", latin: "Salticidae" },
+		});
 	});
 
 	it("that can't be read ends as nothing found, not as a crash", async () => {

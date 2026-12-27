@@ -1,4 +1,5 @@
 import type { Aim as ScanAim } from "@/ai/scanCrops";
+import type { WiderAnswer } from "@/lib/widerAnswer";
 
 /**
  * Type-safe route table for Critterboard.
@@ -11,6 +12,8 @@ import type { Aim as ScanAim } from "@/ai/scanCrops";
  */
 
 type ScanHint = string;
+
+type UnsureScan = { photoUri?: string; top3?: string[]; top3p?: number[]; aim?: ScanAim; wider?: WiderAnswer };
 
 export type RouteParamMap = {
 	onboarding: undefined;
@@ -39,10 +42,9 @@ export type RouteParamMap = {
 	quests: undefined;
 	leaderboard: undefined;
 	settings: undefined;
-	disambiguate:
-		| { candidates?: string[]; confs?: number[]; photoUri?: string; top3?: string[]; top3p?: number[]; aim?: ScanAim }
-		| undefined;
-	nomatch: { photoUri?: string; top3?: string[]; top3p?: number[]; aim?: ScanAim } | undefined;
+	/** wider: the group (genus, family or order) the model is sure of when it isn't of the species. Only shown. */
+	disambiguate: (UnsureScan & { candidates?: string[]; confs?: number[] }) | undefined;
+	nomatch: UnsureScan | undefined;
 	activity: undefined;
 	region: { id: string };
 	streak: undefined;
