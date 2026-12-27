@@ -40,7 +40,7 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 - [x] Fixed on the way: `Btn` and `IconBtn` only wrapped a plain string in `<Text>`, so the quest dialog's `✨ {label}` and `✓ {label}` buttons put raw text in a `Pressable` (`components/isTextOnly.ts`); Result called three hooks after an early return; dead code and unused exports removed; `expo-device` and `react-native-screens` removed (nothing imported them).
 - [x] Review the effect dependency lists (2026-12-22): fixed the Chat typing dots (restarted on every render), the paged fetchers' stale `opts`, NameItSheet's names and PhotoLightbox's list; the 17 deliberate lists say why in a `biome-ignore`. Biome's rule is on again. Phone check: Chat while a reply streams.
 - [ ] Install `expo-system-ui`: Android needs it for app.json's `userInterfaceStyle` (knip ignores it until then).
-- [ ] The repo has no CI pipeline, so `pnpm run check` is only run by hand.
+- [x] CI (`.github/workflows/check.yml`): lint, typecheck and tests for the app, typecheck and smoke test for the worker, on every push to main and pull request.
 
 
 

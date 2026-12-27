@@ -504,7 +504,7 @@ worker/
 
 ## 8. CI Integration
 
-Recommended GitHub Actions workflow:
+`.github/workflows/check.yml` runs the checks that exist today: lint, typecheck and unit tests for the app, typecheck and smoke test for the worker. The fuller plan, with the end-to-end tiers that are not built yet:
 
 ```yaml
 # .github/workflows/test.yml
