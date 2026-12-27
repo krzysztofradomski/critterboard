@@ -296,6 +296,10 @@ export const mockAdapter: BackendAdapter = {
 		/* the mock keeps nothing */
 	},
 
+	async clearLocation() {
+		/* the mock keeps nothing */
+	},
+
 	async deleteAccount() {
 		/* the mock keeps nothing */
 	},

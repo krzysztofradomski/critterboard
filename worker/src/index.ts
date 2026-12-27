@@ -8,6 +8,7 @@
  *   POST   /v1/catches           Publish a catch + fan out feed events
  *   POST   /v1/catches/batch     Upload older catches (idempotent, no fan-out)
  *   DELETE /v1/catches/locations Clear the stored coordinates of every catch
+ *   POST   /v1/catches/clear-location Clear the coordinates of one catch, { bugId, at }
  *   DELETE /v1/account           Delete the user and everything stored for them
  *   GET    /v1/leaderboard       Fetch leaderboard page (global/weekly/friends)
  *   GET    /v1/friends           Fetch friend graph page (following/followers/suggested)
@@ -572,6 +573,15 @@ async function handleClearLocations(userId: string, env: Env): Promise<Response>
 	return noContent();
 }
 
+async function handleClearLocation(userId: string, request: Request, env: Env): Promise<Response> {
+	const input = parseCatch(await readJson<PublishCatchInput>(request), Date.now());
+	if (!input) return json({ error: "bad_catch" }, 400);
+	await env.DB.prepare("UPDATE catches SET lat = NULL, lng = NULL WHERE id = ? AND user_id = ?")
+		.bind(catchId(userId, input.bugId, input.at), userId)
+		.run();
+	return noContent();
+}
+
 /**
  * Shared sightings for the map overlay: other players' catches that still have coordinates (only
  * people who share locations), nearest first. Species, exact spot and date only, never who: a name
@@ -1006,6 +1016,7 @@ async function routeRequest(request: Request, env: Env): Promise<Response> {
 	if (method === "POST" && path === "/v1/catches") return handlePublishCatch(userId, request, env);
 	if (method === "POST" && path === "/v1/catches/batch") return handleBatchCatches(userId, request, env);
 	if (method === "DELETE" && path === "/v1/catches/locations") return handleClearLocations(userId, env);
+	if (method === "POST" && path === "/v1/catches/clear-location") return handleClearLocation(userId, request, env);
 	if (method === "DELETE" && path === "/v1/account") return handleDeleteAccount(userId, env);
 	if (method === "GET" && path === "/v1/leaderboard") return handleLeaderboard(userId, url, env);
 	if (method === "GET" && path === "/v1/friends") return handleFriends(userId, url, env);

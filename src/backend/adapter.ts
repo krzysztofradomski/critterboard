@@ -77,6 +77,9 @@ export interface BackendAdapter {
 	/** Remove the stored coordinates of every catch this user uploaded. */
 	clearLocations(): Promise<void>;
 
+	/** Remove the stored coordinates of one catch. */
+	clearLocation(bugId: string, at: number): Promise<void>;
+
 	/** Delete this user and everything stored for them (profile, catches, follows, feed). */
 	deleteAccount(): Promise<void>;
 

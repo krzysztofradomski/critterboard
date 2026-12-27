@@ -63,6 +63,8 @@ export type OnlineState = {
 	hideOwed: boolean;
 	/** A "remove stored locations" the user asked for that hasn't reached the server yet (retried at launch). */
 	clearLocationsOwed: boolean;
+	/** `bugId:at` of catches whose pin was removed here but not yet on the server (retried at launch). */
+	pinsOwed: string[];
 };
 
 export const EMPTY_ONLINE: OnlineState = {
@@ -72,6 +74,7 @@ export const EMPTY_ONLINE: OnlineState = {
 	uploaded: [],
 	hideOwed: false,
 	clearLocationsOwed: false,
+	pinsOwed: [],
 };
 
 type SyncStatus = {
@@ -449,7 +452,8 @@ function accountIn(record: string): Pick<Persisted, "backendUserId" | "backendSe
 			...EMPTY_ONLINE,
 			hasData: !m[3] || on("hasData"),
 			hideOwed: on("hideOwed"),
-			clearLocationsOwed: on("clearLocationsOwed"),
+			// Single pins still owed: clear every location, which errs toward removing.
+			clearLocationsOwed: on("clearLocationsOwed") || !!m[3]?.includes('"pinsOwed":["'),
 		},
 	};
 }

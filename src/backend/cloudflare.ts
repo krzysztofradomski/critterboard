@@ -187,6 +187,10 @@ export const cloudflareAdapter: BackendAdapter = {
 		await authedFetch("/v1/catches/locations", { method: "DELETE" });
 	},
 
+	async clearLocation(bugId, at): Promise<void> {
+		await authedFetch("/v1/catches/clear-location", { method: "POST", body: JSON.stringify({ bugId, at }) });
+	},
+
 	async uploadContribution(meta, photoUri) {
 		const form = new FormData();
 		form.append("meta", JSON.stringify(meta));

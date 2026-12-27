@@ -4,6 +4,7 @@ import { backend } from "@/backend";
 import {
 	catchKey,
 	clearOnlineLocations,
+	clearOnlinePin,
 	deleteOnlineData,
 	hideOnlineProfile,
 	pendingCatches,
@@ -185,6 +186,25 @@ describe("owed privacy cleanups", () => {
 		await settled;
 		expect(clear).toHaveBeenCalledOnce();
 		expect(useAppStore.getState().online.clearLocationsOwed).toBe(false);
+	});
+
+	it("removes one pin online too, and retries it at launch if that failed", async () => {
+		setup({ catchLog: [], online: { hasData: true }, networkOn: false });
+		const clear = vi.spyOn(backend, "clearLocation").mockRejectedValueOnce(new Error("offline"));
+		await clearOnlinePin({ id: "lady", at: 7 });
+		expect(useAppStore.getState().online.pinsOwed).toEqual(["lady:7"]);
+
+		clear.mockResolvedValueOnce();
+		await settleOwedCleanups();
+		expect(clear).toHaveBeenLastCalledWith("lady", 7);
+		expect(useAppStore.getState().online.pinsOwed).toEqual([]);
+	});
+
+	it("asks the server nothing about a pin while nothing is online", async () => {
+		setup({ catchLog: [], online: { hasData: false } });
+		const clear = vi.spyOn(backend, "clearLocation").mockResolvedValue();
+		await clearOnlinePin({ id: "lady", at: 7 });
+		expect(clear).not.toHaveBeenCalled();
 	});
 
 	it("drops an owed hide once Network is back on: the profile sync sends the real settings", async () => {

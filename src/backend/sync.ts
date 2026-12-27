@@ -105,6 +105,21 @@ export async function clearOnlineLocations(): Promise<boolean> {
 	}
 }
 
+/** After "Remove pin": take that catch's coordinates off the server too; owed until it worked. */
+export async function clearOnlinePin(c: Pick<CatchEvent, "id" | "at">): Promise<void> {
+	const { online, setOnline } = useAppStore.getState();
+	if (!online.hasData) return;
+	const key = catchKey(c);
+	const others = () => useAppStore.getState().online.pinsOwed.filter((k) => k !== key);
+	setOnline({ pinsOwed: [...others(), key] });
+	try {
+		await backend.clearLocation(c.id, c.at);
+		setOnline({ pinsOwed: others() });
+	} catch {
+		// Stays owed.
+	}
+}
+
 /**
  * Retry the privacy cleanups that failed earlier (offline at the time). The user asked for them,
  * so they run at launch even with Network off: they only ever remove data. An owed hide is moot
@@ -118,6 +133,10 @@ export async function settleOwedCleanups(): Promise<void> {
 	const { online, profile } = useAppStore.getState();
 	if (online.hideOwed && !profile.networkOn) await hideOnlineProfile();
 	if (online.clearLocationsOwed) await clearOnlineLocations();
+	for (const key of online.pinsOwed) {
+		const cut = key.lastIndexOf(":");
+		await clearOnlinePin({ id: key.slice(0, cut), at: Number(key.slice(cut + 1)) });
+	}
 }
 
 /**

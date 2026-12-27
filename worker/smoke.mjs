@@ -223,6 +223,14 @@ try {
 		"anonymous",
 	);
 	assert.equal((await near(ben, "x", 1)).status, 400, "bad location");
+	// Removing one pin takes that catch off other players' maps, and only the player's own catch.
+	const unpin = (who, body) => call("POST", "/v1/catches/clear-location", who.token, body);
+	const spots = async () => (await near(ben)).body.sightings.map((x) => x.lat);
+	assert.equal((await unpin(ben, { bugId: "aglais-io", at: NOW - 10 })).status, 204);
+	assert.deepEqual(await spots(), [50.07, 50.5], "someone else's catch keeps its place");
+	assert.equal((await unpin(ann, { bugId: "aglais-io", at: NOW - 10 })).status, 204);
+	assert.deepEqual(await spots(), [50.5], "the removed pin is gone, the others stay");
+	assert.equal((await unpin(ann, { bugId: "aglais-io" })).status, 400, "which catch?");
 	assert.equal((await call("DELETE", "/v1/catches/locations", ann.token)).status, 204);
 	assert.equal((await near(ben)).body.sightings.length, 0, "cleared locations are gone");
 

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { Sighting } from "@/backend";
 import { useNearbySightings } from "@/backend/hooks";
+import { clearOnlinePin } from "@/backend/sync";
 import { BugIcon } from "@/components/BugIcon";
 import { IconBtn } from "@/components/IconBtn";
 import { MapLocked } from "@/components/MapLocked";
@@ -221,6 +222,7 @@ export function MapScreen() {
 									<Pressable
 										onPress={() => {
 											removeMapPin(selectedPin.at);
+											void clearOnlinePin({ id: selectedPin.bugId, at: selectedPin.at });
 											const rest = stack.filter((x) => x.id !== selectedPin.id);
 											setStack(rest);
 											setSelectedPin(rest[0] ?? null);

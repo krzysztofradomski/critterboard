@@ -148,7 +148,7 @@ Nothing reaches the server until Network is on. What does, and the ways out:
 |---|---|---|
 | Profile (name, region label, ranking visibility) | any change while Network is on | "Delete my online data", or Network off → "Keep, hidden" / "Delete" |
 | Catches (species + time) | right after a catch; failures are retried in batches | same |
-| Catch coordinates, exact | only with "Share spotting locations" on | switching that off, or Network off → "Keep, hidden", calls `DELETE /v1/catches/locations` |
+| Catch coordinates, exact | only with "Share spotting locations" on | switching that off, or Network off → "Keep, hidden", calls `DELETE /v1/catches/locations`; "Remove pin" on the map, for that catch, calls `POST /v1/catches/clear-location` |
 | Everything | | `DELETE /v1/account` removes user, catches, follows, the user's feed, and their events in the feeds of followers and of the people they followed |
 
 ### Shared sightings
@@ -159,7 +159,7 @@ Exact, not blurred (decided 2026-10-03): a blurred pin is useless for finding th
 
 Opening a sighting's species shows its card with **"Hunt →"**, not "Add to Dex": only a scan (which always carries a confidence) can add a species.
 
-A hide (Network off → "Keep, hidden") or a location removal that fails because the phone is offline is not dropped: `online.hideOwed` / `online.clearLocationsOwed` record it and `settleOwedCleanups` retries at every launch, even with Network off, since it only removes data. An owed hide is cleared once Network is back on and the real profile reaches the server.
+A hide (Network off → "Keep, hidden") or a location removal that fails because the phone is offline is not dropped: `online.hideOwed` / `online.clearLocationsOwed` / `online.pinsOwed` record it and `settleOwedCleanups` retries at every launch, even with Network off, since it only removes data. An owed hide is cleared once Network is back on and the real profile reaches the server.
 
 The phone's catch log is the source of truth. `online.uploaded` in the store lists the `bugId:at` keys known to be on the server; anything else is pending and `src/backend/sync.ts` uploads it in batches of 50 (`POST /v1/catches/batch`, idempotent: a catch's server id is `user:bug:time`). Catches from before Network was first switched on wait for an explicit "Upload" (`online.backfill`); the Brains screen shows progress, failures with a Retry button, and the delete button (`SyncPanel`). "Wipe everything" deletes online data first and stops if it can't reach the server.
 
