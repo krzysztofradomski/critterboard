@@ -122,6 +122,7 @@ export function RegionDetail() {
 			setUpdateUrl(null);
 			showToast({ text: t("regions.detail.updated"), icon: r.emoji, bg: PB.green });
 		} catch {
+			if (!useAppStore.getState().installedRegions.includes(r.id)) return; // removed meanwhile
 			showToast({ text: t("regions.detail.updateFailed"), bg: "#e53935" });
 		} finally {
 			setUpdatePct(null);
@@ -139,9 +140,6 @@ export function RegionDetail() {
 					void removeCachedPack(r.id);
 					void removePackIcons(FileSystem.documentDirectory, r.id);
 					void removeMapPack(r.id);
-					if (FileSystem.documentDirectory) {
-						void FileSystem.deleteAsync(getModelPath(FileSystem.documentDirectory, r.id), { idempotent: true });
-					}
 					go("settings");
 				},
 			},

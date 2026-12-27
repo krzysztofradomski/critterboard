@@ -62,6 +62,7 @@ import {
 	installProgress,
 	type RegionPack,
 	removeAllPacks,
+	removeCachedPack,
 	syncInstalledPacks,
 } from "@/data/regionPacks";
 
@@ -203,6 +204,54 @@ describe("installPack", () => {
 		await Promise.race([job, reach(MODEL)]);
 		expect(downloads.size).toBe(0);
 		expect(onUpdated).not.toHaveBeenCalled();
+	});
+
+	it("a region removed during its update stays removed, and can be installed again", async () => {
+		const onUpdated = vi.fn();
+		const job = syncInstalledPacks({
+			networkOn: true,
+			installedIds: ["na"],
+			installedVersions: { na: 5 },
+			documentDirectory: DOC,
+			onUpdated,
+		});
+		await reach(MODEL);
+		const removed = removeCachedPack("na");
+		downloads.get(MODEL)!.finish();
+		await Promise.all([removed, job]);
+		expect(onUpdated).not.toHaveBeenCalled();
+		expect(getPackData("na")).toBeNull();
+		expect([...files]).toEqual([]);
+
+		downloads.clear();
+		const onInstalled = vi.fn();
+		const again = installPack(region, onInstalled);
+		await reach(MODEL);
+		downloads.get(MODEL)!.finish();
+		await reach(MAP);
+		downloads.get(MAP)!.finish();
+		await again;
+		expect(onInstalled).toHaveBeenCalledOnce();
+	});
+
+	it("removing a region doesn't stop the install of another", async () => {
+		const onInstalled = vi.fn();
+		const job = installPack(region, onInstalled);
+		await removeCachedPack("eu-ce");
+		await reach(MODEL);
+		downloads.get(MODEL)!.finish();
+		await reach(MAP);
+		downloads.get(MAP)!.finish();
+		await job;
+		expect(onInstalled).toHaveBeenCalledOnce();
+	});
+
+	it("a region removed while the packs are read at launch isn't put back", async () => {
+		files.add(`${DOC}packs/na.json`);
+		vi.spyOn(FileSystem, "readAsStringAsync").mockResolvedValueOnce(JSON.stringify(pack));
+		const hydrated = hydrateInstalledPacks(["na"], DOC);
+		await Promise.all([removeCachedPack("na"), hydrated]);
+		expect(getPackData("na")).toBeNull();
 	});
 
 	it("a wipe while the packs are still being read at launch stops the update after it", async () => {
