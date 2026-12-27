@@ -1195,7 +1195,7 @@
         "wipeDesc": "Dex, Sichtungen, Modelle, Einstellungen. Kein Zurück.",
         "wipeCta": "Löschen",
         "wipeConfirmCta": "Nochmal tippen zum Bestätigen",
-        "wipeToast": "Löschung in Warteschlange — App neu starten.",
+        "wipeToast": "Auf diesem Handy ist alles gelöscht.",
         "wipeOnlineFailed": "Deine Online-Daten konnten nicht gelöscht werden, daher wurde nichts gelöscht. Verbinde dich und versuch es erneut.",
         "backupTitle": "Meine Daten sichern (Datei)",
         "backupDesc": "Dex, Fänge, Quests und Einstellungen in einer Datei. Bewahre sie in Dateien oder iCloud Drive auf.",

@@ -1195,7 +1195,7 @@
         "wipeDesc": "Dex, obserwacje, modele, ustawienia. Bez cofnięcia.",
         "wipeCta": "Wymaż",
         "wipeConfirmCta": "Dotknij ponownie, by potwierdzić",
-        "wipeToast": "Wymazywanie w kolejce — uruchom aplikację ponownie.",
+        "wipeToast": "Wszystko na tym telefonie zostało wymazane.",
         "wipeOnlineFailed": "Nie udało się usunąć danych online, więc nic nie wymazano. Połącz się i spróbuj ponownie.",
         "backupTitle": "Kopia zapasowa (plik)",
         "backupDesc": "Dex, złapania, zadania i ustawienia w jednym pliku. Trzymaj go w Plikach lub iCloud Drive.",

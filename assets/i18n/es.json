@@ -1195,7 +1195,7 @@
         "wipeDesc": "Dex, avistamientos, modelos, ajustes. Sin deshacer.",
         "wipeCta": "Borrar",
         "wipeConfirmCta": "Pulsa otra vez para confirmar",
-        "wipeToast": "Borrado en cola — reinicia la app.",
+        "wipeToast": "Se ha borrado todo en este teléfono.",
         "wipeOnlineFailed": "No se pudieron borrar tus datos en línea, así que no se borró nada. Conéctate e inténtalo de nuevo.",
         "backupTitle": "Copia de seguridad (archivo)",
         "backupDesc": "Dex, capturas, misiones y ajustes en un archivo. Guárdalo en Archivos o iCloud Drive.",
