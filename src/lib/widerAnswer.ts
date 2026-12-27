@@ -1,9 +1,6 @@
 import type { Candidate } from "@/ai";
 import { type Bug, findBug } from "@/data/bugs";
 
-/** Sure enough to name a wider group: its species' scores add up to at least this. */
-const WIDER_SURE = 0.8;
-
 /** What is known when the species isn't: the latin name of the narrowest sure group, and the groups above it. */
 export type WiderAnswer =
 	| { level: "genus" | "family"; latin: string; family: string; order: string }
@@ -22,11 +19,12 @@ function groupsOf({ latin, facts }: Bug): WiderAnswer[] {
 }
 
 /**
- * The narrowest group (genus, then family, then order) that the scores of all species add up to.
+ * The narrowest group (genus, then family, then order) whose species' scores add up to `cutoff`.
  * Labels of species this region's pack doesn't have aren't counted: their family isn't known here.
  */
 export function widerAnswer(
 	scores: readonly Candidate[],
+	cutoff: number,
 	find: (bugId: string) => Bug | undefined = findBug,
 ): WiderAnswer | null {
 	const sums = new Map<string, { group: WiderAnswer; sum: number }>();
@@ -37,6 +35,6 @@ export function widerAnswer(
 			sums.set(key, { group, sum: (sums.get(key)?.sum ?? 0) + confidence });
 		}
 	}
-	const sure = [...sums.values()].filter(({ sum }) => sum >= WIDER_SURE - 1e-9).map(({ group }) => group);
+	const sure = [...sums.values()].filter(({ sum }) => sum >= cutoff - 1e-9).map(({ group }) => group);
 	return (["genus", "family", "order"] as const).flatMap((level) => sure.filter((g) => g.level === level))[0] ?? null;
 }

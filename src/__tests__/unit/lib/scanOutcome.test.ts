@@ -6,6 +6,7 @@ import { scanOutcome } from "@/lib/scanOutcome";
 const guesses = (...confidences: number[]) =>
 	confidences.map((confidence, i) => ({ bugId: `bug${i}`, confidence }) as Candidate);
 const shot = { photoUri: "file:///shot.jpg" };
+const tapped = { ...shot, aim: { view: { width: 400, height: 800 }, fit: "cover", tap: { x: 1, y: 1 } } as const };
 
 describe("where a finished scan leads", () => {
 	it("a sure guess opens its species", () => {
@@ -30,9 +31,9 @@ describe("where a finished scan leads", () => {
 	});
 
 	it("a single unsure guess above the threshold is for the player to confirm", () => {
-		expect(scanOutcome(guesses(0.69, 0.2), 33, shot)).toMatchObject({
+		expect(scanOutcome(guesses(0.79, 0.2), 33, shot)).toMatchObject({
 			name: "disambiguate",
-			params: { candidates: ["bug0"], confs: [69], top3: ["bug0", "bug1"] },
+			params: { candidates: ["bug0"], confs: [79], top3: ["bug0", "bug1"] },
 		});
 	});
 
@@ -46,6 +47,7 @@ describe("where a finished scan leads", () => {
 
 	it("follows the player's own threshold", () => {
 		expect(scanOutcome(guesses(0.85), 90, shot).name).toBe("nomatch");
+		expect(scanOutcome(guesses(0.9), 90, shot).name).toBe("result");
 		expect(scanOutcome(guesses(0.5, 0.3), 25, shot).name).toBe("disambiguate");
 	});
 
@@ -80,16 +82,26 @@ describe("where a finished scan leads", () => {
 		});
 
 		it("leaves a sure species, and a scan that knows nothing, as they are", () => {
-			expect(scanOutcome(scores(0.75, 0.1), 33, shot).params).not.toHaveProperty("wider");
+			expect(scanOutcome(scores(0.8, 0.1), 33, shot).params).not.toHaveProperty("wider");
 			expect(scanOutcome(scores(0.4, 0.2), 33, shot).params).not.toHaveProperty("wider");
 		});
+
+		it.each([10, 33, 95])(
+			"needs the scan's own cutoff for a group too, whatever the player's threshold (%i)",
+			(min) => {
+				expect(scanOutcome(scores(0.5, 0.3), min, shot).params).toMatchObject({ wider });
+				expect(scanOutcome(scores(0.5, 0.29), min, shot).params).not.toHaveProperty("wider");
+				expect(scanOutcome(scores(0.5, 0.35), min, tapped).params).toMatchObject({ wider });
+				expect(scanOutcome(scores(0.5, 0.34), min, tapped).params).not.toHaveProperty("wider");
+			},
+		);
 	});
 
-	it("a tap and the automatic search are sure at the same score for now", () => {
-		const tap = { ...shot, aim: { view: { width: 400, height: 800 }, fit: "cover", tap: { x: 1, y: 1 } } as const };
-		for (const s of [shot, tap]) {
-			expect(scanOutcome(guesses(0.7, 0.1), 33, s).name).toBe("result");
-			expect(scanOutcome(guesses(0.69, 0.1), 33, s).name).toBe("disambiguate");
-		}
+	it.each([
+		["the automatic search", shot, 0.8],
+		["a tap", tapped, 0.85],
+	])("is sure of a species after %s from its own cutoff", (_how, taken, cutoff) => {
+		expect(scanOutcome(guesses(cutoff, 0.1), 33, taken).name).toBe("result");
+		expect(scanOutcome(guesses(cutoff - 0.01, 0.1), 33, taken).name).toBe("disambiguate");
 	});
 });

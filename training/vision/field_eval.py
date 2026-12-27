@@ -30,7 +30,7 @@ MEAN = np.array([0.485, 0.456, 0.406], np.float32)
 STD = np.array([0.229, 0.224, 0.225], np.float32)
 CANVAS = (1512, 2016)  # half an iPhone 12 MP frame, portrait: the ≤500 px test photos stay sharp
 SNAP = 0.85  # Scan.tsx AUTO_SNAP: live preview guesses only (twice in a row)
-DIRECT, MARGIN = 0.7, 0.15  # Scan.tsx: after a shot, straight to Result when top >= 0.7 and 0.15 ahead
+DIRECT, MARGIN = {"auto": 0.8, "tap": 0.85}, 0.15  # scanOutcome.ts: straight to Result from this score, 0.15 ahead
 CREDITS = Path(__file__).parent / "results/household-v3/credits.csv.gz"
 
 
@@ -145,14 +145,14 @@ def make_shots(data: Path, latin, n: int, split="test", backgrounds="test", excl
     return shots, area
 
 
-def score(preds, labels):
+def score(preds, labels, path="auto"):
     preds, labels = np.array(preds), np.array(labels)
     top3 = np.argsort(-preds, 1)[:, :3]
     conf = preds.max(1)
     hit1 = top3[:, 0] == labels
     snap = conf >= SNAP
     second = np.sort(preds, 1)[:, -2]
-    direct = (conf >= DIRECT) & (conf - second >= MARGIN)
+    direct = (conf >= DIRECT.get(path, DIRECT["auto"])) & (conf - second >= MARGIN)
     return {"n": int(len(labels)), "top1": float(hit1.mean()),
             "top3": float((top3 == labels[:, None]).any(1).mean()),
             "mean_conf": float(conf.mean()),
@@ -183,7 +183,7 @@ def synth(args):
                 preds, labels = acc.setdefault(f"{cond}/{path}", ([], []))
                 preds.append(p)
                 labels.append(label)
-        report[str(pte)] = {k: score(*v) for k, v in sorted(acc.items())}
+        report[str(pte)] = {k: score(*v, k.split("/")[1]) for k, v in sorted(acc.items())}
         print(pte, json.dumps(report[str(pte)], indent=1), flush=True)
     args.out.write_text(json.dumps(report, indent=1))
 

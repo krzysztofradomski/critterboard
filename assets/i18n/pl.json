@@ -265,7 +265,7 @@
       "foot": "ID w pełni na urządzeniu · żadne zdjęcie nie opuściło telefonu"
     },
     "wider": {
-      "itIs": "To {name}",
+      "probably": "Prawdopodobnie {name}",
       "genus": "rodzaj {latin}",
       "family": "rodzina {latin}",
       "order": "rząd {latin}"

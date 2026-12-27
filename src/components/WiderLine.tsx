@@ -9,7 +9,7 @@ import { PB } from "@/tokens/pb";
 const NAMES: Record<string, (typeof names)[keyof typeof names]> = names;
 
 /**
- * What a scan knows when it isn't sure of the species: "It's a ground beetle", with the latin
+ * What a scan knows when it isn't sure of the species: "Probably a ground beetle", with the latin
  * family below. Genera have no everyday names, so a genus goes by its family's.
  */
 export function WiderLine({ wider }: { wider: WiderAnswer | undefined }) {
@@ -23,7 +23,7 @@ export function WiderLine({ wider }: { wider: WiderAnswer | undefined }) {
 	return (
 		<Sticker bg={PB.paper} rotate={-0.5} style={styles.card}>
 			<View accessible>
-				<Text style={styles.name}>{t("wider.itIs", { name })}</Text>
+				<Text style={styles.name}>{t("wider.probably", { name })}</Text>
 				<Text style={styles.latin}>{latin.join(" · ")}</Text>
 			</View>
 		</Sticker>

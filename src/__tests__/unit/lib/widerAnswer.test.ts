@@ -11,15 +11,16 @@ const species: Record<string, [latin: string, fa?: string, o?: string]> = {
 	aphids: ["Aphididae", "Aphididae", "Hemiptera"],
 	lacebugs: ["Corythucha", "Tingidae", "Hemiptera"],
 	thrips: ["Thysanoptera", undefined, "Thysanoptera"],
-	noFacts: ["Fasta fastuosa"],
+	noFacts: ["Nomen nescio"],
 };
 const find = (id: string) => {
 	const s = species[id];
 	return s && ({ id, latin: s[0], facts: { fa: s[1], o: s[2] } } as Bug); // the rule reads only these
 };
-const answer = (scores: Record<string, number>) =>
+const answer = (scores: Record<string, number>, cutoff = 0.8) =>
 	widerAnswer(
 		Object.entries(scores).map(([bugId, confidence]) => ({ bugId, confidence })),
+		cutoff,
 		find,
 	);
 
@@ -66,5 +67,6 @@ describe("what a scan knows when the species isn't sure", () => {
 		expect(answer({ nemoralis: 0.2, violaceus: 0.2, pterostichus: 0.2, ladybird: 0.2 })?.level).toBe("order");
 		expect(answer({ nemoralis: 0.7, violaceus: 0.1 })?.level).toBe("genus");
 		expect(answer({ nemoralis: 0.7, violaceus: 0.09 })).toBeNull();
+		expect(answer({ nemoralis: 0.7, violaceus: 0.1 }, 0.85)).toBeNull();
 	});
 });

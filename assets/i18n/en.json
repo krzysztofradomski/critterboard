@@ -265,7 +265,7 @@
       "foot": "ID ran fully on-device · no photo left your phone"
     },
     "wider": {
-      "itIs": "It's {name}",
+      "probably": "Probably {name}",
       "genus": "genus {latin}",
       "family": "family {latin}",
       "order": "order {latin}"

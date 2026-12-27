@@ -139,7 +139,7 @@ function mostConfident(maps: Record<string, number>[]): Record<string, number> {
 /**
  * Groups of per-crop scores → one map: the most confident crop of each group, averaged with each
  * weighted by its top score. A plain mean let an unsure reticle crop drag down a tile that found the
- * bug: on fake val shots 8% of auto searches cleared Result's direct bar (≥ 0.7, 0.15 ahead), 21%
+ * bug: on fake val shots 8% of auto searches cleared Result's bar at that time (≥ 0.7, 0.15 ahead), 21%
  * weighted, still right 99% of the time, with top-1 and top-3 unchanged or slightly up.
  */
 export function combineScores(groups: Record<string, number>[][]): Record<string, number> {

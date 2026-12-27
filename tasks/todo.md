@@ -981,11 +981,12 @@ Purpose: assemble the existing training documentation into a technical draft tha
 
 ## Wider answers when the species isn't sure (2026-12-27)
 
-- [x] `widerAnswer`: adds up all scores by genus, family and order; the narrowest group with 80% wins
+- [x] `widerAnswer`: adds up all scores by genus, family and order; the narrowest group that reaches the cutoff wins
 - [x] Scan passes every score on; the three guesses shown and shared stay the same
 - [x] `groupNames.json`: 245 families and 26 orders in 4 languages, with a test over both packs
-- [x] "It's a ground beetle · family Carabidae" on Disambiguate and NoMatch (there instead of the companion's joke)
-- [ ] Set the cutoffs (`WIDER_SURE`, `SURE.tap`, `SURE.search`) from the measurements on fresh photos
+- [x] "Probably a ground beetle · family Carabidae" on Disambiguate and NoMatch (there instead of the companion's joke)
+- [x] Cutoffs from the measurements on fresh photos: 80% automatic, 85% tapped, the same for species and wider groups
+- [ ] Confirm the measured numbers with the shipped model files (they come from the original checkpoint)
 - [ ] Phone check: a real scan that ends in a wider answer
 
 ## Correct families in the packs (2026-12-27)

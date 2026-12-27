@@ -265,7 +265,7 @@
       "foot": "ID lief komplett auf dem Gerät · kein Foto verließ dein Telefon"
     },
     "wider": {
-      "itIs": "Das ist {name}",
+      "probably": "Wahrscheinlich {name}",
       "genus": "Gattung {latin}",
       "family": "Familie {latin}",
       "order": "Ordnung {latin}"

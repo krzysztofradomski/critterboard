@@ -54,9 +54,15 @@ The `class_map.json` keys are taxon IDs; map them to `BUGS[].id` in `src/data/cl
 ### 1.4  Rewire `Scan` ⟶ `src/screens/Scan.tsx`
 
 - Shutter currently calls `nav.go('result', { id: hint })`.
-- After this change: shutter awaits `vision.classify(frame)` → routes to `Result` ("IDENTIFIED!") only when it is sure: at least 70%, and 15 pp ahead of #2. Any other guess above the player's threshold goes to `Disambiguate` ("NOT QUITE SURE"), even a single one (`src/lib/scanOutcome.ts`).
-- When the species isn't sure, `src/lib/widerAnswer.ts` adds up all scores by genus, family and order, and the narrowest group with at least 80% is named on `Disambiguate` and `NoMatch`: "It's a ground beetle · family Carabidae". It is only shown: no Dex entry, XP or quest progress, and it isn't part of a shared photo. Labels of species outside the installed packs aren't counted, so it may stay silent but doesn't claim more than it knows.
-- The everyday names are in `src/data/groupNames.json` (every family and order of both packs, in four languages, checked against Wikipedia and Wikidata). They carry their article, to fit "It's …". A name must be true of every species in the family, as the packs sort them (their Vespidae include hornets, paper wasps and potter wasps, so "a wasp"); where no everyday name is, a broader one stands in, such as "a bee" or "a moth". A test fails when a pack brings a family that isn't listed.
+- After this change: shutter awaits `vision.classify(frame)` → routes to `Result` ("IDENTIFIED!") only when it is sure: at least 80% after the automatic search or 85% after a tap, and 15 pp ahead of #2. Any other guess above the player's threshold goes to `Disambiguate` ("NOT QUITE SURE"), even a single one (`src/lib/scanOutcome.ts`).
+- When the species isn't sure, `src/lib/widerAnswer.ts` adds up all scores by genus, family and order, and the narrowest group that reaches the same cutoff (80% automatic, 85% tapped; the player's own match threshold doesn't change it) is named on `Disambiguate` and `NoMatch`: "Probably a ground beetle · family Carabidae". It is only shown: no Dex entry, XP or quest progress, and it isn't part of a shared photo. Labels of species outside the installed packs aren't counted, so it may stay silent but doesn't claim more than it knows.
+- Why these cutoffs (December 2026, 1,999 fresh photos of animals the model has no class for and 1,248 of known species; before, both were 70%). The numbers come from the original checkpoint, until the shipped model files confirm them:
+
+  | | Automatic search, 70% → 80% | Tapped, 70% → 85% |
+  |---|---|---|
+  | Unknown animals that still get a species name | 5.2% → 2.6% | 8.8% → 3.5% |
+  | Known species named outright and correctly (the rest are offered as choices) | 38% → 26% | 40% → 28% |
+- The everyday names are in `src/data/groupNames.json` (every family and order of both packs, in four languages, checked against Wikipedia and Wikidata). They carry their article, to fit "Probably …". A name must be true of every species in the family, as the packs sort them (their Vespidae include hornets, paper wasps and potter wasps, so "a wasp"); where no everyday name is, a broader one stands in, such as "a bee" or "a moth". A test fails when a pack brings a family that isn't listed.
 
 ### 1.5  Bench the round-trip
 

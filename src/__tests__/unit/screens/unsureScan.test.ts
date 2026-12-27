@@ -45,7 +45,7 @@ describe("a scan that isn't sure of the species", () => {
 		["nomatch", SCAN],
 	] as const)("says on %s which wider group it is", async (screen, params) => {
 		await open(screen, { ...params, wider: FAMILY });
-		expect(shows("It's a ground beetle")).toBe(true);
+		expect(shows("Probably a ground beetle")).toBe(true);
 		expect(shows("family Carabidae")).toBe(true);
 	});
 
@@ -54,14 +54,14 @@ describe("a scan that isn't sure of the species", () => {
 		["nomatch", SCAN],
 	] as const)("says nothing extra on %s when no group is sure", async (screen, params) => {
 		await open(screen, params);
-		expect(shows("It's")).toBe(false);
+		expect(shows("Probably")).toBe(false);
 	});
 
 	it.each([
-		["en", "It's a ground beetle"],
-		["pl", "To chrząszcz z rodziny biegaczowatych"],
-		["de", "Das ist ein Laufkäfer"],
-		["es", "Es un escarabajo"],
+		["en", "Probably a ground beetle"],
+		["pl", "Prawdopodobnie chrząszcz z rodziny biegaczowatych"],
+		["de", "Wahrscheinlich ein Laufkäfer"],
+		["es", "Probablemente un escarabajo"],
 	] as const)("says it in the player's language (%s)", async (language, line) => {
 		useAppStore.setState({ language });
 		await open("nomatch", { ...SCAN, wider: FAMILY });
@@ -70,11 +70,11 @@ describe("a scan that isn't sure of the species", () => {
 
 	it("names a genus by its family, and an order by its own name", async () => {
 		await open("nomatch", { ...SCAN, wider: { ...FAMILY, level: "genus", latin: "Carabus" } });
-		expect(shows("It's a ground beetle")).toBe(true);
+		expect(shows("Probably a ground beetle")).toBe(true);
 		expect(shows("genus Carabus · family Carabidae")).toBe(true);
 		await unmount();
 		await open("nomatch", { ...SCAN, wider: { level: "order", latin: "Coleoptera", order: "Coleoptera" } });
-		expect(shows("It's a beetle")).toBe(true);
+		expect(shows("Probably a beetle")).toBe(true);
 		expect(shows("order Coleoptera")).toBe(true);
 	});
 

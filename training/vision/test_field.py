@@ -188,13 +188,14 @@ def test_fit_temperature_field_recovers_overconfidence_on_single_crops():
 
 
 def test_score_reports_the_apps_direct_to_result_rule():
-    # Scan.tsx: after a shot, go straight to Result when top >= 0.7 and top - second >= 0.15.
+    # scanOutcome.ts: after a shot, go straight to Result when top >= 0.8 (0.85 after a tap) and top - second >= 0.15.
     preds = [np.array([0.80, 0.10, 0.10]),   # direct, right
-             np.array([0.72, 0.60, 0.00]),   # top high but too close to the second: not direct
-             np.array([0.75, 0.05, 0.20])]   # direct, wrong (label 2)
+             np.array([0.82, 0.70, 0.00]),   # top high but too close to the second: not direct
+             np.array([0.85, 0.05, 0.10])]   # direct, wrong (label 2)
     r = fe.score(preds, [0, 0, 2])
     assert np.isclose(r["direct_rate"], 2 / 3)
     assert np.isclose(r["direct_precision"], 0.5)
+    assert np.isclose(fe.score(preds, [0, 0, 2], "tap")["direct_rate"], 1 / 3)
 
 
 def test_photo_pools_skip_excluded_ids(tmp_path):
