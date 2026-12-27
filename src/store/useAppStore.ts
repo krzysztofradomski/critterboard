@@ -453,8 +453,8 @@ type PersistedWire = {
 
 const STORE_KEY = "critterboard:v1";
 /**
- * Where `startFresh` puts saved state that couldn't be loaded, or a short note if it couldn't even
- * be read. While this key exists, kept photos may belong to data the app can't see: never sweep them.
+ * Where `startFresh` puts saved state that couldn't be loaded (or `sweepUnusedPhotos` a short note
+ * that there were photos without any saved state). While this key exists, kept photos may belong to data the app can't see: never sweep them.
  */
 const UNREADABLE_KEY = "critterboard:v1:unreadable";
 
@@ -555,11 +555,11 @@ let recordLoaded = false;
 export async function sweepUnusedPhotos(): Promise<void> {
 	if (!rehydrated) return;
 	const before = Date.now();
+	if ((await AsyncStorage.getItem(UNREADABLE_KEY)) !== null) return;
 	if (!recordLoaded) {
 		if (await hasPhotos()) await AsyncStorage.setItem(UNREADABLE_KEY, "no record");
 		return;
 	}
-	if ((await AsyncStorage.getItem(UNREADABLE_KEY)) !== null) return;
 	const { catchLog, activityLog } = useAppStore.getState();
 	const inUse = [...catchLog, ...activityLog].flatMap((e) => ("photoUri" in e && e.photoUri ? [e.photoUri] : []));
 	await sweepPhotos(inUse, before);
@@ -1056,11 +1056,11 @@ export const useAppStore = create<AppStore>()(
 			},
 
 			startFresh: async () => {
-				// Copied first: from here on, saving overwrites the original. A record that can't be read
-				// at all can't be copied either; the note still keeps its photos.
-				const raw = await AsyncStorage.getItem(STORE_KEY).catch(() => null);
+				// Only once the old record is safely copied may saving overwrite it.
 				try {
-					await AsyncStorage.setItem(UNREADABLE_KEY, raw ?? "not readable");
+					const copies = [await AsyncStorage.getItem(UNREADABLE_KEY), await AsyncStorage.getItem(STORE_KEY)];
+					const kept = copies.filter((c) => c !== null);
+					if (kept.length > 0) await AsyncStorage.setItem(UNREADABLE_KEY, kept.join("\n"));
 				} catch {
 					return false;
 				}

@@ -126,21 +126,42 @@ describe("photo cleanup at launch", () => {
 		expect([...photos]).toEqual(["100-a.jpg"]);
 	});
 
-	it("keeps every photo on later launches after starting over from a record that can't be read", async () => {
-		disk.set(KEY, SAVED);
-		readFails = true;
+	it("leaves the set-aside record as it was, and keeps every photo on later launches", async () => {
+		disk.set(KEY, "{ not json");
 		photos.add("100-a.jpg");
 		const first = await launch();
 		expect(await first.useAppStore.getState().startFresh()).toBe(true);
 		await first.sweepUnusedPhotos();
+		expect(disk.get(BACKUP_KEY)).toBe("{ not json");
 		first.useAppStore.getState().catchBug("lady");
 		await first.flushPersistedState();
 
-		readFails = false;
 		const second = await launch();
 		expect([...second.useAppStore.getState().dex]).toEqual(["lady"]);
 		await second.sweepUnusedPhotos();
 		expect([...photos]).toEqual(["100-a.jpg"]);
+		expect(disk.get(BACKUP_KEY)).toBe("{ not json");
+	});
+
+	it("does not start over, or save anything, while the old record can't be read to set it aside", async () => {
+		disk.set(KEY, SAVED);
+		disk.set(BACKUP_KEY, "an earlier copy");
+		readFails = true;
+		const { useAppStore, flushPersistedState } = await launch();
+		expect(await useAppStore.getState().startFresh()).toBe(false);
+		expect(useAppStore.getState()).toMatchObject({ hydrated: false, loadFailed: true });
+		useAppStore.getState().catchBug("lady");
+		await flushPersistedState();
+		expect(disk.get(KEY)).toBe(SAVED);
+		expect(disk.get(BACKUP_KEY)).toBe("an earlier copy");
+	});
+
+	it("starting over a second time keeps the first set-aside record too", async () => {
+		disk.set(KEY, "{ not json");
+		disk.set(BACKUP_KEY, "an earlier copy");
+		const { useAppStore } = await launch();
+		expect(await useAppStore.getState().startFresh()).toBe(true);
+		expect(disk.get(BACKUP_KEY)).toBe("an earlier copy\n{ not json");
 	});
 
 	it("does not start over, or save anything, when the old record can't be set aside", async () => {
