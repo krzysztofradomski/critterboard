@@ -68,8 +68,8 @@ export function isBadgeUnlocked(id: string, catchLog: CatchEvent[], dex: Set<str
 			});
 
 		case "b8":
-			// Legend Hunter — any legendary species in the dex.
-			return countDex(dex, (b) => b.rarity === "legendary") >= 1;
+			// Legend Hunter — any epic-or-better species in the dex (the packs have no legendary ones).
+			return countDex(dex, (b) => ["epic", "legendary"].includes(b.rarity)) >= 1;
 
 		case "b9":
 			// Beetle Mania — 5 distinct beetles.

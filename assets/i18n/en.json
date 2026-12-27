@@ -551,7 +551,7 @@
       "labels": {
         "q1": "Identify 3 pollinators",
         "q2": "Catch a beetle",
-        "q3": "Find a Legendary",
+        "q3": "Find an Epic",
         "q4": "7-day streak"
       },
       "dialog": {
@@ -577,8 +577,8 @@
           "tip2": "Try the underside of leaves at dusk."
         },
         "q3": {
-          "desc": "A real trophy. Track down a Legendary-tier insect this week. Luna Moth, Atlas Moth, or anything wearing five stars.",
-          "tip1": "Legendaries cluster at dusk near porch lights.",
+          "desc": "A real trophy. Track down an Epic-tier insect this week: one of the species that few people ever notice.",
+          "tip1": "Many moths gather at dusk near porch lights. Look there first.",
           "tip2": "Check the Map for recent rare sightings nearby."
         },
         "q4": {
@@ -634,7 +634,7 @@
         "b8": {
           "name": "Legend Hunter",
           "desc": "You found a creature most people only read about. Frame that photo.",
-          "crit": "Catch a legendary species."
+          "crit": "Catch an epic (or rarer) species."
         },
         "b9": {
           "name": "Beetle Mania",

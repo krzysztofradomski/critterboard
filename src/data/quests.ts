@@ -10,7 +10,7 @@ type QuestKind = "daily" | "weekly";
  *   - `trait`    — bump on catching a bug carrying the given trait
  *                  (e.g. q1: pollinator)
  *   - `rarity`   — bump on catching a bug at-or-above the given rarity
- *                  tier (e.g. q3: legendary)
+ *                  tier (e.g. q3: epic)
  *   - `streak`   — progress is the current daily streak (q4)
  *
  * Progress is derived from the catch log (`questProgressOf`), never stored.
@@ -21,7 +21,7 @@ export type QuestRule = { kind: "trait"; trait: BugTrait } | { kind: "rarity"; r
 export const QUEST_RULES: Record<string, QuestRule> = {
 	q1: { kind: "trait", trait: "pollinator" },
 	q2: { kind: "trait", trait: "beetle" },
-	q3: { kind: "rarity", rarity: "legendary" },
+	q3: { kind: "rarity", rarity: "epic" },
 	q4: { kind: "streak" },
 };
 

@@ -551,7 +551,7 @@
       "labels": {
         "q1": "Rozpoznaj 3 zapylacze",
         "q2": "Złap chrząszcza",
-        "q3": "Znajdź Legendarnego",
+        "q3": "Znajdź epicki gatunek",
         "q4": "Passa 7 dni"
       },
       "dialog": {
@@ -577,8 +577,8 @@
           "tip2": "Zerknij pod liście o zmierzchu."
         },
         "q3": {
-          "desc": "Prawdziwe trofeum. Wytrop w tym tygodniu owada legendarnego. Ćma Luna, Atlas albo cokolwiek z pięcioma gwiazdkami.",
-          "tip1": "Legendarne zlatują się o zmierzchu pod lampami werandy.",
+          "desc": "Prawdziwe trofeum. Wytrop w tym tygodniu epickiego owada: jeden z gatunków, które mało kto w ogóle zauważa.",
+          "tip1": "Wiele ciem zlatuje się o zmierzchu do lamp. Zajrzyj tam najpierw.",
           "tip2": "Sprawdź mapę pod kątem niedawnych rzadkich obserwacji w okolicy."
         },
         "q4": {
@@ -634,7 +634,7 @@
         "b8": {
           "name": "Łowca legend",
           "desc": "Udało się spotkać stworzenie, o którym większość tylko czyta. Oprawić to zdjęcie!",
-          "crit": "Złap legendarny gatunek."
+          "crit": "Złap epicki (lub rzadszy) gatunek."
         },
         "b9": {
           "name": "Chrząszczomania",

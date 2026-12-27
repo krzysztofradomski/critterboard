@@ -551,7 +551,7 @@
       "labels": {
         "q1": "Identifica 3 polinizadores",
         "q2": "Captura un escarabajo",
-        "q3": "Encuentra un Legendario",
+        "q3": "Encuentra una especie épica",
         "q4": "Racha de 7 días"
       },
       "dialog": {
@@ -577,8 +577,8 @@
           "tip2": "Prueba el envés de las hojas al atardecer."
         },
         "q3": {
-          "desc": "Un trofeo de verdad. Caza un insecto legendario esta semana. Polilla Luna, Atlas o cualquiera con cinco estrellas.",
-          "tip1": "Los legendarios se agrupan al atardecer cerca de luces de porche.",
+          "desc": "Un trofeo de verdad. Encuentra esta semana un insecto épico: una de esas especies en las que casi nadie se fija.",
+          "tip1": "Muchas polillas se juntan al anochecer cerca de las luces. Mira ahí primero.",
           "tip2": "Mira el Mapa para avistamientos raros recientes cerca."
         },
         "q4": {
@@ -634,7 +634,7 @@
         "b8": {
           "name": "Cazador de leyendas",
           "desc": "Encontraste una criatura de la que la mayoría solo lee. Enmarca esa foto.",
-          "crit": "Atrapa una especie legendaria."
+          "crit": "Atrapa una especie épica (o más rara)."
         },
         "b9": {
           "name": "Fiebre de escarabajos",

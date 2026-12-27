@@ -49,7 +49,7 @@ describe("catchSatisfiesRule (U-Q-*)", () => {
 	});
 
 	it("U-Q-06: rarity rule only matches bugs at-or-above the required rarity", () => {
-		// q3: legendary; stag is only rare — should NOT satisfy
+		// q3: epic; stag is only rare — should NOT satisfy
 		const rule = QUEST_RULES.q3!;
 		expect(catchSatisfiesRule(rule, "stag")).toBe(false);
 	});

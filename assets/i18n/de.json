@@ -551,7 +551,7 @@
       "labels": {
         "q1": "3 Bestäuber bestimmen",
         "q2": "Käfer fangen",
-        "q3": "Ein Legendäres finden",
+        "q3": "Eine epische Art finden",
         "q4": "7-Tage-Serie"
       },
       "dialog": {
@@ -577,8 +577,8 @@
           "tip2": "Probier die Unterseite von Blättern in der Dämmerung."
         },
         "q3": {
-          "desc": "Eine echte Trophäe. Spür diese Woche ein legendäres Insekt auf. Mondspinner, Atlasspinner oder alles mit fünf Sternen.",
-          "tip1": "Legendäre Tiere sammeln sich in der Dämmerung an Verandalampen.",
+          "desc": "Eine echte Trophäe. Spür diese Woche ein episches Insekt auf: eine der Arten, die kaum jemand bemerkt.",
+          "tip1": "Viele Nachtfalter sammeln sich in der Dämmerung an Lampen. Schau dort zuerst nach.",
           "tip2": "Schau auf der Karte nach kürzlich gesichteten Raritäten in der Nähe."
         },
         "q4": {
@@ -634,7 +634,7 @@
         "b8": {
           "name": "Legendenjäger",
           "desc": "Du hast ein Tier gefunden, von dem die meisten nur lesen. Rahme das Foto ein.",
-          "crit": "Fange eine legendäre Art."
+          "crit": "Fange eine epische (oder seltenere) Art."
         },
         "b9": {
           "name": "Käfer-Fan",

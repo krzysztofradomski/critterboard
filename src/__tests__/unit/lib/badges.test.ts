@@ -113,7 +113,7 @@ describe("isBadgeUnlocked (U-B-*)", () => {
 		expect(isBadgeUnlocked("b7", [ev("hcat", 0, 3)], emptyDex)).toBe(false);
 	});
 
-	it("b8 (Legend Hunter) stays locked without a legendary species", () => {
+	it("b8 (Legend Hunter) stays locked without an epic species", () => {
 		expect(isBadgeUnlocked("b8", [ev("hcat", 0)], new Set(["hcat", "lady"]))).toBe(false);
 	});
 
