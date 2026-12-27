@@ -55,7 +55,7 @@ async function upload(send: () => Promise<void>): Promise<void> {
 	}
 }
 
-const uploadsDone = () => Promise.allSettled([...uploading]);
+const uploadsDone = () => Promise.allSettled(uploading);
 
 /** Publish a new catch right away. Throws when that fails: it stays pending for `syncCatches`. */
 export async function publishCatch({ lat, lng, ...catchOnly }: PublishCatchInput): Promise<void> {
