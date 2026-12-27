@@ -26,18 +26,7 @@ const baseParams: ChatReplyParams = {
 	persona: getPersona("en", "larva"),
 	userText: "Tell me about beetles.",
 	history: [],
-	userContext: {
-		language: "en",
-		profileName: "Tester",
-		networkOn: true,
-		locationShareOn: false,
-		caughtSpecies: 0,
-		totalSpecies: 100,
-		xp: 0,
-		streakDays: 0,
-		followedUsers: [],
-		recentCatches: [],
-	},
+	language: "en",
 };
 
 // ---------------------------------------------------------------------------

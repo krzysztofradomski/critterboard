@@ -5,40 +5,13 @@ export type ChatHistoryTurn = {
 	text: string;
 };
 
-type ChatCatchSummary = {
-	bugId: string;
-	bugName: string;
-	at: number;
-};
-
-type ChatUserContext = {
-	language: string;
-	profileName: string;
-	networkOn: boolean;
-	locationShareOn: boolean;
-	caughtSpecies: number;
-	totalSpecies: number;
-	xp: number;
-	streakDays: number;
-	followedUsers: string[];
-	recentCatches: ChatCatchSummary[];
-};
-
-type ChatMemorySnippet = {
-	threadId: string;
-	who: "me" | "larva";
-	text: string;
-	at: number;
-	keywords: string[];
-};
-
 export type ChatReplyParams = {
 	persona: Persona;
 	topic?: string;
 	userText: string;
 	history: ChatHistoryTurn[];
-	userContext: ChatUserContext;
-	memorySnippets?: ChatMemorySnippet[];
+	/** The app language, which the reply is written in. */
+	language: string;
 	signal?: AbortSignal;
 };
 

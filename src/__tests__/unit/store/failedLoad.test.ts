@@ -54,6 +54,26 @@ beforeEach(() => {
 	vi.mocked(AsyncStorage.removeItem).mockImplementation(async (k) => void disk.delete(k));
 });
 
+describe("chats saved with the old search index next to them", () => {
+	it("keep their messages, and the index is gone after the next save", async () => {
+		const old = JSON.parse(SAVED);
+		Object.assign(old.state, {
+			chatThreads: { "larva::general": { messages: [{ who: "me", t: "hi" }], updatedAt: 5, summary: "Said hi." } },
+			conversationMemory: [
+				{ id: "5-a", threadId: "larva::general", who: "me", text: "hi", keywords: ["hi"], createdAt: 5 },
+			],
+		});
+		disk.set(KEY, JSON.stringify(old));
+		const { useAppStore, flushPersistedState } = await launch();
+		expect(useAppStore.getState().chatThreads["larva::general"]?.messages).toEqual([{ who: "me", t: "hi" }]);
+		useAppStore.getState().setPersona("larva");
+		await flushPersistedState();
+		const saved = JSON.parse(disk.get(KEY) ?? "null").state;
+		expect(saved.chatThreads["larva::general"].messages).toHaveLength(1);
+		expect(saved).not.toHaveProperty("conversationMemory");
+	});
+});
+
 describe("quest rewards saved before quests reset", () => {
 	it("become claims: the XP stays, also for a quest that was finished but not collected", async () => {
 		const old = JSON.parse(SAVED);

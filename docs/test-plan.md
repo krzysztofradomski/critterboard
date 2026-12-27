@@ -175,16 +175,6 @@ worker/
 | U-T-05 | 8 days ago | `now - 8d` | `"8 days ago"` or date string |
 | U-T-06 | Future date | `now + 1h` | does not throw, returns a string |
 
-### 2.7 `lib/conversationMemory.ts`
-
-| # | Test case | Inputs | Expected |
-|---|-----------|--------|----------|
-| U-CM-01 | Index empty history | `[]` | empty index |
-| U-CM-02 | Retrieve relevant context for query | indexed messages + query | returns ordered results |
-| U-CM-03 | Deduplication: same message twice | add same message twice | appears once in index |
-| U-CM-04 | Cross-thread retrieval | threads A & B | matches from both |
-| U-CM-05 | Context window capped | more than max messages | respects limit |
-
 ### 2.8 `i18n/translate.ts`
 
 | # | Test case | Inputs | Expected |

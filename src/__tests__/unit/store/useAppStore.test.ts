@@ -35,7 +35,6 @@ const BASE_STATE = {
 	questClaims: [] as QuestClaim[],
 	backendUserId: "test-id",
 	chatThreads: {},
-	conversationMemory: [],
 };
 
 beforeEach(() => {
@@ -285,46 +284,6 @@ describe("saveChatThread / clearChatThread", () => {
 });
 
 // ──────────────────────────────────────────────────────────────────────────
-// indexConversationMessage
-// ──────────────────────────────────────────────────────────────────────────
-
-describe("indexConversationMessage", () => {
-	it("adds an entry to conversationMemory", () => {
-		useAppStore.getState().indexConversationMessage("t1", { who: "me", t: "bumblebee spotted" });
-		expect(useAppStore.getState().conversationMemory.length).toBe(1);
-	});
-
-	it("ignores whitespace-only messages", () => {
-		useAppStore.getState().indexConversationMessage("t1", { who: "me", t: "   " });
-		expect(useAppStore.getState().conversationMemory.length).toBe(0);
-	});
-});
-
-// ──────────────────────────────────────────────────────────────────────────
-// updateThreadSummary
-// ──────────────────────────────────────────────────────────────────────────
-
-describe("updateThreadSummary (U-ST-sum-*)", () => {
-	it("U-ST-sum-01: stores a summary on an existing thread", () => {
-		useAppStore.getState().saveChatThread("sum-thread", [{ who: "me", t: "Hi" }]);
-		useAppStore.getState().updateThreadSummary("sum-thread", "User said hi.");
-		expect(useAppStore.getState().chatThreads["sum-thread"]?.summary).toBe("User said hi.");
-	});
-
-	it("U-ST-sum-02: no-ops when thread does not exist", () => {
-		useAppStore.getState().updateThreadSummary("ghost-thread", "summary");
-		expect(useAppStore.getState().chatThreads["ghost-thread"]).toBeUndefined();
-	});
-
-	it("U-ST-sum-03: does not affect other threads", () => {
-		useAppStore.getState().saveChatThread("a", [{ who: "me", t: "msg" }]);
-		useAppStore.getState().saveChatThread("b", [{ who: "me", t: "msg" }]);
-		useAppStore.getState().updateThreadSummary("a", "summary for a");
-		expect(useAppStore.getState().chatThreads.b?.summary).toBeUndefined();
-	});
-});
-
-// ──────────────────────────────────────────────────────────────────────────
 // removeMessageFromThread
 // ──────────────────────────────────────────────────────────────────────────
 
@@ -340,21 +299,6 @@ describe("removeMessageFromThread (U-ST-rm-*)", () => {
 		expect(msgs).toHaveLength(2);
 		expect(msgs?.[0]?.t).toBe("first");
 		expect(msgs?.[1]?.t).toBe("third");
-	});
-
-	it("U-ST-rm-02: clears thread summary when a message is deleted", () => {
-		useAppStore.getState().saveChatThread("sum-rm", [{ who: "me", t: "msg" }]);
-		useAppStore.getState().updateThreadSummary("sum-rm", "some summary");
-		useAppStore.getState().removeMessageFromThread("sum-rm", 0);
-		expect(useAppStore.getState().chatThreads["sum-rm"]?.summary).toBeUndefined();
-	});
-
-	it("U-ST-rm-03: strips matching conversationMemory entry", () => {
-		useAppStore.getState().indexConversationMessage("mem-rm", { who: "me", t: "beetle question" });
-		useAppStore.getState().saveChatThread("mem-rm", [{ who: "me", t: "beetle question" }]);
-		useAppStore.getState().removeMessageFromThread("mem-rm", 0);
-		const mem = useAppStore.getState().conversationMemory;
-		expect(mem.some((e) => e.text === "beetle question" && e.threadId === "mem-rm")).toBe(false);
 	});
 
 	it("U-ST-rm-04: no-ops when thread does not exist", () => {

@@ -166,7 +166,7 @@ export const appleChatAdapter: ChatAdapter = {
 		const input = buildPrompt({
 			persona: params.persona,
 			userText: params.userText,
-			language: params.userContext.language,
+			language: params.language,
 			topic: params.topic,
 			history: params.history,
 		});

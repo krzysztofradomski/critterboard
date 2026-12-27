@@ -35,7 +35,6 @@ export function Settings() {
 	const setLanguage = useAppStore((s) => s.setLanguage);
 	const clearConversationData = useAppStore((s) => s.clearConversationData);
 	const conversationThreadCount = useAppStore((s) => Object.keys(s.chatThreads).length);
-	const conversationMemoryCount = useAppStore((s) => s.conversationMemory.length);
 	const showToast = useAppStore((s) => s.showToast);
 	const installedRegions = useAppStore((s) => s.installedRegions);
 	const activeRegion = useAppStore((s) => s.activeRegion);
@@ -516,11 +515,6 @@ export function Settings() {
 							<Text style={styles.memoryMetaText}>
 								{t("settings.memoryThreadsMeta", {
 									n: conversationThreadCount,
-								})}
-							</Text>
-							<Text style={styles.memoryMetaText}>
-								{t("settings.memoryEntriesMeta", {
-									n: conversationMemoryCount,
 								})}
 							</Text>
 						</View>

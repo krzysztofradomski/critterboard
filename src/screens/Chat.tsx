@@ -18,12 +18,8 @@ import {
 import { AppleChatError, type ChatAvailability, type ChatHistoryTurn, guardedChatAdapter } from "@/ai";
 import { IconBtn } from "@/components/IconBtn";
 import { Sticker } from "@/components/Sticker";
-import { allBugs } from "@/data/bugs";
-import { bugName, useT } from "@/i18n/helpers";
-import { searchConversationMemories } from "@/lib/conversationMemory";
+import { useT } from "@/i18n/helpers";
 import { haptics } from "@/lib/haptics";
-import { xpFromClaimedQuests, xpFromDex } from "@/lib/level";
-import { currentStreak } from "@/lib/streak";
 import { useChatAvailability } from "@/lib/useChatAvailability";
 import { PERSONA_IDS, PERSONA_META, type Persona } from "@/personas";
 import { usePersona } from "@/personas/hooks";
@@ -45,16 +41,9 @@ export function Chat() {
 	const persona = useAppStore((s) => s.persona);
 	const setPersona = useAppStore((s) => s.setPersona);
 	const language = useAppStore((s) => s.language);
-	const profile = useAppStore((s) => s.profile);
-	const dex = useAppStore((s) => s.dex);
-	const catchLog = useAppStore((s) => s.catchLog);
-	const followed = useAppStore((s) => s.followed);
-	const questClaims = useAppStore((s) => s.questClaims);
 	const saveChatThread = useAppStore((s) => s.saveChatThread);
-	const indexConversationMessage = useAppStore((s) => s.indexConversationMessage);
 	const clearChatThread = useAppStore((s) => s.clearChatThread);
 	const removeMessageFromThread = useAppStore((s) => s.removeMessageFromThread);
-	const conversationMemory = useAppStore((s) => s.conversationMemory);
 	const route = useCurrentRoute();
 	const topic = (route.params as { topic?: string } | undefined)?.topic;
 	const P = usePersona(persona);
@@ -109,7 +98,6 @@ export function Chat() {
 					onPress: () => {
 						// Remove from UI first for instant feedback.
 						setMsgs((prev) => prev.filter((_, j) => j !== i));
-						// Sync to persistent store + strip from memory index.
 						removeMessageFromThread(threadId, i);
 					},
 				},
@@ -136,53 +124,23 @@ export function Chat() {
 			threadId,
 			[...msgs, { who: "me" as const, t: text }].filter((m) => m.t.trim().length > 0),
 		);
-		indexConversationMessage(threadId, { who: "me", t: text });
 
 		// Reserve the assistant bubble so chunks have a place to land.
 		setMsgs((m) => [...m, { who: "larva", t: "" }]);
 		let received = "";
-		const xp = xpFromDex(dex) + xpFromClaimedQuests(questClaims);
 		const history: ChatHistoryTurn[] = msgs
 			.map((m) => ({
 				role: m.who === "me" ? ("user" as const) : ("assistant" as const),
 				text: m.t,
 			}))
 			.filter((m) => m.text.trim().length > 0);
-		const recentCatches = [...catchLog]
-			.sort((a, b) => b.at - a.at)
-			.slice(0, 8)
-			.map((e) => ({
-				bugId: e.id,
-				bugName: bugName(language, e.id),
-				at: e.at,
-			}));
-		const memorySnippets = searchConversationMemories(conversationMemory, text, 6).map((hit) => ({
-			threadId: hit.entry.threadId,
-			who: hit.entry.who,
-			text: hit.entry.text,
-			at: hit.entry.createdAt,
-			keywords: hit.entry.keywords,
-		}));
-
 		try {
 			for await (const chunk of guardedChatAdapter.streamReply({
 				persona: P,
 				topic,
 				userText: text,
 				history,
-				userContext: {
-					language,
-					profileName: profile.name,
-					networkOn: profile.networkOn,
-					locationShareOn: profile.locationShareOn,
-					caughtSpecies: dex.size,
-					totalSpecies: allBugs().length,
-					xp,
-					streakDays: currentStreak(catchLog),
-					followedUsers: Array.from(followed).slice(0, 12),
-					recentCatches,
-				},
-				memorySnippets,
+				language,
 				signal: ctrl.signal,
 			})) {
 				if (ctrl.signal.aborted) return;
@@ -202,9 +160,6 @@ export function Chat() {
 				return copy;
 			});
 		} finally {
-			if (!ctrl.signal.aborted && received.trim().length > 0) {
-				indexConversationMessage(threadId, { who: "larva", t: received.trim() });
-			}
 			if (!ctrl.signal.aborted) setTyping(false);
 		}
 	};

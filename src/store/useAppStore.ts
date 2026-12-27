@@ -9,7 +9,6 @@ import { INITIAL_FOLLOWED } from "@/data/personProfiles";
 import { QUESTS } from "@/data/quests";
 import { getPackData, removeAllPacks } from "@/data/regionPacks";
 import { coerceLang, DEFAULT_LANG, type LangId, t } from "@/i18n";
-import { buildConversationMemoryEntry, type ConversationMemoryEntry } from "@/lib/conversationMemory";
 import { deleteAllPhotos, hasPhotos, photoFileUri, sweepPhotos } from "@/lib/photos";
 import { claimStateOf, claimsFromMaps, type QuestClaim, questProgressOf } from "@/lib/quests";
 import { type CatchEvent, currentStreak } from "@/lib/streak";
@@ -145,7 +144,6 @@ export type ActivityEntry =
 
 const ACTIVITY_CAP = 30;
 const ACTIVITY_MAX_AGE_MS = 30 * 24 * 3600 * 1000;
-const MEMORY_CAP = 1200;
 const STREAK_MILESTONES: ReadonlySet<number> = new Set([3, 7, 14, 30]);
 
 /**
@@ -171,13 +169,6 @@ export type ChatMessage = {
 type ChatThread = {
 	messages: ChatMessage[];
 	updatedAt: number;
-	/**
-	 * AI-generated summary of older turns (produced once history crosses
-	 * SUMMARY_THRESHOLD). Injected into the system prompt so recent turns
-	 * can drop to a shorter window without losing continuity. Cleared on
-	 * any message deletion so it's never stale.
-	 */
-	summary?: string;
 };
 
 type State = {
@@ -234,7 +225,6 @@ type State = {
 	/** Persisted chat transcripts keyed by `persona::topic`. */
 	chatThreads: Record<string, ChatThread>;
 	/** Searchable conversation index for cross-thread memory retrieval. */
-	conversationMemory: ConversationMemoryEntry[];
 	/** Region IDs for which the pack JSON + model .pte have been downloaded. */
 	installedRegions: string[];
 	/**
@@ -304,15 +294,9 @@ type Actions = {
 	 */
 	claimQuest: (id: string) => { reward: number } | null;
 	saveChatThread: (threadId: string, messages: ChatMessage[]) => void;
-	indexConversationMessage: (threadId: string, message: ChatMessage) => void;
 	clearChatThread: (threadId: string) => void;
 	clearConversationData: () => void;
-	/** Store an AI-generated summary for a thread's older context. */
-	updateThreadSummary: (threadId: string, summary: string) => void;
-	/**
-	 * Remove a single message by index from a thread and strip its memory
-	 * entry. Also clears the thread summary since it may now be stale.
-	 */
+	/** Remove a single message by index from a thread. */
 	removeMessageFromThread: (threadId: string, index: number) => void;
 	installRegion: (id: string, labelMap: Record<string, number>, version: number) => void;
 	uninstallRegion: (id: string) => void;
@@ -385,7 +369,6 @@ type Persisted = Pick<
 	| "backendSecret"
 	| "online"
 	| "chatThreads"
-	| "conversationMemory"
 	| "installedRegions"
 	| "activeRegion"
 	| "activeLabelMap"
@@ -422,7 +405,6 @@ type PersistedWire = {
 	backendSecret?: string;
 	online?: OnlineState;
 	chatThreads?: Record<string, ChatThread>;
-	conversationMemory?: ConversationMemoryEntry[];
 	installedRegions?: string[];
 	activeRegion?: string | null;
 	activeLabelMap?: Record<string, number>;
@@ -517,7 +499,6 @@ async function writeWire(name: string, value: StorageValue<Persisted>): Promise<
 		backendSecret: value.state.backendSecret,
 		online: value.state.online,
 		chatThreads: value.state.chatThreads,
-		conversationMemory: value.state.conversationMemory,
 		installedRegions: value.state.installedRegions,
 		activeRegion: value.state.activeRegion,
 		activeLabelMap: value.state.activeLabelMap,
@@ -601,7 +582,6 @@ const wireStorage: PersistStorage<Persisted> = {
 				backendSecret: wrapped.state.backendSecret ?? newBackendSecret(),
 				online: { ...EMPTY_ONLINE, ...wrapped.state.online },
 				chatThreads: wrapped.state.chatThreads ?? {},
-				conversationMemory: wrapped.state.conversationMemory ?? [],
 				installedRegions: wrapped.state.installedRegions ?? [],
 				// Older saves had no explicit choice: the first installed region was active.
 				activeRegion: wrapped.state.activeRegion ?? wrapped.state.installedRegions?.[0] ?? null,
@@ -661,7 +641,6 @@ export const useAppStore = create<AppStore>()(
 			hydrated: false,
 			loadFailed: false,
 			chatThreads: {},
-			conversationMemory: [],
 			installedRegions: [],
 			activeRegion: null,
 			activeLabelMap: {},
@@ -856,58 +835,25 @@ export const useAppStore = create<AppStore>()(
 					},
 				})),
 
-			indexConversationMessage: (threadId, message) =>
-				set((s) => {
-					const trimmed = message.t.trim();
-					if (!trimmed) return s;
-					const nextEntry = buildConversationMemoryEntry(threadId, {
-						who: message.who,
-						t: trimmed,
-					});
-					const next = [nextEntry, ...s.conversationMemory];
-					return {
-						conversationMemory: next.length > MEMORY_CAP ? next.slice(0, MEMORY_CAP) : next,
-					};
-				}),
-
 			clearChatThread: (threadId) =>
 				set((s) => {
 					if (!s.chatThreads[threadId]) return s;
 					const { [threadId]: _removed, ...rest } = s.chatThreads;
 					return {
 						chatThreads: rest,
-						conversationMemory: s.conversationMemory.filter((entry) => entry.threadId !== threadId),
 					};
 				}),
 
 			clearConversationData: () =>
 				set({
 					chatThreads: {},
-					conversationMemory: [],
-				}),
-
-			updateThreadSummary: (threadId, summary) =>
-				set((s) => {
-					const thread = s.chatThreads[threadId];
-					if (!thread) return s;
-					return {
-						chatThreads: {
-							...s.chatThreads,
-							[threadId]: { ...thread, summary },
-						},
-					};
 				}),
 
 			removeMessageFromThread: (threadId, index) =>
 				set((s) => {
 					const thread = s.chatThreads[threadId];
 					if (!thread?.messages[index]) return s;
-					const removedMsg = thread.messages[index]!;
 					const nextMessages = thread.messages.filter((_, i) => i !== index);
-					// Strip the corresponding memory entry by text+thread match.
-					// Text equality isn't unique in theory, but close enough for a
-					// single-device local store — duplicates are rare and harmless.
-					const nextMemory = s.conversationMemory.filter((e) => !(e.threadId === threadId && e.text === removedMsg.t));
 					return {
 						chatThreads: {
 							...s.chatThreads,
@@ -915,10 +861,8 @@ export const useAppStore = create<AppStore>()(
 								...thread,
 								messages: nextMessages,
 								updatedAt: Date.now(),
-								summary: undefined, // summary may reference the deleted message
 							},
 						},
-						conversationMemory: nextMemory,
 					};
 				}),
 
@@ -1087,7 +1031,6 @@ export const useAppStore = create<AppStore>()(
 					mapLocation: null,
 					questClaims: [],
 					chatThreads: {},
-					conversationMemory: [],
 					installedRegions: [],
 					activeRegion: null,
 					activeLabelMap: {},
@@ -1119,7 +1062,6 @@ export const useAppStore = create<AppStore>()(
 				backendSecret: s.backendSecret,
 				online: s.online,
 				chatThreads: s.chatThreads,
-				conversationMemory: s.conversationMemory,
 				installedRegions: s.installedRegions,
 				activeRegion: s.activeRegion,
 				activeLabelMap: s.activeLabelMap,
