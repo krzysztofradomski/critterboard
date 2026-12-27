@@ -1,0 +1,37 @@
+import { StyleSheet, Text, View } from "react-native";
+import { Sticker } from "@/components/Sticker";
+import names from "@/data/groupNames.json";
+import { useT } from "@/i18n/helpers";
+import type { WiderAnswer } from "@/lib/widerAnswer";
+import { useAppStore } from "@/store/useAppStore";
+import { PB } from "@/tokens/pb";
+
+const NAMES: Record<string, (typeof names)[keyof typeof names]> = names;
+
+/**
+ * What a scan knows when it isn't sure of the species: "It's a ground beetle", with the latin
+ * family below. Genera have no everyday names, so a genus goes by its family's.
+ */
+export function WiderLine({ wider }: { wider: WiderAnswer | undefined }) {
+	const t = useT();
+	const language = useAppStore((s) => s.language);
+	if (!wider) return null;
+	const name = NAMES[wider.level === "order" ? wider.order : wider.family]?.[language];
+	if (!name) return null; // a group from a newer pack than this app
+	const latin = [t(`wider.${wider.level}`, { latin: wider.latin })];
+	if (wider.level === "genus") latin.push(t("wider.family", { latin: wider.family }));
+	return (
+		<Sticker bg={PB.paper} rotate={-0.5} style={styles.card}>
+			<View accessible>
+				<Text style={styles.name}>{t("wider.itIs", { name })}</Text>
+				<Text style={styles.latin}>{latin.join(" · ")}</Text>
+			</View>
+		</Sticker>
+	);
+}
+
+const styles = StyleSheet.create({
+	card: { marginTop: 14, paddingVertical: 12, paddingHorizontal: 14 },
+	name: { fontSize: 20, lineHeight: 25, fontWeight: "800", color: PB.ink },
+	latin: { marginTop: 3, fontSize: 13, lineHeight: 18, fontStyle: "italic", color: PB.ink, opacity: 0.75 },
+});

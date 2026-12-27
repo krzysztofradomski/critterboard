@@ -978,3 +978,12 @@ Purpose: assemble the existing training documentation into a technical draft tha
 - [x] Load and classify with the int8 file in the app: Release build on the iPhone 17 simulator, int8 file swapped into Documents; same photo gives the same answer as fp32 (Harmonia axyridis, 76%)
 - [ ] Phone check on the 13 mini: load time and scan latency with int8
 - [ ] Ask: upload the int8 `.pte` and the corrected card to Hugging Face; deploy the website
+
+## Wider answers when the species isn't sure (2026-12-27)
+
+- [x] `widerAnswer`: adds up all scores by genus, family and order; the narrowest group with 80% wins
+- [x] Scan passes every score on; the three guesses shown and shared stay the same
+- [x] `groupNames.json`: 240 families and 26 orders in 4 languages, with a test over both packs
+- [x] "It's a ground beetle · family Carabidae" on Disambiguate and NoMatch (there instead of the companion's joke)
+- [ ] Set the cutoffs (`WIDER_SURE`, `SURE.tap`, `SURE.search`) from the measurements on fresh photos
+- [ ] Phone check: a real scan that ends in a wider answer

@@ -264,6 +264,12 @@
       "thisMystery": "diesem mysteriösen Insekt",
       "foot": "ID lief komplett auf dem Gerät · kein Foto verließ dein Telefon"
     },
+    "wider": {
+      "itIs": "Das ist {name}",
+      "genus": "Gattung {latin}",
+      "family": "Familie {latin}",
+      "order": "Ordnung {latin}"
+    },
     "noMatch": {
       "headTitle": "KEIN TREFFER",
       "heroTitle": "Konnte das nicht bestimmen.",

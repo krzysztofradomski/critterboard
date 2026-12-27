@@ -264,6 +264,12 @@
       "thisMystery": "este bicho misterioso",
       "foot": "ID ejecutada en el dispositivo · ninguna foto salió del teléfono"
     },
+    "wider": {
+      "itIs": "Es {name}",
+      "genus": "género {latin}",
+      "family": "familia {latin}",
+      "order": "orden {latin}"
+    },
     "noMatch": {
       "headTitle": "SIN COINCIDENCIA",
       "heroTitle": "No pude identificar este.",

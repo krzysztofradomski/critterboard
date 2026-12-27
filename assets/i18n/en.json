@@ -264,6 +264,12 @@
       "thisMystery": "this mystery bug",
       "foot": "ID ran fully on-device · no photo left your phone"
     },
+    "wider": {
+      "itIs": "It's {name}",
+      "genus": "genus {latin}",
+      "family": "family {latin}",
+      "order": "order {latin}"
+    },
     "noMatch": {
       "headTitle": "NO MATCH",
       "heroTitle": "Couldn't ID this one.",

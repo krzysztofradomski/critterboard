@@ -1,16 +1,17 @@
 import React from "react";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { chatOffered } from "@/ai/appleChat";
-import type { Aim } from "@/ai/scanCrops";
 import { Btn } from "@/components/Btn";
 import { BugIcon } from "@/components/BugIcon";
 import { CameraScene } from "@/components/CameraScene";
 import { IconBtn } from "@/components/IconBtn";
 import { NameItSheet } from "@/components/NameItSheet";
 import { Sticker } from "@/components/Sticker";
+import { WiderLine } from "@/components/WiderLine";
 import { findBug } from "@/data/bugs";
 import { bugName, useT } from "@/i18n/helpers";
 import { useChatAvailability } from "@/lib/useChatAvailability";
+import type { RouteParamMap } from "@/navigation/routes";
 import { usePersona } from "@/personas/hooks";
 import { useAppStore, useCurrentRoute } from "@/store/useAppStore";
 import { useNav } from "@/store/useNav";
@@ -24,10 +25,7 @@ export function Disambiguate() {
 	const t = useT();
 	const canChat = chatOffered(useChatAvailability());
 	const route = useCurrentRoute();
-	const params =
-		(route.params as
-			| { candidates?: string[]; confs?: number[]; photoUri?: string; top3?: string[]; top3p?: number[]; aim?: Aim }
-			| undefined) ?? {};
+	const params = (route.params as RouteParamMap["disambiguate"]) ?? {};
 	const scan = {
 		...(params.top3 ? { top3: params.top3 } : {}),
 		...(params.top3p ? { top3p: params.top3p } : {}),
@@ -85,6 +83,8 @@ export function Disambiguate() {
 					</View>
 				</Sticker>
 
+				<WiderLine wider={params.wider} />
+
 				<View style={styles.sectionRow}>
 					<Text style={styles.section}>{t("disambiguate.topCandidates")}</Text>
 					<Text style={styles.sectionHint}>{t("disambiguate.tapToConfirm")}</Text>
@@ -141,6 +141,7 @@ export function Disambiguate() {
 							go("nomatch", {
 								...scan,
 								top3: params.top3 ?? params.candidates,
+								...(params.wider ? { wider: params.wider } : {}),
 								...(params.photoUri ? { photoUri: params.photoUri } : {}),
 							})
 						}

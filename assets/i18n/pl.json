@@ -264,6 +264,12 @@
       "thisMystery": "ten tajemniczy owad",
       "foot": "ID w pełni na urządzeniu · żadne zdjęcie nie opuściło telefonu"
     },
+    "wider": {
+      "itIs": "To {name}",
+      "genus": "rodzaj {latin}",
+      "family": "rodzina {latin}",
+      "order": "rząd {latin}"
+    },
     "noMatch": {
       "headTitle": "BRAK DOPASOWANIA",
       "heroTitle": "Nie udało się rozpoznać.",

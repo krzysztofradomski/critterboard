@@ -1,13 +1,14 @@
 import React from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-import type { Aim } from "@/ai/scanCrops";
 import { Btn } from "@/components/Btn";
 import { IconBtn } from "@/components/IconBtn";
 import { NameItSheet } from "@/components/NameItSheet";
 import { Sticker } from "@/components/Sticker";
+import { WiderLine } from "@/components/WiderLine";
 import { PHOTO_TIPS } from "@/data/photoTips";
 import { VISION_MODEL } from "@/data/visionModel";
 import { useT } from "@/i18n/helpers";
+import type { RouteParamMap } from "@/navigation/routes";
 import { usePersona } from "@/personas/hooks";
 import { useAppStore, useCurrentRoute } from "@/store/useAppStore";
 import { useNav } from "@/store/useNav";
@@ -19,8 +20,7 @@ export function NoMatch() {
 	const P = usePersona(persona);
 	const t = useT();
 	const route = useCurrentRoute();
-	const params =
-		(route.params as { photoUri?: string; top3?: string[]; top3p?: number[]; aim?: Aim } | undefined) ?? {};
+	const params = (route.params as RouteParamMap["nomatch"]) ?? {};
 	const [nameItOpen, setNameItOpen] = React.useState(false);
 
 	return (
@@ -40,14 +40,19 @@ export function NoMatch() {
 					<Text style={styles.heroSub}>{t("noMatch.heroSub", { model: VISION_MODEL.name })}</Text>
 				</Sticker>
 
-				<Sticker bg={P.cardBg} rotate={1.2} style={{ marginTop: 14, paddingVertical: 10, paddingHorizontal: 12 }}>
-					<View style={{ flexDirection: "row", gap: 10, alignItems: "flex-start" }}>
-						<View style={[styles.snarkAvatar, { backgroundColor: PB.cream }]}>
-							<Text style={{ fontSize: 16 }}>{P.emoji}</Text>
+				{/* The companion's line jokes that nothing was found. */}
+				{params.wider ? (
+					<WiderLine wider={params.wider} />
+				) : (
+					<Sticker bg={P.cardBg} rotate={1.2} style={{ marginTop: 14, paddingVertical: 10, paddingHorizontal: 12 }}>
+						<View style={{ flexDirection: "row", gap: 10, alignItems: "flex-start" }}>
+							<View style={[styles.snarkAvatar, { backgroundColor: PB.cream }]}>
+								<Text style={{ fontSize: 16 }}>{P.emoji}</Text>
+							</View>
+							<Text style={styles.snark}>{P.noMatch}</Text>
 						</View>
-						<Text style={styles.snark}>{P.noMatch}</Text>
-					</View>
-				</Sticker>
+					</Sticker>
+				)}
 
 				<Text style={styles.section}>{t("noMatch.tryThis")}</Text>
 				<View style={styles.tipGrid}>
