@@ -10,8 +10,14 @@ describe("where a finished scan leads", () => {
 	it("a sure guess opens its species", () => {
 		expect(scanOutcome(guesses(0.91, 0.05), 33, shot)).toEqual({
 			name: "result",
-			sure: true,
-			params: { id: "bug0", conf: 91, top3: ["bug0", "bug1"], top3p: [0.91, 0.05], photoUri: "file:///shot.jpg" },
+			params: {
+				id: "bug0",
+				conf: 91,
+				sure: true,
+				top3: ["bug0", "bug1"],
+				top3p: [0.91, 0.05],
+				photoUri: "file:///shot.jpg",
+			},
 		});
 	});
 
@@ -22,11 +28,10 @@ describe("where a finished scan leads", () => {
 		});
 	});
 
-	it("a single unsure guess above the threshold is still shown", () => {
-		expect(scanOutcome(guesses(0.5, 0.2), 33, shot)).toMatchObject({
-			name: "result",
-			sure: false,
-			params: { conf: 50 },
+	it("a single unsure guess above the threshold is for the player to confirm", () => {
+		expect(scanOutcome(guesses(0.69, 0.2), 33, shot)).toMatchObject({
+			name: "disambiguate",
+			params: { candidates: ["bug0"], confs: [69], top3: ["bug0", "bug1"] },
 		});
 	});
 

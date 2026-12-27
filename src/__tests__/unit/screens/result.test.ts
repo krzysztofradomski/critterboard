@@ -43,7 +43,14 @@ const top = () => {
 };
 
 /** What a scan of a ladybird passes on. */
-const SCAN = { id: "lady", conf: 92, photoUri: "file:///shot.jpg", top3: ["lady", "harl"], top3p: [0.92, 0.03] };
+const SCAN = {
+	id: "lady",
+	conf: 92,
+	sure: true,
+	photoUri: "file:///shot.jpg",
+	top3: ["lady", "harl"],
+	top3p: [0.92, 0.03],
+};
 
 let unmount = async () => {};
 async function open(params: RouteParamMap["result"], caught: CatchEvent[] = []) {
@@ -67,6 +74,17 @@ describe("a fresh scan", () => {
 		expect(shows(LADY.latin)).toBe(true);
 		expect(shows("92%")).toBe(true);
 		expect(shows(`+${LADY.xp} XP`)).toBe(true);
+	});
+
+	it("says it is identified only when the model is sure", async () => {
+		await open(SCAN);
+		expect(shows(say("result.headTitle"))).toBe(true);
+		await unmount();
+		// Picked by the player from the "not quite sure" list.
+		await open({ ...SCAN, conf: 45, sure: undefined });
+		expect(shows(say("result.headTitle"))).toBe(false);
+		expect(shows(say("disambiguate.headTitle"))).toBe(true);
+		expect(button(say("result.addToDex"))).toBeDefined();
 	});
 
 	it("is added once: the button stays, and doesn't turn into Share under the finger", async () => {

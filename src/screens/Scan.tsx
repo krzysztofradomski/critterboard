@@ -312,8 +312,7 @@ export function Scan() {
 					if (!isOnTop(route)) return; // the player left Scan meanwhile
 					const next = scanOutcome(candidates, minConfidence, { photoUri, aim: aimRef.current });
 					if (next.name === "result") {
-						if (next.sure) haptics.success();
-						else haptics.select();
+						haptics.success();
 						go("result", next.params);
 					} else if (next.name === "disambiguate") {
 						haptics.select();

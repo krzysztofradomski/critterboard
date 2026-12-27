@@ -20,8 +20,17 @@ export type RouteParamMap = {
 	/**
 	 * top3/top3p: the model's guesses (bug ids) and their scores, offered first by "Name it yourself"
 	 * and sent with a shared training photo; aim: where the scan looked (view coordinates).
+	 * sure: the model was sure of a scan; without it the player picked the species.
 	 */
-	result: { id: string; photoUri?: string; conf?: number; top3?: string[]; top3p?: number[]; aim?: ScanAim };
+	result: {
+		id: string;
+		photoUri?: string;
+		conf?: number;
+		sure?: boolean;
+		top3?: string[];
+		top3p?: number[];
+		aim?: ScanAim;
+	};
 	chat: { topic?: string } | undefined;
 	dex: undefined;
 	/** `focus`: open on this point (e.g. a catch from the species card) instead of framing all pins. */

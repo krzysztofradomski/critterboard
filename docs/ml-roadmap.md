@@ -54,7 +54,7 @@ The `class_map.json` keys are taxon IDs; map them to `BUGS[].id` in `src/data/cl
 ### 1.4  Rewire `Scan` ⟶ `src/screens/Scan.tsx`
 
 - Shutter currently calls `nav.go('result', { id: hint })`.
-- After this change: shutter awaits `vision.classify(frame)` → routes to `Result` for the top candidate, or to `Disambiguate` if the spread between #1 and #2 is < 15 pp.
+- After this change: shutter awaits `vision.classify(frame)` → routes to `Result` ("IDENTIFIED!") only when it is sure: at least 70%, and 15 pp ahead of #2. Any other guess above the player's threshold goes to `Disambiguate` ("NOT QUITE SURE"), even a single one (`src/lib/scanOutcome.ts`).
 
 ### 1.5  Bench the round-trip
 

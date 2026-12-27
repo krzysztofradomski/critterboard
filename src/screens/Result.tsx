@@ -43,7 +43,7 @@ export function Result() {
 	const minConfidence = useAppStore((s) => s.profile.minConfidence);
 	const route = useCurrentRoute();
 	const params = route.params as
-		| { id?: string; photoUri?: string; conf?: number; top3?: string[]; top3p?: number[]; aim?: Aim }
+		| { id?: string; photoUri?: string; conf?: number; sure?: boolean; top3?: string[]; top3p?: number[]; aim?: Aim }
 		| undefined;
 	const id = params?.id ?? "mona";
 	const photoUri = params?.photoUri ?? null;
@@ -68,6 +68,7 @@ export function Result() {
 	const alreadyCaught = dex.has(bug.id);
 	// Only a fresh scan carries a model confidence; opening a bug from the Dex has none.
 	const conf = params?.conf;
+	const unsure = conf !== undefined && !params?.sure;
 	const tiles = factTiles(bug, language, t);
 	const order = orderKey(bug);
 	// One catch per species (a re-scan doesn't add another): its date and, when known, its place.
@@ -121,7 +122,9 @@ export function Result() {
 				<IconBtn onPress={back} accessibilityLabel={t("common.back")}>
 					←
 				</IconBtn>
-				<Text style={[styles.headTitle, { color: titleColor }]}>{t("result.headTitle")}</Text>
+				<Text style={[styles.headTitle, { color: titleColor }]}>
+					{t(unsure ? "disambiguate.headTitle" : "result.headTitle")}
+				</Text>
 				<View style={{ width: 38 }} />
 			</View>
 

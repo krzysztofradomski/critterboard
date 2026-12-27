@@ -7,7 +7,7 @@ const SURE = 0.7;
 const LEAD = 0.15;
 
 export type ScanOutcome =
-	| { name: "result"; sure: boolean; params: RouteParamMap["result"] }
+	| { name: "result"; params: RouteParamMap["result"] }
 	| { name: "disambiguate"; params: NonNullable<RouteParamMap["disambiguate"]> }
 	| { name: "nomatch"; params: NonNullable<RouteParamMap["nomatch"]> };
 
@@ -30,10 +30,10 @@ export function scanOutcome(
 	};
 	if (!top) return { name: "nomatch", params: extras };
 	const sure = top.confidence >= Math.max(SURE, floor) && (!second || top.confidence - second.confidence >= LEAD);
-	// One plausible species above the floor, just not a sure one: still a result, with its confidence.
-	if (sure || !second) {
-		return { name: "result", sure, params: { id: top.bugId, conf: Math.round(top.confidence * 100), ...extras } };
+	if (sure) {
+		return { name: "result", params: { id: top.bugId, conf: Math.round(top.confidence * 100), sure, ...extras } };
 	}
+	// Not sure, even of a single plausible species: the player confirms it.
 	return {
 		name: "disambiguate",
 		params: {
