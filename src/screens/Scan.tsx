@@ -37,6 +37,7 @@ import { getModelPath } from "@/data/regionPacks";
 import { bugName, useT } from "@/i18n/helpers";
 import { track } from "@/lib/analytics";
 import { haptics } from "@/lib/haptics";
+import { scanOutcome } from "@/lib/scanOutcome";
 import { isScanDoubleTap, type Point, type ScanTap } from "@/lib/scanTap";
 import { usePersona } from "@/personas/hooks";
 import { isOnTop, useAppStore, useCurrentRoute } from "@/store/useAppStore";
@@ -309,52 +310,17 @@ export function Scan() {
 				() => {
 					track("scan:complete"); // that a scan finished, never what it found
 					if (!isOnTop(route)) return; // the player left Scan meanwhile
-					// Anything under the user's floor can't be added to the Dex at all.
-					const floor = minConfidence / 100;
-					const viable = candidates.filter((c) => c.confidence >= floor);
-					const top = viable[0];
-					const second = viable[1];
-					const confident =
-						top && top.confidence >= Math.max(0.7, floor) && (!second || top.confidence - second.confidence >= 0.15);
-
-					// The model's guesses go along, for "Name it yourself" ("The model thought: …").
-					const top3 = candidates.slice(0, 3).map((c) => c.bugId);
-					const top3p = candidates.slice(0, 3).map((c) => c.confidence);
-					const shotAim = aimRef.current;
-					if (confident && top) {
-						haptics.success();
-						go("result", {
-							id: top.bugId,
-							conf: Math.round(top.confidence * 100),
-							top3,
-							top3p,
-							...(shotAim ? { aim: shotAim } : {}),
-							...(photoUri ? { photoUri } : {}),
-						});
-					} else if (viable.length >= 2) {
+					const next = scanOutcome(candidates, minConfidence, { photoUri, aim: aimRef.current });
+					if (next.name === "result") {
+						if (next.sure) haptics.success();
+						else haptics.select();
+						go("result", next.params);
+					} else if (next.name === "disambiguate") {
 						haptics.select();
-						go("disambiguate", {
-							candidates: viable.map((c) => c.bugId),
-							confs: viable.map((c) => Math.round(c.confidence * 100)),
-							top3,
-							top3p,
-							...(shotAim ? { aim: shotAim } : {}),
-							...(photoUri ? { photoUri } : {}),
-						});
-					} else if (top) {
-						// One plausible species above the floor, just not a sure one: show it with its confidence.
-						haptics.select();
-						go("result", {
-							id: top.bugId,
-							conf: Math.round(top.confidence * 100),
-							top3,
-							top3p,
-							...(shotAim ? { aim: shotAim } : {}),
-							...(photoUri ? { photoUri } : {}),
-						});
+						go("disambiguate", next.params);
 					} else {
 						haptics.warning();
-						go("nomatch", { top3, top3p, ...(shotAim ? { aim: shotAim } : {}), ...(photoUri ? { photoUri } : {}) });
+						go("nomatch", next.params);
 					}
 				},
 				Math.max(0, minHold),
