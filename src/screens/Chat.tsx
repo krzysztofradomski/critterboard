@@ -49,7 +49,7 @@ export function Chat() {
 	const dex = useAppStore((s) => s.dex);
 	const catchLog = useAppStore((s) => s.catchLog);
 	const followed = useAppStore((s) => s.followed);
-	const questClaimedAt = useAppStore((s) => s.questClaimedAt);
+	const questClaims = useAppStore((s) => s.questClaims);
 	const saveChatThread = useAppStore((s) => s.saveChatThread);
 	const indexConversationMessage = useAppStore((s) => s.indexConversationMessage);
 	const clearChatThread = useAppStore((s) => s.clearChatThread);
@@ -141,7 +141,7 @@ export function Chat() {
 		// Reserve the assistant bubble so chunks have a place to land.
 		setMsgs((m) => [...m, { who: "larva", t: "" }]);
 		let received = "";
-		const xp = xpFromDex(dex) + xpFromClaimedQuests(questClaimedAt);
+		const xp = xpFromDex(dex) + xpFromClaimedQuests(questClaims);
 		const history: ChatHistoryTurn[] = msgs
 			.map((m) => ({
 				role: m.who === "me" ? ("user" as const) : ("assistant" as const),

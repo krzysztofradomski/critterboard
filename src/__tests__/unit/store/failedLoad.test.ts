@@ -54,6 +54,29 @@ beforeEach(() => {
 	vi.mocked(AsyncStorage.removeItem).mockImplementation(async (k) => void disk.delete(k));
 });
 
+describe("quest rewards saved before quests reset", () => {
+	it("become claims: the XP stays, also for a quest that was finished but not collected", async () => {
+		const old = JSON.parse(SAVED);
+		Object.assign(old.state, {
+			questProgress: { q1: 3, q2: 1, q3: 0 },
+			questCompletedAt: { q1: 10, q2: 20 },
+			questClaimedAt: { q1: 15 },
+		});
+		disk.set(KEY, JSON.stringify(old));
+		const { useAppStore, flushPersistedState } = await launch();
+		const claims = [
+			{ id: "q1", at: 15 },
+			{ id: "q2", at: 20 },
+		];
+		expect(useAppStore.getState().questClaims).toEqual(claims);
+
+		useAppStore.getState().setLanguage("de");
+		await flushPersistedState();
+		expect(JSON.parse(disk.get(KEY)!).state.questClaims).toEqual(claims);
+		expect((await launch()).useAppStore.getState().questClaims).toEqual(claims);
+	});
+});
+
 describe("saved state that can't be read at launch", () => {
 	it("stays on the disk untouched, and a retry loads it", async () => {
 		disk.set(KEY, SAVED);

@@ -554,24 +554,6 @@
         "q3": "Ein Legendäres finden",
         "q4": "7-Tage-Serie"
       },
-      "completedLabels": {
-        "c1": "5 Bestäuber bestimmen",
-        "c2": "Schmetterling fangen",
-        "c3": "3-Tage-Serie",
-        "c4": "Erste Nacht-ID",
-        "c5": "10 in einer Woche bestimmen",
-        "c6": "Käfer fangen",
-        "c7": "Erster Fang"
-      },
-      "completedDates": {
-        "c1": "Heute",
-        "c2": "Gestern",
-        "c3": "vor 2 Tagen",
-        "c4": "9. Mai",
-        "c5": "6. Mai",
-        "c6": "2. Mai",
-        "c7": "12. Apr"
-      },
       "dialog": {
         "weeklyChip": "◆ WÖCHENTLICH",
         "dailyChip": "◇ TÄGLICH",

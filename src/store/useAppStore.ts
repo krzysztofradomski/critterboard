@@ -6,12 +6,12 @@ import { create } from "zustand";
 import { type PersistStorage, persist, type StorageValue } from "zustand/middleware";
 import { clearQueue, forgetShared } from "@/backend/trainingQueue";
 import { INITIAL_FOLLOWED } from "@/data/personProfiles";
-import { QUEST_RULES, QUESTS } from "@/data/quests";
+import { QUESTS } from "@/data/quests";
 import { getPackData, removeAllPacks } from "@/data/regionPacks";
 import { coerceLang, DEFAULT_LANG, type LangId, t } from "@/i18n";
 import { buildConversationMemoryEntry, type ConversationMemoryEntry } from "@/lib/conversationMemory";
 import { deleteAllPhotos, hasPhotos, photoFileUri, sweepPhotos } from "@/lib/photos";
-import { questsAdvancedBy } from "@/lib/quests";
+import { claimStateOf, claimsFromMaps, type QuestClaim, questProgressOf } from "@/lib/quests";
 import { type CatchEvent, currentStreak } from "@/lib/streak";
 import { isMainTab, ME_SUB_ALIAS, type RouteName, type RouteParamMap } from "@/navigation/routes";
 import { getPersonaName, type PersonaId } from "@/personas";
@@ -203,23 +203,8 @@ type State = {
 	 */
 	mapLocation: MapLocationCache | null;
 
-	/** Live quest counters, keyed by quest id. Resolved against templates by `useQuests`. */
-	questProgress: Record<string, number>;
-	/**
-	 * Epoch ms at which each quest first reached 100%. Sticky — once
-	 * stamped, the entry stays even if the rolling counter dips below the
-	 * target (a daily quest that hits goal then rolls over still shows in
-	 * the completed drawer). Empty on first run.
-	 */
-	questCompletedAt: Record<string, number>;
-	/**
-	 * Epoch ms at which each quest reward was claimed. Distinct from
-	 * `questCompletedAt`: a quest hits 100% automatically, but the XP
-	 * reward is only granted once the user taps Claim. Once claimed, the
-	 * quest can't be re-claimed (the entry is sticky for the lifetime of
-	 * the wipe).
-	 */
-	questClaimedAt: Record<string, number>;
+	/** Quest rewards collected so far. Progress is not stored: it is read from the catch log. */
+	questClaims: QuestClaim[];
 	/**
 	 * Device-local pseudonymous identity used by the backend adapter
 	 * (see `src/backend/`). Lazily generated on first run, persisted,
@@ -311,7 +296,7 @@ type Actions = {
 	/**
 	 * Claim a completed quest's reward. Returns the reward amount on
 	 * success, or null if the quest doesn't exist, isn't complete, or has
-	 * already been claimed. Caller uses the returned value to drive the
+	 * already been claimed this day or week. Caller uses the returned value to drive the
 	 * toast / haptic.
 	 */
 	claimQuest: (id: string) => { reward: number } | null;
@@ -336,24 +321,13 @@ type Actions = {
 	 * Identified by the event's `at` timestamp (unique per session).
 	 */
 	removeMapPin: (catchAt: number) => void;
-	/** Remove a species from the Dex: its catches, activity entries and kept photos. Quest progress and XP stay. */
+	/** Remove a species from the Dex: its catches, activity entries and kept photos. Collected quest rewards stay. */
 	removeFromDex: (bugId: string) => Promise<void>;
 };
 
 type AppStore = State & Actions;
 
 let toastTimer: ReturnType<typeof setTimeout> | null = null;
-
-/**
- * Initial quest progress: seed from the static template so the screen
- * shows the same numbers it always did on first launch. Once the user
- * catches a matching bug the store-side value supersedes the template.
- */
-function initialQuestProgress(): Record<string, number> {
-	const out: Record<string, number> = {};
-	for (const q of QUESTS) out[q.id] = q.progress;
-	return out;
-}
 
 /**
  * Generate a stable-ish id for activity entries. `at` + a tiny counter
@@ -401,9 +375,7 @@ type Persisted = Pick<
 	| "catchLog"
 	| "activityLog"
 	| "mapLocation"
-	| "questProgress"
-	| "questCompletedAt"
-	| "questClaimedAt"
+	| "questClaims"
 	| "backendUserId"
 	| "backendSecret"
 	| "online"
@@ -435,7 +407,8 @@ type PersistedWire = {
 	catchLog?: CatchEvent[];
 	activityLog?: ActivityEntry[];
 	mapLocation?: MapLocationCache | null;
-	questProgress?: Record<string, number>;
+	questClaims?: QuestClaim[];
+	/** Saved before quests reset; read once into `questClaims`. */
 	questCompletedAt?: Record<string, number>;
 	questClaimedAt?: Record<string, number>;
 	/** Backfilled to a fresh id for users persisted before the slice existed. */
@@ -533,9 +506,7 @@ async function writeWire(name: string, value: StorageValue<Persisted>): Promise<
 		catchLog: value.state.catchLog,
 		activityLog: value.state.activityLog,
 		mapLocation: value.state.mapLocation,
-		questProgress: value.state.questProgress,
-		questCompletedAt: value.state.questCompletedAt,
-		questClaimedAt: value.state.questClaimedAt,
+		questClaims: value.state.questClaims,
 		backendUserId: value.state.backendUserId,
 		backendSecret: value.state.backendSecret,
 		online: value.state.online,
@@ -617,9 +588,9 @@ const wireStorage: PersistStorage<Persisted> = {
 				catchLog: wrapped.state.catchLog ?? [],
 				activityLog: pruneActivity(wrapped.state.activityLog ?? []),
 				mapLocation: wrapped.state.mapLocation ?? null,
-				questProgress: { ...initialQuestProgress(), ...wrapped.state.questProgress },
-				questCompletedAt: wrapped.state.questCompletedAt ?? {},
-				questClaimedAt: wrapped.state.questClaimedAt ?? {},
+				questClaims:
+					wrapped.state.questClaims ??
+					claimsFromMaps(wrapped.state.questCompletedAt ?? {}, wrapped.state.questClaimedAt ?? {}),
 				backendUserId: wrapped.state.backendUserId ?? newBackendUserId(),
 				backendSecret: wrapped.state.backendSecret ?? newBackendSecret(),
 				online: { ...EMPTY_ONLINE, ...wrapped.state.online },
@@ -676,9 +647,7 @@ export const useAppStore = create<AppStore>()(
 			catchLog: [],
 			activityLog: [],
 			mapLocation: null,
-			questProgress: initialQuestProgress(),
-			questCompletedAt: {},
-			questClaimedAt: {},
+			questClaims: [],
 			backendUserId: newBackendUserId(),
 			backendSecret: newBackendSecret(),
 			online: EMPTY_ONLINE,
@@ -723,10 +692,9 @@ export const useAppStore = create<AppStore>()(
 			reset: (entry) => set({ stack: [entry] }),
 
 			/**
-			 * The hot path. A single catch ripples through four pieces of
+			 * The hot path. A single catch ripples through three pieces of
 			 * state at once: dex (uniqueness set), catchLog (timestamps for
-			 * streak math), questProgress (counters for matching quests),
-			 * activityLog (catch event + optional streak-milestone event).
+			 * streak math and quest progress), activityLog (catch event + optional streak-milestone event).
 			 *
 			 * Everything is computed before the `set` so the update is a
 			 * single atomic mutation.
@@ -748,16 +716,6 @@ export const useAppStore = create<AppStore>()(
 
 					const nextDex = s.dex.has(id) ? s.dex : new Set(s.dex).add(id);
 					const nextCatchLog = [...s.catchLog, event];
-
-					// Quest counters: only bump those advanced by this catch.
-					const advanced = questsAdvancedBy(id, s.questProgress);
-					let nextProgress = s.questProgress;
-					if (advanced.length > 0) {
-						nextProgress = { ...s.questProgress };
-						for (const qid of advanced) {
-							nextProgress[qid] = (nextProgress[qid] ?? 0) + 1;
-						}
-					}
 
 					// Activity log: every catch yields one entry. If today's first
 					// catch crosses a streak milestone, log a second.
@@ -781,31 +739,10 @@ export const useAppStore = create<AppStore>()(
 						});
 					}
 
-					// Stamp first-completion timestamps. Trait/rarity quests stamp
-					// when their counter crosses `total`; the q4 streak quest
-					// stamps when the post-catch streak reaches its target. Sticky
-					// — never clear once set, even if the counter rolls.
-					let nextCompleted = s.questCompletedAt;
-					let touchedCompleted = false;
-					for (const q of QUESTS) {
-						if (nextCompleted[q.id] !== undefined) continue;
-						const rule = QUEST_RULES[q.id];
-						const progress = rule?.kind === "streak" ? after : (nextProgress[q.id] ?? 0);
-						if (progress >= q.total) {
-							if (!touchedCompleted) {
-								nextCompleted = { ...nextCompleted };
-								touchedCompleted = true;
-							}
-							nextCompleted[q.id] = at;
-						}
-					}
-
 					return {
 						dex: nextDex,
 						catchLog: nextCatchLog,
-						questProgress: nextProgress,
 						activityLog: nextActivity,
-						...(touchedCompleted ? { questCompletedAt: nextCompleted } : {}),
 					};
 				}),
 
@@ -896,10 +833,9 @@ export const useAppStore = create<AppStore>()(
 				const s = get();
 				const quest = QUESTS.find((q) => q.id === id);
 				if (!quest) return null;
-				if (s.questClaimedAt[id] !== undefined) return null;
-				if (s.questCompletedAt[id] === undefined) return null;
-				const at = Date.now();
-				set({ questClaimedAt: { ...s.questClaimedAt, [id]: at } });
+				const live = { ...quest, progress: questProgressOf(quest, s.catchLog) };
+				if (claimStateOf(live, s.questClaims) !== "claimable") return null;
+				set({ questClaims: [...s.questClaims, { id, at: Date.now() }] });
 				return { reward: quest.reward };
 			},
 
@@ -1140,9 +1076,7 @@ export const useAppStore = create<AppStore>()(
 					catchLog: [],
 					activityLog: [],
 					mapLocation: null,
-					questProgress: initialQuestProgress(),
-					questCompletedAt: {},
-					questClaimedAt: {},
+					questClaims: [],
 					chatThreads: {},
 					conversationMemory: [],
 					installedRegions: [],
@@ -1171,9 +1105,7 @@ export const useAppStore = create<AppStore>()(
 				catchLog: s.catchLog,
 				activityLog: s.activityLog,
 				mapLocation: s.mapLocation,
-				questProgress: s.questProgress,
-				questCompletedAt: s.questCompletedAt,
-				questClaimedAt: s.questClaimedAt,
+				questClaims: s.questClaims,
 				backendUserId: s.backendUserId,
 				backendSecret: s.backendSecret,
 				online: s.online,

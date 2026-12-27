@@ -554,24 +554,6 @@
         "q3": "Encuentra un Legendario",
         "q4": "Racha de 7 días"
       },
-      "completedLabels": {
-        "c1": "Identifica 5 polinizadores",
-        "c2": "Captura una mariposa",
-        "c3": "Racha de 3 días",
-        "c4": "Primera ID nocturna",
-        "c5": "Identifica 10 en una semana",
-        "c6": "Captura un escarabajo",
-        "c7": "Primera Captura"
-      },
-      "completedDates": {
-        "c1": "Hoy",
-        "c2": "Ayer",
-        "c3": "hace 2 días",
-        "c4": "9 may",
-        "c5": "6 may",
-        "c6": "2 may",
-        "c7": "12 abr"
-      },
       "dialog": {
         "weeklyChip": "◆ SEMANAL",
         "dailyChip": "◇ DIARIA",

@@ -5,17 +5,16 @@ import { PB } from "@/tokens/pb";
 type QuestKind = "daily" | "weekly";
 
 /**
- * What does a quest count? Three flavours:
+ * What does a quest count, within its day or week? Three flavours:
  *
  *   - `trait`    — bump on catching a bug carrying the given trait
  *                  (e.g. q1: pollinator)
  *   - `rarity`   — bump on catching a bug at-or-above the given rarity
  *                  tier (e.g. q3: legendary)
- *   - `streak`   — progress is the current daily streak (q4); derived,
- *                  not stored
+ *   - `streak`   — progress is the current daily streak (q4)
  *
- * The store consults this table inside `catchBug` to figure out which
- * counters to bump. Quests with no entry here are inert.
+ * Progress is derived from the catch log (`questProgressOf`), never stored.
+ * Quests with no entry here are inert.
  */
 export type QuestRule = { kind: "trait"; trait: BugTrait } | { kind: "rarity"; rarity: Rarity } | { kind: "streak" };
 
@@ -49,27 +48,14 @@ export const QUESTS: Quest[] = [
 	{ id: "q4", progress: 0, total: 7, reward: 200, kind: "weekly" },
 ];
 
-/**
- * Completed quest as rendered in the drawer. Two shapes coexist:
- *
- *   - Seed entries (`id` like `c1..c7`) have no `completedAt`; the
- *     drawer renders their label/date from
- *     `quests.completedLabels.<id>` / `quests.completedDates.<id>`.
- *   - Real entries (`id` like `q1..q4`) carry a `completedAt` epoch ms
- *     stamped by `catchBug` the first time the quest hit 100%; the
- *     drawer renders their label from `quests.labels.<id>` and the date
- *     via `Intl.DateTimeFormat` in the active language.
- */
+/** A collected reward as listed in the "Completed quests" drawer. */
 export type CompletedQuest = {
 	id: string;
 	reward: number;
 	kind: QuestKind;
 	icon: string;
-	completedAt?: number;
+	completedAt: number;
 };
-
-/** Nothing is pre-completed: the drawer lists only quests the user finished. */
-export const COMPLETED_QUESTS: CompletedQuest[] = [];
 
 /**
  * Detail-screen metadata. Strings (`desc`, tips) are translation keys.

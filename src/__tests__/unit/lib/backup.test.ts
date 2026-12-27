@@ -8,9 +8,10 @@ const src = {
 		{ id: "lady", at: 1000, lat: 50, lng: 19, photoUri: "file:///x.jpg" },
 		{ id: "hcat", at: 2000 },
 	],
-	questProgress: { q1: 2 },
-	questCompletedAt: { q1: 5 },
-	questClaimedAt: {},
+	questClaims: [
+		{ id: "q2", at: 5 },
+		{ id: "q2", at: 200_000_000 },
+	],
 	persona: "larva" as const,
 	language: "pl" as const,
 	profile: { name: "Ola", minConfidence: 50, hapticsOn: false },
@@ -33,6 +34,20 @@ describe("backup file", () => {
 		expect(withKey?.identity?.userId).toBe("user-1234567890");
 	});
 
+	it("reads backups from before quests reset, and writes files those versions can still read", () => {
+		const file = JSON.parse(JSON.stringify(buildBackup(src, { includeIdentity: false })));
+		expect(file).toMatchObject({ questProgress: {}, questCompletedAt: {}, questClaimedAt: { q2: 200_000_000 } });
+		const { questClaims: _, ...old } = file;
+		const parsed = parseBackup(
+			JSON.stringify({ ...old, questCompletedAt: { q1: 5, q2: 6 }, questClaimedAt: { q1: 8 } }),
+		);
+		expect(parsed?.questClaims).toEqual([
+			{ id: "q1", at: 8 },
+			{ id: "q2", at: 6 },
+		]);
+		expect(parseBackup(JSON.stringify({ ...file, questClaims: [{ id: "q1", at: "x" }] }))).toBeNull();
+	});
+
 	it("rejects files that are not a valid backup", () => {
 		expect(parseBackup("not json")).toBeNull();
 		expect(parseBackup('{"schema":"other"}')).toBeNull();
@@ -49,9 +64,7 @@ describe("planRestore", () => {
 	const empty = {
 		dex: new Set<string>(),
 		catchLog: [],
-		questProgress: {},
-		questCompletedAt: {},
-		questClaimedAt: {},
+		questClaims: [],
 		persona: "snail" as const,
 		language: "en" as const,
 		profile: { name: "you", minConfidence: 33, hapticsOn: true },
@@ -69,18 +82,18 @@ describe("planRestore", () => {
 		expect((patch.dex as Set<string>).has("lady")).toBe(true);
 	});
 
-	it("merges instead of replacing: keeps newer local catches and the higher quest progress", () => {
+	it("merges instead of replacing: keeps newer local catches and quest claims", () => {
 		const cur = {
 			...empty,
 			dex: new Set(["stag"]),
 			catchLog: [{ id: "stag", at: 3000 }],
-			questProgress: { q1: 5 },
+			questClaims: [{ id: "q1", at: 7 }],
 			installedRegions: ["eu-ce"],
 		};
 		const { patch, summary } = planRestore(cur, backup);
 		expect(summary.catches).toBe(3);
 		expect((patch.dex as Set<string>).has("stag")).toBe(true);
-		expect((patch.questProgress as Record<string, number>).q1).toBe(5);
+		expect(patch.questClaims).toEqual([{ id: "q1", at: 7 }, ...src.questClaims]);
 		expect(summary.needsRegion).toBeNull();
 	});
 

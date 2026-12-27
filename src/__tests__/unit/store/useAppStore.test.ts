@@ -6,6 +6,7 @@ vi.mock("zustand/middleware", async (importOriginal) => {
 	return { ...mod, persist: (fn: unknown) => fn };
 });
 
+import type { QuestClaim } from "@/lib/quests";
 import { createCoalescedWriter, pruneActivity, useAppStore } from "@/store/useAppStore";
 
 const BASE_STATE = {
@@ -31,9 +32,7 @@ const BASE_STATE = {
 	catchLog: [] as import("@/lib/streak").CatchEvent[],
 	activityLog: [],
 	mapLocation: null,
-	questProgress: { q1: 0, q2: 0, q3: 0, q4: 0 },
-	questCompletedAt: {} as Record<string, number>,
-	questClaimedAt: {} as Record<string, number>,
+	questClaims: [] as QuestClaim[],
 	backendUserId: "test-id",
 	chatThreads: {},
 	conversationMemory: [],
@@ -117,22 +116,6 @@ describe("catchBug (U-ST-04 – U-ST-06)", () => {
 		expect(catchEntry).toBeDefined();
 	});
 
-	it("catching a pollinator advances q1 quest counter", () => {
-		useAppStore.getState().catchBug("hcat"); // hcat = pollinator
-		expect(useAppStore.getState().questProgress.q1).toBe(1);
-	});
-
-	it("catching a beetle+pollinator bug advances both q1 and q2", () => {
-		useAppStore.getState().catchBug("lady"); // lady = beetle + pollinator
-		expect(useAppStore.getState().questProgress.q1).toBe(1);
-		expect(useAppStore.getState().questProgress.q2).toBe(1);
-	});
-
-	it("completing q2 (total=1) stamps questCompletedAt", () => {
-		useAppStore.getState().catchBug("lady"); // lady is a beetle, q2 total=1
-		expect(useAppStore.getState().questCompletedAt.q2).toBeDefined();
-	});
-
 	it("U-ST-13: activityLog is capped at 50 entries", () => {
 		for (let i = 0; i < 60; i++) {
 			useAppStore.getState().catchBug("hcat");
@@ -167,7 +150,7 @@ describe("claimQuest (U-ST-07 – U-ST-08)", () => {
 		const result = useAppStore.getState().claimQuest("q2");
 		expect(result).not.toBeNull();
 		expect(result?.reward).toBe(40); // q2 reward = 40
-		expect(useAppStore.getState().questClaimedAt.q2).toBeDefined();
+		expect(useAppStore.getState().questClaims.map((c) => c.id)).toEqual(["q2"]);
 	});
 
 	it("U-ST-08: claimQuest on incomplete quest returns null", () => {
@@ -181,6 +164,22 @@ describe("claimQuest (U-ST-07 – U-ST-08)", () => {
 		useAppStore.getState().claimQuest("q2");
 		const second = useAppStore.getState().claimQuest("q2");
 		expect(second).toBeNull();
+	});
+
+	it("a daily quest can be earned and claimed again the next day", () => {
+		vi.useFakeTimers({ now: new Date("2026-07-15T12:00") });
+		try {
+			const { catchBug, claimQuest } = useAppStore.getState();
+			catchBug("lady");
+			expect(claimQuest("q2")).toEqual({ reward: 40 });
+			vi.setSystemTime(new Date("2026-07-16T12:00"));
+			expect(claimQuest("q2")).toBeNull(); // yesterday's beetle doesn't count today
+			catchBug("lady");
+			expect(claimQuest("q2")).toEqual({ reward: 40 });
+			expect(useAppStore.getState().questClaims).toHaveLength(2);
+		} finally {
+			vi.useRealTimers();
+		}
 	});
 });
 
@@ -517,14 +516,12 @@ describe("catchBug source", () => {
 });
 
 describe("self-named catches: once per species", () => {
-	it("ignores naming a species again that is already in the Dex (no extra catch, no quest progress)", () => {
+	it("ignores naming a species again that is already in the Dex (no extra catch, so no quest progress)", () => {
 		useAppStore.getState().catchBug("mona", { at: 20, source: "manual" });
 		const before = useAppStore.getState();
 		const logLen = before.catchLog.length;
-		const progress = { ...before.questProgress };
 		useAppStore.getState().catchBug("mona", { at: 21, source: "manual" });
 		expect(useAppStore.getState().catchLog.length).toBe(logLen);
-		expect(useAppStore.getState().questProgress).toEqual(progress);
 	});
 	it("still lets the model catch a species that was only named", () => {
 		useAppStore.getState().catchBug("hcat", { at: 30, source: "manual" });

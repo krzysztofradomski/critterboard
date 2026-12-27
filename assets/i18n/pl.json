@@ -554,24 +554,6 @@
         "q3": "Znajdź Legendarnego",
         "q4": "Passa 7 dni"
       },
-      "completedLabels": {
-        "c1": "Rozpoznaj 5 zapylaczy",
-        "c2": "Złap motyla",
-        "c3": "Passa 3 dni",
-        "c4": "Pierwsze nocne ID",
-        "c5": "Rozpoznaj 10 w tygodniu",
-        "c6": "Złap chrząszcza",
-        "c7": "Pierwsza Zdobycz"
-      },
-      "completedDates": {
-        "c1": "Dzisiaj",
-        "c2": "Wczoraj",
-        "c3": "2 dni temu",
-        "c4": "9 maja",
-        "c5": "6 maja",
-        "c6": "2 maja",
-        "c7": "12 kwi"
-      },
       "dialog": {
         "weeklyChip": "◆ TYGODNIOWE",
         "dailyChip": "◇ DZIENNE",

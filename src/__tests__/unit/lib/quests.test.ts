@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { QUEST_RULES } from "@/data/quests";
-import { catchSatisfiesRule, claimStateOf, questsAdvancedBy, rarityIndex } from "@/lib/quests";
+import { QUEST_RULES, QUESTS } from "@/data/quests";
+import {
+	catchSatisfiesRule,
+	claimStateOf,
+	claimsFromMaps,
+	mergeClaims,
+	periodStart,
+	questProgressOf,
+	rarityIndex,
+} from "@/lib/quests";
 
 describe("rarityIndex", () => {
 	it("common is the lowest (0)", () => {
@@ -58,56 +66,69 @@ describe("catchSatisfiesRule (U-Q-*)", () => {
 	});
 });
 
-describe("questsAdvancedBy (U-Q-*)", () => {
-	it("U-Q-01: empty progress — catching a pollinator advances q1", () => {
-		const advanced = questsAdvancedBy("hcat", {});
-		expect(advanced).toContain("q1");
+const at = (iso: string) => new Date(iso).getTime(); // local time
+const quest = (id: string) => QUESTS.find((q) => q.id === id)!;
+const WED = at("2026-07-15T12:00"); // a Wednesday
+const caught = (id: string, iso: string) => ({ id, at: at(iso) });
+
+describe("questProgressOf (U-Q-*)", () => {
+	it("U-Q-01: no catches, no progress", () => {
+		for (const q of QUESTS) expect(questProgressOf(q, [], WED)).toBe(0);
 	});
 
-	it("U-Q-02: pollinator catch advances q1 but not q2", () => {
-		const advanced = questsAdvancedBy("hcat", {});
-		expect(advanced).toContain("q1");
-		expect(advanced).not.toContain("q2");
-		expect(advanced).not.toContain("q3");
-		expect(advanced).not.toContain("q4");
+	it("U-Q-02, U-Q-03: counts matching catches only, up to the target", () => {
+		const log = [caught("hcat", "2026-07-15T08:00"), caught("lady", "2026-07-15T09:00")]; // pollinator, pollinator + beetle
+		expect(questProgressOf(quest("q1"), log, WED)).toBe(2);
+		expect(questProgressOf(quest("q2"), log, WED)).toBe(1);
+		expect(questProgressOf(quest("q2"), [...log, caught("lady", "2026-07-15T10:00")], WED)).toBe(1);
 	});
 
-	it("U-Q-03: beetle+pollinator bug advances both q1 and q2", () => {
-		// lady: traits = ['beetle', 'pollinator']
-		const advanced = questsAdvancedBy("lady", {});
-		expect(advanced).toContain("q1");
-		expect(advanced).toContain("q2");
+	it("U-Q-04: a daily quest counts from local midnight", () => {
+		const log = [caught("hcat", "2026-07-14T23:59"), caught("hcat", "2026-07-15T00:00")];
+		expect(questProgressOf(quest("q1"), log, WED)).toBe(1);
 	});
 
-	it("skips quests already at completion", () => {
-		// q1 total = 3; if progress is 3, it should not be advanced
-		const advanced = questsAdvancedBy("hcat", { q1: 3 });
-		expect(advanced).not.toContain("q1");
+	it("U-Q-08: the streak quest follows the streak, across weeks", () => {
+		const log = [10, 11, 12, 13, 14, 15].map((d) => caught("hcat", `2026-07-${d}T12:00`));
+		expect(questProgressOf(quest("q4"), log, WED)).toBe(6);
 	});
+});
 
-	it("uses stored progress over template default", () => {
-		// q2 total=1; if stored progress is already 1, skip
-		const advanced = questsAdvancedBy("lady", { q2: 1 });
-		expect(advanced).not.toContain("q2");
+describe("periodStart (U-Q-05)", () => {
+	it("a week starts on Monday, also seen from a Sunday and from the Monday itself", () => {
+		const monday = at("2026-07-13T00:00");
+		expect(periodStart("weekly", WED)).toBe(monday);
+		expect(periodStart("weekly", at("2026-07-19T23:59"))).toBe(monday);
+		expect(periodStart("weekly", monday)).toBe(monday);
 	});
 });
 
 describe("claimStateOf (U-Q-07)", () => {
-	it('returns "unready" when progress < total', () => {
-		expect(claimStateOf("q1", 2, 3, {})).toBe("unready");
+	const claims = [{ id: "q1", at: at("2026-07-15T09:00") }];
+
+	it("is unready below the target and claimable at it", () => {
+		expect(claimStateOf({ ...quest("q1"), progress: 2 }, [], WED)).toBe("unready");
+		expect(claimStateOf({ ...quest("q1"), progress: 3 }, [], WED)).toBe("claimable");
 	});
 
-	it('returns "claimable" when progress >= total and not yet claimed', () => {
-		expect(claimStateOf("q1", 3, 3, {})).toBe("claimable");
-		expect(claimStateOf("q1", 5, 3, {})).toBe("claimable"); // over-progress
+	it("is claimed for the rest of the day, and open again the next", () => {
+		expect(claimStateOf({ ...quest("q1"), progress: 3 }, claims, WED)).toBe("claimed");
+		expect(claimStateOf({ ...quest("q1"), progress: 3 }, claims, at("2026-07-16T00:00"))).toBe("claimable");
+	});
+});
+
+describe("quest claims", () => {
+	it("reads the old one-per-quest records: collected rewards, and those earned but not collected", () => {
+		expect(claimsFromMaps({ q1: 10, q2: 20 }, { q1: 15 })).toEqual([
+			{ id: "q1", at: 15 },
+			{ id: "q2", at: 20 },
+		]);
 	});
 
-	it('returns "claimed" when quest is already in claimed record', () => {
-		expect(claimStateOf("q1", 3, 3, { q1: 1234567890 })).toBe("claimed");
-	});
-
-	it('"claimed" takes priority over progress state', () => {
-		// Even if progress < total, if claimed exists it shows claimed
-		expect(claimStateOf("q1", 0, 3, { q1: 1234567890 })).toBe("claimed");
+	it("merges two lists, keeping one claim per quest and period", () => {
+		const morning = { id: "q2", at: at("2026-07-15T08:00") };
+		const evening = { id: "q2", at: at("2026-07-15T20:00") };
+		const nextDay = { id: "q2", at: at("2026-07-16T08:00") };
+		expect(mergeClaims([morning], [evening, nextDay])).toEqual([morning, nextDay]);
 	});
 });

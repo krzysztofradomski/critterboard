@@ -216,7 +216,7 @@ worker/
 | U-ST-04 | `catchBug(bug)` adds to dex | bug not in dex | dex has bug, XP increased |
 | U-ST-05 | `catchBug` duplicate → XP still awarded | bug already in dex | XP increases, dex unchanged |
 | U-ST-06 | `catchBug` emits activity log entry | any bug | activityLog has new entry |
-| U-ST-07 | `claimQuest` marks quest claimed | completed quest | `questClaimedAt` updated |
+| U-ST-07 | `claimQuest` marks quest claimed | completed quest | added to `questClaims` |
 | U-ST-08 | `claimQuest` on incomplete quest → no-op | progress < goal | state unchanged |
 | U-ST-09 | `setPersona` changes persona + logs activity | valid persona id | persona updated, activity entry |
 | U-ST-10 | `wipeAll()` resets progression | dex/catchLog non-empty | dex `{}`, catchLog `[]` |
@@ -345,7 +345,7 @@ worker/
 |---|-----------|-------|----------|
 | S-QU-01 | Shows all active quests | store with quests | 4 quest cards |
 | S-QU-02 | Progress displayed per quest | partial progress | progress bars correct |
-| S-QU-03 | Claim button flows through store | complete quest → press Claim | `questClaimedAt` set, XP added |
+| S-QU-03 | Claim button flows through store | complete quest → press Claim | added to `questClaims`, XP added |
 | S-QU-04 | Already-claimed quest shows "Claimed" | quest claimed | button replaced by label |
 | S-QU-05 | Daily quests show time until reset | any state | "Resets in Xh" label |
 

@@ -74,18 +74,17 @@ describe("xpFromDex (U-L-*)", () => {
 });
 
 describe("xpFromClaimedQuests", () => {
-	it("returns 0 for empty claimed record", () => {
-		expect(xpFromClaimedQuests({})).toBe(0);
+	it("returns 0 without claims", () => {
+		expect(xpFromClaimedQuests([])).toBe(0);
 	});
 
 	it("sums rewards for known quest ids", () => {
-		// q1 reward = 75, q2 reward = 40
-		const xp = xpFromClaimedQuests({ q1: 1000, q2: 2000 });
-		expect(xp).toBe(115);
+		// q1 reward = 75, q2 reward = 40; a quest claimed on two days counts twice
+		expect(xpFromClaimedQuests([{ id: "q1" }, { id: "q2" }, { id: "q2" }])).toBe(155);
 	});
 
 	it("silently skips unknown quest ids", () => {
-		const xp = xpFromClaimedQuests({ q1: 1000, "ghost-quest": 9999 });
+		const xp = xpFromClaimedQuests([{ id: "q1" }, { id: "ghost-quest" }]);
 		expect(xp).toBe(75);
 	});
 });

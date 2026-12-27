@@ -554,24 +554,6 @@
         "q3": "Find a Legendary",
         "q4": "7-day streak"
       },
-      "completedLabels": {
-        "c1": "Identify 5 pollinators",
-        "c2": "Catch a butterfly",
-        "c3": "3-day streak",
-        "c4": "First night-time ID",
-        "c5": "Identify 10 in a week",
-        "c6": "Catch a beetle",
-        "c7": "First Catch"
-      },
-      "completedDates": {
-        "c1": "Today",
-        "c2": "Yesterday",
-        "c3": "2 days ago",
-        "c4": "May 09",
-        "c5": "May 06",
-        "c6": "May 02",
-        "c7": "Apr 12"
-      },
       "dialog": {
         "weeklyChip": "◆ WEEKLY",
         "dailyChip": "◇ DAILY",

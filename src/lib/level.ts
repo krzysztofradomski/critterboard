@@ -82,18 +82,12 @@ export function xpFromDex(dex: Iterable<string>): number {
 }
 
 /**
- * Pure: sum of quest rewards over every quest id present in
- * `questClaimedAt`. Stacks with `xpFromDex` so claiming a +75 XP quest
- * after catching 3 pollinators rewards the bug XP AND the quest XP.
- * Unknown ids (e.g. a deleted seed quest in old persisted state) are
- * silently skipped.
+ * Pure: sum of the rewards of every claim, so a daily quest claimed on two days counts twice.
+ * Stacks with `xpFromDex`. Unknown ids (a quest since removed) are silently skipped.
  */
-export function xpFromClaimedQuests(claimed: Record<string, number>): number {
+export function xpFromClaimedQuests(claims: ReadonlyArray<{ id: string }>): number {
 	let total = 0;
-	for (const id of Object.keys(claimed)) {
-		const q = QUESTS.find((x) => x.id === id);
-		if (q) total += q.reward;
-	}
+	for (const { id } of claims) total += QUESTS.find((q) => q.id === id)?.reward ?? 0;
 	return total;
 }
 
@@ -156,7 +150,7 @@ export function formatXp(xp: number): string {
 export function useXp(): number {
 	const dex = useAppStore((s) => s.dex);
 	const catchLog = useAppStore((s) => s.catchLog);
-	const claimed = useAppStore((s) => s.questClaimedAt);
+	const claimed = useAppStore((s) => s.questClaims);
 	return useMemo(
 		() => xpFromDex(scoredSpecies(dex, catchLog)) + xpFromClaimedQuests(claimed),
 		[dex, catchLog, claimed],

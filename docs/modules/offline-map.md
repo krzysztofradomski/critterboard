@@ -82,4 +82,4 @@ Catches made at the same spot (within ~50 m, `pinsNear` in `src/screens/mapGeo.t
 
 ## Removing a Dex entry
 
-Result (opened from the Dex or Home, not from a fresh scan) has a "Remove from Dex" button. It calls `removeFromDex(bugId)`: drops the species from the Dex, its catches and activity entries, and deletes its kept photos. Quest progress and XP stay, and catches already uploaded stay online until the user deletes their online data in Brains.
+Result (opened from the Dex or Home, not from a fresh scan) has a "Remove from Dex" button. It calls `removeFromDex(bugId)`: drops the species from the Dex, its catches and activity entries, and deletes its kept photos. Collected quest rewards stay, and catches already uploaded stay online until the user deletes their online data in Brains.

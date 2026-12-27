@@ -17,6 +17,9 @@ function formatShortDate(at: number, lang: string): string {
 	}
 }
 
+/** The list isn't virtualised: show the latest rewards, the header counts them all. */
+const MAX_ROWS = 50;
+
 export function CompletedDrawer({
 	open,
 	onToggle,
@@ -48,12 +51,11 @@ export function CompletedDrawer({
 			</Pressable>
 			{open && items.length > 0 && (
 				<View style={styles.list}>
-					{items.map((it) => {
-						const isReal = it.completedAt !== undefined;
-						const label = isReal ? t(`quests.labels.${it.id}`) : t(`quests.completedLabels.${it.id}`);
-						const date = isReal ? formatShortDate(it.completedAt!, lang) : t(`quests.completedDates.${it.id}`);
+					{items.slice(0, MAX_ROWS).map((it) => {
+						const label = t(`quests.labels.${it.id}`);
+						const date = formatShortDate(it.completedAt, lang);
 						return (
-							<View key={it.id} style={styles.item}>
+							<View key={`${it.id}:${it.completedAt}`} style={styles.item}>
 								<View style={[styles.itemIcon, { backgroundColor: it.kind === "weekly" ? PB.purple : PB.green }]}>
 									<Text style={styles.itemIconText}>{it.icon}</Text>
 								</View>

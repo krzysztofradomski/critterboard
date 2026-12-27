@@ -1,5 +1,6 @@
 import type { LangId } from "@/i18n";
 import { isKnownLang } from "@/i18n";
+import { claimsFromMaps, mergeClaims, type QuestClaim } from "@/lib/quests";
 import type { CatchEvent } from "@/lib/streak";
 import { PERSONA_IDS, type PersonaId } from "@/personas";
 import type { Profile } from "@/store/useAppStore";
@@ -7,8 +8,7 @@ import type { Profile } from "@/store/useAppStore";
 /**
  * A manual, file-based backup: nothing is stored anywhere but where the user puts the file.
  *
- * Restoring MERGES into what is on the phone (Dex and catches are unions, quest progress keeps the
- * higher value), so importing never destroys newer data. Sharing choices (Network, leaderboard,
+ * Restoring MERGES into what is on the phone (Dex, catches and quest claims are unions), so importing never destroys newer data. Sharing choices (Network, leaderboard,
  * location sharing, crash reports) are deliberately NOT restored: after a restore everything
  * online is off until the user turns it on again. Photos and chat history are not included.
  */
@@ -23,9 +23,7 @@ export type Backup = {
 	dex: string[];
 	/** `id` is the species id, as in the app's catch log. Photos are not included. */
 	catchLog: Array<{ id: string; at: number; lat?: number; lng?: number; source?: "manual" }>;
-	questProgress: Record<string, number>;
-	questCompletedAt: Record<string, number>;
-	questClaimedAt: Record<string, number>;
+	questClaims: QuestClaim[];
 	persona: PersonaId;
 	language: LangId;
 	settings: { name: string; minConfidence: number; hapticsOn: boolean };
@@ -35,12 +33,17 @@ export type Backup = {
 	identity?: { userId: string; secret: string };
 };
 
-type Source = {
-	dex: ReadonlySet<string>;
-	catchLog: ReadonlyArray<CatchEvent>;
+/** Quest fields of files written before quests reset. Still written: those versions reject a file without them. */
+type LegacyQuests = {
 	questProgress: Record<string, number>;
 	questCompletedAt: Record<string, number>;
 	questClaimedAt: Record<string, number>;
+};
+
+type Source = {
+	dex: ReadonlySet<string>;
+	catchLog: ReadonlyArray<CatchEvent>;
+	questClaims: ReadonlyArray<QuestClaim>;
 	persona: PersonaId;
 	language: LangId;
 	profile: Pick<Profile, "name" | "minConfidence" | "hapticsOn">;
@@ -49,8 +52,8 @@ type Source = {
 	backendSecret: string;
 };
 
-export function buildBackup(src: Source, opts: { includeIdentity: boolean }, now = Date.now()): Backup {
-	const backup: Backup = {
+export function buildBackup(src: Source, opts: { includeIdentity: boolean }, now = Date.now()) {
+	const backup: Backup & LegacyQuests = {
 		schema: BACKUP_SCHEMA,
 		exportedAt: new Date(now).toISOString(),
 		dex: [...src.dex].sort(),
@@ -60,9 +63,10 @@ export function buildBackup(src: Source, opts: { includeIdentity: boolean }, now
 			...(c.lat !== undefined && c.lng !== undefined ? { lat: c.lat, lng: c.lng } : {}),
 			...(c.source === "manual" ? { source: "manual" as const } : {}),
 		})),
-		questProgress: src.questProgress,
-		questCompletedAt: src.questCompletedAt,
-		questClaimedAt: src.questClaimedAt,
+		questClaims: [...src.questClaims],
+		questProgress: {},
+		questCompletedAt: {},
+		questClaimedAt: Object.fromEntries(src.questClaims.map((c) => [c.id, c.at])),
 		persona: src.persona,
 		language: src.language,
 		settings: {
@@ -92,6 +96,21 @@ const numMap = (v: unknown): Record<string, number> | null => {
 	}
 	return out;
 };
+
+function claimsFrom(r: Record<string, unknown>): QuestClaim[] | null {
+	if (r.questClaims === undefined) {
+		const completedAt = numMap(r.questCompletedAt);
+		const claimedAt = numMap(r.questClaimedAt);
+		return completedAt && claimedAt && claimsFromMaps(completedAt, claimedAt);
+	}
+	if (!Array.isArray(r.questClaims) || r.questClaims.length > MAX_CATCHES) return null;
+	const out: QuestClaim[] = [];
+	for (const c of r.questClaims as Array<Record<string, unknown> | null>) {
+		if (typeof c?.id !== "string" || !ID_RE.test(c.id) || !isNum(c.at)) return null;
+		out.push({ id: c.id, at: c.at });
+	}
+	return out;
+}
 
 /** Validate untrusted file contents. Returns null for anything that isn't a Critterboard backup we understand. */
 export function parseBackup(text: string): Backup | null {
@@ -123,10 +142,8 @@ export function parseBackup(text: string): Backup | null {
 			...(c.source === "manual" ? { source: "manual" as const } : {}),
 		});
 	}
-	const questProgress = numMap(r.questProgress);
-	const questCompletedAt = numMap(r.questCompletedAt);
-	const questClaimedAt = numMap(r.questClaimedAt);
-	if (!questProgress || !questCompletedAt || !questClaimedAt) return null;
+	const questClaims = claimsFrom(r);
+	if (!questClaims) return null;
 
 	const s = r.settings as Record<string, unknown> | undefined;
 	if (
@@ -146,9 +163,7 @@ export function parseBackup(text: string): Backup | null {
 		exportedAt: typeof r.exportedAt === "string" ? r.exportedAt : "",
 		dex: r.dex as string[],
 		catchLog,
-		questProgress,
-		questCompletedAt,
-		questClaimedAt,
+		questClaims,
 		persona: r.persona as PersonaId,
 		language: r.language,
 		settings: {
@@ -186,22 +201,13 @@ export function planRestore(cur: Current, backup: Backup): { patch: Record<strin
 		dex.add(c.id);
 	});
 
-	const maxMap = (a: Record<string, number>, b: Record<string, number>) => {
-		const out = { ...a };
-		for (const [k, v] of Object.entries(b)) out[k] = Math.max(out[k] ?? 0, v);
-		return out;
-	};
-	const unionMap = (a: Record<string, number>, b: Record<string, number>) => ({ ...b, ...a });
-
 	// Adopt the backed-up online identity only if this phone has no online data of its own to lose.
 	const adoptedIdentity = !!backup.identity && !cur.online.hasData && backup.identity.userId !== cur.backendUserId;
 
 	const patch: Record<string, unknown> = {
 		dex,
 		catchLog,
-		questProgress: maxMap(cur.questProgress, backup.questProgress),
-		questCompletedAt: unionMap(cur.questCompletedAt, backup.questCompletedAt),
-		questClaimedAt: unionMap(cur.questClaimedAt, backup.questClaimedAt),
+		questClaims: mergeClaims(cur.questClaims, backup.questClaims),
 		persona: backup.persona,
 		language: backup.language,
 		settings: backup.settings,
