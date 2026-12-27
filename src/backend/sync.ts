@@ -112,18 +112,18 @@ export function syncCatches(): Promise<void> {
 }
 
 /**
- * Tell the server this user is hidden (used before Network goes off while the profile stays online).
- * A failure isn't dropped: it stays owed and `settleOwedCleanups` retries it.
+ * Tell the server this user is hidden (used when Network goes off while the profile stays online).
+ * It is owed until it worked: `settleOwedCleanups` retries it.
  */
 export async function hideOnlineProfile(): Promise<boolean> {
-	const { profile } = useAppStore.getState();
+	const { profile, setOnline } = useAppStore.getState();
+	setOnline({ hideOwed: true });
 	try {
 		await backend.syncProfile({ displayName: profile.name, leaderboardVisible: false, country: "private" });
-		useAppStore.getState().setOnline({ hideOwed: false });
+		setOnline({ hideOwed: false });
 		return true;
 	} catch {
-		useAppStore.getState().setOnline({ hideOwed: true });
-		return false;
+		return false; // stays owed
 	}
 }
 

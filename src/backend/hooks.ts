@@ -249,20 +249,17 @@ export function useSyncProfile(): void {
  * pipeline — fans out feed events to followers server-side.
  */
 export function usePublishCatch(): (bugId: string, at: number, lat?: number, lng?: number) => void {
-	const networkOn = useAppStore((s) => s.profile.networkOn);
-
-	return useCallback(
-		(bugId, at, lat, lng) => {
-			if (!networkOn) return;
-			// A self-named species never goes online (the batch sync skips it too).
-			const ev = useAppStore.getState().catchLog.find((c) => c.id === bugId && c.at === at);
-			if (ev?.source === "manual") return;
-			const input = lat != null && lng != null ? { bugId, at, lat, lng } : { bugId, at };
-			// Not lost when it fails: it stays pending in the catch log and the batch upload picks it up.
-			void publishCatch(input).catch(() => void syncCatches());
-		},
-		[networkOn],
-	);
+	return useCallback((bugId, at, lat, lng) => {
+		// Read now: a catch waits for its position first, and Network may have gone off meanwhile.
+		const { catchLog, profile } = useAppStore.getState();
+		if (!profile.networkOn) return;
+		// A self-named species never goes online (the batch sync skips it too).
+		const ev = catchLog.find((c) => c.id === bugId && c.at === at);
+		if (ev?.source === "manual") return;
+		const input = lat != null && lng != null ? { bugId, at, lat, lng } : { bugId, at };
+		// Not lost when it fails: it stays pending in the catch log and the batch upload picks it up.
+		void publishCatch(input).catch(() => void syncCatches());
+	}, []);
 }
 
 // ──────────────────────────────────────────────────────────────────────────

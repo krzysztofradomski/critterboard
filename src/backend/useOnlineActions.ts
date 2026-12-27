@@ -104,11 +104,13 @@ export function useOnlineActions() {
 					text: t("settings.sync.offKeep"),
 					// Hidden means hidden: this switches location sharing off, so the stored locations go
 					// too (else the catches would stay on other players' maps). A failed clear is retried.
-					onPress: () =>
+					// Off first: a catch added while the server is asked must not go up any more.
+					onPress: () => {
+						turnOff();
 						void Promise.all([hideOnlineProfile(), clearOnlineLocations()]).then(([ok]) => {
 							if (!ok) showToast({ text: t("settings.sync.hideFailed"), icon: "⚠️", bg: PB.red });
-							turnOff();
-						}),
+						});
+					},
 				},
 				{
 					text: t("settings.sync.offDelete"),
