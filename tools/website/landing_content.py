@@ -17,13 +17,13 @@ LANDING = {
      ("What works without a connection", [
        ("ul", ["<b>Identification:</b> take a photo and get a species name with a confidence score.",
                "<b>Your collection:</b> every catch goes into your Dex with its species card: habitat, size, range and diet.",
-               "<b>The map:</b> an offline map of Europe with a pin for each catch.",
+               "<b>The map:</b> an offline map of Europe or North America with a pin for each catch.",
                "<b>The game:</b> XP, quests, badges and streaks."])]),
      ("How it can work offline", [
        "Critterboard downloads a small image-recognition model once and runs it on your phone. The photo doesn't have to go to a server and back, so there is nothing to wait for and nothing to upload.",
-       "The model is trained for one region. The first pack covers Central Europe and knows about 1,000 species, mostly insects, plus common spiders and their relatives."]),
+       "There is a pack for each region. The Europe pack knows 1,177 species and the North America pack 1,194: mostly insects, plus spiders and their relatives, slugs and snails."]),
      ("Before you set off", [
-       "Download the Central Europe pack on Wi-Fi. It is about 80 MB: 24 MB for the model and 56 MB for the map. After that you can switch the connection off."]),
+       "Download the pack for your region on Wi-Fi: 91 MB for Europe or 80 MB for North America. That includes the model, the species icons and the map. After that you can switch the connection off."]),
      ("What still needs internet", [
        ("ul", ["Downloading or updating a pack.",
                "Rankings, friends and shared sightings. They are optional and off by default.",
@@ -33,7 +33,7 @@ LANDING = {
    ],
    faq=[("Is it free?", "Yes. There are no ads, subscriptions or in-app purchases, and the code is open source under the MIT license."),
         ("Do I need an account?", "No. Install the app, download the pack and start."),
-        ("Which countries does it cover?", "The first pack is for Central Europe. Other regions are planned.")]),
+        ("Which countries does it cover?", "There are two packs, Europe and North America. Other regions are planned.")]),
  "pl": dict(
    nav="Rozpoznawanie offline",
    title="Rozpoznawanie owadów offline – aplikacja Critterboard",
@@ -45,13 +45,13 @@ LANDING = {
      ("Co działa bez połączenia", [
        ("ul", ["<b>Rozpoznawanie:</b> robisz zdjęcie i dostajesz nazwę gatunku wraz z pewnością wyniku.",
                "<b>Kolekcja:</b> każde znalezisko trafia do Dexa razem z kartą gatunku: siedlisko, rozmiar, zasięg i pokarm.",
-               "<b>Mapa:</b> mapa Europy offline z pinezką przy każdym znalezisku.",
+               "<b>Mapa:</b> mapa Europy lub Ameryki Północnej offline z pinezką przy każdym znalezisku.",
                "<b>Gra:</b> XP, zadania, odznaki i passa."])]),
      ("Dlaczego to działa offline", [
        "Critterboard raz pobiera mały model rozpoznawania obrazu i uruchamia go w telefonie. Zdjęcie nie musi wędrować na serwer i z powrotem, więc nie ma na co czekać ani czego wysyłać.",
-       "Model jest przygotowany dla konkretnego regionu. Pierwszy pakiet obejmuje Europę Środkową i zna około 1000 gatunków: głównie owady, a do tego pospolite pająki i ich krewnych."]),
+       "Każdy region ma swój pakiet. Pakiet Europa zna 1177 gatunków, a Ameryka Północna 1194: głównie owady, a do tego pająki i ich krewnych oraz ślimaki."]),
      ("Zanim ruszysz w teren", [
-       "Pobierz pakiet Europy Środkowej przez Wi-Fi. Zajmuje około 80 MB: 24 MB to model, a 56 MB mapa. Potem możesz wyłączyć internet."]),
+       "Pobierz pakiet swojego regionu przez Wi-Fi: Europa zajmuje 91 MB, a Ameryka Północna 80 MB. W środku są model, ikony gatunków i mapa. Potem możesz wyłączyć internet."]),
      ("Do czego internet jest potrzebny", [
        ("ul", ["Do pobrania lub aktualizacji pakietu.",
                "Do rankingów, znajomych i wspólnych obserwacji. Są opcjonalne i domyślnie wyłączone.",
@@ -61,7 +61,7 @@ LANDING = {
    ],
    faq=[("Czy aplikacja jest darmowa?", "Tak. Nie ma reklam, abonamentu ani zakupów w aplikacji, a kod jest otwarty na licencji MIT."),
         ("Czy muszę zakładać konto?", "Nie. Instalujesz aplikację, pobierasz pakiet i zaczynasz."),
-        ("Jakie kraje obejmuje?", "Pierwszy pakiet dotyczy Europy Środkowej. Kolejne regiony są w planach.")]),
+        ("Jakie kraje obejmuje?", "Są dwa pakiety: Europa i Ameryka Północna. Kolejne regiony są w planach.")]),
  "de": dict(
    nav="Offline bestimmen",
    title="Insekten bestimmen ohne Internet – Critterboard-App",
@@ -73,13 +73,13 @@ LANDING = {
      ("Was ohne Verbindung funktioniert", [
        ("ul", ["<b>Bestimmung:</b> Foto machen und den Artnamen samt Trefferwahrscheinlichkeit bekommen.",
                "<b>Deine Sammlung:</b> Jeder Fund landet mit Artkarte im Dex: Lebensraum, Größe, Verbreitung und Nahrung.",
-               "<b>Die Karte:</b> eine Offline-Karte von Europa mit einer Markierung für jeden Fund.",
+               "<b>Die Karte:</b> eine Offline-Karte von Europa oder Nordamerika mit einer Markierung für jeden Fund.",
                "<b>Das Spiel:</b> XP, Quests, Abzeichen und Serien."])]),
      ("Warum das offline geht", [
        "Critterboard lädt einmal ein kleines Bilderkennungsmodell herunter und führt es auf dem Handy aus. Das Foto muss nicht erst zu einem Server und zurück. Du wartest also nicht und lädst nichts hoch.",
-       "Das Modell ist auf eine Region zugeschnitten. Das erste Paket deckt Mitteleuropa ab und kennt rund 1.000 Arten: vor allem Insekten, dazu häufige Spinnen und ihre Verwandten."]),
+       "Für jede Region gibt es ein Paket. Das Europa-Paket kennt 1.177 Arten, das Nordamerika-Paket 1.194: vor allem Insekten, dazu Spinnen und ihre Verwandten sowie Schnecken."]),
      ("Bevor du losziehst", [
-       "Lade das Mitteleuropa-Paket im WLAN herunter. Es ist etwa 80 MB groß: 24 MB für das Modell und 56 MB für die Karte. Danach kannst du die Verbindung ausschalten."]),
+       "Lade das Paket für deine Region im WLAN herunter: 91 MB für Europa oder 80 MB für Nordamerika. Darin stecken das Modell, die Arten-Icons und die Karte. Danach kannst du die Verbindung ausschalten."]),
      ("Wofür du doch Internet brauchst", [
        ("ul", ["Zum Herunterladen oder Aktualisieren eines Pakets.",
                "Für Ranglisten, Freunde und geteilte Funde. Das ist optional und standardmäßig aus.",
@@ -89,7 +89,7 @@ LANDING = {
    ],
    faq=[("Ist die App kostenlos?", "Ja. Es gibt keine Werbung, kein Abo und keine In-App-Käufe. Der Code ist Open Source unter MIT-Lizenz."),
         ("Brauche ich ein Konto?", "Nein. App installieren, Paket laden, loslegen."),
-        ("Welche Länder werden abgedeckt?", "Das erste Paket gilt für Mitteleuropa. Weitere Regionen sind geplant.")]),
+        ("Welche Länder werden abgedeckt?", "Es gibt zwei Pakete: Europa und Nordamerika. Weitere Regionen sind geplant.")]),
  "es": dict(
    nav="Identificar sin conexión",
    title="Identificar insectos sin conexión – app Critterboard",
@@ -101,13 +101,13 @@ LANDING = {
      ("Qué funciona sin conexión", [
        ("ul", ["<b>Identificación:</b> haces una foto y obtienes el nombre de la especie con su nivel de confianza.",
                "<b>Tu colección:</b> cada hallazgo entra en tu Dex con su ficha: hábitat, tamaño, distribución y dieta.",
-               "<b>El mapa:</b> un mapa de Europa sin conexión con un pin por cada hallazgo.",
+               "<b>El mapa:</b> un mapa de Europa o Norteamérica sin conexión con un pin por cada hallazgo.",
                "<b>El juego:</b> XP, misiones, insignias y rachas."])]),
      ("Por qué funciona sin internet", [
        "Critterboard descarga una sola vez un pequeño modelo de reconocimiento de imágenes y lo ejecuta en el móvil. La foto no tiene que ir a un servidor y volver, así que no hay esperas ni nada que subir.",
-       "El modelo está preparado para una región. El primer paquete cubre Europa Central y conoce unas 1000 especies: sobre todo insectos, además de arañas comunes y sus parientes."]),
+       "Cada región tiene su paquete. El de Europa conoce 1177 especies y el de Norteamérica, 1194: sobre todo insectos, además de arañas y sus parientes, babosas y caracoles."]),
      ("Antes de salir", [
-       "Descarga el paquete de Europa Central con wifi. Ocupa unos 80 MB: 24 MB del modelo y 56 MB del mapa. Después puedes desconectarte."]),
+       "Descarga el paquete de tu región con wifi: 91 MB el de Europa u 80 MB el de Norteamérica. Incluye el modelo, los iconos de las especies y el mapa. Después puedes desconectarte."]),
      ("Para qué sí necesitas internet", [
        ("ul", ["Para descargar o actualizar un paquete.",
                "Para los rankings, los amigos y los avistamientos compartidos. Son opcionales y vienen desactivados.",
@@ -117,6 +117,6 @@ LANDING = {
    ],
    faq=[("¿Es gratis?", "Sí. No tiene anuncios, suscripciones ni compras dentro de la app, y el código es abierto con licencia MIT."),
         ("¿Necesito una cuenta?", "No. Instalas la app, descargas el paquete y empiezas."),
-        ("¿Qué países cubre?", "El primer paquete es para Europa Central. Habrá más regiones.")]),
+        ("¿Qué países cubre?", "Hay dos paquetes: Europa y Norteamérica. Habrá más regiones.")]),
 },
 }

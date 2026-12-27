@@ -36,8 +36,8 @@ CONTENT = {
    "Identification needs a regional pack. Go to <b>Me → Brains</b>, pick your region and tap <b>Get</b>. The pack holds the species list and the BugNet vision model (about 24 MB) and is downloaded once.",
  ]),
  ("regions", "Regional packs and the offline map", [
-   "Only one regional pack is active at a time. It decides which species Critterboard can recognise and which map you see. Right now Central Europe is available; other regions are marked <i>soon</i>.",
-   "The offline map comes with the pack (about 56 MB, all of Europe at low detail). The <b>Map</b> tab stays locked until it is downloaded. After that it works without any connection and shows pins where you caught things.",
+   "Only one regional pack is active at a time. It decides which species Critterboard can recognise and which map you see. Europe (1,177 species) and North America (1,194 species) are available; other regions are marked <i>soon</i>.",
+   "The offline map comes with the pack and shows the whole continent at low detail. With the map, the Europe pack is 91 MB and the North America pack 80 MB. The <b>Map</b> tab stays locked until it is downloaded. After that it works without any connection and shows pins where you caught things.",
    ("ul", ["Download packs on Wi-Fi: the model and the map are tens of megabytes.", "Your location is used only to centre the map and place pins. It is never sent anywhere unless you turn on location sharing."]),
  ]),
  ("progress", "XP, rarity, quests, badges and streaks", [
@@ -92,8 +92,8 @@ CONTENT = {
    "Rozpoznawanie wymaga pakietu regionalnego. Wejdź w <b>Ja → Mózg</b>, wybierz swój region i dotknij <b>Pobierz</b>. Pakiet zawiera listę gatunków i model wizji BugNet (ok. 24 MB) i pobiera się tylko raz.",
  ]),
  ("regions", "Pakiety regionalne i mapa offline", [
-   "Naraz aktywny jest tylko jeden pakiet regionalny. Decyduje, które gatunki Critterboard rozpozna i jaką mapę zobaczysz. Na razie dostępna jest Europa Środkowa; pozostałe regiony oznaczono jako <i>wkrótce</i>.",
-   "Mapa offline jest częścią pakietu (ok. 56 MB, cała Europa w niewielkim stopniu szczegółowości). Zakładka <b>Mapa</b> jest zablokowana, dopóki jej nie pobierzesz. Potem działa bez internetu i pokazuje pinezki tam, gdzie coś złapałeś.",
+   "Naraz aktywny jest tylko jeden pakiet regionalny. Decyduje, które gatunki Critterboard rozpozna i jaką mapę zobaczysz. Dostępne są Europa (1177 gatunków) i Ameryka Północna (1194 gatunki); pozostałe regiony oznaczono jako <i>wkrótce</i>.",
+   "Mapa offline jest częścią pakietu i pokazuje cały kontynent w niewielkim stopniu szczegółowości. Razem z mapą pakiet Europa zajmuje 91 MB, a Ameryka Północna 80 MB. Zakładka <b>Mapa</b> jest zablokowana, dopóki jej nie pobierzesz. Potem działa bez internetu i pokazuje pinezki tam, gdzie coś złapałeś.",
    ("ul", ["Pakiety pobieraj przez Wi-Fi: model i mapa mają dziesiątki megabajtów.", "Lokalizacja służy tylko do wyśrodkowania mapy i stawiania pinezek. Nigdzie nie jest wysyłana, chyba że włączysz udostępnianie lokalizacji."]),
  ]),
  ("progress", "XP, rzadkość, zadania, odznaki i passy", [
@@ -148,8 +148,8 @@ CONTENT = {
    "Für die Erkennung brauchst du ein Regionalpaket. Gehe zu <b>Ich → Hirn</b>, wähle deine Region und tippe auf <b>Laden</b>. Das Paket enthält die Artenliste und das Vision-Modell BugNet (etwa 24 MB) und wird nur einmal geladen.",
  ]),
  ("regions", "Regionalpakete und Offline-Karte", [
-   "Es ist immer nur ein Regionalpaket aktiv. Es bestimmt, welche Arten Critterboard erkennt und welche Karte du siehst. Derzeit gibt es Mitteleuropa; andere Regionen sind als <i>bald</i> markiert.",
-   "Die Offline-Karte gehört zum Paket (etwa 56 MB, ganz Europa in geringer Detailstufe). Der Tab <b>Karte</b> bleibt gesperrt, bis sie geladen ist. Danach funktioniert sie ohne Verbindung und zeigt Pins dort, wo du etwas gefangen hast.",
+   "Es ist immer nur ein Regionalpaket aktiv. Es bestimmt, welche Arten Critterboard erkennt und welche Karte du siehst. Es gibt Europa (1.177 Arten) und Nordamerika (1.194 Arten); andere Regionen sind als <i>bald</i> markiert.",
+   "Die Offline-Karte gehört zum Paket und zeigt den ganzen Kontinent in geringer Detailstufe. Mit Karte ist das Europa-Paket 91 MB groß, das Nordamerika-Paket 80 MB. Der Tab <b>Karte</b> bleibt gesperrt, bis sie geladen ist. Danach funktioniert sie ohne Verbindung und zeigt Pins dort, wo du etwas gefangen hast.",
    ("ul", ["Lade Pakete im WLAN: Modell und Karte sind jeweils einige Dutzend Megabyte groß.", "Dein Standort dient nur dazu, die Karte zu zentrieren und Pins zu setzen. Er wird nirgendwohin gesendet, außer du aktivierst das Teilen von Standorten."]),
  ]),
  ("progress", "XP, Seltenheit, Quests, Abzeichen und Serien", [
@@ -204,8 +204,8 @@ CONTENT = {
    "La identificación necesita un pack regional. Ve a <b>Yo → Cerebro</b>, elige tu región y toca <b>Descargar</b>. El pack incluye la lista de especies y el modelo de visión BugNet (unos 24 MB) y se descarga una sola vez.",
  ]),
  ("regions", "Packs regionales y mapa sin conexión", [
-   "Solo hay un pack regional activo a la vez. Decide qué especies reconoce Critterboard y qué mapa ves. Ahora mismo está disponible Europa Central; las demás regiones aparecen como <i>próximamente</i>.",
-   "El mapa sin conexión viene con el pack (unos 56 MB, toda Europa con poco detalle). La pestaña <b>Mapa</b> permanece bloqueada hasta que lo descargues. Después funciona sin conexión y muestra chinchetas donde capturaste algo.",
+   "Solo hay un pack regional activo a la vez. Decide qué especies reconoce Critterboard y qué mapa ves. Están disponibles Europa (1177 especies) y Norteamérica (1194 especies); las demás regiones aparecen como <i>próximamente</i>.",
+   "El mapa sin conexión viene con el pack y muestra todo el continente con poco detalle. Con el mapa, el pack de Europa ocupa 91 MB y el de Norteamérica, 80 MB. La pestaña <b>Mapa</b> permanece bloqueada hasta que lo descargues. Después funciona sin conexión y muestra chinchetas donde capturaste algo.",
    ("ul", ["Descarga los packs con Wi-Fi: el modelo y el mapa pesan decenas de megabytes.", "Tu ubicación solo sirve para centrar el mapa y colocar chinchetas. No se envía a ningún sitio salvo que actives compartir ubicaciones."]),
  ]),
  ("progress", "XP, rareza, misiones, insignias y rachas", [

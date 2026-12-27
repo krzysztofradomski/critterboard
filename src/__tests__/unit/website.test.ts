@@ -116,8 +116,9 @@ describe("landing pages", () => {
 	it.each(LANGS)("link the published model and admit the train/test overlap (%s)", (lang) => {
 		for (const slug of ["train-vision-model", "open-source-insect-identification"]) {
 			const page = read(`public/${slug}/${lang}index.html`);
-			expect(page).toContain("https://huggingface.co/radomski-dev/critterboard-european-insects");
-			expect(page).toMatch(/7[., ]?000/);
+			expect(page).toContain("https://huggingface.co/radomski-dev/critterboard-northern-hemisphere");
+			expect(page).toMatch(/6[.,]?969/);
+			expect(page).toMatch(/1[.,]?949/);
 		}
 		expect(read(`public/train-vision-model/${lang}index.html`)).toContain("<pre");
 	});
@@ -125,6 +126,24 @@ describe("landing pages", () => {
 	it("have a unique title and description each", () => {
 		const heads = pages.map((p) => read(`public/${p}index.html`).match(/<title>[^<]*<\/title>/)?.[0]);
 		expect(new Set(heads).size).toBe(pages.length);
+	});
+});
+
+describe("species model and region packs", () => {
+	it.each([...pages.map((p) => `public/${p}index.html`), "public/llms.txt"])(
+		"%s does not describe the Europe-only model or its pack",
+		(path) => {
+			expect(read(path)).not.toMatch(
+				/european-insects|Central Europe|Europ\p{L}* Środkow|Mitteleurop|Europa Central|\b1[., ]?004\b|\b1[., ]?000 (species|insects|gatunk|owad|Arten|Insekten|especies)|\b248\b|145 MB/u,
+			);
+		},
+	);
+
+	it.each(LANGS)("the home, offline and help pages give both packs (/%s)", (lang) => {
+		for (const page of ["", "offline-insect-identification/", "support/"]) {
+			const text = read(`public/${page}${lang}index.html`);
+			for (const fact of [/1[.,]?177/, /1[.,]?194/, /91 MB/, /80 MB/]) expect(text).toMatch(fact);
+		}
 	});
 });
 

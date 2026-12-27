@@ -1,21 +1,21 @@
 {
  "/support/": {
-  "hash": "8c2a64b2066548b2",
+  "hash": "951212443a71d9ed",
   "published": "2026-12-20",
   "modified": "2026-12-27"
  },
  "/support/pl/": {
-  "hash": "8664fc5cdfd6711e",
+  "hash": "5abb65fb2b5efc29",
   "published": "2026-12-20",
   "modified": "2026-12-27"
  },
  "/support/de/": {
-  "hash": "2483755281c4a9ef",
+  "hash": "dd71a4efa33f9566",
   "published": "2026-12-20",
   "modified": "2026-12-27"
  },
  "/support/es/": {
-  "hash": "25efd6e92588f30e",
+  "hash": "f2ba88f91ffb2224",
   "published": "2026-12-20",
   "modified": "2026-12-27"
  },
@@ -60,24 +60,24 @@
   "modified": "2026-12-20"
  },
  "/guides/": {
-  "hash": "3f563b8cec80cae4",
+  "hash": "4dd8dc07a1e3e678",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  },
  "/guides/pl/": {
-  "hash": "44e644054a610990",
+  "hash": "cafd7c9566d2d444",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  },
  "/guides/de/": {
-  "hash": "6856cbadd6728b20",
+  "hash": "5ed30accc6d6326f",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  },
  "/guides/es/": {
-  "hash": "bec8116132a643de",
+  "hash": "9092e275cd413f73",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  },
  "/common-bugs-europe/": {
   "hash": "002b26aa17c95cae",
@@ -120,24 +120,24 @@
   "modified": "2026-12-20"
  },
  "/bug-collecting-game/": {
-  "hash": "f0a854e92e7a1d2c",
+  "hash": "b71bd8b9b6b2352e",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  },
  "/bug-collecting-game/pl/": {
-  "hash": "bf06e5f57e9d52cc",
+  "hash": "924af8a1e0229894",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  },
  "/bug-collecting-game/de/": {
-  "hash": "0ea5bacf19881f1d",
+  "hash": "04fa6215f800803f",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  },
  "/bug-collecting-game/es/": {
-  "hash": "0b31dd70daa5ca2d",
+  "hash": "245a7db09445c6e9",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  },
  "/insect-app-for-kids/": {
   "hash": "393faf4ca0a1ad76",
@@ -160,44 +160,44 @@
   "modified": "2026-12-20"
  },
  "/free-insect-identifier/": {
-  "hash": "1c3cfe0593681d96",
+  "hash": "7fe3f1c1bb997f84",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  },
  "/free-insect-identifier/pl/": {
-  "hash": "4f5d8114c0e55555",
+  "hash": "52ada687aa17b41f",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  },
  "/free-insect-identifier/de/": {
-  "hash": "491e21fe010fae39",
+  "hash": "6af9364c2aa12621",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  },
  "/free-insect-identifier/es/": {
-  "hash": "aaa73a39f365347b",
+  "hash": "f31061d3890624f9",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  },
  "/insect-app-comparison/": {
-  "hash": "0f74a74c185980a1",
+  "hash": "04ea6db14870f3c4",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  },
  "/insect-app-comparison/pl/": {
-  "hash": "cc12129fdd1f57bc",
+  "hash": "282c7bb6d4b75e0b",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  },
  "/insect-app-comparison/de/": {
-  "hash": "ac265bf8977dd5b4",
+  "hash": "07de655dfc3c4cc2",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  },
  "/insect-app-comparison/es/": {
-  "hash": "d6dbd747aba2238e",
+  "hash": "6fd78d3dc0e46f02",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  },
  "/garden-insects/": {
   "hash": "f2a18eba0264a677",
@@ -260,83 +260,83 @@
   "modified": "2026-12-20"
  },
  "/open-source-insect-identification/": {
-  "hash": "69b6d3badbaed31a",
+  "hash": "3091a833145599ac",
   "published": "2026-12-20",
-  "modified": "2026-12-21"
+  "modified": "2026-12-27"
  },
  "/open-source-insect-identification/pl/": {
-  "hash": "dfb43e56bc24bf5a",
+  "hash": "9678f27905b2a4a9",
   "published": "2026-12-20",
-  "modified": "2026-12-21"
+  "modified": "2026-12-27"
  },
  "/open-source-insect-identification/de/": {
-  "hash": "40f667ccdaab8095",
+  "hash": "6612239b009c0d05",
   "published": "2026-12-20",
-  "modified": "2026-12-21"
+  "modified": "2026-12-27"
  },
  "/open-source-insect-identification/es/": {
-  "hash": "4efa7cd4e5184026",
+  "hash": "a2915ac644049972",
   "published": "2026-12-20",
-  "modified": "2026-12-21"
+  "modified": "2026-12-27"
  },
  "/offline-insect-identification/": {
-  "hash": "f78898ef43854b69",
+  "hash": "796e888d65113d35",
   "published": "2026-12-20",
-  "modified": "2026-12-21"
+  "modified": "2026-12-27"
  },
  "/offline-insect-identification/pl/": {
-  "hash": "2c5cc436db1c2d02",
+  "hash": "b7316f57a584fc93",
   "published": "2026-12-20",
-  "modified": "2026-12-21"
+  "modified": "2026-12-27"
  },
  "/offline-insect-identification/de/": {
-  "hash": "42496312e4054952",
+  "hash": "cc7c917c336d1b31",
   "published": "2026-12-20",
-  "modified": "2026-12-21"
+  "modified": "2026-12-27"
  },
  "/offline-insect-identification/es/": {
-  "hash": "57f184484c24c236",
+  "hash": "9993da89dd282aa7",
   "published": "2026-12-20",
-  "modified": "2026-12-21"
+  "modified": "2026-12-27"
  },
  "/": {
-  "hash": "b2d982141cad823b",
+  "hash": "8e2a32c5ecf0aff1",
   "published": "2026-12-20",
-  "modified": "2026-12-21"
+  "modified": "2026-12-27"
  },
  "/pl/": {
-  "hash": "2891828fdd2f7947",
+  "hash": "da599da8a2478dce",
   "published": "2026-12-20",
-  "modified": "2026-12-21"
+  "modified": "2026-12-27"
  },
  "/de/": {
-  "hash": "afff2c23b6a36fab",
+  "hash": "9711d6bece26dc5f",
   "published": "2026-12-20",
-  "modified": "2026-12-21"
+  "modified": "2026-12-27"
  },
  "/es/": {
-  "hash": "6e828e3202bfa6b7",
+  "hash": "c14c4dce62c28e24",
   "published": "2026-12-20",
-  "modified": "2026-12-21"
+  "modified": "2026-12-27"
  },
  "/train-vision-model/": {
-  "hash": "bfadc7e17d4822c1",
+  "hash": "897ef8af0e76f9e2",
   "published": "2026-12-20",
-  "modified": "2026-12-21"
+  "modified": "2026-12-27"
  },
  "/train-vision-model/pl/": {
-  "hash": "b92980998ae75eef",
+  "hash": "9ffc7d3e459ec2b9",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  },
  "/train-vision-model/de/": {
-  "hash": "e711b7db9d56be78",
+  "hash": "e3fb4abdd32af5cd",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  },
  "/train-vision-model/es/": {
-  "hash": "400675ff6da709ee",
+  "hash": "10cd629f4d6e3cc8",
   "published": "2026-12-20",
-  "modified": "2026-12-20"
+  "modified": "2026-12-27"
  }
 }
