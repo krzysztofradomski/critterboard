@@ -4,7 +4,7 @@
 
 ## Why this exists
 
-On native (iOS / Android), the camera is a hard requirement for the core "snap a bug" flow. On the web — especially **mobile Safari** — it isn't reliably reachable, and treating it as required leaves users stuck on the Permissions screen with no explanation.
+On the web — especially **mobile Safari** — the camera isn't reliably reachable, and treating it as required leaves users stuck on the Permissions screen with no explanation.
 
 Mobile Safari refuses `navigator.mediaDevices.getUserMedia` unless:
 
@@ -15,7 +15,7 @@ When either condition fails, `expo-camera`'s web shim catches the error and retu
 
 ## Decision
 
-Treat camera as **recommended (not required)** on web, surface the real failure reason as a toast, and let the user proceed to use the gallery picker.
+Treat camera as **recommended (not required)** everywhere, surface the real failure reason as a toast, and let the user proceed to use the gallery picker.
 
 | Platform | `needKey` | `required` | Skip allowed | Gate |
 |---|---|---|---|---|
@@ -55,9 +55,9 @@ This gives mobile-Safari users an actionable explanation instead of a dead butto
 
 So the worst-case web experience is "snap" → "pick a photo", which is acceptable and discoverable.
 
-## Native behaviour is unchanged
+## On iOS and Android
 
-`Platform.OS === 'web'` gates the relaxed logic entirely. On iOS and Android, camera is still required, the "Not now" pill is still disabled for camera, and the Continue button stays gated on `cameraAllowed`. The wire-level call to `Camera.requestCameraPermissionsAsync()` is identical.
+The camera is recommended there too: "Not now" works, and Continue needs only a decision on each card. After a "Don't allow" the system shows no second prompt, so the card's button (and the one on Scan's camera card) becomes **Open Settings** (`src/lib/permission.ts`).
 
 ## Related
 

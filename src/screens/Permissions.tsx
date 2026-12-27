@@ -2,12 +2,13 @@ import { Camera } from "expo-camera";
 import * as Location from "expo-location";
 import * as Notifications from "expo-notifications";
 import { useMemo, useState } from "react";
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { Btn } from "@/components/Btn";
 import { Sticker } from "@/components/Sticker";
 import { useT } from "@/i18n/helpers";
 import { haptics } from "@/lib/haptics";
+import { askPermission } from "@/lib/permission";
 import { useAppStore } from "@/store/useAppStore";
 import { useNav } from "@/store/useNav";
 import { PB } from "@/tokens/pb";
@@ -19,30 +20,16 @@ type PermissionItem = {
 	emoji: string;
 	color: string;
 	/** Required status key under `permissions.need.*` */
-	needKey: "required" | "recommended" | "optional";
-	required: boolean;
+	needKey: "recommended" | "optional";
 };
 
-/**
- * On native, the camera is hard-required: without it the core "snap a bug"
- * flow can't run. On web (especially mobile Safari) the API is frequently
- * unreachable — it requires HTTPS, and `navigator.mediaDevices` is
- * `undefined` on non-secure origins. Since the gallery picker / file input
- * still works there, we relax the gate to "recommended" so the user can
- * proceed and use the photo picker instead.
- */
 const IS_WEB = Platform.OS === "web";
 
+/** Nothing here is required, the camera included: scanning a photo from the gallery works without it. */
 const ITEMS: PermissionItem[] = [
-	{
-		id: "camera",
-		emoji: "📷",
-		color: PB.green,
-		needKey: IS_WEB ? "recommended" : "required",
-		required: !IS_WEB,
-	},
-	{ id: "location", emoji: "📍", color: PB.blue, needKey: "recommended", required: false },
-	{ id: "notifs", emoji: "🔔", color: PB.orange, needKey: "optional", required: false },
+	{ id: "camera", emoji: "📷", color: PB.green, needKey: "recommended" },
+	{ id: "location", emoji: "📍", color: PB.blue, needKey: "recommended" },
+	{ id: "notifs", emoji: "🔔", color: PB.orange, needKey: "optional" },
 ];
 
 /**
@@ -72,6 +59,9 @@ export function Permissions() {
 	const [camera, setCamera] = useState<Choice>(null);
 	const [location, setLocation] = useState<Choice>(null);
 	const [notifs, setNotifs] = useState<Choice>(null);
+
+	/** Permissions the system won't prompt for again: only its settings can allow them now. */
+	const [blocked, setBlocked] = useState<Partial<Record<PermissionItem["id"], boolean>>>({});
 
 	const values: Record<PermissionItem["id"], Choice> = useMemo(
 		() => ({ camera, location, notifs }),
@@ -108,40 +98,30 @@ export function Permissions() {
 				return;
 			}
 		}
-		let granted = false;
-		try {
-			if (id === "camera") {
-				const status = await Camera.requestCameraPermissionsAsync();
-				granted = status.granted;
-			} else if (id === "location") {
-				const status = await Location.requestForegroundPermissionsAsync();
-				granted = status.granted;
-			} else {
-				const status = await Notifications.requestPermissionsAsync();
-				granted = status.granted;
-			}
-		} catch {
-			granted = false;
-		}
+		const request = {
+			camera: () => Camera.requestCameraPermissionsAsync(),
+			location: () => Location.requestForegroundPermissionsAsync(),
+			notifs: () => Notifications.requestPermissionsAsync(),
+		}[id];
+		const answer = await askPermission(request, !!blocked[id], () => void Linking.openSettings());
+		const { granted } = answer;
+		// A browser has no settings page the app could open.
+		setBlocked((prev) => ({ ...prev, [id]: answer.blocked && !IS_WEB }));
 		if (id === "camera" && IS_WEB && !granted) {
 			showToast({ text: t("permissions.cameraUnavailableWeb"), icon: "📷", bg: PB.cream2 });
 		}
 		setValue(id, granted ? "allow" : "skip");
 	};
 
-	const cameraAllowed = camera === "allow";
-	// On web the camera isn't a hard gate: the user can fall through to the
-	// gallery picker. So we accept any *decision* (allow or skip) as ready.
-	const cameraReady = IS_WEB ? !!camera : cameraAllowed;
-	const allChosen = camera && location && notifs;
-	const ready = !!(cameraReady && allChosen);
+	// Any decision (allow or skip) will do.
+	const ready = !!(camera && location && notifs);
 
 	const finish = () => {
 		// Mark onboarding done so the next cold launch lands on home directly.
 		// The `onRehydrateStorage` hook on the store reads this flag.
 		setOnboarded(true);
 		go("home");
-		if (cameraAllowed) {
+		if (camera === "allow") {
 			showToast({ text: t("permissions.readyToast"), icon: "🪲", bg: PB.green });
 		}
 	};
@@ -210,18 +190,11 @@ export function Permissions() {
 								</View>
 								<View style={styles.choiceRow}>
 									<Pressable
-										disabled={it.required}
 										onPress={() => setValue(it.id, "skip")}
-										style={[
-											styles.choiceBtn,
-											{
-												backgroundColor: skipped ? PB.ink : PB.cream,
-												opacity: it.required ? 0.4 : 1,
-											},
-										]}
+										style={[styles.choiceBtn, { backgroundColor: skipped ? PB.ink : PB.cream }]}
 									>
 										<Text style={[styles.choiceText, { color: skipped ? PB.cream : PB.ink }]}>
-											{it.required ? t("permissions.requiredBtn") : t("permissions.notNow")}
+											{t("permissions.notNow")}
 										</Text>
 									</Pressable>
 									<Pressable
@@ -229,7 +202,7 @@ export function Permissions() {
 										style={[styles.choiceBtn, { backgroundColor: allowed ? PB.green : it.color }]}
 									>
 										<Text style={[styles.choiceText, { color: allowed ? PB.cream : PB.ink }]}>
-											{t("permissions.allow")}
+											{blocked[it.id] ? t("permissions.openSettings") : t("permissions.allow")}
 										</Text>
 									</Pressable>
 								</View>
@@ -248,11 +221,7 @@ export function Permissions() {
 					onPress={ready ? finish : undefined}
 					disabled={!ready}
 				>
-					{ready
-						? t("permissions.continue")
-						: cameraReady
-							? t("permissions.decideRest")
-							: t("permissions.cameraRequired")}
+					{ready ? t("permissions.continue") : t("permissions.decideRest")}
 				</Btn>
 			</View>
 		</View>

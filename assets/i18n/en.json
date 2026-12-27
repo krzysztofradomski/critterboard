@@ -69,7 +69,7 @@
       "scanning": "OFFLINE · SCANNING",
       "permissionTitle": "Camera access",
       "permissionAsk": "Tap allow to let Critterboard see the bug. Photos stay on your device unless you choose to share one.",
-      "permissionDenied": "Camera was denied. Enable it in Settings → Critterboard → Camera.",
+      "permissionDenied": "Camera was denied. Enable it in Settings → Critterboard → Camera, or pick a photo from your gallery below.",
       "allowCamera": "Allow camera",
       "previewGestures": "Tap to focus · Double-tap to snap",
       "zoomLevel": "Zoom {zoom}×",
@@ -493,18 +493,15 @@
       "title": "Three quick asks.",
       "sub": "You can change any of these later in Brains.",
       "need": {
-        "required": "Required",
         "recommended": "Recommended",
         "optional": "Optional"
       },
       "allowed": "✓ ALLOWED",
       "skipped": "SKIPPED",
       "notNow": "Not now",
-      "requiredBtn": "Required",
       "allow": "Allow",
       "continue": "Continue →",
-      "decideRest": "Decide on the others",
-      "cameraRequired": "Camera is required",
+      "decideRest": "Allow or skip each one",
       "cameraUnavailableWeb": "Camera unavailable here — use the photo picker instead.",
       "cameraNeedsHttps": "iOS Safari needs HTTPS for the camera. Use the photo picker instead.",
       "readyToast": "Ready to hunt!",
@@ -530,7 +527,8 @@
           "b2": "No marketing, no engagement bait",
           "b3": "Off by default after 7 days idle"
         }
-      }
+      },
+      "openSettings": "Open Settings"
     },
     "quests": {
       "title": "Quests",

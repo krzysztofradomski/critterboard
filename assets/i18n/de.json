@@ -69,7 +69,7 @@
       "scanning": "OFFLINE · SCANNE",
       "permissionTitle": "Kamerazugriff",
       "permissionAsk": "Tipp auf Erlauben, damit Critterboard das Insekt sieht. Fotos bleiben auf deinem Gerät, außer du teilst selbst eines.",
-      "permissionDenied": "Kamera abgelehnt. Aktivieren unter Einstellungen → Critterboard → Kamera.",
+      "permissionDenied": "Kamera abgelehnt. Aktiviere sie unter Einstellungen → Critterboard → Kamera oder wähle unten ein Foto aus der Galerie.",
       "allowCamera": "Kamera erlauben",
       "previewGestures": "Tippen zum Fokussieren · Doppeltippen fürs Foto",
       "zoomLevel": "Zoom {zoom}×",
@@ -493,18 +493,15 @@
       "title": "Drei kurze Fragen.",
       "sub": "Du kannst alles später unter Hirn ändern.",
       "need": {
-        "required": "Erforderlich",
         "recommended": "Empfohlen",
         "optional": "Optional"
       },
       "allowed": "✓ ERLAUBT",
       "skipped": "ÜBERSPRUNGEN",
       "notNow": "Nicht jetzt",
-      "requiredBtn": "Erforderlich",
       "allow": "Erlauben",
       "continue": "Weiter →",
-      "decideRest": "Über den Rest entscheiden",
-      "cameraRequired": "Kamera ist erforderlich",
+      "decideRest": "Alles erlauben oder überspringen",
       "cameraUnavailableWeb": "Kamera hier nicht verfügbar — wähle stattdessen ein Foto aus.",
       "cameraNeedsHttps": "iOS Safari braucht HTTPS für die Kamera. Wähle stattdessen ein Foto aus.",
       "readyToast": "Bereit zur Jagd!",
@@ -530,7 +527,8 @@
           "b2": "Kein Marketing, kein Engagement-Köder",
           "b3": "Nach 7 inaktiven Tagen automatisch aus"
         }
-      }
+      },
+      "openSettings": "Einstellungen öffnen"
     },
     "quests": {
       "title": "Quests",

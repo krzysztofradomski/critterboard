@@ -18,7 +18,7 @@ Architecture notes, decisions, and module guides. Written for skimming in Obsidi
 | [[deployment]] | Shipping to iOS TestFlight & Google Play via EAS — build profiles, credentials, submit config. |
 | [[i18n]] | i18n architecture — bundled JSON packs, `t()` helper, remote OTA pack manifest, App Store notes. |
 | [[modules/responsive-layout-shell]] | Global centered app-shell with `maxWidth` so all screens render cleanly on larger displays. |
-| [[modules/permissions-web]] | Camera is "recommended, not required" on web — explains why mobile Safari can't prompt over HTTP and how the gallery-picker fallback covers it. |
+| [[modules/permissions-web]] | Camera is "recommended, not required" — explains why mobile Safari can't prompt over HTTP and how the gallery-picker fallback covers it. |
 | [[modules/analytics]] | Opt-in usage statistics and errors (Maywind) — what is sent, the switch, scrubbing, setup. |
 | [[modules/backend-adapter]] | Backend adapter seam — mock today, Cloudflare Workers tomorrow. Schemas, hooks, privacy gating. |
 | [[modules/offline-map]] | Offline 2D map — MapLibre Native + local PMTiles packs, sticker style, download-once flow. |

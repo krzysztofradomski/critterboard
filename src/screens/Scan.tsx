@@ -6,6 +6,7 @@ import {
 	type GestureResponderEvent,
 	Image,
 	type LayoutChangeEvent,
+	Linking,
 	PanResponder,
 	Platform,
 	Pressable,
@@ -572,17 +573,17 @@ export function Scan() {
 						<Text style={styles.permissionDesc}>
 							{permission.canRequestPermission ? t("scan.permissionAsk") : t("scan.permissionDenied")}
 						</Text>
-						{permission.canRequestPermission && (
-							<Btn
-								full
-								bg={PB.ink}
-								color={PB.yellow}
-								onPress={() => void permission.requestPermission()}
-								style={{ marginTop: 12 }}
-							>
-								{t("scan.allowCamera")}
-							</Btn>
-						)}
+						<Btn
+							full
+							bg={PB.ink}
+							color={PB.yellow}
+							onPress={() =>
+								void (permission.canRequestPermission ? permission.requestPermission() : Linking.openSettings())
+							}
+							style={{ marginTop: 12 }}
+						>
+							{permission.canRequestPermission ? t("scan.allowCamera") : t("permissions.openSettings")}
+						</Btn>
 					</Sticker>
 				</View>
 			)}

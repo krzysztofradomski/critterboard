@@ -69,7 +69,7 @@
       "scanning": "OFFLINE · SKANOWANIE",
       "permissionTitle": "Dostęp do aparatu",
       "permissionAsk": "Pozwól Critterboardowi zobaczyć owada. Zdjęcia zostają w telefonie, chyba że sam któreś udostępnisz.",
-      "permissionDenied": "Aparat zablokowany. Włącz w Ustawienia → Critterboard → Aparat.",
+      "permissionDenied": "Aparat zablokowany. Włącz go w Ustawienia → Critterboard → Aparat albo wybierz zdjęcie z galerii poniżej.",
       "allowCamera": "Zezwól aparatowi",
       "previewGestures": "Dotknij, by wyostrzyć · Dwa razy, by zrobić zdjęcie",
       "zoomLevel": "Zoom {zoom}×",
@@ -493,18 +493,15 @@
       "title": "Trzy szybkie prośby.",
       "sub": "Możesz je zmienić później w Mózgu.",
       "need": {
-        "required": "Wymagane",
         "recommended": "Zalecane",
         "optional": "Opcjonalne"
       },
       "allowed": "✓ POZWOLONE",
       "skipped": "POMINIĘTE",
       "notNow": "Nie teraz",
-      "requiredBtn": "Wymagane",
       "allow": "Pozwól",
       "continue": "Dalej →",
-      "decideRest": "Zdecyduj o reszcie",
-      "cameraRequired": "Aparat jest wymagany",
+      "decideRest": "Pozwól lub pomiń każdą",
       "cameraUnavailableWeb": "Aparat niedostępny w przeglądarce — wybierz zdjęcie z galerii.",
       "cameraNeedsHttps": "iOS Safari potrzebuje HTTPS, by włączyć aparat. Wybierz zdjęcie z galerii.",
       "readyToast": "Gotowi na łowy!",
@@ -530,7 +527,8 @@
           "b2": "Bez marketingu i nagabywania",
           "b3": "Wyłączane po 7 dniach bezczynności"
         }
-      }
+      },
+      "openSettings": "Otwórz ustawienia"
     },
     "quests": {
       "title": "Zadania",

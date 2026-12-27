@@ -69,7 +69,7 @@
       "scanning": "SIN RED · ESCANEANDO",
       "permissionTitle": "Acceso a la cámara",
       "permissionAsk": "Pulsa permitir para que Critterboard vea el bicho. Las fotos se quedan en tu móvil, salvo que tú decidas compartir una.",
-      "permissionDenied": "Cámara denegada. Actívala en Ajustes → Critterboard → Cámara.",
+      "permissionDenied": "Cámara denegada. Actívala en Ajustes → Critterboard → Cámara o elige abajo una foto de tu galería.",
       "allowCamera": "Permitir cámara",
       "previewGestures": "Toca para enfocar · Doble toque para capturar",
       "zoomLevel": "Zoom {zoom}×",
@@ -493,18 +493,15 @@
       "title": "Tres preguntas rápidas.",
       "sub": "Puedes cambiarlas luego en Cerebro.",
       "need": {
-        "required": "Obligatorio",
         "recommended": "Recomendado",
         "optional": "Opcional"
       },
       "allowed": "✓ PERMITIDO",
       "skipped": "OMITIDO",
       "notNow": "Ahora no",
-      "requiredBtn": "Obligatorio",
       "allow": "Permitir",
       "continue": "Continuar →",
-      "decideRest": "Decide sobre los demás",
-      "cameraRequired": "La cámara es obligatoria",
+      "decideRest": "Permite u omite cada uno",
       "cameraUnavailableWeb": "Cámara no disponible aquí — usa el selector de fotos.",
       "cameraNeedsHttps": "iOS Safari necesita HTTPS para la cámara. Usa el selector de fotos.",
       "readyToast": "¡Listo para cazar!",
@@ -530,7 +527,8 @@
           "b2": "Sin marketing ni cebos",
           "b3": "Desactivado por defecto tras 7 días sin uso"
         }
-      }
+      },
+      "openSettings": "Abrir ajustes"
     },
     "quests": {
       "title": "Misiones",
