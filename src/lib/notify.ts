@@ -63,14 +63,14 @@ function hasCatchToday(events: CatchEvent[], now: number): boolean {
 }
 
 /**
- * The next local 18:00 — today if we haven't reached it yet, otherwise
- * tomorrow. A user opening the app at 20:00 still gets a sensible
- * "catch one tomorrow" nudge.
+ * The next local 18:00 that still needs a catch: today if it is ahead and nothing was caught
+ * yet, otherwise tomorrow. Most players don't open the app on the day they forget, so the
+ * nudge has to be set on the day before.
  */
-function nextNudgeAt(now: number): Date {
+function nextNudgeAt(now: number, caughtToday: boolean): Date {
 	const d = new Date(now);
 	d.setHours(NUDGE_HOUR, 0, 0, 0);
-	if (d.getTime() <= now) d.setDate(d.getDate() + 1);
+	if (caughtToday || d.getTime() <= now) d.setDate(d.getDate() + 1);
 	return d;
 }
 
@@ -82,13 +82,12 @@ export type StreakNudgeInputs = {
 
 /**
  * Cancel any existing scheduled nudge and — if conditions warrant —
- * schedule a fresh one for the next 18:00. Idempotent and safe to call
+ * schedule a fresh one for the next 18:00 without a catch. Idempotent and safe to call
  * on every relevant state change (app start, catch, persona switch,
  * language flip).
  *
  * Skipped silently when:
  *   - currentStreak < 1 (nothing to protect)
- *   - the user has already caught today (no nudge needed)
  *   - notification permission is not granted
  */
 export async function syncStreakNudge(input: StreakNudgeInputs, now: number = Date.now()): Promise<void> {
@@ -102,7 +101,6 @@ export async function syncStreakNudge(input: StreakNudgeInputs, now: number = Da
 	}
 
 	if (currentStreak(input.catchLog, now) < 1) return;
-	if (hasCatchToday(input.catchLog, now)) return;
 
 	let granted = false;
 	try {
@@ -112,7 +110,7 @@ export async function syncStreakNudge(input: StreakNudgeInputs, now: number = Da
 	}
 	if (!granted) return;
 
-	const fireAt = nextNudgeAt(now);
+	const fireAt = nextNudgeAt(now, hasCatchToday(input.catchLog, now));
 	const title = t(input.lang, "notify.streak.title");
 	const body = t(input.lang, `personas.${input.persona}.streakSass`);
 

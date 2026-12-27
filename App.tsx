@@ -120,8 +120,9 @@ export default function App() {
 
 	// Keep the daily streak nudge in sync with state. Each new catch, each
 	// persona switch, and each language flip cancels any prior 18:00
-	// notification and — if the user has a live streak with no catch
-	// today — re-schedules a fresh one in the active persona's voice.
+	// notification and — if the user has a live streak — re-schedules a
+	// fresh one, for the next day still without a catch, in the active
+	// persona's voice.
 	useEffect(() => {
 		void syncStreakNudge({ catchLog, persona, lang: language });
 	}, [catchLog, persona, language]);
