@@ -26,7 +26,12 @@ export function pendingCatches(state: ReturnType<typeof useAppStore.getState>): 
 	const { catchLog, online } = state;
 	const done = new Set(online.uploaded);
 	// Self-named species never go online: no leaderboard XP, no feed, no shared sighting.
-	const open = catchLog.filter((c) => c.source !== "manual" && !done.has(catchKey(c)));
+	const open = catchLog.filter((c) => {
+		const key = catchKey(c);
+		if (c.source === "manual" || done.has(key)) return false;
+		done.add(key); // an imported log can list a catch twice
+		return true;
+	});
 	if (online.since === null) return { due: [], older: open };
 	const isOlder = (c: CatchEvent) => c.at < (online.since as number);
 	return {

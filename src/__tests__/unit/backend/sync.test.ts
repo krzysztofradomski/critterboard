@@ -83,6 +83,14 @@ describe("syncCatches", () => {
 		expect(s.syncStatus.phase).toBe("idle");
 	});
 
+	it("sends a catch once, however often an imported log lists it", async () => {
+		const [c] = log(1, 10_000) as [CatchEvent];
+		setup({ catchLog: Array.from({ length: 120 }, () => c), online: { since: 1 } });
+		const spy = vi.spyOn(backend, "publishCatches").mockResolvedValue();
+		await syncCatches();
+		expect(spy.mock.calls.map((call) => call[0].length)).toEqual([1]);
+	});
+
 	it("keeps failed catches pending and shows the error", async () => {
 		setup({ catchLog: log(3, 10_000), online: { since: 1 } });
 		vi.spyOn(backend, "publishCatches").mockRejectedValue(new Error("offline"));
