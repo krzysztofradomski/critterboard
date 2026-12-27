@@ -871,7 +871,7 @@
         },
         "na": {
           "name": "North America",
-          "sub": "1,190+ species · most-seen in the US and Canada"
+          "sub": "1,180+ species · most-seen in the US and Canada"
         },
         "eu-uk": {
           "name": "UK & Ireland",
@@ -950,7 +950,7 @@
             "lantern": "invasive: report it where it is new"
           },
           "notes": [
-            "1,190+ species from backyards, prairies and woodland across the US and Canada.",
+            "1,180+ species from backyards, prairies and woodland across the US and Canada.",
             "BugNet: a vision model fine-tuned on iNaturalist photos (CC BY / CC0).",
             "Works fully offline once downloaded: model, species list, icons and map."
           ]

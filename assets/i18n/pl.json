@@ -871,7 +871,7 @@
         },
         "na": {
           "name": "Ameryka Północna",
-          "sub": "1190+ gatunków · najczęstsze w USA i Kanadzie"
+          "sub": "1180+ gatunków · najczęstsze w USA i Kanadzie"
         },
         "eu-uk": {
           "name": "Wlk. Bryt. i Irlandia",
@@ -926,7 +926,7 @@
             "lantern": "gatunek inwazyjny: zgłoś, jeśli jest nowy w okolicy"
           },
           "notes": [
-            "1190+ gatunków z ogrodów, prerii i lasów USA i Kanady.",
+            "1180+ gatunków z ogrodów, prerii i lasów USA i Kanady.",
             "BugNet: model wizyjny wytrenowany na zdjęciach z iNaturalist (CC BY / CC0).",
             "Po pobraniu działa w pełni offline: model, lista gatunków, ikony i mapa."
           ]

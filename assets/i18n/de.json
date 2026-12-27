@@ -871,7 +871,7 @@
         },
         "na": {
           "name": "Nordamerika",
-          "sub": "1.190+ Arten · die meistbeobachteten in den USA und Kanada"
+          "sub": "1.180+ Arten · die meistbeobachteten in den USA und Kanada"
         },
         "eu-uk": {
           "name": "UK & Irland",
@@ -926,7 +926,7 @@
             "lantern": "invasiv: melden, wo sie neu ist"
           },
           "notes": [
-            "1.190+ Arten aus Gärten, Prärien und Wäldern der USA und Kanadas.",
+            "1.180+ Arten aus Gärten, Prärien und Wäldern der USA und Kanadas.",
             "BugNet: ein Bildmodell, trainiert mit iNaturalist-Fotos (CC BY / CC0).",
             "Funktioniert nach dem Download komplett offline: Modell, Artenliste, Icons und Karte."
           ]

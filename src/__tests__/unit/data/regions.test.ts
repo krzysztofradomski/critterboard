@@ -56,6 +56,24 @@ describe.each([
 	});
 });
 
+describe.each([
+	["en", en],
+	["pl", pl],
+	["de", de],
+	["es", es],
+])("pack list in %s", (_lang, { strings }) => {
+	it.each([
+		["eu-ce", europe],
+		["na", northAmerica],
+	] as const)("promises no more species than the model can name, groups left out (%s)", (id, pack) => {
+		// A group, such as a genus, has a one-word Latin name.
+		const species = pack.bugs.filter((b) => b.latin in pack.labelMap && b.latin.includes(" ")).length;
+		const promised = Number(strings.regions.list[id].sub.split("+")[0]!.replace(/\D/g, ""));
+		expect(promised).toBeGreaterThan(species - 100);
+		expect(promised).toBeLessThanOrEqual(species);
+	});
+});
+
 describe("the Europe pack's name", () => {
 	it.each([
 		["Europe", en],

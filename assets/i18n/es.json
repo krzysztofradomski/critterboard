@@ -871,7 +871,7 @@
         },
         "na": {
           "name": "Norteamérica",
-          "sub": "1.190+ especies · las más observadas en EE. UU. y Canadá"
+          "sub": "1.180+ especies · las más observadas en EE. UU. y Canadá"
         },
         "eu-uk": {
           "name": "Reino Unido e Irlanda",
@@ -926,7 +926,7 @@
             "lantern": "invasora: avisa si es nueva en tu zona"
           },
           "notes": [
-            "1.190+ especies de jardines, praderas y bosques de EE. UU. y Canadá.",
+            "1.180+ especies de jardines, praderas y bosques de EE. UU. y Canadá.",
             "BugNet: un modelo de visión entrenado con fotos de iNaturalist (CC BY / CC0).",
             "Funciona sin conexión una vez descargado: modelo, lista de especies, iconos y mapa."
           ]
