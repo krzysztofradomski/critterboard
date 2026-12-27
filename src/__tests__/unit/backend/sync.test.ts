@@ -8,6 +8,7 @@ import {
 	deleteOnlineData,
 	hideOnlineProfile,
 	pendingCatches,
+	publishCatch,
 	settleOwedCleanups,
 	syncCatches,
 } from "@/backend/sync";
@@ -109,6 +110,73 @@ describe("syncCatches", () => {
 		const spy = vi.spyOn(backend, "publishCatches").mockResolvedValue();
 		await syncCatches();
 		expect(spy).not.toHaveBeenCalled();
+	});
+});
+
+describe("removing locations while an upload is on its way", () => {
+	/** What reached the server, in order. An upload arrives only when the test lets it. */
+	function server() {
+		const got: string[] = [];
+		const arrive: (() => void)[] = [];
+		const upload = (label: string) =>
+			new Promise<void>((resolve) => {
+				arrive.push(() => {
+					got.push(label);
+					resolve();
+				});
+			});
+		const located = (c: { lat?: number }) => (c.lat === undefined ? "plain" : "located");
+		vi.spyOn(backend, "publishCatches").mockImplementation((cs) => upload(cs.map(located).join()));
+		vi.spyOn(backend, "publishCatch").mockImplementation((c) => upload(located(c)));
+		vi.spyOn(backend, "clearLocation").mockImplementation(async () => void got.push("clear pin"));
+		vi.spyOn(backend, "clearLocations").mockImplementation(async () => void got.push("clear all"));
+		vi.spyOn(backend, "deleteAccount").mockImplementation(async () => void got.push("delete"));
+		return { got, arrive };
+	}
+	const [first] = log(1, 10_000) as [CatchEvent];
+
+	it.each([
+		["the batch upload", () => syncCatches()],
+		["the first publish", () => publishCatch({ bugId: first.id, at: first.at, lat: 50, lng: 19 })],
+	])("clears a removed pin after %s that still carries it", async (_name, start) => {
+		setup({ catchLog: [first], online: { since: 1 }, share: true });
+		const { got, arrive } = server();
+		const uploaded = start();
+		useAppStore.getState().removeMapPin(first.at);
+		const cleared = clearOnlinePin(first);
+		await Promise.resolve();
+		arrive[0]!();
+		await Promise.all([uploaded, cleared]);
+		expect(got).toEqual(["located", "clear pin"]);
+		expect(useAppStore.getState().online.pinsOwed).toEqual([]);
+	});
+
+	it("clears all locations last, and batches still to come leave them out", async () => {
+		setup({ catchLog: log(60, 10_000), online: { since: 1, hasData: true }, share: true });
+		const { got, arrive } = server();
+		const uploaded = syncCatches();
+		const cleared = clearOnlineLocations(); // sharing itself is switched off a moment later
+		arrive[0]!();
+		await vi.waitFor(() => expect(arrive).toHaveLength(2));
+		arrive[1]!();
+		await Promise.all([uploaded, cleared]);
+		expect(got.filter((x) => x.startsWith("located"))).toHaveLength(1);
+		expect(got.indexOf("clear all")).toBeGreaterThan(got.findIndex((x) => x.startsWith("located")));
+		expect(got.some((x) => x.startsWith("plain"))).toBe(true);
+	});
+
+	it("a later batch doesn't bring back a pin removed meanwhile", async () => {
+		const catches = log(51, 10_000);
+		setup({ catchLog: catches, online: { since: 1, hasData: true }, share: true });
+		const { got, arrive } = server();
+		const uploaded = syncCatches();
+		useAppStore.getState().removeMapPin(catches[50]!.at);
+		const cleared = clearOnlinePin(catches[50]!);
+		arrive[0]!();
+		await vi.waitFor(() => expect(arrive).toHaveLength(2));
+		arrive[1]!();
+		await Promise.all([uploaded, cleared]);
+		expect(got.filter((x) => !x.startsWith("clear"))[1]).toBe("plain");
 	});
 });
 

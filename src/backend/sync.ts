@@ -35,8 +35,35 @@ export function pendingCatches(state: ReturnType<typeof useAppStore.getState>): 
 	};
 }
 
-function toInput(c: CatchEvent, shareLocation: boolean): PublishCatchInput {
+/** Uploads on their way. One may still carry coordinates the player has removed since it was sent. */
+const uploading = new Set<Promise<void>>();
+
+/** Every catch goes up through here, so a cleanup can wait for what was sent before it. */
+async function upload(send: () => Promise<void>): Promise<void> {
+	const { online, setOnline } = useAppStore.getState();
+	// Noted before sending: if the answer gets lost, the catch may be on the server all the same.
+	if (!online.hasData) setOnline({ hasData: true });
+	const request = send();
+	uploading.add(request);
+	try {
+		await request;
+	} finally {
+		uploading.delete(request);
+	}
+}
+
+const uploadsDone = () => Promise.allSettled([...uploading]);
+
+/** Publish a new catch right away. Throws when that fails: it stays pending for `syncCatches`. */
+export async function publishCatch({ lat, lng, ...catchOnly }: PublishCatchInput): Promise<void> {
+	const located = lat !== undefined && lng !== undefined && !useAppStore.getState().online.clearLocationsOwed;
+	await upload(() => backend.publishCatch(located ? { ...catchOnly, lat, lng } : catchOnly));
+	useAppStore.getState().markUploaded([`${catchOnly.bugId}:${catchOnly.at}`]);
+}
+
+function toInput(c: CatchEvent, { profile, online }: ReturnType<typeof useAppStore.getState>): PublishCatchInput {
 	const base: PublishCatchInput = { bugId: c.id, at: c.at };
+	const shareLocation = profile.locationShareOn && !online.clearLocationsOwed;
 	if (shareLocation && c.lat !== undefined && c.lng !== undefined) {
 		return { ...base, lat: c.lat, lng: c.lng };
 	}
@@ -56,15 +83,19 @@ export function syncCatches(): Promise<void> {
 			store.setSyncStatus({ phase: "idle", done: 0, total: 0 });
 			return;
 		}
-		const share = store.profile.locationShareOn;
 		store.setSyncStatus({ phase: "syncing", done: 0, total: due.length });
 		let done = 0;
 		try {
 			for (let i = 0; i < due.length; i += BATCH) {
-				const chunk = due.slice(i, i + BATCH);
-				await backend.publishCatches(chunk.map((c) => toInput(c, share)));
-				useAppStore.getState().markUploaded(chunk.map(catchKey));
-				done += chunk.length;
+				// As the catches are now: a pin may have been removed, or sharing switched off, since the last batch.
+				const state = useAppStore.getState();
+				const keys = new Set(due.slice(i, i + BATCH).map(catchKey));
+				const chunk = state.profile.networkOn ? pendingCatches(state).due.filter((c) => keys.has(catchKey(c))) : [];
+				if (chunk.length > 0) {
+					await upload(() => backend.publishCatches(chunk.map((c) => toInput(c, state))));
+					useAppStore.getState().markUploaded(chunk.map(catchKey));
+				}
+				done += keys.size;
 				useAppStore.getState().setSyncStatus({ phase: "syncing", done, total: due.length });
 			}
 			useAppStore.getState().setSyncStatus({ phase: "idle", done: 0, total: 0 });
@@ -95,23 +126,25 @@ export async function hideOnlineProfile(): Promise<boolean> {
 
 /** Remove stored catch coordinates from the server; owed on failure, like `hideOnlineProfile`. */
 export async function clearOnlineLocations(): Promise<boolean> {
+	useAppStore.getState().setOnline({ clearLocationsOwed: true }); // uploads leave coordinates out from here on
+	await uploadsDone();
 	try {
 		await backend.clearLocations();
 		useAppStore.getState().setOnline({ clearLocationsOwed: false });
 		return true;
 	} catch {
-		useAppStore.getState().setOnline({ clearLocationsOwed: true });
-		return false;
+		return false; // stays owed
 	}
 }
 
-/** After "Remove pin": take that catch's coordinates off the server too; owed until it worked. */
+/** After "Remove pin" (`removeMapPin`): take that catch's coordinates off the server too; owed until it worked. */
 export async function clearOnlinePin(c: Pick<CatchEvent, "id" | "at">): Promise<void> {
 	const { online, setOnline } = useAppStore.getState();
 	if (!online.hasData) return;
 	const key = catchKey(c);
 	const others = () => useAppStore.getState().online.pinsOwed.filter((k) => k !== key);
 	setOnline({ pinsOwed: [...others(), key] });
+	await uploadsDone();
 	try {
 		await backend.clearLocation(c.id, c.at);
 		setOnline({ pinsOwed: others() });
@@ -125,8 +158,8 @@ export async function clearOnlinePin(c: Pick<CatchEvent, "id" | "at">): Promise<
  * so they run at launch even with Network off: they only ever remove data. An owed hide is moot
  * once Network is back on, because the profile sync then sends the real settings.
  *
- * ponytail: an owed location clear also removes coordinates uploaded after sharing was switched
- * back on before it ran. It errs toward deleting; track a cut-off time if that ever bites.
+ * ponytail: while a location clear is owed, catches go up without coordinates, also when sharing
+ * was switched back on meanwhile. It errs toward deleting; track a cut-off time if that ever bites.
  */
 export async function settleOwedCleanups(): Promise<void> {
 	await storeLoaded(); // called at launch: before that, nothing looks owed

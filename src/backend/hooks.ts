@@ -31,7 +31,7 @@ import type {
 	UserId,
 } from "@/backend";
 import { BackendError, backend, bindMockIdentity } from "@/backend";
-import { syncCatches } from "@/backend/sync";
+import { publishCatch, syncCatches } from "@/backend/sync";
 import {
 	clearQueue,
 	forgetShared,
@@ -258,11 +258,8 @@ export function usePublishCatch(): (bugId: string, at: number, lat?: number, lng
 			const ev = useAppStore.getState().catchLog.find((c) => c.id === bugId && c.at === at);
 			if (ev?.source === "manual") return;
 			const input = lat != null && lng != null ? { bugId, at, lat, lng } : { bugId, at };
-			void backend
-				.publishCatch(input)
-				.then(() => useAppStore.getState().markUploaded([`${bugId}:${at}`]))
-				// Not lost: it stays pending in the catch log and the batch upload picks it up.
-				.catch(() => void syncCatches());
+			// Not lost when it fails: it stays pending in the catch log and the batch upload picks it up.
+			void publishCatch(input).catch(() => void syncCatches());
 		},
 		[networkOn],
 	);
