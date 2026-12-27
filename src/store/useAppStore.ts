@@ -504,7 +504,7 @@ async function writeWire(name: string, value: StorageValue<Persisted>): Promise<
 		activeLabelMap: value.state.activeLabelMap,
 		installedPackVersions: value.state.installedPackVersions,
 	};
-	await AsyncStorage.setItem(name, JSON.stringify({ state: wire, version: value.version ?? 0 }));
+	await AsyncStorage.setItem(name, JSON.stringify({ state: wire, version: value.version ?? RECORD_VERSION }));
 }
 
 /**
@@ -528,8 +528,12 @@ export function flushPersistedState(): Promise<void> {
  * (e.g. the launch-time language seed) would save first-run defaults over the user's data.
  */
 let rehydrated = false;
-/** True only once a saved record was found and read: an absent one says nothing about which photos are in use. */
+/** Did the last read find a saved record? */
+let recordFound = false;
+/** True only once a saved record became the state: an absent one says nothing about which photos are in use. */
 let recordLoaded = false;
+/** The format of the saved record. Raise it together with a `migrate` for the older ones. */
+const RECORD_VERSION = 0;
 
 /**
  * Delete photos no catch refers to (an earlier version could leave some behind). A photo deleted
@@ -552,9 +556,13 @@ export async function sweepUnusedPhotos(): Promise<void> {
 
 const wireStorage: PersistStorage<Persisted> = {
 	async getItem(name) {
+		recordFound = false;
 		const raw = await AsyncStorage.getItem(name);
 		if (!raw) return null;
 		const wrapped = JSON.parse(raw) as { state: PersistedWire; version: number };
+		// zustand would only log this, start empty and save that over the record.
+		if ((wrapped.version ?? RECORD_VERSION) !== RECORD_VERSION)
+			throw new Error(`unknown record version ${wrapped.version}`);
 		const value: StorageValue<Persisted> = {
 			state: {
 				dex: new Set(wrapped.state.dex),
@@ -590,7 +598,7 @@ const wireStorage: PersistStorage<Persisted> = {
 			},
 			version: wrapped.version,
 		};
-		recordLoaded = true;
+		recordFound = true;
 		return value;
 	},
 	setItem(name, value) {
@@ -1046,6 +1054,7 @@ export const useAppStore = create<AppStore>()(
 		}),
 		{
 			name: STORE_KEY,
+			version: RECORD_VERSION,
 			storage: wireStorage,
 			partialize: (s): Persisted => ({
 				dex: s.dex,
@@ -1081,6 +1090,7 @@ export const useAppStore = create<AppStore>()(
 					return;
 				}
 				rehydrated = true;
+				recordLoaded = recordFound;
 				useAppStore.setState({
 					hydrated: true,
 					loadFailed: false,

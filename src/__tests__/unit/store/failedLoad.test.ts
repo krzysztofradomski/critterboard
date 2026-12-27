@@ -160,6 +160,22 @@ describe("photo cleanup at launch", () => {
 		expect([...photos]).toEqual(["100-a.jpg"]);
 	});
 
+	it("keeps the record and every photo when it was saved by a version this app doesn't know", async () => {
+		const newer = JSON.stringify({ ...JSON.parse(SAVED), version: 1 });
+		disk.set(KEY, newer);
+		photos.add("a.jpg");
+		vi.spyOn(console, "error").mockImplementation(() => undefined);
+		const { useAppStore, flushPersistedState, sweepUnusedPhotos } = await launch();
+		expect(useAppStore.getState()).toMatchObject({ loadFailed: true, hydrated: false });
+		useAppStore.getState().setPersona("larva");
+		await flushPersistedState();
+		await sweepUnusedPhotos();
+		expect(disk.get(KEY)).toBe(newer);
+		expect([...photos]).toEqual(["a.jpg"]);
+		expect(await useAppStore.getState().startFresh()).toBe(true);
+		expect(disk.get(BACKUP_KEY)).toBe(newer);
+	});
+
 	it("keeps every photo while the saved record can't be read", async () => {
 		disk.set(KEY, SAVED);
 		readFails = true;
