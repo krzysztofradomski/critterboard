@@ -682,18 +682,13 @@ async function handleLeaderboard(userId: string, url: URL, env: Env): Promise<Re
 		entries = board.entries.map((e) => (e.userId === userId ? { ...e, isSelf: true } : e));
 	} else {
 		// Friends scope — user + everyone they follow. Per caller, so the caller may see themselves while hidden.
-		const following = await env.DB.prepare("SELECT followee_id FROM follows WHERE follower_id = ?")
-			.bind(userId)
-			.all<{ followee_id: string }>();
-		const ids = [userId, ...following.results.map((r) => r.followee_id)];
-		const placeholders = ids.map(() => "?").join(", ");
 		const rows = await env.DB.prepare(
 			`SELECT id, display_name, avatar_emoji, country, xp_total, leaderboard_visible,
               (SELECT COUNT(DISTINCT bug_id) FROM catches WHERE user_id = users.id) AS species
-       FROM users WHERE id IN (${placeholders})
+       FROM users WHERE id = ? OR id IN (SELECT followee_id FROM follows WHERE follower_id = ?)
        ORDER BY xp_total DESC`,
 		)
-			.bind(...ids)
+			.bind(userId, userId)
 			.all<UserRow & { species: number }>();
 		entries = rows.results
 			.filter((r) => r.leaderboard_visible === 1 || r.id === userId)

@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -13,6 +13,15 @@ const persist = mkdtempSync(join(tmpdir(), "critterboard-smoke-"));
 const wrangler = (...args) => execFileSync("npx", ["wrangler", ...args], { stdio: "pipe" });
 
 wrangler("d1", "execute", "critterboard", "--local", "--persist-to", persist, "--file=schema.sql");
+// A player who follows more people than one D1 query takes parameters (100).
+const FAN = "smoke_fan_of_many";
+const seed = join(persist, "seed.sql");
+writeFileSync(
+	seed,
+	`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 120)
+	 INSERT INTO follows (follower_id, followee_id, created_at) SELECT '${FAN}', 'crowd_' || i, 0 FROM n;`,
+);
+wrangler("d1", "execute", "critterboard", "--local", "--persist-to", persist, `--file=${seed}`);
 const dev = spawn(
 	"npx",
 	[
@@ -44,8 +53,7 @@ async function call(method, path, token, body) {
 	return { status: res.status, body: text ? JSON.parse(text) : null };
 }
 
-async function user(name, visible) {
-	const id = `smoke_${name}_${Math.random().toString(36).slice(2, 10)}`;
+async function user(name, visible, id = `smoke_${name}_${Math.random().toString(36).slice(2, 10)}`) {
 	const auth = await call("POST", "/v1/auth", null, { userId: id, secret: "s".repeat(40) + name });
 	assert.equal(auth.status, 200, `auth ${name}`);
 	const u = { id, token: auth.body.token };
@@ -200,6 +208,13 @@ try {
 	await benCatches(NOW - 20_000);
 	assert.ok(!(await caught(NOW - 20_000)), "a hidden player's catch does not");
 	await call("POST", "/v1/profile", ben.token, { displayName: "Ben", leaderboardVisible: true });
+
+	// The friends board works however many people one follows, and lists the visible ones and oneself.
+	const fan = await user("Fan", undefined, FAN);
+	assert.equal((await call("POST", `/v1/follows/${ben.id}`, fan.token)).status, 204);
+	const board = await call("GET", "/v1/leaderboard?scope=friends", fan.token);
+	assert.equal(board.status, 200, "friends board of a player who follows many");
+	assert.deepEqual(ids(board).sort(), [ben.id, fan.id].sort());
 
 	// Shared sightings: other players' located catches near a point, nearest first, without user ids.
 	// Own, unlocated, older than a year and far-away catches never show; cleared locations vanish.
