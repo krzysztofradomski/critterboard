@@ -205,6 +205,32 @@ describe("installPack", () => {
 		expect(onUpdated).not.toHaveBeenCalled();
 	});
 
+	it("a wipe while the packs are still being read at launch stops the update after it", async () => {
+		files.add(`${DOC}packs/na.json`);
+		let read = (_json: string) => {};
+		vi.spyOn(FileSystem, "readAsStringAsync").mockImplementationOnce(
+			() =>
+				new Promise((resolve) => {
+					read = resolve;
+				}),
+		);
+		const onUpdated = vi.fn();
+		const job = syncInstalledPacks({
+			ready: hydrateInstalledPacks(["na"], DOC, true),
+			networkOn: true,
+			installedIds: ["na"],
+			installedVersions: { na: 5 },
+			documentDirectory: DOC,
+			onUpdated,
+		});
+		await vi.waitFor(() => expect(FileSystem.readAsStringAsync).toHaveBeenCalled());
+		await removeAllPacks();
+		read(JSON.stringify(pack));
+		await Promise.race([job, reach(MODEL)]);
+		expect(downloads.size).toBe(0);
+		expect(onUpdated).not.toHaveBeenCalled();
+	});
+
 	it("a wipe while the finished pack is being saved leaves nothing behind", async () => {
 		const onInstalled = vi.fn();
 		const job = installPack(region, onInstalled);

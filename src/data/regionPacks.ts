@@ -345,6 +345,8 @@ export function installPack(
  * stays in place.
  */
 export async function syncInstalledPacks(opts: {
+	/** Waited for first (reading the packs at launch); a wipe meanwhile stops the refresh too. */
+	ready?: Promise<void>;
 	/** The player's Network switch: off means the app doesn't go online by itself. */
 	networkOn: boolean;
 	installedIds: string[];
@@ -356,6 +358,7 @@ export async function syncInstalledPacks(opts: {
 	if (!opts.networkOn || installedIds.length === 0 || !documentDirectory) return;
 
 	const checkWiped = wipeCheck();
+	await opts.ready;
 	const manifest = await fetchPackManifest();
 	if (!manifest) return;
 

@@ -90,15 +90,14 @@ export default function App() {
 		// refresh any whose manifest version is newer — same pattern as the
 		// translation packs below. A bumped pack/model in packs/manifest.json thus
 		// reaches installed clients on the next launch without a reinstall.
-		void hydrateInstalledPacks(installedRegions, FileSystem.documentDirectory, networkOn).then(() =>
-			syncInstalledPacks({
-				networkOn,
-				installedIds: installedRegions,
-				installedVersions: installedPackVersions,
-				documentDirectory: FileSystem.documentDirectory,
-				onUpdated: ({ id, pack }) => installRegion(id, pack.labelMap, pack.version),
-			}),
-		);
+		void syncInstalledPacks({
+			ready: hydrateInstalledPacks(installedRegions, FileSystem.documentDirectory, networkOn),
+			networkOn,
+			installedIds: installedRegions,
+			installedVersions: installedPackVersions,
+			documentDirectory: FileSystem.documentDirectory,
+			onUpdated: ({ id, pack }) => installRegion(id, pack.labelMap, pack.version),
+		});
 	}, [installedRegions, networkOn]);
 
 	// Replay any cached remote translation packs before first paint
