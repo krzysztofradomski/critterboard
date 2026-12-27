@@ -467,9 +467,9 @@
 		"es": "una abeja"
 	},
 	"Helicidae": {
-		"en": "a land snail",
-		"pl": "ślimak z rodziny ślimakowatych",
-		"de": "eine Schnirkelschnecke",
+		"en": "a snail",
+		"pl": "ślimak",
+		"de": "eine Schnecke",
 		"es": "un caracol"
 	},
 	"Hemerobiidae": {
@@ -1007,7 +1007,7 @@
 		"es": "una mosca soldado"
 	},
 	"Stylommatophora": {
-		"en": "a land snail or slug",
+		"en": "a snail or slug",
 		"pl": "ślimak",
 		"de": "eine Schnecke",
 		"es": "un caracol o una babosa"

@@ -13,7 +13,7 @@ describe("everyday names of families and orders", () => {
 		expect(Object.keys(names).sort()).toEqual(groups);
 	});
 
-	// They follow "It's …", "To …", "Das ist …" and "Es …", so they carry their article.
+	// They follow "Probably …", "Prawdopodobnie …", "Wahrscheinlich …" and "Probablemente …", so they carry their article.
 	it.each([
 		["en", /^an? \S/],
 		["pl", /^\p{Ll}/u],
@@ -22,5 +22,10 @@ describe("everyday names of families and orders", () => {
 	])("fit into the sentence in every case (%s)", (language, shape) => {
 		const bad = groups.filter((g) => !shape.test(byLatin[g]?.[language] ?? "") || /\s$/.test(byLatin[g]![language]!));
 		expect(bad).toEqual([]);
+	});
+
+	it("claim no more than a snail for Helicidae, where the model puts pond and sea snails too", () => {
+		expect(names.Helicidae).toEqual({ en: "a snail", pl: "ślimak", de: "eine Schnecke", es: "un caracol" });
+		expect(names.Stylommatophora.en).toBe("a snail or slug");
 	});
 });
