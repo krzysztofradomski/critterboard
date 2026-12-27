@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { type CompletedQuest, QUEST_DETAILS, QUESTS, type Quest } from "@/data/quests";
 import { type ClaimState, claimStateOf, questProgressOf } from "@/lib/quests";
 import { todayKey } from "@/lib/streak";
+import { useBugs } from "@/lib/useBugs";
 import { useAppStore } from "@/store/useAppStore";
 
 export type { ClaimState };
@@ -30,7 +31,8 @@ export function useClaimState(quest: Quest): ClaimState {
 
 export function useQuests(): Quest[] {
 	const catchLog = useAppStore((s) => s.catchLog);
+	const bugs = useBugs();
 	const today = todayKey();
-	// biome-ignore lint/correctness/useExhaustiveDependencies: `today` starts the daily quests over after midnight.
-	return useMemo(() => QUESTS.map((q) => ({ ...q, progress: questProgressOf(q, catchLog) })), [catchLog, today]);
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `today` starts the daily quests over after midnight; `bugs` counts pack species once their pack is read.
+	return useMemo(() => QUESTS.map((q) => ({ ...q, progress: questProgressOf(q, catchLog) })), [catchLog, today, bugs]);
 }

@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { allBugs, findBug } from "@/data/bugs";
 import { LEADERS } from "@/data/leaderboard";
 import { QUESTS } from "@/data/quests";
+import { useBugs } from "@/lib/useBugs";
 import { useAppStore } from "@/store/useAppStore";
 
 /**
@@ -144,16 +145,17 @@ export function formatXp(xp: number): string {
 // ──────────────────────────────────────────────────────────────────────────
 
 /**
- * Subscribes to dex changes and returns the derived XP total.
- * Re-renders only when the dex Set identity changes (i.e. on catch).
+ * The XP total. Re-renders on a catch or a claimed reward, and when a pack's species are read.
  */
 export function useXp(): number {
 	const dex = useAppStore((s) => s.dex);
 	const catchLog = useAppStore((s) => s.catchLog);
 	const claimed = useAppStore((s) => s.questClaims);
+	const bugs = useBugs();
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `bugs` counts pack species once their pack is read.
 	return useMemo(
 		() => xpFromDex(scoredSpecies(dex, catchLog)) + xpFromClaimedQuests(claimed),
-		[dex, catchLog, claimed],
+		[dex, catchLog, claimed, bugs],
 	);
 }
 

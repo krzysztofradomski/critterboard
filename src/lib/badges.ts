@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { BADGES, type Badge } from "@/data/badges";
 import { findBug } from "@/data/bugs";
 import { bestStreak, bucketByLocalDay, type CatchEvent } from "@/lib/streak";
+import { useBugs } from "@/lib/useBugs";
 import { useAppStore } from "@/store/useAppStore";
 
 /** How many caught species satisfy a predicate (species the registry doesn't know are skipped). */
@@ -118,12 +119,14 @@ export function isBadgeUnlocked(id: string, catchLog: CatchEvent[], dex: Set<str
 export function useBadges(): Badge[] {
 	const catchLog = useAppStore((s) => s.catchLog);
 	const dex = useAppStore((s) => s.dex);
+	const bugs = useBugs();
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `bugs` counts pack species once their pack is read.
 	return useMemo(
 		() =>
 			BADGES.map((b) => ({
 				...b,
 				unlocked: isBadgeUnlocked(b.id, catchLog, dex),
 			})),
-		[catchLog, dex],
+		[catchLog, dex, bugs],
 	);
 }
