@@ -1,5 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import europe from "../../../packs/eu-ce.json";
+import northAmerica from "../../../packs/na.json";
 import site from "../../../website/worker";
 
 const read = (path: string) => readFileSync(`website/${path}`, "utf8");
@@ -134,17 +136,45 @@ describe("species model and region packs", () => {
 		"%s does not describe the Europe-only model or its pack",
 		(path) => {
 			expect(read(path)).not.toMatch(
-				/european-insects|Central Europe|Europ\p{L}* Środkow|Mitteleurop|Europa Central|\b1[., ]?004\b|\b1[., ]?000 (species|insects|gatunk|owad|Arten|Insekten|especies)|\b248\b|145 MB/u,
+				/european-insects|Central Europe|Europ\p{L}* Środkow|Mitteleurop|Europa Central|\b1[., ]?004\b|(About|Około|Rund|Unas) 1[., ]?000|\b248\b|145 MB/iu,
 			);
 		},
 	);
 
-	it.each(LANGS)("the home, offline and help pages give both packs (/%s)", (lang) => {
+	// Only what the model can name: a pack also lists species kept from older packs. Groups have one-word names.
+	const species = (pack: { bugs: { latin: string }[]; labelMap: object }) =>
+		pack.bugs.filter((b) => b.latin in pack.labelMap && b.latin.includes(" ")).length;
+	const figure = (n: number) => new RegExp(`\\b${Math.floor(n / 1000)}[.,]?${String(n % 1000).padStart(3, "0")}\\b`);
+	const packs = [figure(species(europe)), figure(species(northAmerica))];
+
+	it.each(LANGS)("the pages about packs give the species each pack can identify (/%s)", (lang) => {
 		for (const page of ["", "offline-insect-identification/", "support/"]) {
 			const text = read(`public/${page}${lang}index.html`);
-			for (const fact of [/1[.,]?177/, /1[.,]?194/, /91 MB/, /80 MB/]) expect(text).toMatch(fact);
+			for (const fact of [...packs, /91 MB/, /80 MB/]) expect(text).toMatch(fact);
 		}
+		for (const page of ["bug-collecting-game/", "open-source-insect-identification/"])
+			for (const fact of packs) expect(read(`public/${page}${lang}index.html`)).toMatch(fact);
 	});
+
+	it.each([...pages.map((p) => `public/${p}index.html`), "public/llms.txt"])(
+		"%s does not count pack entries the model cannot name",
+		(path) => {
+			expect(read(path)).not.toMatch(figure(europe.bugs.length));
+		},
+	);
+});
+
+describe("rarities", () => {
+	it("no pack has a legendary species", () => {
+		for (const pack of [europe, northAmerica]) expect(pack.bugs.some((b) => b.rarity === "legendary")).toBe(false);
+	});
+
+	it.each([...pages.map((p) => `public/${p}index.html`), "public/llms.txt"])(
+		"%s promises no legendary species",
+		(path) => {
+			expect(read(path)).not.toMatch(/legend[aeä]r/i);
+		},
+	);
 });
 
 describe("photo privacy claims", () => {

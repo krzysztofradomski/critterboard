@@ -36,14 +36,14 @@ CONTENT = {
    "Identification needs a regional pack. Go to <b>Me → Brains</b>, pick your region and tap <b>Get</b>. The pack holds the species list and the BugNet vision model (about 24 MB) and is downloaded once.",
  ]),
  ("regions", "Regional packs and the offline map", [
-   "Only one regional pack is active at a time. It decides which species Critterboard can recognise and which map you see. Europe (1,177 species) and North America (1,194 species) are available; other regions are marked <i>soon</i>.",
+   "Only one regional pack is active at a time. It decides which species Critterboard can recognise and which map you see. Europe (1,062 species) and North America (1,180 species) are available; other regions are marked <i>soon</i>.",
    "The offline map comes with the pack and shows the whole continent at low detail. With the map, the Europe pack is 91 MB and the North America pack 80 MB. The <b>Map</b> tab stays locked until it is downloaded. After that it works without any connection and shows pins where you caught things.",
    ("ul", ["Download packs on Wi-Fi: the model and the map are tens of megabytes.", "Your location is used only to centre the map and place pins. It is never sent anywhere unless you turn on location sharing."]),
  ]),
  ("progress", "XP, rarity, quests, badges and streaks", [
    ("ul", [
-     "<b>XP and levels:</b> every new species earns XP. Rarer species (common → uncommon → rare → epic → legendary) earn more.",
-     "<b>Quests:</b> weekly goals such as “Find a Legendary”. Open <b>Me → Quests</b>.",
+     "<b>XP and levels:</b> every new species earns XP. Rarer species (common → uncommon → rare → epic) earn more.",
+     "<b>Quests:</b> weekly goals such as “Find an Epic”. Open <b>Me → Quests</b>.",
      "<b>Badges:</b> start at zero and unlock as you play. Tap one to see how to earn it.",
      "<b>Species cards:</b> each card shows habitat, size or wingspan, range and diet. Habitat and diet are typical for the species' family; size comes from Wikipedia and range from GBIF records. “Read more on Wikipedia” opens the full article.",
      "<b>Levels:</b> level 2 takes about 300 XP (around three catches); later levels take longer.",
@@ -92,14 +92,14 @@ CONTENT = {
    "Rozpoznawanie wymaga pakietu regionalnego. Wejdź w <b>Ja → Mózg</b>, wybierz swój region i dotknij <b>Pobierz</b>. Pakiet zawiera listę gatunków i model wizji BugNet (ok. 24 MB) i pobiera się tylko raz.",
  ]),
  ("regions", "Pakiety regionalne i mapa offline", [
-   "Naraz aktywny jest tylko jeden pakiet regionalny. Decyduje, które gatunki Critterboard rozpozna i jaką mapę zobaczysz. Dostępne są Europa (1177 gatunków) i Ameryka Północna (1194 gatunki); pozostałe regiony oznaczono jako <i>wkrótce</i>.",
+   "Naraz aktywny jest tylko jeden pakiet regionalny. Decyduje, które gatunki Critterboard rozpozna i jaką mapę zobaczysz. Dostępne są Europa (1062 gatunki) i Ameryka Północna (1180 gatunków); pozostałe regiony oznaczono jako <i>wkrótce</i>.",
    "Mapa offline jest częścią pakietu i pokazuje cały kontynent w niewielkim stopniu szczegółowości. Razem z mapą pakiet Europa zajmuje 91 MB, a Ameryka Północna 80 MB. Zakładka <b>Mapa</b> jest zablokowana, dopóki jej nie pobierzesz. Potem działa bez internetu i pokazuje pinezki tam, gdzie coś złapałeś.",
    ("ul", ["Pakiety pobieraj przez Wi-Fi: model i mapa mają dziesiątki megabajtów.", "Lokalizacja służy tylko do wyśrodkowania mapy i stawiania pinezek. Nigdzie nie jest wysyłana, chyba że włączysz udostępnianie lokalizacji."]),
  ]),
  ("progress", "XP, rzadkość, zadania, odznaki i passy", [
    ("ul", [
-     "<b>XP i poziomy:</b> każdy nowy gatunek daje XP. Rzadsze gatunki (pospolity → niepospolity → rzadki → epicki → legendarny) dają więcej.",
-     "<b>Zadania:</b> cele tygodniowe, np. „Znajdź legendarnego”. Otwórz <b>Ja → Zadania</b>.",
+     "<b>XP i poziomy:</b> każdy nowy gatunek daje XP. Rzadsze gatunki (pospolity → niepospolity → rzadki → epicki) dają więcej.",
+     "<b>Zadania:</b> cele tygodniowe, np. „Znajdź epicki gatunek”. Otwórz <b>Ja → Zadania</b>.",
      "<b>Odznaki:</b> zaczynasz od zera i odblokowujesz je w trakcie gry. Dotknij odznaki, by zobaczyć, jak ją zdobyć.",
      "<b>Karty gatunków:</b> każda pokazuje siedlisko, rozmiar lub rozpiętość skrzydeł, zasięg i pokarm. Siedlisko i pokarm są typowe dla rodziny gatunku; rozmiar pochodzi z Wikipedii, a zasięg z rekordów GBIF. „Więcej na Wikipedii” otwiera pełny artykuł.",
      "<b>Poziomy:</b> poziom 2 wymaga ok. 300 XP (około trzech złapań); kolejne poziomy trwają dłużej.",
@@ -148,14 +148,14 @@ CONTENT = {
    "Für die Erkennung brauchst du ein Regionalpaket. Gehe zu <b>Ich → Hirn</b>, wähle deine Region und tippe auf <b>Laden</b>. Das Paket enthält die Artenliste und das Vision-Modell BugNet (etwa 24 MB) und wird nur einmal geladen.",
  ]),
  ("regions", "Regionalpakete und Offline-Karte", [
-   "Es ist immer nur ein Regionalpaket aktiv. Es bestimmt, welche Arten Critterboard erkennt und welche Karte du siehst. Es gibt Europa (1.177 Arten) und Nordamerika (1.194 Arten); andere Regionen sind als <i>bald</i> markiert.",
+   "Es ist immer nur ein Regionalpaket aktiv. Es bestimmt, welche Arten Critterboard erkennt und welche Karte du siehst. Es gibt Europa (1.062 Arten) und Nordamerika (1.180 Arten); andere Regionen sind als <i>bald</i> markiert.",
    "Die Offline-Karte gehört zum Paket und zeigt den ganzen Kontinent in geringer Detailstufe. Mit Karte ist das Europa-Paket 91 MB groß, das Nordamerika-Paket 80 MB. Der Tab <b>Karte</b> bleibt gesperrt, bis sie geladen ist. Danach funktioniert sie ohne Verbindung und zeigt Pins dort, wo du etwas gefangen hast.",
    ("ul", ["Lade Pakete im WLAN: Modell und Karte sind jeweils einige Dutzend Megabyte groß.", "Dein Standort dient nur dazu, die Karte zu zentrieren und Pins zu setzen. Er wird nirgendwohin gesendet, außer du aktivierst das Teilen von Standorten."]),
  ]),
  ("progress", "XP, Seltenheit, Quests, Abzeichen und Serien", [
    ("ul", [
-     "<b>XP und Level:</b> jede neue Art bringt XP. Seltenere Arten (häufig → gelegentlich → selten → episch → legendär) bringen mehr.",
-     "<b>Quests:</b> Wochenziele wie „Finde einen Legendären“. Öffne <b>Ich → Quests</b>.",
+     "<b>XP und Level:</b> jede neue Art bringt XP. Seltenere Arten (häufig → gelegentlich → selten → episch) bringen mehr.",
+     "<b>Quests:</b> Wochenziele wie „Eine epische Art finden“. Öffne <b>Ich → Quests</b>.",
      "<b>Abzeichen:</b> du startest bei null und schaltest sie beim Spielen frei. Tippe auf eins, um zu sehen, wie du es bekommst.",
      "<b>Artenkarten:</b> jede Karte zeigt Lebensraum, Größe oder Flügelspannweite, Verbreitung und Nahrung. Lebensraum und Nahrung sind typisch für die Familie der Art; die Größe stammt aus Wikipedia, die Verbreitung aus GBIF-Meldungen. „Mehr auf Wikipedia“ öffnet den ganzen Artikel.",
      "<b>Level:</b> Level 2 braucht etwa 300 XP (rund drei Fänge); spätere Level dauern länger.",
@@ -204,14 +204,14 @@ CONTENT = {
    "La identificación necesita un pack regional. Ve a <b>Yo → Cerebro</b>, elige tu región y toca <b>Descargar</b>. El pack incluye la lista de especies y el modelo de visión BugNet (unos 24 MB) y se descarga una sola vez.",
  ]),
  ("regions", "Packs regionales y mapa sin conexión", [
-   "Solo hay un pack regional activo a la vez. Decide qué especies reconoce Critterboard y qué mapa ves. Están disponibles Europa (1177 especies) y Norteamérica (1194 especies); las demás regiones aparecen como <i>próximamente</i>.",
+   "Solo hay un pack regional activo a la vez. Decide qué especies reconoce Critterboard y qué mapa ves. Están disponibles Europa (1062 especies) y Norteamérica (1180 especies); las demás regiones aparecen como <i>próximamente</i>.",
    "El mapa sin conexión viene con el pack y muestra todo el continente con poco detalle. Con el mapa, el pack de Europa ocupa 91 MB y el de Norteamérica, 80 MB. La pestaña <b>Mapa</b> permanece bloqueada hasta que lo descargues. Después funciona sin conexión y muestra chinchetas donde capturaste algo.",
    ("ul", ["Descarga los packs con Wi-Fi: el modelo y el mapa pesan decenas de megabytes.", "Tu ubicación solo sirve para centrar el mapa y colocar chinchetas. No se envía a ningún sitio salvo que actives compartir ubicaciones."]),
  ]),
  ("progress", "XP, rareza, misiones, insignias y rachas", [
    ("ul", [
-     "<b>XP y niveles:</b> cada especie nueva da XP. Las más raras (común → poco común → rara → épica → legendaria) dan más.",
-     "<b>Misiones:</b> objetivos semanales como «Encuentra una legendaria». Abre <b>Yo → Misiones</b>.",
+     "<b>XP y niveles:</b> cada especie nueva da XP. Las más raras (común → poco común → rara → épica) dan más.",
+     "<b>Misiones:</b> objetivos semanales como «Encuentra una especie épica». Abre <b>Yo → Misiones</b>.",
      "<b>Insignias:</b> empiezas con cero y las desbloqueas jugando. Toca una para ver cómo conseguirla.",
      "<b>Fichas de especies:</b> cada ficha muestra hábitat, tamaño o envergadura, distribución y dieta. El hábitat y la dieta son típicos de la familia de la especie; el tamaño viene de Wikipedia y la distribución de registros de GBIF. «Más en Wikipedia» abre el artículo completo.",
      "<b>Niveles:</b> el nivel 2 requiere unos 300 XP (unas tres capturas); los siguientes cuestan más.",

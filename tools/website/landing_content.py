@@ -21,7 +21,7 @@ LANDING = {
                "<b>The game:</b> XP, quests, badges and streaks."])]),
      ("How it can work offline", [
        "Critterboard downloads a small image-recognition model once and runs it on your phone. The photo doesn't have to go to a server and back, so there is nothing to wait for and nothing to upload.",
-       "There is a pack for each region. The Europe pack knows 1,177 species and the North America pack 1,194: mostly insects, plus spiders and their relatives, slugs and snails."]),
+       "There is a pack for each region. The Europe pack knows 1,062 species and the North America pack 1,180: mostly insects, plus spiders and their relatives, slugs and snails."]),
      ("Before you set off", [
        "Download the pack for your region on Wi-Fi: 91 MB for Europe or 80 MB for North America. That includes the model, the species icons and the map. After that you can switch the connection off."]),
      ("What still needs internet", [
@@ -49,7 +49,7 @@ LANDING = {
                "<b>Gra:</b> XP, zadania, odznaki i passa."])]),
      ("Dlaczego to działa offline", [
        "Critterboard raz pobiera mały model rozpoznawania obrazu i uruchamia go w telefonie. Zdjęcie nie musi wędrować na serwer i z powrotem, więc nie ma na co czekać ani czego wysyłać.",
-       "Każdy region ma swój pakiet. Pakiet Europa zna 1177 gatunków, a Ameryka Północna 1194: głównie owady, a do tego pająki i ich krewnych oraz ślimaki."]),
+       "Każdy region ma swój pakiet. Pakiet Europa zna 1062 gatunki, a Ameryka Północna 1180: głównie owady, a do tego pająki i ich krewnych oraz ślimaki."]),
      ("Zanim ruszysz w teren", [
        "Pobierz pakiet swojego regionu przez Wi-Fi: Europa zajmuje 91 MB, a Ameryka Północna 80 MB. W środku są model, ikony gatunków i mapa. Potem możesz wyłączyć internet."]),
      ("Do czego internet jest potrzebny", [
@@ -77,7 +77,7 @@ LANDING = {
                "<b>Das Spiel:</b> XP, Quests, Abzeichen und Serien."])]),
      ("Warum das offline geht", [
        "Critterboard lädt einmal ein kleines Bilderkennungsmodell herunter und führt es auf dem Handy aus. Das Foto muss nicht erst zu einem Server und zurück. Du wartest also nicht und lädst nichts hoch.",
-       "Für jede Region gibt es ein Paket. Das Europa-Paket kennt 1.177 Arten, das Nordamerika-Paket 1.194: vor allem Insekten, dazu Spinnen und ihre Verwandten sowie Schnecken."]),
+       "Für jede Region gibt es ein Paket. Das Europa-Paket kennt 1.062 Arten, das Nordamerika-Paket 1.180: vor allem Insekten, dazu Spinnen und ihre Verwandten sowie Schnecken."]),
      ("Bevor du losziehst", [
        "Lade das Paket für deine Region im WLAN herunter: 91 MB für Europa oder 80 MB für Nordamerika. Darin stecken das Modell, die Arten-Icons und die Karte. Danach kannst du die Verbindung ausschalten."]),
      ("Wofür du doch Internet brauchst", [
@@ -105,7 +105,7 @@ LANDING = {
                "<b>El juego:</b> XP, misiones, insignias y rachas."])]),
      ("Por qué funciona sin internet", [
        "Critterboard descarga una sola vez un pequeño modelo de reconocimiento de imágenes y lo ejecuta en el móvil. La foto no tiene que ir a un servidor y volver, así que no hay esperas ni nada que subir.",
-       "Cada región tiene su paquete. El de Europa conoce 1177 especies y el de Norteamérica, 1194: sobre todo insectos, además de arañas y sus parientes, babosas y caracoles."]),
+       "Cada región tiene su paquete. El de Europa conoce 1062 especies y el de Norteamérica, 1180: sobre todo insectos, además de arañas y sus parientes, babosas y caracoles."]),
      ("Antes de salir", [
        "Descarga el paquete de tu región con wifi: 91 MB el de Europa u 80 MB el de Norteamérica. Incluye el modelo, los iconos de las especies y el mapa. Después puedes desconectarte."]),
      ("Para qué sí necesitas internet", [
