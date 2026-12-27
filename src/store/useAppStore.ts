@@ -1,16 +1,16 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getRandomBytes, randomUUID } from "expo-crypto";
-import * as FileSystem from "expo-file-system";
+import * as FileSystem from "expo-file-system/legacy";
 import { createContext, useContext } from "react";
 import { create } from "zustand";
 import { type PersistStorage, persist, type StorageValue } from "zustand/middleware";
 import { clearQueue, forgetShared } from "@/backend/trainingQueue";
 import { INITIAL_FOLLOWED } from "@/data/personProfiles";
 import { QUEST_RULES, QUESTS } from "@/data/quests";
-import { getPackData } from "@/data/regionPacks";
+import { getPackData, removeAllPacks } from "@/data/regionPacks";
 import { coerceLang, DEFAULT_LANG, type LangId, t } from "@/i18n";
 import { buildConversationMemoryEntry, type ConversationMemoryEntry } from "@/lib/conversationMemory";
-import { photoFileUri } from "@/lib/photos";
+import { deleteAllPhotos, photoFileUri } from "@/lib/photos";
 import { questsAdvancedBy } from "@/lib/quests";
 import { type CatchEvent, currentStreak } from "@/lib/streak";
 import { isMainTab, ME_SUB_ALIAS, type RouteName, type RouteParamMap } from "@/navigation/routes";
@@ -284,8 +284,9 @@ type Actions = {
 	setMapLocation: (loc: MapLocationCache | null) => void;
 	setOnboarded: (value: boolean) => void;
 	/**
-	 * Reset every user-visible slice to its first-run state and drop the
-	 * AsyncStorage record. Language is preserved — it's an explicit
+	 * Reset every user-visible slice to its first-run state, drop the
+	 * AsyncStorage record and delete the files the app keeps (catch photos,
+	 * models, maps, packs, icons). Language is preserved — it's an explicit
 	 * preference, not user data, and wiping it would surprise non-English
 	 * speakers. Routes back to onboarding so the next interaction is
 	 * indistinguishable from a fresh install.
@@ -1020,6 +1021,9 @@ export const useAppStore = create<AppStore>()(
 					clearTimeout(toastTimer);
 					toastTimer = null;
 				}
+				await get().clearScanCache();
+				await deleteAllPhotos();
+				await removeAllPacks();
 				// Drop a not-yet-written save of the old data before deleting it.
 				persistWriter.cancel();
 				await AsyncStorage.removeItem("critterboard:v1");

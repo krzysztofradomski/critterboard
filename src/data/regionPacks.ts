@@ -1,7 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as FileSystem from "expo-file-system/legacy";
 
-import { ensurePackIcons, type PackIcons } from "@/data/bugIcons";
+import { clearBugIcons, ensurePackIcons, type PackIcons } from "@/data/bugIcons";
 import { type Bug, mergeBugs } from "@/data/bugs";
 import { downloadFile } from "@/lib/download";
 import type { UpdateManifest } from "@/lib/updates";
@@ -103,6 +103,18 @@ export async function removeCachedPack(id: string): Promise<void> {
 	} catch {
 		// non-fatal
 	}
+}
+
+/** Delete everything downloaded for any region: models, maps, pack JSON and icons (Wipe everything). */
+export async function removeAllPacks(): Promise<void> {
+	const ids = [..._packs.keys()];
+	_packs.clear();
+	clearBugIcons();
+	const dir = FileSystem.documentDirectory;
+	for (const folder of dir ? ["models/", "maps/", "packs/", "icons/"] : []) {
+		await FileSystem.deleteAsync(dir + folder, { idempotent: true }).catch(() => undefined);
+	}
+	for (const id of ids) await AsyncStorage.removeItem(STORAGE_PREFIX + id).catch(() => undefined);
 }
 
 /**

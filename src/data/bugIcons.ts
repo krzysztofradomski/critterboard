@@ -123,3 +123,8 @@ export async function removePackIcons(documentDirectory: string | null, packId: 
 	unregister(dir);
 	await FileSystem.deleteAsync(dir, { idempotent: true }).catch(() => undefined);
 }
+
+/** Forget every registered icon (their files are deleted with the packs, on wipe). */
+export function clearBugIcons(): void {
+	publish(new Map());
+}

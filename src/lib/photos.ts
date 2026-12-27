@@ -31,3 +31,32 @@ export function photoFileUri(uri: string, doc: string | null = FileSystem.docume
 	const at = uri.indexOf(marker);
 	return at < 0 ? uri : doc + PHOTO_DIR + uri.slice(at + marker.length);
 }
+
+/** Delete every kept photo (Wipe everything). */
+export async function deleteAllPhotos(): Promise<void> {
+	const doc = FileSystem.documentDirectory;
+	if (doc) await FileSystem.deleteAsync(doc + PHOTO_DIR, { idempotent: true }).catch(() => undefined);
+}
+
+/** The time a kept photo's name starts with (see `keepPhoto`); NaN for any other file. */
+const keptAt = (uriOrName: string): number => Number.parseInt(uriOrName.split("/").pop() ?? "", 10);
+
+/**
+ * Delete kept photos that no catch refers to any more. Run once per launch, after the saved
+ * state has loaded. A photo kept at or after `before` may belong to a catch that is still being
+ * stored, so it stays. Files are matched by their time: a URI has the rest of the name encoded,
+ * the folder listing doesn't.
+ */
+export async function sweepPhotos(inUse: string[], before = Date.now()): Promise<void> {
+	const doc = FileSystem.documentDirectory;
+	if (!doc) return;
+	const names = await FileSystem.readDirectoryAsync(doc + PHOTO_DIR).catch(() => [] as string[]);
+	const keep = new Set(inUse.map(keptAt));
+	for (const name of names) {
+		const at = keptAt(name);
+		if (!(at < before) || keep.has(at)) continue;
+		await FileSystem.deleteAsync(doc + PHOTO_DIR + encodeURIComponent(name), { idempotent: true }).catch(
+			() => undefined,
+		);
+	}
+}

@@ -8,9 +8,14 @@ vi.mock("@react-native-async-storage/async-storage", () => ({
 	},
 }));
 
+// As in the real package: the old functions are still exported here, but always throw.
+const movedToLegacy = () => Promise.reject(new Error("Import this method from expo-file-system/legacy"));
 vi.mock("expo-file-system", () => ({
-	getInfoAsync: vi.fn().mockResolvedValue({ exists: false, size: 0 }),
-	deleteAsync: vi.fn().mockResolvedValue(undefined),
+	getInfoAsync: movedToLegacy,
+	deleteAsync: movedToLegacy,
+	makeDirectoryAsync: movedToLegacy,
+	readAsStringAsync: movedToLegacy,
+	writeAsStringAsync: movedToLegacy,
 }));
 
 vi.mock("expo-file-system/legacy", () => ({
