@@ -1,14 +1,14 @@
 {
   "id": "eu-ce",
-  "version": 17,
+  "version": 26,
   "mapUrl": "https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/maps/europe.pmtiles",
   "mapBytes": 55624156,
   "mapMd5": "ddba235fc14911cbb519a40eec19771f",
   "mapVersion": 1,
-  "modelUrl": "https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/models/eu-1k-field-v7-256-int8dyn.pte",
-  "modelBytes": 23844912,
-  "modelMd5": "f2f40ce78894a103dc8cab7053faa92d",
-  "modelVersion": 7,
+  "modelUrl": "https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/models/nh-2k-v1-europe-256-int8dyn.pte",
+  "modelBytes": 24230192,
+  "modelMd5": "ee49ac32a5e3accd2498777bf278cda4",
+  "modelVersion": 8,
   "bugs": [
     {
       "id": "harl",
@@ -1028,6 +1028,7 @@
       },
       "names": {
         "de": "Blaue Schmeißfliege",
+        "es": "Moscarda azul",
         "pl": "Plujka pospolita"
       }
     },
@@ -1106,6 +1107,7 @@
       },
       "names": {
         "de": "Gewächshaus-Mondspinne",
+        "pl": "Omatnik pospolity",
         "es": "Araña casera americana"
       }
     },
@@ -1220,7 +1222,8 @@
       },
       "names": {
         "de": "Asiatische Tigermücke",
-        "es": "Mosquito tigre"
+        "es": "Mosquito tigre",
+        "pl": "Komar tygrysi"
       }
     },
     {
@@ -1363,7 +1366,9 @@
         }
       },
       "names": {
-        "de": "Papierfischchen"
+        "de": "Papierfischchen",
+        "es": "Pececillo de plata gris",
+        "pl": "Rybik długoogonowy"
       }
     },
     {
@@ -1436,6 +1441,7 @@
       },
       "names": {
         "de": "Kohlschnake",
+        "es": "Típula de los jardines",
         "pl": "Koziułka warzywna"
       }
     },
@@ -1476,6 +1482,7 @@
       },
       "names": {
         "de": "Kleine Hauswinkelspinne",
+        "es": "Araña euroasiática tejedora de embudos",
         "pl": "Kątnik domowy mniejszy"
       }
     },
@@ -1598,7 +1605,8 @@
       },
       "names": {
         "de": "Wadenstecher",
-        "es": "Mosca de los establos"
+        "es": "Mosca de los establos",
+        "pl": "Bolimuszka kleparka"
       }
     },
     {
@@ -1673,6 +1681,7 @@
       },
       "names": {
         "de": "Kleine Stubenfliege",
+        "es": "Mosca doméstica menor",
         "pl": "Zgniłówka pokojowa"
       }
     },
@@ -1788,7 +1797,8 @@
       },
       "names": {
         "de": "Große Rosenblattlaus",
-        "es": "Pulgón del rosal"
+        "es": "Pulgón del rosal",
+        "pl": "Mszyca różano-szczeciowa"
       }
     },
     {
@@ -1857,6 +1867,7 @@
         }
       },
       "names": {
+        "de": "Gemeine Stechmücke",
         "es": "Mosquito trompetero",
         "pl": "Komar brzęczący"
       }
@@ -2008,6 +2019,11 @@
         "ab": {
           "en": "Brevicoryne brassicae, commonly known as the cabbage aphid or cabbage aphis, is a destructive aphid native to Europe that is now found in many other areas of the world."
         }
+      },
+      "names": {
+        "de": "Mehlige Kohlblattlaus",
+        "es": "Pulgón de la col",
+        "pl": "Mszyca kapuściana"
       }
     },
     {
@@ -2047,6 +2063,7 @@
       },
       "names": {
         "de": "Brotkäfer",
+        "es": "Gorgojo del pan",
         "pl": "Żywiak chlebowiec"
       }
     },
@@ -2113,7 +2130,8 @@
       },
       "names": {
         "de": "Gewächshausmottenschildlaus",
-        "es": "Mosca blanca de los invernaderos"
+        "es": "Mosca blanca de los invernaderos",
+        "pl": "Mączlik szklarniowy"
       }
     },
     {
@@ -2214,6 +2232,10 @@
           "NORTH_AMERICA"
         ],
         "m": "000249421000"
+      },
+      "names": {
+        "de": "Gelbe Stachelbeerblattwespe",
+        "pl": "Brzęczak porzeczkowy"
       }
     },
     {
@@ -2248,6 +2270,8 @@
         }
       },
       "names": {
+        "es": "Pulgón verde del durazno",
+        "pl": "Mszyca brzoskwiniowo-ziemniaczana",
         "de": "Grüne Pfirsichblattlaus"
       }
     },
@@ -3993,7 +4017,8 @@
       ],
       "names": {
         "de": "Grüne Reiswanze",
-        "es": "Chinche verde"
+        "es": "Chinche verde",
+        "pl": "Nezara zielona"
       },
       "facts": {
         "o": "Hemiptera",
@@ -8154,8 +8179,8 @@
       ],
       "names": {
         "de": "Feld-Sandlaufkäfer",
-        "pl": "Trzyszcz polny",
-        "es": "Cicindela campestre"
+        "es": "Cicindela campestre",
+        "pl": "Trzyszcz polny"
       },
       "facts": {
         "o": "Coleoptera",
@@ -8775,7 +8800,8 @@
       "color": "#6b5a4a",
       "traits": [],
       "names": {
-        "de": "Streifenkreuzspinne"
+        "de": "Streifenkreuzspinne",
+        "pl": "Mangora"
       },
       "facts": {
         "o": "Araneae",
@@ -10758,7 +10784,8 @@
       "traits": [],
       "names": {
         "de": "Wander-Fettzünsler",
-        "es": "Doradilla"
+        "es": "Doradilla",
+        "pl": "Udea rdzawa"
       },
       "facts": {
         "o": "Lepidoptera",
@@ -12654,7 +12681,7 @@
       "facts": {
         "o": "Trombidiformes",
         "fa": "Eriophyidae",
-        "h": "flowery",
+        "h": "plants",
         "d": "sap",
         "sz": [
           5.0,
@@ -14556,8 +14583,8 @@
       ],
       "names": {
         "de": "Gemeine Binsenjungfer",
-        "pl": "Pałątka pospolita",
-        "es": "Lestes norteño"
+        "es": "Lestes norteño",
+        "pl": "Pałątka pospolita"
       },
       "facts": {
         "o": "Odonata",
@@ -15249,6 +15276,7 @@
       ],
       "names": {
         "de": "Graubindiger Mohrenfalter",
+        "es": "Erebia clara de esper",
         "pl": "Górówka medea"
       },
       "facts": {
@@ -17878,7 +17906,8 @@
         }
       },
       "names": {
-        "de": "Pfaffenhütchen-Gespinstmotte"
+        "de": "Pfaffenhütchen-Gespinstmotte",
+        "pl": "Namiotnik trzmieliniaczek"
       }
     },
     {
@@ -19295,7 +19324,8 @@
       "traits": [],
       "names": {
         "de": "Olivenbaum-Zünsler",
-        "es": "Polilla del jazmín"
+        "es": "Polilla del jazmín",
+        "pl": "Palpita przejrzysta"
       },
       "facts": {
         "o": "Lepidoptera",
@@ -19981,6 +20011,10 @@
           "EUROPE"
         ],
         "m": "001138931000"
+      },
+      "names": {
+        "de": "Südwestlicher Wachtelweizen-Scheckenfalter",
+        "es": "Doncella meridional"
       }
     },
     {
@@ -20354,6 +20388,7 @@
       "traits": [],
       "names": {
         "de": "Janthe-Bandeule",
+        "es": "Noctua de borde amarillo menor",
         "pl": "Rolnica wąskopaska"
       },
       "facts": {
@@ -20728,7 +20763,8 @@
         }
       },
       "names": {
-        "de": "Getreide-Halmeule"
+        "de": "Getreide-Halmeule",
+        "pl": "Sówka żytnica"
       }
     },
     {
@@ -22686,7 +22722,8 @@
         }
       },
       "names": {
-        "de": "Kleiner Rauch-Sackträger"
+        "de": "Kleiner Rauch-Sackträger",
+        "pl": "Koszówka czysta"
       }
     },
     {
@@ -22757,6 +22794,7 @@
       },
       "names": {
         "de": "Gewöhnliche Ovalspinne",
+        "es": "Araña rayos de dulce",
         "pl": "Zawijak żółtawy"
       }
     },
@@ -23542,7 +23580,8 @@
         }
       },
       "names": {
-        "de": "Gemeine Raubfliege"
+        "de": "Gemeine Raubfliege",
+        "pl": "Rojber czarniawy"
       }
     },
     {
@@ -23861,13 +23900,16 @@
       "facts": {
         "o": "Trombidiformes",
         "fa": "Eriophyidae",
-        "h": "flowery",
+        "h": "plants",
         "d": "sap",
         "r": [
           "EUROPE",
           "NORTH_AMERICA"
         ],
         "m": "000599654300"
+      },
+      "names": {
+        "pl": "Szpeciel jaworowy"
       }
     },
     {
@@ -23930,7 +23972,8 @@
         }
       },
       "names": {
-        "de": "Rote Mordwanze"
+        "de": "Rote Mordwanze",
+        "pl": "Srogoń baldaszkowiec"
       }
     },
     {
@@ -24437,6 +24480,7 @@
       },
       "names": {
         "de": "Gemeine Streckerspinne",
+        "es": "Araña de quelíceros alargados",
         "pl": "Kwadratnik trzcinowy"
       }
     },
@@ -24508,7 +24552,8 @@
         }
       },
       "names": {
-        "de": "Nelkenwurzkäfer"
+        "de": "Nelkenwurzkäfer",
+        "pl": "Kistnik kuklikowiec"
       }
     },
     {
@@ -24979,6 +25024,9 @@
         "ab": {
           "en": "Athetis hospes, or Porter's rustic, is a moth of the family Noctuidae which was described by Christian Friedrich Freyer in 1835. It is found in Spain, southern France, Italy, on the Balkan Peninsula, Crete, Turkey and northern Iran."
         }
+      },
+      "names": {
+        "de": "Mittelmeer-Staubeule"
       }
     },
     {
@@ -25879,7 +25927,8 @@
         }
       },
       "names": {
-        "de": "Stumpfflügel-Graseule"
+        "de": "Stumpfflügel-Graseule",
+        "pl": "Mokradlica bezwstydniczka"
       }
     },
     {
@@ -25914,7 +25963,8 @@
         }
       },
       "names": {
-        "de": "Bienenjagende Knotenwespe"
+        "de": "Bienenjagende Knotenwespe",
+        "pl": "Osmyk pszczolinkowiec"
       }
     },
     {
@@ -26158,7 +26208,8 @@
         }
       },
       "names": {
-        "de": "Gewöhnliche Schilfradspinne"
+        "de": "Gewöhnliche Schilfradspinne",
+        "pl": "Krzyżak nadwodny"
       }
     },
     {
@@ -26579,6 +26630,10 @@
         "ab": {
           "en": "Melanostoma mellinum is a very common species of hoverfly found in many parts of Britain, Europe including the Mediterranean basin and North Africa, the East Palearctic, and North America."
         }
+      },
+      "names": {
+        "de": "Glänzende Schwarzkopf-Schwebfliege",
+        "pl": "Czernich ugorowy"
       }
     },
     {
@@ -27362,7 +27417,8 @@
         }
       },
       "names": {
-        "de": "Gefleckte Wiesenschnake"
+        "de": "Gefleckte Wiesenschnake",
+        "pl": "Nerkosz trawny"
       }
     },
     {
@@ -27434,7 +27490,8 @@
         }
       },
       "names": {
-        "de": "Gemeine Baldachinspinne"
+        "de": "Gemeine Baldachinspinne",
+        "pl": "Osnuwik pospolity"
       }
     },
     {
@@ -28111,6 +28168,7 @@
       ],
       "names": {
         "de": "Kleine Binsenjungfer",
+        "es": "Lestes menor",
         "pl": "Pałątka mała"
       },
       "facts": {
@@ -28300,7 +28358,8 @@
         }
       },
       "names": {
-        "de": "Striegel-Halmeulchen"
+        "de": "Striegel-Halmeulchen",
+        "pl": "Sówka trawnica"
       }
     },
     {
@@ -28560,6 +28619,7 @@
       },
       "names": {
         "de": "Rapsglanzkäfer",
+        "pl": "Słodyszek rzepakowiec",
         "es": "Escarabajo del polen de la colza"
       }
     },
@@ -28591,6 +28651,10 @@
         "ab": {
           "en": "Rhagio tringarius, common name marsh snipefly, is a species of fly from the family Rhagionidae."
         }
+      },
+      "names": {
+        "de": "Goldgelbe Schnepfenfliege",
+        "pl": "Kobyliczka żółta"
       }
     },
     {
@@ -28658,7 +28722,8 @@
         }
       },
       "names": {
-        "de": "Gelbe Schlupfwespe"
+        "de": "Gelbe Schlupfwespe",
+        "pl": "Tęposz czarnożółty"
       }
     },
     {
@@ -28868,6 +28933,7 @@
       },
       "names": {
         "de": "Großer Waldportier",
+        "es": "Banda curva",
         "pl": "Skalnik hermiona"
       }
     },
@@ -29188,7 +29254,8 @@
         }
       },
       "names": {
-        "de": "Dunkles Halmeulchen"
+        "de": "Dunkles Halmeulchen",
+        "pl": "Sówka ociemnica"
       }
     },
     {
@@ -29360,7 +29427,8 @@
         }
       },
       "names": {
-        "de": "Eichen-Blütenspanner"
+        "de": "Eichen-Blütenspanner",
+        "pl": "Grotnik skrótnik"
       }
     },
     {
@@ -29426,7 +29494,8 @@
         }
       },
       "names": {
-        "de": "Heide-Feldwespe"
+        "de": "Heide-Feldwespe",
+        "pl": "Klecanka polna"
       }
     },
     {
@@ -29701,8 +29770,8 @@
       },
       "names": {
         "de": "Gemeine Florfliege",
-        "es": "Crisopa",
-        "pl": "Złotook drapieżny"
+        "pl": "Złotook drapieżny",
+        "es": "Crisopa"
       }
     },
     {
@@ -29801,6 +29870,7 @@
       },
       "names": {
         "de": "Gewöhnliche Kürbisspinne",
+        "es": "Araña verde común",
         "pl": "Krzyżak zielony"
       }
     },
@@ -29816,8 +29886,8 @@
       "traits": [],
       "names": {
         "de": "Mittelmeer-Gottesanbeterin",
-        "pl": "Modliszka wspaniała",
-        "es": "Mantis mediterránea"
+        "es": "Mantis mediterránea",
+        "pl": "Modliszka wspaniała"
       },
       "facts": {
         "o": "Mantodea",
@@ -31181,7 +31251,8 @@
         }
       },
       "names": {
-        "de": "Heller Rostfarben-Blattspanner"
+        "de": "Heller Rostfarben-Blattspanner",
+        "pl": "Paśnik cisawiak"
       }
     },
     {
@@ -31385,6 +31456,9 @@
           "de": "Amblyptilia acanthadactyla ist ein Schmetterling aus der Familie der Federmotten. Die Art wurde von Jacob Hübner im Jahr 1813 als Alucita acanthadactyla erstbeschrieben.",
           "en": "Amblyptilia acanthadactyla, also known as the beautiful plume, is a moth of the family Pterophoroidea found in across the Palearctic including Europe. The species was first described by the German entomologist, Jacob Hübner in 1813."
         }
+      },
+      "names": {
+        "de": "Braune Federmotte"
       }
     },
     {
@@ -31542,7 +31616,8 @@
         }
       },
       "names": {
-        "de": "Skabiosen-Langhornmotte"
+        "de": "Skabiosen-Langhornmotte",
+        "pl": "Wąsateczka lśniaczek"
       }
     },
     {
@@ -31653,7 +31728,8 @@
         }
       },
       "names": {
-        "de": "Behaarte Wiesenwanze"
+        "de": "Behaarte Wiesenwanze",
+        "pl": "Zmienik lucernowiec"
       }
     },
     {
@@ -31683,6 +31759,7 @@
         }
       },
       "names": {
+        "de": "Kotwespe",
         "pl": "Miodwa łąkowa"
       }
     },
@@ -31750,7 +31827,8 @@
         }
       },
       "names": {
-        "de": "Gemeiner Blütenspanner"
+        "de": "Gemeiner Blütenspanner",
+        "pl": "Grotnik pospolity"
       }
     },
     {
@@ -32136,7 +32214,8 @@
         }
       },
       "names": {
-        "de": "Gewöhnliche Glasflügelwanze"
+        "de": "Gewöhnliche Glasflügelwanze",
+        "pl": "Wysysek ostrogon"
       }
     },
     {
@@ -32957,7 +33036,8 @@
       "color": "#7ab648",
       "traits": [],
       "names": {
-        "de": "Kleine Fangschrecke"
+        "de": "Kleine Fangschrecke",
+        "es": "Mantis enana europea"
       },
       "facts": {
         "o": "Mantodea",
@@ -33015,6 +33095,7 @@
         }
       },
       "names": {
+        "de": "Metallischer Schnellläufer",
         "pl": "Dzier kruszcowy"
       }
     },
@@ -33080,8 +33161,9 @@
         }
       },
       "names": {
-        "es": "Escarabajo de la menta",
-        "pl": "Złotka miętówka"
+        "de": "Grüner Minzen-Blattkäfer",
+        "pl": "Złotka miętówka",
+        "es": "Escarabajo de la menta"
       }
     },
     {
@@ -33256,6 +33338,7 @@
         }
       },
       "names": {
+        "de": "Spanische Pechlibelle",
         "es": "Cola azul ibérico"
       }
     },
@@ -33426,7 +33509,8 @@
         }
       },
       "names": {
-        "de": "Graugrüner Schenkelkäfer"
+        "de": "Graugrüner Schenkelkäfer",
+        "pl": "Zalęszczyca zielona"
       }
     },
     {
@@ -33488,6 +33572,9 @@
         "ab": {
           "en": "Eratigena duellica, the giant house spider, is a species of funnel weaver in the spider family Agelenidae. Originally from Europe, it is also found in British Columbia, Canada, as well as Washington and Oregon in the United States."
         }
+      },
+      "names": {
+        "pl": "Kątnik olbrzymi"
       }
     },
     {
@@ -33521,7 +33608,8 @@
         }
       },
       "names": {
-        "de": "Auwaldzecke"
+        "de": "Auwaldzecke",
+        "pl": "Kleszcz łąkowy"
       }
     },
     {
@@ -33628,7 +33716,8 @@
         }
       },
       "names": {
-        "de": "Weiden-Erdfloh"
+        "de": "Weiden-Erdfloh",
+        "pl": "Łozówka złotawa"
       }
     },
     {
@@ -33658,6 +33747,10 @@
         "ab": {
           "en": "Pandemis heparana, the dark fruit-tree tortrix or apple brown tortrix, is a moth of the family Tortricidae."
         }
+      },
+      "names": {
+        "de": "Dunkler Obstbaumwickler",
+        "pl": "Zwójkówka sadówka"
       }
     },
     {
@@ -33763,6 +33856,9 @@
           "en": "Pterostichus madidus, commonly known as the black clock beetle, is a species of ground beetle native to Europe. The black clock beetle typically grows between 14–20mm in length, and is black in colouration, with legs that are usually red, reddish brown, or black.",
           "es": "Pterostichus madidus es una especie de escarabajo terrestre del género Pterostichus, categorizada en la tribu Pterostichini, de la subfamilia Harpalinae. Fue descrita por Fabricius en 1775."
         }
+      },
+      "names": {
+        "de": "Rundhals-Grabläufer"
       }
     },
     {
@@ -33938,7 +34034,8 @@
         }
       },
       "names": {
-        "de": "Graubrauner Flachstrecker"
+        "de": "Graubrauner Flachstrecker",
+        "pl": "Ślizgun trawny"
       }
     },
     {
@@ -34312,7 +34409,8 @@
         }
       },
       "names": {
-        "de": "Schwarze Schlupfwespe"
+        "de": "Schwarze Schlupfwespe",
+        "pl": "Kłowacz podżegacz"
       }
     },
     {
@@ -34654,7 +34752,8 @@
         }
       },
       "names": {
-        "de": "Gemeiner Staubkäfer"
+        "de": "Gemeiner Staubkäfer",
+        "pl": "Omrzel piaskowy"
       }
     },
     {
@@ -34748,7 +34847,8 @@
         }
       },
       "names": {
-        "de": "Erzfarbener Kanalkäfer"
+        "de": "Erzfarbener Kanalkäfer",
+        "pl": "Skorobieżek miedziak"
       }
     },
     {
@@ -34917,6 +35017,7 @@
       },
       "names": {
         "de": "Zweibrütiger Würfel-Dickkopffalter",
+        "es": "Ajedrezada armoricana",
         "pl": "Powszelatek armorykański"
       }
     },
@@ -34984,7 +35085,8 @@
         }
       },
       "names": {
-        "de": "Dunkelflügelige Haarmücke"
+        "de": "Dunkelflügelige Haarmücke",
+        "pl": "Leniec czarny"
       }
     },
     {
@@ -35179,6 +35281,10 @@
           "en": "Scoparia ambigualis is a species of moth of the family Crambidae described by Friedrich Treitschke in 1829. It is found in Europe and Asia Minor and possibly in Guangdong and Shanxi in China.",
           "es": "Scoparia ambigualis es una especie de polillas perteneciente a la familia Crambidae descrita por Georg Friedrich Treitschke en 1829."
         }
+      },
+      "names": {
+        "de": "Eichen-Mooszünsler",
+        "pl": "Zamiotka zwodnica"
       }
     },
     {
@@ -35280,7 +35386,8 @@
         }
       },
       "names": {
-        "de": "Gesellige Sandbiene"
+        "de": "Gesellige Sandbiene",
+        "pl": "Pszczolinka wierzbinówka"
       }
     },
     {
@@ -35414,6 +35521,9 @@
         "ab": {
           "en": "Hoplodrina blanda is a moth of the family Noctuidae. It is found in the Palearctic realm."
         }
+      },
+      "names": {
+        "de": "Graubraune Staubeule"
       }
     },
     {
@@ -35579,7 +35689,2400 @@
         }
       },
       "names": {
-        "de": "Glänzende Düstersandbiene"
+        "de": "Glänzende Düstersandbiene",
+        "pl": "Pszczolinka wierzbowo-mniszkowa"
+      }
+    },
+    {
+      "id": "arion-vulgaris",
+      "name": "Spanish Slug",
+      "latin": "Arion vulgaris",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🐌",
+      "color": "#a08060",
+      "traits": [],
+      "names": {
+        "de": "Spanische Wegschnecke",
+        "es": "Babosa europea",
+        "pl": "Ślinik pospolity"
+      },
+      "facts": {
+        "o": "Stylommatophora",
+        "fa": "Arionidae",
+        "h": "leaflitter",
+        "d": "leaves",
+        "r": [
+          "EUROPE"
+        ],
+        "m": "001369997210",
+        "ab": {
+          "de": "Die Spanische Wegschnecke, auch Kapuzinerschnecke, Große Wegschnecke oder Lusitanische Wegschnecke genannt, ist eine Nacktschnecke. Die Art gilt als wirtschaftlich bedeutsamer Schädling in der Landwirtschaft und wird auch in Haus- und Nutzgärten schädlich.",
+          "en": "The Spanish slug is an air-breathing land slug, a terrestrial pulmonate gastropod mollusk in the family Arionidae, the roundback slugs.",
+          "es": "La babosa española es una especie de molusco gasterópodo de la familia Arionidae."
+        }
+      }
+    },
+    {
+      "id": "arion-ater",
+      "name": "Black Slug",
+      "latin": "Arion ater",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🐌",
+      "color": "#a08060",
+      "traits": [],
+      "names": {
+        "de": "Schwarze Wegschnecke",
+        "es": "Babosa común",
+        "pl": "Ślinik czarny"
+      },
+      "facts": {
+        "o": "Stylommatophora",
+        "fa": "Arionidae",
+        "h": "leaflitter",
+        "d": "leaves",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA"
+        ],
+        "m": "001499876310",
+        "ab": {
+          "de": "Die Schwarze Wegschnecke, auch Große Schwarze Wegschnecke oder Große Wegschnecke genannt, ist eine 10 bis 13 Zentimeter lange Nacktschnecke, die in Nordeuropa weit verbreitet ist. Sie gehört zur Familie der Wegschnecken aus der Unterordnung der Landlungenschnecken.",
+          "en": "Arion ater, the black slug, is a large terrestrial gastropod mollusk in the family Arionidae, the round back slugs.",
+          "es": "La babosa común es una especie de molusco gasterópodo de la familia Arionidae. No se reconocen subespecies.",
+          "pl": "Arion ater – gatunek ślimaka z rodziny ślinikowatych. Występuje w Europie Północnej oraz północnej części Europy Zachodniej; stwierdzenia z hiszpańskich Pirenejów niekiedy podawane były w wątpliwość, ale najprawdopodobniej gatunek tam też występuje."
+        }
+      }
+    },
+    {
+      "id": "arion-subfuscus",
+      "name": "Western Dusky Slug",
+      "latin": "Arion subfuscus",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🐌",
+      "color": "#a08060",
+      "traits": [],
+      "names": {
+        "de": "Hellbraune Wegschnecke"
+      },
+      "facts": {
+        "o": "Stylommatophora",
+        "fa": "Arionidae",
+        "h": "leaflitter",
+        "d": "leaves",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA"
+        ],
+        "m": "113797654322",
+        "ab": {
+          "de": "Die Hellbraune Wegschnecke, in älteren Arbeiten auch als Braune Wegschnecke bezeichnet, ist eine Nacktschneckenart aus der Familie der Wegschnecken, die zur Unterordnung der Landlungenschnecken gestellt wird.",
+          "en": "Arion subfuscus, sometimes colloquially called the western dusky slug, is a species of land slug. It forms a species complex with Arion fuscus."
+        }
+      }
+    },
+    {
+      "id": "deroceras-reticulatum",
+      "name": "Milky Slug",
+      "latin": "Deroceras reticulatum",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🐌",
+      "color": "#a08060",
+      "traits": [],
+      "names": {
+        "de": "Genetzte Ackerschnecke",
+        "es": "Babosa gris de jardín",
+        "pl": "Pomrowik plamisty"
+      },
+      "facts": {
+        "o": "Stylommatophora",
+        "fa": "Agriolimacidae",
+        "h": "leaflitter",
+        "d": "leaves",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA",
+          "OCEANIA"
+        ],
+        "m": "235798679943",
+        "ab": {
+          "de": "Die Genetzte Ackerschnecke oder Genetzter Ackerschnegel ist eine Nacktschneckenart aus der Familie der Ackerschnecken, die in die Unterordnung der Landlungenschnecken gestellt wird.",
+          "en": "Deroceras reticulatum, common names the grey field slug, grey garden slug, and milky slug, is a species of small air-breathing land slug, a terrestrial pulmonate gastropod mollusc in the family Agriolimacidae. This species is an important agricultural pest.",
+          "es": "La babosa Deroceras reticulatum es una especie de gastrópodo terrestre perteneciente a la familia Agriolimacidae. Es una importante plaga para la agricultura.",
+          "pl": "Pomrowik plamisty, pomrowik siatkowany – gatunek małego, trzonkoocznego ślimaka lądowego z rodziny pomrowikowatych."
+        }
+      }
+    },
+    {
+      "id": "deroceras-laeve",
+      "name": "Meadow Slug",
+      "latin": "Deroceras laeve",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🐌",
+      "color": "#a08060",
+      "traits": [],
+      "names": {
+        "de": "Wasserschnegel",
+        "es": "Babosa de pantano",
+        "pl": "Pomrowik mały"
+      },
+      "facts": {
+        "o": "Stylommatophora",
+        "fa": "Agriolimacidae",
+        "h": "leaflitter",
+        "d": "leaves",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA",
+          "ASIA",
+          "LATIN_AMERICA"
+        ],
+        "m": "113467678932",
+        "ab": {
+          "de": "Der Wasserschnegel ist eine Nacktschneckenart aus der Familie der Ackerschnecken, die in die Unterordnung der Landlungenschnecken gestellt wird. Die Art lebt in dauernd feuchten Biotopen und soll sich auch tagelang unter Wasser aufhalten können.",
+          "en": "Deroceras laeve, the marsh slug, is a species of small air-breathing land slug, a terrestrial pulmonate gastropod mollusk in the family Agriolimacidae.",
+          "pl": "Pomrowik mały – gatunek lądowego ślimaka z rzędu trzonkoocznych i rodziny pomrowikowatych. Pierwotnie holarktyczny, ale współcześnie jest kosmopolitą, w środowiskach synantropijnych występującym na całym świecie."
+        }
+      }
+    },
+    {
+      "id": "limax-maximus",
+      "name": "Leopard Slug",
+      "latin": "Limax maximus",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🐌",
+      "color": "#a08060",
+      "traits": [],
+      "names": {
+        "de": "Tigerschnegel",
+        "es": "Babosa europea tigre",
+        "pl": "Pomrów wielki"
+      },
+      "facts": {
+        "o": "Stylommatophora",
+        "fa": "Limacidae",
+        "h": "leaflitter",
+        "d": "leaves",
+        "sz": [
+          100.0,
+          200.0
+        ],
+        "k": "l",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA",
+          "OCEANIA"
+        ],
+        "m": "113578997521",
+        "ab": {
+          "de": "Der Tigerschnegel, auch Großer Schnegel, Große Egelschnecke oder Tigernacktschnecke genannt, ist eine 10 bis 20 Zentimeter lange Nacktschnecke aus der Familie der Schnegel. Sie ist in Europa weit verbreitet und inzwischen fast weltweit in die gemäßigten Breiten verschleppt worden.",
+          "en": "Limax maximus, known by the common names great grey slug and leopard slug, is a species of slug in the family Limacidae, the keeled slugs. It is among the largest keeled slugs, Limax cinereoniger being the largest.",
+          "pl": "Pomrów wielki – gatunek ślimaka z rodziny pomrowiowatych. Wraz z pomrowiem czarniawym są największymi z polskich ślimaków nagich."
+        }
+      }
+    },
+    {
+      "id": "limacus-maculatus",
+      "name": "Green Cellar Slug",
+      "latin": "Limacus maculatus",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🐌",
+      "color": "#a08060",
+      "traits": [],
+      "facts": {
+        "o": "Stylommatophora",
+        "fa": "Limacidae",
+        "h": "leaflitter",
+        "d": "leaves",
+        "r": [
+          "EUROPE"
+        ],
+        "m": "357997556653",
+        "ab": {
+          "en": "Limacus maculatus, the green cellar slug or Irish yellow slug, is a species of slug native to the Caucasus and Black Sea coast. It has also been introduced to a number of northern European countries."
+        }
+      }
+    },
+    {
+      "id": "cornu-aspersum",
+      "name": "Garden Snail",
+      "latin": "Cornu aspersum",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🐌",
+      "color": "#a08060",
+      "traits": [],
+      "names": {
+        "de": "Gefleckte Weinbergschnecke",
+        "es": "Caracol europeo de jardín",
+        "pl": "Ślimak szary"
+      },
+      "facts": {
+        "o": "Stylommatophora",
+        "fa": "Helicidae",
+        "h": "leaflitter",
+        "d": "leaves",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA",
+          "OCEANIA",
+          "LATIN_AMERICA",
+          "AFRICA"
+        ],
+        "m": "113698766421",
+        "ab": {
+          "de": "Die Gefleckte Weinbergschnecke ist in Mitteleuropa weniger bekannt als ihre große Verwandte, die Weinbergschnecke. Sie bevorzugt milderes Klima, d. h. den Mittelmeerraum und die atlantischen Küstengebiete.",
+          "en": "Cornu aspersum, known by the common name garden snail, is a species of land snail in the family Helicidae, which includes some of the most familiar land snails. Of all terrestrial molluscs, this species may be the most widely known.",
+          "es": "El caracol común de jardín o burgajo es una especie de molusco gasterópodo pulmonado de la familia Helicidae, de vida terrestre. Anteriormente se la consideraba parte del género Helix, cuyas especies son muy similares."
+        }
+      }
+    },
+    {
+      "id": "cepaea-nemoralis",
+      "name": "Brown-lipped Snail",
+      "latin": "Cepaea nemoralis",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🐌",
+      "color": "#a08060",
+      "traits": [],
+      "names": {
+        "de": "Hain-Bänderschnecke",
+        "es": "Caracol moro",
+        "pl": "Wstężyk gajowy"
+      },
+      "facts": {
+        "o": "Stylommatophora",
+        "fa": "Helicidae",
+        "h": "leaflitter",
+        "d": "leaves",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA"
+        ],
+        "m": "113798766411",
+        "ab": {
+          "de": "Die Hain-Bänderschnecke – auch Hain-Schnirkelschnecke oder Schwarzmündige Bänderschnecke genannt – gehört zur Familie der Schnirkelschnecken, die zur Ordnung der Lungenschnecken gerechnet wird und kann leicht mit der nah verwandten Garten-Bänderschnecke verwechselt werden.",
+          "en": "Cepaea nemoralis, the grove snail, brown-lipped snail or lemon snail, is a species of air-breathing land snail, a terrestrial pulmonate gastropod mollusc. Cepaea nemoralis is the type species of the genus Cepaea.",
+          "es": "Cepaea nemoralis es una especie de gasterópodo pulmonado terrestre común en Europa, incluida España, donde es recolectada y consumida. Recibe diversos nombre comunes, según las regiones, como caracol moro, regineta o caracol rayado.",
+          "pl": "Wstężyk gajowy, ślimak gajowy – gatunek synantropijnego, roślinożernego ślimaka lądowego z rodziny ślimakowatych, jeden z bardziej pospolitych gatunków ślimaków i jeden z trzech wstężyków występujących w Polsce."
+        }
+      }
+    },
+    {
+      "id": "cepaea-hortensis",
+      "name": "White-lipped Snail",
+      "latin": "Cepaea hortensis",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🐌",
+      "color": "#a08060",
+      "traits": [],
+      "names": {
+        "de": "Garten-Bänderschnecke",
+        "pl": "Wstężyk ogrodowy"
+      },
+      "facts": {
+        "o": "Stylommatophora",
+        "fa": "Helicidae",
+        "h": "leaflitter",
+        "d": "leaves",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA"
+        ],
+        "m": "112689866511",
+        "ab": {
+          "de": "Die Garten-Bänderschnecke, auch Weißmündige Bänderschnecke genannt, gehört zu den Lungenschnecken und kann leicht mit der nah verwandten Hain-Bänderschnecke verwechselt werden. Sie kann bis zu fünf Jahre alt werden.",
+          "en": "The white-lipped snail or garden banded snail, scientific name Cepaea hortensis, is a large species of air-breathing land snail, a terrestrial pulmonate gastropod mollusc in the family Helicidae. The only other species in the genus is Cepaea nemoralis.",
+          "es": "El caracol de labio blanco es una especie de gasterópodo pulmonado de la familia Helicidae. Es un caracol terrestre común en Europa, incluida España, donde es recolectado y consumido.",
+          "pl": "Wstężyk ogrodowy – gatunek ślimaka należący do rodziny ślimakowatych. Występuje w Europie, w tym na obszarze całej Polski, oraz w Ameryce Północnej."
+        }
+      }
+    },
+    {
+      "id": "helix-pomatia",
+      "name": "Roman Snail",
+      "latin": "Helix pomatia",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🐌",
+      "color": "#a08060",
+      "traits": [],
+      "names": {
+        "de": "Weinbergschnecke",
+        "es": "Caracol romano",
+        "pl": "Ślimak winniczek"
+      },
+      "facts": {
+        "o": "Stylommatophora",
+        "fa": "Helicidae",
+        "h": "leaflitter",
+        "d": "leaves",
+        "r": [
+          "EUROPE"
+        ],
+        "m": "001598852100",
+        "ab": {
+          "de": "Die Weinbergschnecke ist eine gehäusetragende Landschnecke, die systematisch zu den Landlungenschnecken und hier zur Familie der Helicidae gerechnet wird.",
+          "en": "Helix pomatia, known as the Roman snail, or Burgundy snail, is a species of large, air-breathing stylommatophoran land snail belonging to the family Helicidae and native to Europe. It is characterized by a globular brown shell.",
+          "es": "El caracol romano, también conocido por el nombre de caracol de Borgoña y caracol de viña entre otros, es una especie de gasterópodo pulmonado de la familia Helicidae, de vida terrestre.",
+          "pl": "Ślimak winniczek – gatunek lądowego ślimaka trzonkoocznego z rodziny ślimakowatych. Występuje w Europie, głównie południowo-wschodniej i centralnej."
+        }
+      }
+    },
+    {
+      "id": "theba-pisana",
+      "name": "White Italian Snail",
+      "latin": "Theba pisana",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🐌",
+      "color": "#a08060",
+      "traits": [],
+      "names": {
+        "de": "Mittelmeer-Sandschnecke",
+        "es": "Caracol de las dunas"
+      },
+      "facts": {
+        "o": "Stylommatophora",
+        "fa": "Helicidae",
+        "h": "leaflitter",
+        "d": "leaves",
+        "r": [
+          "EUROPE",
+          "OCEANIA",
+          "AFRICA",
+          "NORTH_AMERICA"
+        ],
+        "m": "223687986632",
+        "ab": {
+          "de": "Die Mittelmeer-Sandschnecke, auch Mittelmeersandschnecke oder Dünenschnecke genannt, gehört zur Familie der Schnirkelschnecken, die zur Ordnung der Lungenschnecken gerechnet wird. Die Art ist sehr trockenresistent und neigt zu Massenvorkommen.",
+          "es": "Theba pisana es una especie de gasterópodo terrestre de la familia Helicidae muy común en la península ibérica."
+        }
+      }
+    },
+    {
+      "id": "otala-lactea",
+      "name": "Milk Snail",
+      "latin": "Otala lactea",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🐌",
+      "color": "#a08060",
+      "traits": [],
+      "names": {
+        "de": "Schwarzmund-Feldschnecke",
+        "es": "Caracol de leche"
+      },
+      "facts": {
+        "o": "Stylommatophora",
+        "fa": "Helicidae",
+        "h": "leaflitter",
+        "d": "leaves",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE",
+          "AFRICA",
+          "LATIN_AMERICA"
+        ],
+        "m": "566984344775",
+        "ab": {
+          "de": "Die Schwarzmund-Feldschnecke ist eine landlebende Schneckenart aus der Familie der Schnirkelschnecken.",
+          "en": "Otala lactea, known as the milk snail or Spanish snail, is a large, edible species of air-breathing land snail, a terrestrial pulmonate gastropod mollusk, in the family Helicidae, the typical snails.",
+          "es": "Otala lactea es una especie de molusco gasterópodo terrestre de la familia Helicidae. Es un caracol comestible."
+        }
+      }
+    },
+    {
+      "id": "icerya-purchasi",
+      "name": "Cottony cushion scale",
+      "latin": "Icerya purchasi",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🪲",
+      "color": "#3d8c30",
+      "traits": [
+        "bug"
+      ],
+      "names": {
+        "de": "Australische Wollschildlaus",
+        "es": "Cochinilla australiana",
+        "pl": "Czerwiec biały"
+      },
+      "facts": {
+        "o": "Hemiptera",
+        "fa": "Margarodidae",
+        "h": "plants",
+        "d": "sap",
+        "sz": [
+          5.0,
+          5.0
+        ],
+        "k": "l",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA",
+          "OCEANIA",
+          "AFRICA",
+          "LATIN_AMERICA",
+          "ASIA"
+        ],
+        "m": "234676699843",
+        "ab": {
+          "de": "Die Australische Wollschildlaus ist eine Schildlaus aus der Familie der Höhlenschildläuse und wurde bereits Ende des 19. Jahrhunderts in Australien sowie Neuseeland als Schädling an Zitrusgewächsen bekannt.",
+          "en": "Icerya purchasi is a scale insect that feeds on more than 80 families of woody plants, most notably on Citrus and Pittosporum. I. purchasi insects originated from Australia.",
+          "es": "La cochinilla acanalada es un hemíptero cocoideo que se alimenta de numerosas especies de plantas leñosas, muy notablemente de Citrus. Se originó en Australia pero ha sido introducida accidentalmente a muchas partes del mundo, convirtiéndose en una plaga de los citrus."
+        }
+      }
+    },
+    {
+      "id": "drosophila-suzukii",
+      "name": "Spotted-winged Drosophila",
+      "latin": "Drosophila suzukii",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🪰",
+      "color": "#8a7a3a",
+      "traits": [],
+      "names": {
+        "de": "Kirschessigfliege",
+        "es": "Mosca del vinagre de alas manchadas",
+        "pl": "Wywilżna plamoskrzydła"
+      },
+      "facts": {
+        "o": "Diptera",
+        "fa": "Drosophilidae",
+        "h": "flowery",
+        "d": "varied",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA",
+          "ASIA",
+          "LATIN_AMERICA",
+          "AFRICA"
+        ],
+        "m": "311011258975",
+        "ab": {
+          "de": "Die Kirschessigfliege, Schweizerdeutsch Chriesessigflüüge und Baseldeutsch Girschessigfliäge, ist eine Art aus der Familie der Taufliegen und ist eng mit Drosophila melanogaster verwandt. Sie ist in Südostasien beheimatet und wurde 1931 von Shonen Matsumura erstbeschrieben.",
+          "en": "Drosophila suzukii, commonly called the spotted wing drosophila or SWD, is a fruit fly."
+        }
+      }
+    },
+    {
+      "id": "diabrotica-virgifera",
+      "name": "Western Corn Rootworm",
+      "latin": "Diabrotica virgifera",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🪲",
+      "color": "#5a3a22",
+      "traits": [
+        "beetle"
+      ],
+      "names": {
+        "de": "Westlicher Maiswurzelbohrer",
+        "pl": "Stonka kukurydziana"
+      },
+      "facts": {
+        "o": "Coleoptera",
+        "fa": "Chrysomelidae",
+        "h": "flowery",
+        "d": "leaves",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA",
+          "LATIN_AMERICA"
+        ],
+        "m": "100001983100",
+        "ab": {
+          "de": "Der Westliche Maiswurzelbohrer ist eine Käferart aus der Familie der Blattkäfer. Er war ursprünglich im mittleren Amerika angesiedelt und breitete sich als sogenannter Western Corn Rootworm schnell über die USA und Kanada im Maisanbau aus.",
+          "en": "Diabrotica virgifera is a species of beetle in the family Chrysomelidae. It is an agricultural pest species that attacks maize.",
+          "pl": "Stonka kukurydziana – gatunek inwazyjnego chrząszcza z rodziny stonkowatych."
+        }
+      }
+    },
+    {
+      "id": "oulema-melanopus",
+      "name": "Cereal Leaf Beetle",
+      "latin": "Oulema melanopus",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🪲",
+      "color": "#5a3a22",
+      "traits": [
+        "beetle"
+      ],
+      "names": {
+        "de": "Rothalsiges Getreidehähnchen",
+        "es": "Escarabajo de la hoja del cereal",
+        "pl": "Skrzypionka zbożowa"
+      },
+      "facts": {
+        "o": "Coleoptera",
+        "fa": "Chrysomelidae",
+        "h": "flowery",
+        "d": "leaves",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA"
+        ],
+        "m": "112478963100",
+        "ab": {
+          "de": "Das Rothalsige Getreidehähnchen ist ein Käfer aus der Familie der Blattkäfer.",
+          "en": "The cereal leaf beetle is a significant crop pest, described by Carl Linnaeus in 1758.",
+          "pl": "Skrzypionka zbożowa – gatunek niewielkiego chrząszcza z rodziny stonkowatych."
+        }
+      }
+    },
+    {
+      "id": "pyrrhalta-viburni",
+      "name": "Viburnum Leaf Beetle",
+      "latin": "Pyrrhalta viburni",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🪲",
+      "color": "#5a3a22",
+      "traits": [
+        "beetle"
+      ],
+      "names": {
+        "de": "Schneeball-Blattkäfer",
+        "pl": "Szarynka kalinówka"
+      },
+      "facts": {
+        "o": "Coleoptera",
+        "fa": "Chrysomelidae",
+        "h": "flowery",
+        "d": "leaves",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA"
+        ],
+        "m": "000053794100",
+        "ab": {
+          "de": "Der Schneeballblattkäfer ist ein Käfer aus der Familie der Blattkäfer.",
+          "en": "Pyrrhalta viburni is a species of leaf beetle native to Europe and Asia, commonly known as the viburnum leaf beetle. It was first detected in North America in 1947 in Ontario, Canada.",
+          "pl": "Szarynka kalinówka – gatunek chrząszcza z rodziny stonkowatych i podrodziny Galerucinae."
+        }
+      }
+    },
+    {
+      "id": "trichoplusia-ni",
+      "name": "Cabbage Looper Moth",
+      "latin": "Trichoplusia ni",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🦋",
+      "color": "#e8903a",
+      "traits": [],
+      "names": {
+        "de": "Ny-Silbereule",
+        "es": "Oruga de la col",
+        "pl": "Błyszczka ni"
+      },
+      "facts": {
+        "o": "Lepidoptera",
+        "fa": "Noctuidae",
+        "h": "flowery",
+        "d": "lepi",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA",
+          "ASIA",
+          "AFRICA"
+        ],
+        "m": "011147895311",
+        "ab": {
+          "de": "Die Aschgraue Höckereule, gelegentlich auch als Ni-Silbereule bezeichnet, ist ein Schmetterling aus der Familie der Eulenfalter.",
+          "en": "The cabbage looper is a medium-sized moth in the family Noctuidae, a family commonly referred to as owlet moths. Its common name comes from its preferred host plants and distinctive crawling behavior.",
+          "es": "La oruga de la col o gusano medidor falso es un miembro de la familia de polillas Noctuidae. Se encuentra en la ecozona paleártica sur, América del Norte, partes de África y la mayor parte de Europa y la región indoaustraliana.",
+          "pl": "Błyszczka ni – gatunek motyla z rodziny sówkowatych."
+        }
+      }
+    },
+    {
+      "id": "phymatocera-aterrima",
+      "name": "Solomon's-seal sawfly",
+      "latin": "Phymatocera aterrima",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🐝",
+      "color": "#f0b020",
+      "traits": [
+        "wasp"
+      ],
+      "names": {
+        "de": "Salomonssiegel-Blattwespe",
+        "pl": "Owrzódka konwaliowa"
+      },
+      "facts": {
+        "o": "Hymenoptera",
+        "fa": "Tenthredinidae",
+        "h": "flowery",
+        "d": "leaves",
+        "r": [
+          "EUROPE"
+        ],
+        "m": "000269410000",
+        "ab": {
+          "de": "Die Salomonssiegel-Blattwespe oder auch Maiglöckchen-Blattwespe ist eine Pflanzenwespe, deren Larven an Nolinoideae-Arten aus der Familie der Spargelgewächse, besonders an der Vielblütigen Weißwurz fressen.",
+          "pl": "Owrzódka konwaliowa – gatunek błonkówki z rodziny pilarzowatych."
+        }
+      }
+    },
+    {
+      "id": "gryllotalpa-gryllotalpa",
+      "name": "European Mole Cricket",
+      "latin": "Gryllotalpa gryllotalpa",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🦗",
+      "color": "#6aa040",
+      "traits": [],
+      "names": {
+        "de": "Europäische Maulwurfsgrille",
+        "pl": "Turkuć podjadek",
+        "es": "Grillo topo"
+      },
+      "facts": {
+        "o": "Orthoptera",
+        "fa": "Gryllotalpidae",
+        "h": "grassland",
+        "d": "plants_insects",
+        "r": [
+          "EUROPE"
+        ],
+        "m": "100395211000",
+        "ab": {
+          "de": "Die Europäische oder Gemeine Maulwurfsgrille, auch Werre, Erdwolf, Erdkrebs, Halbteufel oder Zwergel, umgangssprachlich G'schwer genannt, ist eine Langfühlerschrecke aus der Familie der Maulwurfsgrillen.",
+          "en": "Gryllotalpa gryllotalpa, commonly known as the European mole cricket, is widespread in Europe and has been introduced to the eastern United States.",
+          "es": "El grillotalpa, grillo topo, grillo murrio, grillo cebollero, alacrán cebollero o grillo real es una especie de insecto ortóptero de la familia Gryllotalpidae nativo de Europa Occidental y norte de África, aunque ha sido exportado al este de Asia, a América del Sur, al este de Estados Unidos.",
+          "pl": "Turkuć podjadek, turkuć pospolity – gatunek owada prostoskrzydłego z rodziny turkuciowatych, jeden z największych owadów w Polsce. Dobrze przystosowany do życia w ziemi, gdzie spędza większość czasu."
+        }
+      }
+    },
+    {
+      "id": "aspila-funebrana",
+      "name": "Plum Fruit Moth",
+      "latin": "Aspila funebrana",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🦋",
+      "color": "#e8903a",
+      "traits": [],
+      "names": {
+        "de": "Pflaumenwickler"
+      },
+      "facts": {
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA",
+          "LATIN_AMERICA",
+          "ASIA",
+          "OCEANIA",
+          "AFRICA"
+        ],
+        "m": "001247973110"
+      }
+    },
+    {
+      "id": "coccidae",
+      "name": "Soft scales",
+      "latin": "Coccidae",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🪲",
+      "color": "#3d8c30",
+      "traits": [
+        "bug"
+      ],
+      "names": {
+        "es": "Escamas blandas"
+      },
+      "facts": {
+        "o": "Hemiptera",
+        "fa": "Coccidae",
+        "h": "plants",
+        "d": "sap",
+        "r": [
+          "EUROPE",
+          "OCEANIA",
+          "ASIA",
+          "AFRICA",
+          "NORTH_AMERICA",
+          "LATIN_AMERICA"
+        ],
+        "m": "123499785322",
+        "ab": {
+          "de": "Die Napfschildläuse sind eine Familie der Schildläuse.",
+          "en": "Coccidae, from Ancient Greek κόκκος, meaning \"kernel\" or \"Kermes\", are a family of scale insects belonging to the superfamily Coccoidea. They are commonly known as soft scales, wax scales or tortoise scales.",
+          "es": "Coccidae es una familia de insectos en la superfamilia Coccoidea. Las hembras son planas alargadas con cuerpos ovalados y con integumento liso que puede estar cubierto con cera."
+        }
+      }
+    },
+    {
+      "id": "anthomyiidae",
+      "name": "Root-maggot Flies",
+      "latin": "Anthomyiidae",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🪰",
+      "color": "#8a7a3a",
+      "traits": [],
+      "names": {
+        "de": "Blumenfliegen",
+        "es": "Moscas del gusano de la raíz",
+        "pl": "Śmietkowate"
+      },
+      "facts": {
+        "o": "Diptera",
+        "fa": "Anthomyiidae",
+        "h": "flowery",
+        "d": "varied",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA",
+          "ASIA",
+          "LATIN_AMERICA",
+          "AFRICA"
+        ],
+        "m": "001359952100",
+        "ab": {
+          "de": "Die Blumenfliegen sind eine Familie der Zweiflügler und gehören zu den Fliegen. Weltweit sind etwa 2000 Arten in 53 Gattungen bekannt, davon etwa 220 in Mitteleuropa.",
+          "en": "The Anthomyiidae are a large and diverse family of Muscoidea flies. Most look rather like small houseflies.",
+          "es": "Los antómidos o antomíidos son una gran y muy diversa familia de dípteros muscoideos. Son de apariencia similar a la mosca común."
+        }
+      }
+    },
+    {
+      "id": "pseudococcidae",
+      "name": "Mealybugs",
+      "latin": "Pseudococcidae",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🪲",
+      "color": "#3d8c30",
+      "traits": [
+        "bug"
+      ],
+      "names": {
+        "de": "Schmierläuse",
+        "es": "Cochinillas harinosas"
+      },
+      "facts": {
+        "o": "Hemiptera",
+        "fa": "Pseudococcidae",
+        "h": "plants",
+        "d": "sap",
+        "r": [
+          "ASIA",
+          "OCEANIA",
+          "EUROPE",
+          "LATIN_AMERICA",
+          "AFRICA",
+          "NORTH_AMERICA"
+        ],
+        "m": "000123495100",
+        "ab": {
+          "de": "Die Schmierläuse, auch Wollläuse genannt, sind eine Familie der Schildläuse. Ihre Trivialnamen erklären sich durch ihre oft wollige und bei Kontakt schmierende Behaarung.",
+          "en": "Mealybugs are insects in the family Pseudococcidae, unarmored scale insects found in moist, warm habitats.",
+          "es": "Las cochinillas harinosas, cochinillas blancas o cochinillas algodonosas son insectos en la familia Pseudococcidae, insectos \"escamas\" que habitan en climas cálidos y húmedos.",
+          "pl": "Wełnowcowate, czerwce mączyste – rodzina owadów z rzędu pluskwiaków. Samice i larwy czerwców z tej rodziny mają ciało pokryte woskowatą wydzieliną."
+        }
+      }
+    },
+    {
+      "id": "aphididae",
+      "name": "Aphids",
+      "latin": "Aphididae",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🪲",
+      "color": "#3d8c30",
+      "traits": [
+        "bug"
+      ],
+      "names": {
+        "de": "Röhrenläuse",
+        "es": "Pulgones",
+        "pl": "Mszycowate"
+      },
+      "facts": {
+        "o": "Hemiptera",
+        "fa": "Aphididae",
+        "h": "plants",
+        "d": "sap",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA",
+          "ASIA",
+          "OCEANIA",
+          "LATIN_AMERICA",
+          "AFRICA"
+        ],
+        "m": "000159543210",
+        "ab": {
+          "de": "Die Röhrenblattläuse oder Röhrenläuse sind eine Familie der Pflanzenläuse und gehören der Überfamilie der Blattläuse an. Sie stellen mit ca. 2.000 Arten die größte Familie der Blattläuse dar.",
+          "en": "The Aphididae are a very large insect family in the aphid superfamily, of the order Hemiptera. These insects suck the sap from plant leaves.",
+          "es": "Aphididae es una familia de insectos hemipteros encuadrada en el suborden Sternorrhyncha. Es la única familia viviente de la superfamilia Aphidoidea.",
+          "pl": "Mszycowate – rodzina owadów z rzędu pluskwiaków i nadrodziny mszyc, licząca około 2000 gatunków."
+        }
+      }
+    },
+    {
+      "id": "corythucha",
+      "name": "Corythucha",
+      "latin": "Corythucha",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🪲",
+      "color": "#3d8c30",
+      "traits": [
+        "bug"
+      ],
+      "facts": {
+        "o": "Hemiptera",
+        "fa": "Tingidae",
+        "h": "plants",
+        "d": "sap",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA",
+          "ASIA",
+          "LATIN_AMERICA",
+          "OCEANIA"
+        ],
+        "m": "433323798634",
+        "ab": {
+          "de": "Corythucha ist eine Gattung aus der Familie der Netzwanzen. Das Taxon wurde von dem schwedischen Entomologen Carl Stål im Jahr 1873 aufgestellt.",
+          "en": "Corythucha is a large genus of lace bug in the family Tingidae that is primarily distributed in the northern hemisphere, including Europe, North America and eastern Asia.",
+          "es": "Corythucha es un género de hemípteros heterópteros de la familia Tingidae. Posee alrededor de 70 especies identificadas."
+        }
+      }
+    },
+    {
+      "id": "cotesia",
+      "name": "Cotesia",
+      "latin": "Cotesia",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🐝",
+      "color": "#f0b020",
+      "traits": [
+        "wasp"
+      ],
+      "facts": {
+        "o": "Hymenoptera",
+        "fa": "Braconidae",
+        "h": "flowery",
+        "d": "parasitoid",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE",
+          "LATIN_AMERICA",
+          "ASIA",
+          "OCEANIA",
+          "AFRICA"
+        ],
+        "m": "000127962100",
+        "ab": {
+          "de": "Cotesia ist eine Brackwespengattung aus der Unterfamilie der Microgastrinae. Das Taxon wurde im Jahr 1891 von dem englischen Amateur-Entomologen Peter Cameron eingeführt.",
+          "en": "Cotesia is a genus of braconid wasps first described by Peter Cameron in 1891 and named in honour of E. C. Cotes. Some species parasitize caterpillars of species considered pests, and are used as biocontrol agents.",
+          "es": "Cotesia es un género de avispas bracónidas. Algunas especies parasitan orugas de especies consideradas plagas.",
+          "pl": "Cotesia – rodzaj błonkówek z rodziny męczelkowatych. Gatunkiem typowym jest Cotesia flavipes."
+        }
+      }
+    },
+    {
+      "id": "agriotes",
+      "name": "Agriotes",
+      "latin": "Agriotes",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🪲",
+      "color": "#5a3a22",
+      "traits": [
+        "beetle"
+      ],
+      "facts": {
+        "o": "Coleoptera",
+        "fa": "Elateridae",
+        "h": "flowery",
+        "d": "varied",
+        "sz": [
+          13.0,
+          13.0
+        ],
+        "k": "l",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA",
+          "ASIA",
+          "LATIN_AMERICA"
+        ],
+        "m": "001397410000",
+        "ab": {
+          "en": "Agriotes is a very large genus of beetles in the family of click beetles or Elateridae. More than 350 species have been described and are currently recognized as valid, see the list of Agriotes species.",
+          "es": "Agriotes es un género de escarabajos de la familia Elateridae."
+        }
+      }
+    },
+    {
+      "id": "thysanoptera",
+      "name": "Thrips",
+      "latin": "Thysanoptera",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🐛",
+      "color": "#c0a040",
+      "traits": [],
+      "names": {
+        "de": "Fransenflügler",
+        "es": "Trips o arañuelas",
+        "pl": "Wciornastki"
+      },
+      "facts": {
+        "o": "Thysanoptera",
+        "h": "plants",
+        "d": "sap",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA",
+          "LATIN_AMERICA",
+          "OCEANIA",
+          "ASIA",
+          "AFRICA"
+        ],
+        "m": "000259752000",
+        "ab": {
+          "de": "Fransenflügler, auch Thripse oder Blasenfüße genannt, sind eine Ordnung in der Klasse der Insekten. Den Namen Fransenflügler tragen sie wegen der Haarfransen an den Flügelrändern.",
+          "en": "Thrips, commonly known as thunderflies or thunderbugs, are minute, slender insects with fringed wings and unique asymmetrical mouthparts. Entomologists have described approximately 7,700 species; they are distributed globally with their food plants.",
+          "es": "Los tisanópteros son un orden de pequeños insectos neópteros, llamados a veces trips, thrips o arañuelas. Suelen ser de color marrón o negro.",
+          "pl": "Wciornastki, przylżeńce – rząd owadów z infragromady nowoskrzydłych, obejmujący około 6 tys. opisanych gatunków. Są to zwierzęta kosmopolityczne, znane nawet z Antarktydy."
+        }
+      }
+    },
+    {
+      "id": "epitrix",
+      "name": "Hairy Flea Beetles",
+      "latin": "Epitrix",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🪲",
+      "color": "#5a3a22",
+      "traits": [
+        "beetle"
+      ],
+      "facts": {
+        "o": "Coleoptera",
+        "fa": "Chrysomelidae",
+        "h": "flowery",
+        "d": "leaves",
+        "r": [
+          "NORTH_AMERICA",
+          "LATIN_AMERICA",
+          "EUROPE",
+          "AFRICA"
+        ],
+        "m": "001169532100",
+        "ab": {
+          "en": "Epitrix is a genus of flea beetles in the family Chrysomelidae. There are 162 described species in Epitrix, which occur in all continents except Australia and Antarctica.",
+          "es": "Epitrix es un género de escarabajos de la familia Chrysomelidae. En 1860 Foudras describió el género."
+        }
+      }
+    },
+    {
+      "id": "tetranychidae",
+      "name": "Spider Mites",
+      "latin": "Tetranychidae",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🕷️",
+      "color": "#a05040",
+      "traits": [],
+      "names": {
+        "de": "Spinnmilben",
+        "es": "Arañas ácaro",
+        "pl": "Przędziorkowate"
+      },
+      "facts": {
+        "o": "Trombidiformes",
+        "fa": "Tetranychidae",
+        "h": "plants",
+        "d": "sap",
+        "r": [
+          "OCEANIA",
+          "NORTH_AMERICA",
+          "AFRICA",
+          "EUROPE",
+          "LATIN_AMERICA",
+          "ASIA"
+        ],
+        "m": "823488985532",
+        "ab": {
+          "de": "Die Spinnmilben sind eine ca. 1.200 Arten umfassende Familie der Unterordnung Prostigmata innerhalb der Unterklasse der Milben. Spinnmilben leben im Allgemeinen an der Unterseite von Pflanzenblättern, wo sie feine Netze zu ihrem Schutz spinnen und sich von Pflanzensaft ernähren.",
+          "en": "Spider mites are members of the family Tetranychidae, which includes about 1,200 species. They are part of the subclass Acari.",
+          "es": "Tetranychidae es una familia de ácaros, del orden Trombidiformes. La familia incluye alrededor de 1.200 especies.",
+          "pl": "Przędziorkowate – rodzina roztoczy obejmująca 1305 gatunków. Roztocze z tej rodziny pasożytują na 3808 gatunkach roślin."
+        }
+      }
+    },
+    {
+      "id": "liriomyza",
+      "name": "Liriomyza leaf-mining flies",
+      "latin": "Liriomyza",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🪰",
+      "color": "#8a7a3a",
+      "traits": [],
+      "facts": {
+        "o": "Diptera",
+        "fa": "Agromyzidae",
+        "h": "flowery",
+        "d": "varied",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA",
+          "LATIN_AMERICA",
+          "ASIA",
+          "OCEANIA",
+          "AFRICA"
+        ],
+        "m": "000039763100",
+        "ab": {
+          "en": "Liriomyza is a genus of flies in the family Agromyzidae.",
+          "es": "Liriomyza es un género de moscas minadoras de hojas de la familia Agromyzidae. Hay por lo menos 410 especies descritas de Liriomyza."
+        }
+      }
+    },
+    {
+      "id": "aleyrodidae",
+      "name": "Whiteflies",
+      "latin": "Aleyrodidae",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🪲",
+      "color": "#3d8c30",
+      "traits": [
+        "bug"
+      ],
+      "names": {
+        "de": "Mottenschildläuse",
+        "es": "Mosquitas blancas y parientes",
+        "pl": "Mączlikowate"
+      },
+      "facts": {
+        "o": "Hemiptera",
+        "fa": "Aleyrodidae",
+        "h": "plants",
+        "d": "sap",
+        "sz": [
+          3.0,
+          3.0
+        ],
+        "k": "w",
+        "r": [
+          "LATIN_AMERICA",
+          "AFRICA",
+          "ASIA",
+          "NORTH_AMERICA",
+          "EUROPE",
+          "OCEANIA"
+        ],
+        "m": "111126347921",
+        "ab": {
+          "de": "Die Mottenschildläuse sind eine Überfamilie der Pflanzenläuse mit der einzigen Familie Aleyrodidae.",
+          "en": "Whiteflies are hemipterans that typically feed on the undersides of plant leaves. They are classified in the family Aleyrodidae, the only family in the superfamily Aleyrodoidea.",
+          "es": "Los aleuródidos son una familia de insectos homópteros conocidos vulgarmente como moscas o mosquitas blancas. Es la única familia de la superfamilia Aleyrodoidea."
+        }
+      }
+    },
+    {
+      "id": "phyllotreta",
+      "name": "Phyllotreta",
+      "latin": "Phyllotreta",
+      "rarity": "common",
+      "xp": 20,
+      "tier": "★",
+      "emoji": "🪲",
+      "color": "#5a3a22",
+      "traits": [
+        "beetle"
+      ],
+      "names": {
+        "de": "Kohlerdflöhe"
+      },
+      "facts": {
+        "o": "Coleoptera",
+        "fa": "Chrysomelidae",
+        "h": "flowery",
+        "d": "leaves",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA",
+          "ASIA"
+        ],
+        "m": "101497642100",
+        "ab": {
+          "en": "Phyllotreta is a genus of flea beetles in the family Chrysomelidae. There are at least 300 described species worldwide.",
+          "es": "Phyllotreta es un género de escarabajos de la familia Chrysomelidae. Chevrolat describió el género en 1836."
+        }
+      }
+    },
+    {
+      "id": "danaus-plexippus",
+      "name": "Monarch",
+      "latin": "Danaus plexippus",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🦋",
+      "color": "#e8903a",
+      "traits": [
+        "butterfly",
+        "pollinator"
+      ],
+      "names": {
+        "es": "Mariposa monarca",
+        "pl": "Danaid wędrowny"
+      },
+      "facts": {
+        "o": "Lepidoptera",
+        "fa": "Nymphalidae",
+        "h": "flowery",
+        "d": "lepi",
+        "sz": [
+          89.0,
+          102.0
+        ],
+        "k": "w",
+        "r": [
+          "NORTH_AMERICA",
+          "LATIN_AMERICA",
+          "OCEANIA",
+          "EUROPE"
+        ],
+        "m": "443445656954",
+        "ab": {
+          "de": "Der Monarchfalter oder Amerikanische Monarch ist ein auffällig orange und schwarz gezeichneter Schmetterling aus der Familie der Edelfalter. Er ist in Amerika weit verbreitet und hat sich im 18. Jahrhundert über den Südpazifik bis nach Australien ausgebreitet.",
+          "en": "The monarch butterfly or simply monarch is a milkweed butterfly in the family Nymphalidae. Other common names, depending on region, include milkweed, common tiger, wanderer, and black-veined brown.",
+          "es": "La mariposa monarca es un insecto lepidóptero ditrisio de la familia Nymphalidae, superfamilia Papilionoidea. Es quizás la más conocida de todas las mariposas de América del Norte.",
+          "pl": "Danaus plexippus, monarszka księżna – wędrowny motyl z rodziny Nymphalidae nazywany danaidem wędrownym, monarchem lub monarchą. Występuje na obszarze od Kanady po Argentynę, a także na Hawajach, w Indonezji, Australii i Europie."
+        }
+      }
+    },
+    {
+      "id": "popillia-japonica",
+      "name": "Japanese Beetle",
+      "latin": "Popillia japonica",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🪲",
+      "color": "#5a3a22",
+      "traits": [
+        "beetle"
+      ],
+      "names": {
+        "de": "Japankäfer",
+        "es": "Escarabajo japonés",
+        "pl": "Popilia japońska"
+      },
+      "facts": {
+        "o": "Coleoptera",
+        "fa": "Scarabaeidae",
+        "h": "ground",
+        "d": "beetle_mixed",
+        "sz": [
+          15.0,
+          15.0
+        ],
+        "k": "l",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA",
+          "ASIA"
+        ],
+        "m": "000006941000",
+        "ab": {
+          "de": "Der Japankäfer ist ein ursprünglich aus Asien stammender Vertreter der Familie der Scarabaeidae. Er ernährt sich von mehr als 300 Wirtspflanzen, darunter beispielsweise Obstgehölze, Gemüse, Ackerkulturen und holzige sowie krautige Zierpflanzen.",
+          "en": "The Japanese beetle is a species of scarab beetle. Due to the presence of natural predators, the Japanese beetle is not considered a pest in its native Japan.",
+          "es": "El escarabajo japonés es una especie de escarabajo. Mide unos 15 mm de largo y unos 10 mm de ancho, sus élitros son de color cobre iridiscente y su tórax y cabeza son verdes."
+        }
+      }
+    },
+    {
+      "id": "vanessa-virginiensis",
+      "name": "American Lady",
+      "latin": "Vanessa virginiensis",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🦋",
+      "color": "#e8903a",
+      "traits": [
+        "butterfly",
+        "pollinator"
+      ],
+      "names": {
+        "de": "Amerikanischer Distelfalter",
+        "es": "Mariposa vanesa americana"
+      },
+      "facts": {
+        "o": "Lepidoptera",
+        "fa": "Nymphalidae",
+        "h": "flowery",
+        "d": "lepi",
+        "r": [
+          "NORTH_AMERICA",
+          "LATIN_AMERICA",
+          "EUROPE"
+        ],
+        "m": "111335658931",
+        "ab": {
+          "de": "Der Amerikanische Distelfalter ist ein Schmetterling aus der Familie der Edelfalter.",
+          "en": "The American painted lady or American lady is a butterfly found throughout North America.",
+          "es": "La dama pintada americana o Vanesa americana es una especie de mariposa de la familia Nymphalidae, nativa de América, se encuentra también en Madeira, las Islas Canarias, el extremo sudoeste de Europa, y ocasionalmente en Hawaii y Micronesia."
+        }
+      }
+    },
+    {
+      "id": "hyphantria-cunea",
+      "name": "Fall Webworm Moth",
+      "latin": "Hyphantria cunea",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🦋",
+      "color": "#e8903a",
+      "traits": [],
+      "names": {
+        "de": "Amerikanischer Webebär",
+        "es": "Gusano de bolsa",
+        "pl": "Oprzędnica jesienna"
+      },
+      "facts": {
+        "o": "Lepidoptera",
+        "fa": "Erebidae",
+        "h": "flowery",
+        "d": "lepi",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE",
+          "ASIA"
+        ],
+        "m": "000264679200",
+        "ab": {
+          "de": "Der Amerikanische Webebär, zuweilen auch Weißer Bärenspinner genannt, ist ein Schmetterling aus der Unterfamilie der Bärenspinner.",
+          "en": "The fall webworm is a moth in the family Erebidae known principally for its larval stage, which creates the characteristic webbed nests on the tree limbs of a wide variety of hardwoods in the late summer and fall. It is considered a pest but does not harm otherwise healthy trees.",
+          "es": "Hyphantria cunea es una polilla de la familia Erebidae conocida principalmente por sus estadios larvarios que construyen nidos hilados como redes en las ramas de los árboles de los cuales se alimentan. Son activos en el fin del verano y en el otoño.",
+          "pl": "Oprzędnica jesienna – gatunek motyla z rodziny mrocznicowatych i podrodziny niedźwiedziówkowatych. Klasyfikowany w podplemieniu Arctiina lub Spilosomiina."
+        }
+      }
+    },
+    {
+      "id": "aphis-nerii",
+      "name": "Oleander Aphid",
+      "latin": "Aphis nerii",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🪲",
+      "color": "#3d8c30",
+      "traits": [
+        "bug"
+      ],
+      "names": {
+        "de": "Oleanderblattlaus",
+        "es": "Pulgón de la adelfa"
+      },
+      "facts": {
+        "o": "Hemiptera",
+        "fa": "Aphididae",
+        "h": "plants",
+        "d": "sap",
+        "r": [
+          "NORTH_AMERICA",
+          "LATIN_AMERICA",
+          "EUROPE",
+          "ASIA",
+          "OCEANIA",
+          "AFRICA"
+        ],
+        "m": "101499676621",
+        "ab": {
+          "en": "Aphis nerii is an aphid of the family Aphididae. Its common names include oleander aphid, milkweed aphid, sweet pepper aphid, and nerium aphid.",
+          "es": "El pulgón de la adelfa es un pulgón de la familia Aphididae."
+        }
+      }
+    },
+    {
+      "id": "argiope-trifasciata",
+      "name": "Banded Garden Spider",
+      "latin": "Argiope trifasciata",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🕷️",
+      "color": "#6b5a4a",
+      "traits": [],
+      "names": {
+        "es": "Araña de jardín bandeada"
+      },
+      "facts": {
+        "o": "Araneae",
+        "fa": "Araneidae",
+        "h": "vegetation",
+        "d": "spiders",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE",
+          "LATIN_AMERICA",
+          "OCEANIA",
+          "AFRICA"
+        ],
+        "m": "222222345973",
+        "ab": {
+          "de": "Argiope trifasciata ist eine Spinne aus der Familie der Echten Radnetzspinnen. Sie ähnelt der Wespenspinne sehr stark, unterscheidet sich aber durch ihre Querbänderung, bei der die einzelnen Segmente der Zeichnung leicht räumlich hervorgehoben und wesentlich deutlicher abgegrenzt sind.",
+          "en": "Argiope trifasciata is a species of spider native to North and South America, but now found around the world.",
+          "es": "La araña de jardín bandeada es una especie de araña araneomorfa perteneciente a la familia Araneidae."
+        }
+      }
+    },
+    {
+      "id": "jikradia-olitoria",
+      "name": "Coppery Leafhopper",
+      "latin": "Jikradia olitoria",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🪲",
+      "color": "#3d8c30",
+      "traits": [
+        "bug"
+      ],
+      "names": {
+        "de": "Amerikanische Großaugenzikade"
+      },
+      "facts": {
+        "o": "Hemiptera",
+        "fa": "Cicadellidae",
+        "h": "plants",
+        "d": "sap",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE"
+        ],
+        "m": "000000494100",
+        "ab": {
+          "en": "Jikradia olitoria, or the coppery leafhopper, is a species of leafhopper found mainly in eastern North America. The insect acts as a vector for the North American grapevine yellows."
+        }
+      }
+    },
+    {
+      "id": "clepsis-peritana",
+      "name": "Garden Tortrix",
+      "latin": "Clepsis peritana",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🦋",
+      "color": "#e8903a",
+      "traits": [],
+      "names": {
+        "es": "Polilla de jardín"
+      },
+      "facts": {
+        "o": "Lepidoptera",
+        "fa": "Tortricidae",
+        "h": "flowery",
+        "d": "lepi",
+        "sz": [
+          10.0,
+          15.0
+        ],
+        "k": "w",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE"
+        ],
+        "m": "112555965620",
+        "ab": {
+          "en": "Clepsis peritana, the garden tortrix or strawberry garden tortrix, is a species of moth of the family Tortricidae. It is found in Spain, Cuba, as well as North America, where it has been recorded from southern Canada throughout the United States.",
+          "es": "Clepsis peritana es una especie de polilla del género Clepsis, categorizada en la tribu Archipini, de la subfamilia Tortricinae.",
+          "pl": "Clepsis peritana – gatunek motyla z rodziny zwójkowatych i podrodziny Tortricinae."
+        }
+      }
+    },
+    {
+      "id": "araneus-marmoreus",
+      "name": "Marbled Orbweaver",
+      "latin": "Araneus marmoreus",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🕷️",
+      "color": "#6b5a4a",
+      "traits": [],
+      "names": {
+        "de": "Marmorierte Kreuzspinne",
+        "es": "Araña calabaza",
+        "pl": "Krzyżak dwubarwny"
+      },
+      "facts": {
+        "o": "Araneae",
+        "fa": "Araneidae",
+        "h": "vegetation",
+        "d": "spiders",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE"
+        ],
+        "m": "000011498200",
+        "ab": {
+          "de": "Die Marmorierte Kreuzspinne ist ein Vertreter der Gattung der Echten Kreuzspinnen.",
+          "en": "Araneus marmoreus, commonly called the marbled orbweaver, is a species of spider belonging to the family Araneidae. It is sometimes also called the pumpkin spider from the resemblance of the female's inflated abdomen to an orange pumpkin.",
+          "es": "Araneus marmoreus es una especie de arañas araneomorfas de la familia Araneidae.",
+          "pl": "Krzyżak dwubarwny – gatunek dużego pająka z rodziny krzyżakowatych. Występuje na terenie państwa holarktycznego."
+        }
+      }
+    },
+    {
+      "id": "chalybion-californicum",
+      "name": "Common Blue Mud-dauber Wasp",
+      "latin": "Chalybion californicum",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🐝",
+      "color": "#f0b020",
+      "traits": [
+        "wasp"
+      ],
+      "names": {
+        "es": "Avispa  azul metálico de lodo"
+      },
+      "facts": {
+        "o": "Hymenoptera",
+        "fa": "Sphecidae",
+        "h": "flowery",
+        "d": "parasitoid",
+        "r": [
+          "NORTH_AMERICA",
+          "LATIN_AMERICA"
+        ],
+        "ab": {
+          "en": "Chalybion californicum, the Nearctic blue mud-dauber wasp or common blue mud-dauber wasp of North America, is a metallic blue species of mud dauber wasp formally described by Henri Louis Frédéric de Saussure in 1867. It is not normally aggressive towards humans."
+        }
+      }
+    },
+    {
+      "id": "dysdera-crocata",
+      "name": "Woodlouse Spider",
+      "latin": "Dysdera crocata",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🕷️",
+      "color": "#6b5a4a",
+      "traits": [],
+      "names": {
+        "de": "Großer Asseljäger",
+        "es": "Araña caza cochinillas",
+        "pl": "Komórczak okazały"
+      },
+      "facts": {
+        "o": "Araneae",
+        "fa": "Dysderidae",
+        "h": "vegetation",
+        "d": "spiders",
+        "sz": [
+          11.0,
+          15.0
+        ],
+        "k": "l",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE",
+          "OCEANIA",
+          "LATIN_AMERICA"
+        ],
+        "m": "124897743321",
+        "ab": {
+          "de": "Der Große Asseljäger, auch Großer Asselfresser genannt, ist eine Echte Webspinne aus der Familie der Sechsaugenspinnen. Wie bei allen Spinnen der Familie sind die Augen bei Dysdera crocata dicht, fast kreisförmig an der Stirn angeordnet.",
+          "en": "The woodlouse spider is a species of spider that preys primarily upon woodlice. Other common names refer to variations on the common name of its prey, including woodlouse hunter, sowbug hunter, sowbug killer, pillbug hunter and slater spider.",
+          "es": "Dysdera crocata es una especie de arañas araneomorfas de la familia Dysderidae.",
+          "pl": "Komórczak okazały – gatunek pająka z rodziny komórczakowatych. Podobnie jak inne komórczakowate, ma trzy pary oczu."
+        }
+      }
+    },
+    {
+      "id": "cheiracanthium-mildei",
+      "name": "Northern Yellow Sac Spider",
+      "latin": "Cheiracanthium mildei",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🕷️",
+      "color": "#6b5a4a",
+      "traits": [],
+      "names": {
+        "de": "Hausdornfinger",
+        "es": "Araña amarilla de saco",
+        "pl": "Kolczak śródziemnomorski"
+      },
+      "facts": {
+        "o": "Araneae",
+        "fa": "Cheiracanthiidae",
+        "h": "vegetation",
+        "d": "spiders",
+        "sz": [
+          7.0,
+          10.0
+        ],
+        "k": "l",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE"
+        ],
+        "m": "323696444322",
+        "ab": {
+          "de": "Der Hausdornfinger, gelegentlich auch Mildes Dornfinger oder Mildes Dornfingerspinne genannt, ist eine Spinne aus der Familie der Dornfingerspinnen.",
+          "en": "Cheiracanthium mildei is a species of spider from the family Cheiracanthiidae. C. mildei is commonly known as the northern yellow sac spider, a name it partially shares with many other spiders of its genus.",
+          "es": "Cheiracanthium mildei es una especie de araña araneomorfa del género Cheiracanthium, familia Cheiracanthiidae. Fue descrita científicamente por L. Koch en 1864."
+        }
+      }
+    },
+    {
+      "id": "acanalonia-conica",
+      "name": "Green Cone-headed Planthopper",
+      "latin": "Acanalonia conica",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🪲",
+      "color": "#3d8c30",
+      "traits": [
+        "bug"
+      ],
+      "names": {
+        "de": "Grüne Kegelkopfzikade"
+      },
+      "facts": {
+        "o": "Hemiptera",
+        "fa": "Acanaloniidae",
+        "h": "plants",
+        "d": "sap",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE"
+        ],
+        "m": "000001962100",
+        "ab": {
+          "en": "Acanalonia conica is a species of planthopper in the family Acanaloniidae. It is found in North America and Europe.",
+          "pl": "Acanalonia conica – gatunek pluskwiaka fulgorokształtnego z rodziny Acanaloniidae. Pierwotnie endemit nearktyczny, obecnie szeroko rozsiedlony w obrębie południowej Europy."
+        }
+      }
+    },
+    {
+      "id": "orthonama-obstipata",
+      "name": "Gem Moth",
+      "latin": "Orthonama obstipata",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🦋",
+      "color": "#e8903a",
+      "traits": [],
+      "names": {
+        "de": "Wandernder Blattspanner"
+      },
+      "facts": {
+        "o": "Lepidoptera",
+        "fa": "Geometridae",
+        "h": "flowery",
+        "d": "lepi",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA",
+          "ASIA"
+        ],
+        "m": "000122354930",
+        "ab": {
+          "de": "Der Wandernde Blattspanner, in der Literatur zuweilen als Nycterosea obstipata zu finden, ist ein Schmetterling aus der Familie der Spanner.",
+          "en": "Orthonama obstipata, the gem, is a moth of the family Geometridae. The species was first described by Johan Christian Fabricius in 1794."
+        }
+      }
+    },
+    {
+      "id": "linepithema-humile",
+      "name": "Argentine Ant",
+      "latin": "Linepithema humile",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🐝",
+      "color": "#f0b020",
+      "traits": [
+        "wasp"
+      ],
+      "names": {
+        "de": "Argentinische Ameise",
+        "es": "Hormiga sudamericana",
+        "pl": "Mrówka argentyńska"
+      },
+      "facts": {
+        "o": "Hymenoptera",
+        "fa": "Formicidae",
+        "h": "ground",
+        "d": "omnivore_ant",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE",
+          "LATIN_AMERICA",
+          "OCEANIA",
+          "AFRICA"
+        ],
+        "m": "345687987954",
+        "ab": {
+          "de": "Die Argentinische Ameise ist eine Art der Drüsenameisen. Sie stammt ursprünglich aus Südamerika, doch wurde sie unbeabsichtigt von Menschen in neue Gebiete verschleppt und ist mittlerweile ein nahezu weltweit verbreitetes, invasives Neozoon.",
+          "en": "The Argentine ant is an ant native to northern Argentina, Uruguay, Paraguay, Bolivia and southern Brazil."
+        }
+      }
+    },
+    {
+      "id": "spoladea-recurvalis",
+      "name": "Hawaiian Beet Webworm Moth",
+      "latin": "Spoladea recurvalis",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🦋",
+      "color": "#e8903a",
+      "traits": [],
+      "names": {
+        "es": "Polilla del betabel"
+      },
+      "facts": {
+        "o": "Lepidoptera",
+        "fa": "Crambidae",
+        "h": "flowery",
+        "d": "lepi",
+        "sz": [
+          22.0,
+          24.0
+        ],
+        "k": "w",
+        "r": [
+          "ASIA",
+          "NORTH_AMERICA",
+          "EUROPE",
+          "OCEANIA",
+          "LATIN_AMERICA",
+          "AFRICA"
+        ],
+        "m": "100000013951",
+        "ab": {
+          "en": "Spoladea recurvalis, the beet webworm moth or Hawaiian beet webworm moth, is a species of moth of the family Crambidae. It is found worldwide, but mainly in the tropics."
+        }
+      }
+    },
+    {
+      "id": "araniella-displicata",
+      "name": "Six-spotted Orbweaver",
+      "latin": "Araniella displicata",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🕷️",
+      "color": "#6b5a4a",
+      "traits": [],
+      "names": {
+        "de": "Rote Kürbisspinne",
+        "pl": "Nalistnik czerwieniejący"
+      },
+      "facts": {
+        "o": "Araneae",
+        "fa": "Araneidae",
+        "h": "vegetation",
+        "d": "spiders",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE"
+        ],
+        "m": "359987447854",
+        "ab": {
+          "de": "Araniella displicata, auch Rote Kürbisspinne genannt, ist eine Spinnenart aus der Familie der Echten Radnetzspinnen. Die farblich sehr ansprechende Art gehört zu den selteneren Vertretern der Gattung Araniella und gilt in Deutschland als gefährdet.",
+          "en": "Araniella displicata, the sixspotted orbweaver, is a species of orb weaver in the spider family Araneidae. It is found in North America, Europe, a range from Russia to Kazakhstan, China, Korea, and Japan.",
+          "es": "Araniella displicata es una especie de araña tejedora de orbe del género Araniella, de la familia Araneidae, orden Araneae. Fue descrita por Hentz en 1847.",
+          "pl": "Araniella displicata – gatunek pająka z rodzaju Araniella, należący do rodziny krzyżakowatych. Gatunek występuje na całej półkuli północnej."
+        }
+      }
+    },
+    {
+      "id": "halictus-rubicundus",
+      "name": "Orange-legged Furrow Bee",
+      "latin": "Halictus rubicundus",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🐝",
+      "color": "#f0b020",
+      "traits": [
+        "wasp"
+      ],
+      "names": {
+        "de": "Rotbeinige Furchenbiene",
+        "pl": "Smuklik rdzawonogi"
+      },
+      "facts": {
+        "o": "Hymenoptera",
+        "fa": "Halictidae",
+        "h": "flowery",
+        "d": "nectar_pollen",
+        "sz": [
+          10.0,
+          10.0
+        ],
+        "k": "l",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA"
+        ],
+        "m": "001697993000",
+        "ab": {
+          "de": "Die Rotbeinige Furchenbiene ist eine Wildbiene der Familie Halictidae.",
+          "en": "Halictus rubicundus, the orange-legged furrow bee, is a species of sweat bee found throughout the Northern Hemisphere. H. rubicundus entered North America from the Old World during one of two main invasions of Halictus subgenera."
+        }
+      }
+    },
+    {
+      "id": "nymphalis-l-album",
+      "name": "Compton Tortoiseshell",
+      "latin": "Nymphalis l-album",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🦋",
+      "color": "#e8903a",
+      "traits": [
+        "butterfly",
+        "pollinator"
+      ],
+      "names": {
+        "de": "Weißes L"
+      },
+      "facts": {
+        "o": "Lepidoptera",
+        "fa": "Nymphalidae",
+        "h": "flowery",
+        "d": "lepi",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE",
+          "ASIA"
+        ],
+        "m": "004712920000",
+        "ab": {
+          "de": "Nymphalis vaualbum, auch Weißes L genannt, ist ein Schmetterling aus der Familie der Edelfalter."
+        }
+      }
+    },
+    {
+      "id": "euborellia-annulipes",
+      "name": "Ring-legged Earwig",
+      "latin": "Euborellia annulipes",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🪲",
+      "color": "#6a3a22",
+      "traits": [],
+      "names": {
+        "es": "Tijerilla de patas anilladas"
+      },
+      "facts": {
+        "o": "Dermaptera",
+        "fa": "Anisolabididae",
+        "h": "crevices",
+        "d": "detritus",
+        "sz": [
+          10.0,
+          10.0
+        ],
+        "k": "l",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE",
+          "LATIN_AMERICA",
+          "ASIA",
+          "OCEANIA",
+          "AFRICA"
+        ],
+        "m": "211221692222",
+        "ab": {
+          "de": "Der Südliche Ohrwurm, auch Geringelter Ohrwurm oder Gebänderter Ohrwurm genannt, ist eine Art der zu den Insekten gehörenden Ohrwürmer. Er stammt ursprünglich aus den Tropen oder Subtropen und ist weltweit verschleppt worden.",
+          "en": "The ringlegged earwig is a species of earwig in the family Anisolabididae.",
+          "es": "Euborellia annulipes conocida como tijereta ondulada o tijereta con rizos, es una especie de tijereta de la familia Anisolabididae."
+        }
+      }
+    },
+    {
+      "id": "euchromius-ocellea",
+      "name": "Belted Grass-veneer",
+      "latin": "Euchromius ocellea",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🦋",
+      "color": "#e8903a",
+      "traits": [],
+      "names": {
+        "pl": "Eukolorek oczaty"
+      },
+      "facts": {
+        "o": "Lepidoptera",
+        "fa": "Crambidae",
+        "h": "flowery",
+        "d": "lepi",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE",
+          "AFRICA",
+          "LATIN_AMERICA"
+        ],
+        "m": "000001149100",
+        "ab": {
+          "en": "Euchromius ocellea, the necklace veneer or belted grass-veneer, is a cosmopolitan migratory species of moth of the family Crambidae, first described by Adrian Hardy Haworth in 1811. It has Hodges number 5454."
+        }
+      }
+    },
+    {
+      "id": "sitochroa-palealis",
+      "name": "Carrot Seed Moth",
+      "latin": "Sitochroa palealis",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🦋",
+      "color": "#e8903a",
+      "traits": [],
+      "names": {
+        "de": "Möhrenzünsler",
+        "pl": "Przezierka blada"
+      },
+      "facts": {
+        "o": "Lepidoptera",
+        "fa": "Crambidae",
+        "h": "flowery",
+        "d": "lepi",
+        "sz": [
+          26.0,
+          34.0
+        ],
+        "k": "w",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA"
+        ],
+        "m": "000001940000",
+        "ab": {
+          "de": "Der Möhrenzünsler ist ein Schmetterling aus der Familie der Crambidae. Die Art ist europaweit verbreitet.",
+          "en": "Sitochroa palealis, commonly known as the carrot seed moth, is a species of moth in the family Crambidae described by Michael Denis and Ignaz Schiffermüller in 1775. It is found in Europe and in 2002 the first specimen was reported in the United States."
+        }
+      }
+    },
+    {
+      "id": "forficula-dentata",
+      "name": "Western Earwig",
+      "latin": "Forficula dentata",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🪲",
+      "color": "#6a3a22",
+      "traits": [],
+      "names": {
+        "es": "Tijereta común"
+      },
+      "facts": {
+        "o": "Dermaptera",
+        "fa": "Forficulidae",
+        "h": "crevices",
+        "d": "detritus",
+        "r": [
+          "NORTH_AMERICA",
+          "OCEANIA",
+          "EUROPE",
+          "LATIN_AMERICA"
+        ],
+        "m": "356995434642",
+        "ab": {
+          "en": "Forficula dentata is a species of earwig in the family Forficulidae, commonly referred to as the Western earwig or European earwig. It was first described by Danish zoologist, Johan Christian Fabricius, in 1775."
+        }
+      }
+    },
+    {
+      "id": "agrilus-planipennis",
+      "name": "Emerald Ash Borer",
+      "latin": "Agrilus planipennis",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🪲",
+      "color": "#5a3a22",
+      "traits": [
+        "beetle"
+      ],
+      "names": {
+        "de": "Asiatischer Eschenprachtkäfer",
+        "es": "Barrenador esmeralda del fresno",
+        "pl": "Opiętek jesionowiec"
+      },
+      "facts": {
+        "o": "Coleoptera",
+        "fa": "Buprestidae",
+        "h": "deadwood",
+        "d": "wood",
+        "sz": [
+          8.5,
+          8.5
+        ],
+        "k": "l",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE"
+        ],
+        "m": "000019311100",
+        "ab": {
+          "de": "Der Asiatische Eschenprachtkäfer ist ein grün-metallisch gefärbter Käfer aus der Familie der Prachtkäfer. Die Art entwickelt sich an Eschen.",
+          "en": "The emerald ash borer, also known by the abbreviation EAB, is a green buprestid or jewel beetle native to north-eastern Asia that feeds on ash species. Females lay eggs in bark crevices on ash trees, and larvae feed underneath the bark of ash trees to emerge as adults in one to two years.",
+          "es": "Agrilus planipennis es un escarabajo nativo del noreste de Asia que pertenece a la familia Buprestidae."
+        }
+      }
+    },
+    {
+      "id": "blastobasis-glandulella",
+      "name": "Acorn Moth",
+      "latin": "Blastobasis glandulella",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🦋",
+      "color": "#e8903a",
+      "traits": [],
+      "facts": {
+        "o": "Lepidoptera",
+        "fa": "Blastobasidae",
+        "h": "flowery",
+        "d": "lepi",
+        "sz": [
+          15.0,
+          25.0
+        ],
+        "k": "w",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE"
+        ],
+        "m": "000017942100",
+        "ab": {
+          "en": "Blastobasis glandulella is a species of moth of the family Blastobasidae. It is found in the Eastern United States and southern Ontario, Canada."
+        }
+      }
+    },
+    {
+      "id": "tachycines-asynamorus",
+      "name": "Greenhouse Camel Cricket",
+      "latin": "Tachycines asynamorus",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🦗",
+      "color": "#6aa040",
+      "traits": [],
+      "names": {
+        "de": "Gewächshausschrecke",
+        "pl": "Śpieszek cieplarniany"
+      },
+      "facts": {
+        "o": "Orthoptera",
+        "fa": "Rhaphidophoridae",
+        "h": "grassland",
+        "d": "plants_insects",
+        "r": [
+          "NORTH_AMERICA",
+          "ASIA",
+          "EUROPE"
+        ],
+        "m": "524233589876",
+        "ab": {
+          "de": "Die Gewächshausschrecke ist eine Langfühlerschrecke aus der Familie der Rhaphidophoridae. Beschrieben wurde die Art 1902 durch Nikolaus von Adelung anhand von Exemplaren, die in den Palmenhäusern von St.",
+          "en": "Tachycines asynamorus is a cave cricket and the type species of the genus Tachycines. In English-speaking countries it is known as the greenhouse camel cricket or greenhouse stone cricket for its propensity for living in greenhouses."
+        }
+      }
+    },
+    {
+      "id": "daktulosphaira-vitifoliae",
+      "name": "Grape Phylloxera",
+      "latin": "Daktulosphaira vitifoliae",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🪲",
+      "color": "#3d8c30",
+      "traits": [
+        "bug"
+      ],
+      "names": {
+        "de": "Reblaus",
+        "es": "Filoxera de la vid",
+        "pl": "Filoksera winiec"
+      },
+      "facts": {
+        "o": "Hemiptera",
+        "fa": "Phylloxeridae",
+        "h": "plants",
+        "d": "sap",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE",
+          "OCEANIA"
+        ],
+        "m": "000014797310",
+        "ab": {
+          "de": "Die Reblaus ist eine Pflanzenlaus aus der Familie der Zwergläuse. In Europa im 19. Jahrhundert als Neozoon aus Nordamerika eingeschleppt, gilt sie bis heute als bedeutender Schädling im Weinbau.",
+          "en": "Grape phylloxera is an insect pest of grapevines worldwide, originally native to eastern North America.",
+          "es": "La filoxera es un insecto, parásito de la vid, del orden de los hemípteros clasificado correctamente como Phylloxeridae por primera vez por Jules Émile Planchon en 1868 que lo denominó Phylloxera vastratix, nombre que aún se puede encontrar en la actualidad."
+        }
+      }
+    },
+    {
+      "id": "evania-appendigaster",
+      "name": "Blue-eyed Ensign Wasp",
+      "latin": "Evania appendigaster",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🐝",
+      "color": "#f0b020",
+      "traits": [
+        "wasp"
+      ],
+      "names": {
+        "es": "Avispa bandera de ojos azules"
+      },
+      "facts": {
+        "o": "Hymenoptera",
+        "fa": "Evaniidae",
+        "h": "flowery",
+        "d": "varied",
+        "r": [
+          "NORTH_AMERICA",
+          "LATIN_AMERICA",
+          "ASIA",
+          "EUROPE",
+          "OCEANIA",
+          "AFRICA"
+        ],
+        "m": "000014598511",
+        "ab": {
+          "en": "Evania appendigaster, also known as the blue-eyed ensign wasp, is a species of wasp in the family Evaniidae. Its native range is not known, but it likely originated in Asia.",
+          "es": "Evania appendigaster, comúnmente conocida como \"Flik\", es una especie de avispa de la familia Evaniidae. Se desconoce su área de distribución nativa, pero probablemente se originó en Asia."
+        }
+      }
+    },
+    {
+      "id": "ponometia-candefacta",
+      "name": "Olive-shaded Bird-dropping Moth",
+      "latin": "Ponometia candefacta",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🦋",
+      "color": "#e8903a",
+      "traits": [],
+      "facts": {
+        "o": "Lepidoptera",
+        "fa": "Noctuidae",
+        "h": "flowery",
+        "d": "lepi",
+        "sz": [
+          18.0,
+          22.0
+        ],
+        "k": "w",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE"
+        ],
+        "m": "000034692000",
+        "ab": {
+          "en": "Ponometia candefacta, the olive-shaded bird-dropping moth, is a moth of the family Noctuidae. It is found in North America, where it has been recorded from the northern United States to southern Mexico."
+        }
+      }
+    },
+    {
+      "id": "neriene-radiata",
+      "name": "Filmy Dome Spider",
+      "latin": "Neriene radiata",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🕷️",
+      "color": "#6b5a4a",
+      "traits": [],
+      "names": {
+        "de": "Weißrandiger Großweber",
+        "pl": "Snówek okrajkowy"
+      },
+      "facts": {
+        "o": "Araneae",
+        "fa": "Linyphiidae",
+        "h": "vegetation",
+        "d": "spiders",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE",
+          "ASIA"
+        ],
+        "m": "001279421100",
+        "ab": {
+          "en": "The filmy dome spider is a sheet weaver: a spider in the family Linyphiidae with a holarctic distribution. These spiders construct a dome of fine spider silk and hang upside-down under it, waiting for their prey.",
+          "es": "Neriene radiata es una especie de araña araneomorfa del género Neriene, familia Linyphiidae. Fue descrita científicamente por Walckenaer en 1841."
+        }
+      }
+    },
+    {
+      "id": "graphocephala-fennahi",
+      "name": "Rhododendron Leafhopper",
+      "latin": "Graphocephala fennahi",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🪲",
+      "color": "#3d8c30",
+      "traits": [
+        "bug"
+      ],
+      "names": {
+        "de": "Rhododendronzikade",
+        "pl": "Pisogłówka różanecznikowa"
+      },
+      "facts": {
+        "o": "Hemiptera",
+        "fa": "Cicadellidae",
+        "h": "plants",
+        "d": "sap",
+        "sz": [
+          7.4,
+          8.8
+        ],
+        "k": "l",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA"
+        ],
+        "m": "000002995200",
+        "ab": {
+          "de": "Die Rhododendronzikade ist eine Rundkopfzikade aus der Familie der Kleinzikaden und die einzige Art der Gattung Graphocephala in Europa.",
+          "en": "Graphocephala fennahi is a species of leafhopper native to the United States. Its common name derives from it feeding on the sap of rhododendrons."
+        }
+      }
+    },
+    {
+      "id": "aculus-tetanothrix",
+      "name": "Willow Bead Gall Mite",
+      "latin": "Aculus tetanothrix",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🐛",
+      "color": "#a07060",
+      "traits": [],
+      "names": {
+        "de": "Weidenblattpusteln-Gallmilbe",
+        "es": "Ácaro de agalla roja"
+      },
+      "facts": {
+        "o": "Trombidiformes",
+        "fa": "Eriophyidae",
+        "h": "plants",
+        "d": "sap",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA"
+        ],
+        "m": "000023899620",
+        "ab": {
+          "en": "Aculus tetanothrix is a species of mite which causes galls on the leaves of willows. It was first described by Alfred Nalepa in 1889."
+        }
+      }
+    },
+    {
+      "id": "vasates-quadripedes",
+      "name": "Maple Bladdergall Mite",
+      "latin": "Vasates quadripedes",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🐛",
+      "color": "#a07060",
+      "traits": [],
+      "facts": {
+        "o": "Trombidiformes",
+        "fa": "Eriophyidae",
+        "h": "plants",
+        "d": "sap",
+        "r": [
+          "NORTH_AMERICA",
+          "EUROPE"
+        ],
+        "m": "000059776610",
+        "ab": {
+          "en": "Vasates quadripedes, the maple bladder-gall mite, is an eriophyid mite in the genus Vasates, which causes galls on the leaves of silver maple, red maple, and sugar maple. The gall is rounded, sometimes elongate, and has a short, thin neck."
+        }
+      }
+    },
+    {
+      "id": "brachymyrmex-patagonicus",
+      "name": "Dark Rover Ant",
+      "latin": "Brachymyrmex patagonicus",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🐝",
+      "color": "#f0b020",
+      "traits": [
+        "wasp"
+      ],
+      "facts": {
+        "o": "Hymenoptera",
+        "fa": "Formicidae",
+        "h": "ground",
+        "d": "omnivore_ant",
+        "sz": [
+          2.5,
+          2.5
+        ],
+        "k": "l",
+        "r": [
+          "NORTH_AMERICA",
+          "LATIN_AMERICA",
+          "EUROPE"
+        ],
+        "m": "000010293110",
+        "ab": {
+          "en": "Brachymyrmex patagonicus, also known as the black rover ant, is a species of Formicine ant native to Mexico, Central America, South America, and invasive in the United States and Europe. They were first reported in St.",
+          "es": "Brachymyrmex patagonicus es una especie de hormiga perteneciente al género Brachymyrmex, categorizada en la tribu Myrmelachistini, de la subfamilia Formicinae."
+        }
+      }
+    },
+    {
+      "id": "anthidium-oblongatum",
+      "name": "Oblong Woolcarder Bee",
+      "latin": "Anthidium oblongatum",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🐝",
+      "color": "#f0b020",
+      "traits": [
+        "wasp"
+      ],
+      "names": {
+        "de": "Spalten-Wollbiene"
+      },
+      "facts": {
+        "o": "Hymenoptera",
+        "fa": "Megachilidae",
+        "h": "flowery",
+        "d": "nectar_pollen",
+        "r": [
+          "EUROPE",
+          "NORTH_AMERICA"
+        ],
+        "m": "000019941000",
+        "ab": {
+          "de": "Die Spalten-Wollbiene oder Felsspalten-Wollbiene ist eine solitär lebende Wildbienenart aus der Familie der Megachilidae. Sie hat, wie auch andere Arten der Gattung Anthidium, eine schwarze Körperfarbe mit gelben Zeichnungen.",
+          "en": "Anthidium oblongatum, the oblong woolcarder bee, is a species of bee in the family Megachilidae, the leaf-cutter, carder, or mason bees. It is native to Eurasia and north Africa, and has also been introduced to North America.",
+          "es": "Anthidium oblongatum es una especie de abeja del género Anthidium, familia Megachilidae. Fue descrita científicamente por Illiger en 1806."
+        }
+      }
+    },
+    {
+      "id": "plexippus-paykulli",
+      "name": "Pantropical Jumping Spider",
+      "latin": "Plexippus paykulli",
+      "rarity": "epic",
+      "xp": 150,
+      "tier": "★★★★",
+      "emoji": "🕷️",
+      "color": "#6b5a4a",
+      "traits": [],
+      "names": {
+        "es": "Araña saltarina pantropical",
+        "pl": "Grasantek apasz"
+      },
+      "facts": {
+        "o": "Araneae",
+        "fa": "Salticidae",
+        "h": "vegetation",
+        "d": "spiders",
+        "r": [
+          "ASIA",
+          "NORTH_AMERICA",
+          "EUROPE",
+          "LATIN_AMERICA",
+          "AFRICA"
+        ],
+        "m": "111479975632",
+        "ab": {
+          "en": "Plexippus paykulli is a species of jumping spider. It is native to Southeast Asia, but now has a cosmopolitan distribution.",
+          "es": "Plexippus paykulli es una especie de araña araneomorfa de la familia Salticidae. Es originaria del sudeste asiático, pero se ha extendido a otras partes del mundo."
+        }
       }
     },
     {
@@ -36490,43 +38993,6 @@
       }
     },
     {
-      "id": "graphocephala-fennahi",
-      "name": "Rhododendron Leafhopper",
-      "latin": "Graphocephala fennahi",
-      "rarity": "epic",
-      "xp": 150,
-      "tier": "★★★★",
-      "emoji": "🪲",
-      "color": "#3d8c30",
-      "traits": [
-        "bug"
-      ],
-      "names": {
-        "de": "Rhododendronzikade",
-        "pl": "Pisogłówka różanecznikowa"
-      },
-      "facts": {
-        "o": "Hemiptera",
-        "fa": "Cicadellidae",
-        "h": "plants",
-        "d": "sap",
-        "sz": [
-          7.4,
-          8.8
-        ],
-        "k": "l",
-        "r": [
-          "EUROPE",
-          "NORTH_AMERICA"
-        ],
-        "m": "000002995200",
-        "ab": {
-          "de": "Die Rhododendronzikade ist eine Rundkopfzikade aus der Familie der Kleinzikaden und die einzige Art der Gattung Graphocephala in Europa.",
-          "en": "Graphocephala fennahi is a species of leafhopper native to the United States. Its common name derives from it feeding on the sap of rhododendrons."
-        }
-      }
-    },
-    {
       "id": "nagusta-goedelii",
       "name": "Nagusta goedelii",
       "latin": "Nagusta goedelii",
@@ -36613,7 +39079,7 @@
       "facts": {
         "o": "Trombidiformes",
         "fa": "Eriophyidae",
-        "h": "flowery",
+        "h": "plants",
         "d": "sap",
         "r": [
           "EUROPE",
@@ -37302,38 +39768,6 @@
           "de": "Der Frühe Schilfjäger ist eine Libellenart aus der Familie der Edellibellen, welche der Unterordnung der Großlibellen angehören. Es handelt sich dabei um eine mittelgroße Libellenart mit einer Flügelspannweite von maximal acht Zentimetern.",
           "en": "Brachytron is a monotypic genus of European dragonfly of the family Aeshnidae containing the hairy dragonfly, also known as the hairy hawker or spring hawker. It is found in Europe and Asia Minor, as far east as the Caspian Sea.",
           "pl": "Żagniczka zwyczajna, żagniczka pospolita, żagniczka wiosenna – gatunek ważki z rodziny żagnicowatych. Najmniejsza i najwcześniej pojawiająca się z występujących w Polsce żagnicowatych."
-        }
-      }
-    },
-    {
-      "id": "gryllotalpa-gryllotalpa",
-      "name": "European Mole Cricket",
-      "latin": "Gryllotalpa gryllotalpa",
-      "rarity": "epic",
-      "xp": 150,
-      "tier": "★★★★",
-      "emoji": "🦗",
-      "color": "#6aa040",
-      "traits": [],
-      "names": {
-        "de": "Europäische Maulwurfsgrille",
-        "pl": "Turkuć podjadek",
-        "es": "Grillo topo"
-      },
-      "facts": {
-        "o": "Orthoptera",
-        "fa": "Gryllotalpidae",
-        "h": "grassland",
-        "d": "plants_insects",
-        "r": [
-          "EUROPE"
-        ],
-        "m": "100395211000",
-        "ab": {
-          "de": "Die Europäische oder Gemeine Maulwurfsgrille, auch Werre, Erdwolf, Erdkrebs, Halbteufel oder Zwergel, umgangssprachlich G'schwer genannt, ist eine Langfühlerschrecke aus der Familie der Maulwurfsgrillen.",
-          "en": "Gryllotalpa gryllotalpa, commonly known as the European mole cricket, is widespread in Europe and has been introduced to the eastern United States.",
-          "es": "El grillotalpa, grillo topo, grillo murrio, grillo cebollero, alacrán cebollero o grillo real es una especie de insecto ortóptero de la familia Gryllotalpidae nativo de Europa Occidental y norte de África, aunque ha sido exportado al este de Asia, a América del Sur, al este de Estados Unidos.",
-          "pl": "Turkuć podjadek, turkuć pospolity – gatunek owada prostoskrzydłego z rodziny turkuciowatych, jeden z największych owadów w Polsce. Dobrze przystosowany do życia w ziemi, gdzie spędza większość czasu."
         }
       }
     },
@@ -40116,13 +42550,972 @@
     "Sphecodes albilabris": 1000,
     "Dioctria hyalipennis": 1001,
     "Thanasimus formicarius": 1002,
-    "Andrena nitida": 1003
+    "Andrena nitida": 1003,
+    "Arion vulgaris": 1004,
+    "Arion ater": 1005,
+    "Arion subfuscus": 1006,
+    "Deroceras reticulatum": 1007,
+    "Deroceras laeve": 1008,
+    "Limax maximus": 1009,
+    "Limacus maculatus": 1010,
+    "Cornu aspersum": 1011,
+    "Cepaea nemoralis": 1012,
+    "Cepaea hortensis": 1013,
+    "Helix pomatia": 1014,
+    "Theba pisana": 1015,
+    "Otala lactea": 1016,
+    "Ariolimax columbianus": 1017,
+    "Icerya purchasi": 1018,
+    "Drosophila suzukii": 1019,
+    "Diabrotica virgifera": 1020,
+    "Diabrotica balteata": 1021,
+    "Oulema melanopus": 1022,
+    "Pyrrhalta viburni": 1023,
+    "Trichoplusia ni": 1024,
+    "Phymatocera aterrima": 1025,
+    "Gryllotalpa gryllotalpa": 1026,
+    "Anasa tristis": 1027,
+    "Euschistus servus": 1028,
+    "Macrodactylus subspinosus": 1029,
+    "Evergestis rimosalis": 1030,
+    "Lema daturaphila": 1031,
+    "Cerotoma trifurcata": 1032,
+    "Conotrachelus nenuphar": 1033,
+    "Eichlinia cucurbitae": 1034,
+    "Malacosoma americana": 1035,
+    "Manduca quinquemaculatus": 1036,
+    "Aspila funebrana": 1037,
+    "Chrysoperla rufilabris": 1038,
+    "Podisus maculiventris": 1039,
+    "Coccidae": 1040,
+    "Anthomyiidae": 1041,
+    "Pseudococcidae": 1042,
+    "Aphididae": 1043,
+    "Corythucha": 1044,
+    "Cotesia": 1045,
+    "Agriotes": 1046,
+    "Phyllophaga": 1047,
+    "Thysanoptera": 1048,
+    "Epitrix": 1049,
+    "Tetranychidae": 1050,
+    "Liriomyza": 1051,
+    "Aleyrodidae": 1052,
+    "Phyllotreta": 1053,
+    "Danaus plexippus": 1054,
+    "Bombus impatiens": 1055,
+    "Pachydiplax longipennis": 1056,
+    "Dione vanillae": 1057,
+    "Papilio glaucus": 1058,
+    "Erythemis simplicicollis": 1059,
+    "Xylocopa virginica": 1060,
+    "Plathemis lydia": 1061,
+    "Papilio polyxenes": 1062,
+    "Bombus griseocollis": 1063,
+    "Junonia coenia": 1064,
+    "Limenitis arthemis": 1065,
+    "Hylephila phyleus": 1066,
+    "Phidippus audax": 1067,
+    "Phyciodes tharos": 1068,
+    "Epargyreus clarus": 1069,
+    "Pyrrharctia isabella": 1070,
+    "Argiope aurantia": 1071,
+    "Battus philenor": 1072,
+    "Lycorma delicatula": 1073,
+    "Strymon melinus": 1074,
+    "Libellula luctuosa": 1075,
+    "Oncopeltus fasciatus": 1076,
+    "Atalopedes huron": 1077,
+    "Bombus bimaculatus": 1078,
+    "Toxomerus marginatus": 1079,
+    "Popillia japonica": 1080,
+    "Vanessa virginiensis": 1081,
+    "Calopteryx maculata": 1082,
+    "Everes comyntas": 1083,
+    "Colias eurytheme": 1084,
+    "Polistes fuscatus": 1085,
+    "Bombus pensylvanicus": 1086,
+    "Hyles lineata": 1087,
+    "Danaus gilippus": 1088,
+    "Sympetrum vicinum": 1089,
+    "Antheraea polyphemus": 1090,
+    "Diabrotica undecimpunctata": 1091,
+    "Euptoieta claudia": 1092,
+    "Hyphantria cunea": 1093,
+    "Ischnura verticalis": 1094,
+    "Hippodamia convergens": 1095,
+    "Ischnura posita": 1096,
+    "Argynnis cybele": 1097,
+    "Halysidota tessellaris": 1098,
+    "Dolichovespula maculata": 1099,
+    "Papilio troilus": 1100,
+    "Neoscona crucifera": 1101,
+    "Hypena scabra": 1102,
+    "Anax junius": 1103,
+    "Atteva aurea": 1104,
+    "Perithemis tenera": 1105,
+    "Melanoplus differentialis": 1106,
+    "Lophocampa caryae": 1107,
+    "Spilosoma virginica": 1108,
+    "Actias luna": 1109,
+    "Stagmomantis carolina": 1110,
+    "Estigmene acrea": 1111,
+    "Tenodera sinensis": 1112,
+    "Chinavia hilaris": 1113,
+    "Boisea trivittata": 1114,
+    "Asterocampa celtis": 1115,
+    "Arilus cristatus": 1116,
+    "Camponotus pennsylvanicus": 1117,
+    "Platycryptus undatus": 1118,
+    "Limenitis archippus": 1119,
+    "Polygonia interrogationis": 1120,
+    "Cicindela sexguttata": 1121,
+    "Halictus ligatus": 1122,
+    "Phoebis sennae": 1123,
+    "Bombus vosnesenskii": 1124,
+    "Lon zabulon": 1125,
+    "Colias philodice": 1126,
+    "Tetraopes tetrophthalmus": 1127,
+    "Toxomerus geminatus": 1128,
+    "Zelus luridus": 1129,
+    "Acanthocephala terminalis": 1130,
+    "Enallagma civile": 1131,
+    "Chauliognathus pensylvanicus": 1132,
+    "Celithemis eponina": 1133,
+    "Leucauge venusta": 1134,
+    "Sympetrum corruptum": 1135,
+    "Libellula incesta": 1136,
+    "Udea rubigalis": 1137,
+    "Euchaetes egle": 1138,
+    "Hypercompe scribonia": 1139,
+    "Polites peckius": 1140,
+    "Melanoplus bivittatus": 1141,
+    "Libytheana carinenta": 1142,
+    "Microcrambus elegans": 1143,
+    "Lygaeus kalmii": 1144,
+    "Dissosteira carolina": 1145,
+    "Bombus ternarius": 1146,
+    "Argia moesta": 1147,
+    "Leiobunum vittatum": 1148,
+    "Vespula maculifrons": 1149,
+    "Dolomedes tenebrosus": 1150,
+    "Acronicta americana": 1151,
+    "Pisaurina mira": 1152,
+    "Polygonia comma": 1153,
+    "Campaea perlata": 1154,
+    "Pontia protodice": 1155,
+    "Malacosoma disstria": 1156,
+    "Orgyia leucostigma": 1157,
+    "Scopula limboundata": 1158,
+    "Eurema nicippe": 1159,
+    "Heraclides cresphontes": 1160,
+    "Spodoptera ornithogalli": 1161,
+    "Gasteracantha cancriformis": 1162,
+    "Cercyonis pegala": 1163,
+    "Coenonympha california": 1164,
+    "Idia aemula": 1165,
+    "Argia fumipennis": 1166,
+    "Trichonephila clavipes": 1167,
+    "Erynnis horatius": 1168,
+    "Photinus pyralis": 1169,
+    "Argia apicalis": 1170,
+    "Lerema accius": 1171,
+    "Aphis nerii": 1172,
+    "Argiope trifasciata": 1173,
+    "Anartia jatrophae": 1174,
+    "Stagmomantis limbata": 1175,
+    "Cotinis nitida": 1176,
+    "Papilio rutulus": 1177,
+    "Libellula pulchella": 1178,
+    "Sphex ichneumoneus": 1179,
+    "Hemaris diffinis": 1180,
+    "Melanoplus femurrubrum": 1181,
+    "Cisseps fulvicollis": 1182,
+    "Megisto cymela": 1183,
+    "Peucetia viridans": 1184,
+    "Junonia grisea": 1185,
+    "Euphyes vestris": 1186,
+    "Chortophaga viridifasciata": 1187,
+    "Nathalis iole": 1188,
+    "Polistes exclamans": 1189,
+    "Prochoerodes lineola": 1190,
+    "Dryocampa rubicunda": 1191,
+    "Solenopsis invicta": 1192,
+    "Burnsius communis": 1193,
+    "Celastrina neglecta": 1194,
+    "Phyciodes cocyta": 1195,
+    "Schistocerca nitens": 1196,
+    "Hemiargus ceraunus": 1197,
+    "Romalea microptera": 1198,
+    "Polistes metricus": 1199,
+    "Ochlodes sylvanoides": 1200,
+    "Coleomegilla maculata": 1201,
+    "Scudderia furcata": 1202,
+    "Ctenucha virginica": 1203,
+    "Automeris io": 1204,
+    "Dermacentor variabilis": 1205,
+    "Calycopis cecrops": 1206,
+    "Chlosyne lacinia": 1207,
+    "Latrodectus hesperus": 1208,
+    "Ischnura ramburii": 1209,
+    "Augochlora pura": 1210,
+    "Labidomera clivicollis": 1211,
+    "Lophocampa maculata": 1212,
+    "Galgula partita": 1213,
+    "Costaconvexa centrostrigaria": 1214,
+    "Odontotaenius disjunctus": 1215,
+    "Hemaris thysbe": 1216,
+    "Chauliognathus marginatus": 1217,
+    "Manduca sexta": 1218,
+    "Photinus corruscus": 1219,
+    "Bombus melanopygus": 1220,
+    "Phyciodes phaon": 1221,
+    "Pleuroprucha insulsaria": 1222,
+    "Graphocephala coccinea": 1223,
+    "Lethe anthedon": 1224,
+    "Exomala orientalis": 1225,
+    "Prenolepis imparis": 1226,
+    "Trimerotropis pallidipennis": 1227,
+    "Agapostemon virescens": 1228,
+    "Eristalis transversa": 1229,
+    "Nomophila nearctica": 1230,
+    "Sphecius speciosus": 1231,
+    "Nadata gibbosa": 1232,
+    "Neoscona oaxacensis": 1233,
+    "Bombus rufocinctus": 1234,
+    "Ancyloxypha numitor": 1235,
+    "Urbanus proteus": 1236,
+    "Choristoneura rosaceana": 1237,
+    "Leptoglossus phyllopus": 1238,
+    "Leptotes marina": 1239,
+    "Glaucopsyche lygdamus": 1240,
+    "Helicoverpa zea": 1241,
+    "Asterocampa clyton": 1242,
+    "Anavitrinella pampinaria": 1243,
+    "Heliconius charithonia": 1244,
+    "Hypoprepia fucosa": 1245,
+    "Limenitis lorquini": 1246,
+    "Eurema lisa": 1247,
+    "Papilio canadensis": 1248,
+    "Jikradia olitoria": 1249,
+    "Cycloneda sanguinea": 1250,
+    "Hetaerina americana": 1251,
+    "Idia americalis": 1252,
+    "Rabidosa rabida": 1253,
+    "Argia sedula": 1254,
+    "Orthemis ferruginea": 1255,
+    "Monochamus scutellatus": 1256,
+    "Eacles imperialis": 1257,
+    "Macaria pustularia": 1258,
+    "Papilio zelicaon": 1259,
+    "Libellula vibrans": 1260,
+    "Parapediasia teterrellus": 1261,
+    "Libellula saturata": 1262,
+    "Nymphalis californica": 1263,
+    "Lacinipolia renigera": 1264,
+    "Sphex pensylvanicus": 1265,
+    "Eris militaris": 1266,
+    "Crambus agitatellus": 1267,
+    "Jadera haematoloma": 1268,
+    "Lygus lineolaris": 1269,
+    "Nephelodes minians": 1270,
+    "Elophila obliteralis": 1271,
+    "Tramea lacerata": 1272,
+    "Eupithecia miserulata": 1273,
+    "Eurytides marcellus": 1274,
+    "Pelidnota punctata": 1275,
+    "Melanolophia canadaria": 1276,
+    "Eumenes fraternus": 1277,
+    "Eurosta solidaginis": 1278,
+    "Xenox tigrinus": 1279,
+    "Prosapia bicincta": 1280,
+    "Diapheromera femorata": 1281,
+    "Clepsis peritana": 1282,
+    "Epimecis hortaria": 1283,
+    "Helophilus fasciatus": 1284,
+    "Brephidium exilis": 1285,
+    "Euphydryas chalcedona": 1286,
+    "Celithemis elisa": 1287,
+    "Celastrina echo": 1288,
+    "Allograpta obliqua": 1289,
+    "Alaus oculatus": 1290,
+    "Iridopsis defectaria": 1291,
+    "Hypagyrtis unipunctata": 1292,
+    "Scolia dubia": 1293,
+    "Argia vivida": 1294,
+    "Sunira bicolorago": 1295,
+    "Spodoptera frugiperda": 1296,
+    "Micrathena gracilis": 1297,
+    "Protoboarmia porcelaria": 1298,
+    "Eutrapela clemataria": 1299,
+    "Paraphidippus aurantius": 1300,
+    "Haematopis grataria": 1301,
+    "Acrolophus popeanella": 1302,
+    "Achyra rantalis": 1303,
+    "Echinargus isola": 1304,
+    "Vespula pensylvanica": 1305,
+    "Lon hobomok": 1306,
+    "Chrysochus auratus": 1307,
+    "Flatormenis proxima": 1308,
+    "Ladona julia": 1309,
+    "Darapsa myron": 1310,
+    "Araneus marmoreus": 1311,
+    "Chlosyne nycteis": 1312,
+    "Erynnis juvenalis": 1313,
+    "Necrophila americana": 1314,
+    "Aquarius remigis": 1315,
+    "Bombus huntii": 1316,
+    "Eusarca confusaria": 1317,
+    "Papilio multicaudata": 1318,
+    "Delphinia picta": 1319,
+    "Amphipyra pyramidoides": 1320,
+    "Melissodes bimaculatus": 1321,
+    "Eremnophila aureonotata": 1322,
+    "Palthis asopialis": 1323,
+    "Neotibicen canicularis": 1324,
+    "Chalybion californicum": 1325,
+    "Ascalapha odorata": 1326,
+    "Paonias excaecata": 1327,
+    "Megacyllene robiniae": 1328,
+    "Bombus sonorus": 1329,
+    "Menemerus bivittatus": 1330,
+    "Acanthocephala declivis": 1331,
+    "Erynnis baptisiae": 1332,
+    "Anasaitis canosus": 1333,
+    "Heraclides rumiko": 1334,
+    "Efferia aestuans": 1335,
+    "Monobia quadridens": 1336,
+    "Schistocerca obscura": 1337,
+    "Caenurgina crassiuscula": 1338,
+    "Dolichovespula arenaria": 1339,
+    "Herpyllus ecclesiasticus": 1340,
+    "Hypsopygia olinalis": 1341,
+    "Leucorrhinia intacta": 1342,
+    "Cotinis mutabilis": 1343,
+    "Icaricia acmon": 1344,
+    "Dysdera crocata": 1345,
+    "Tetramorium immigrans": 1346,
+    "Gluphisia septentrionis": 1347,
+    "Marimatha nigrofimbria": 1348,
+    "Vespula squamosa": 1349,
+    "Urola nivalis": 1350,
+    "Neoscona arabesca": 1351,
+    "Lygaeus turcicus": 1352,
+    "Latrodectus geometricus": 1353,
+    "Cheiracanthium mildei": 1354,
+    "Murgantia histrionica": 1355,
+    "Toxomerus politus": 1356,
+    "Andricus quercuscalifornicus": 1357,
+    "Lon melane": 1358,
+    "Zelus longipes": 1359,
+    "Lucidota atra": 1360,
+    "Callophrys gryneus": 1361,
+    "Dolomedes triton": 1362,
+    "Lucanus capreolus": 1363,
+    "Synchlora aerata": 1364,
+    "Ceratomia undulosa": 1365,
+    "Phyciodes mylitta": 1366,
+    "Graphocephala versuta": 1367,
+    "Neotibicen tibicen": 1368,
+    "Schistocerca americana": 1369,
+    "Vanessa annabella": 1370,
+    "Palthis angulalis": 1371,
+    "Argyrotaenia velutinana": 1372,
+    "Libellula needhami": 1373,
+    "Papilio eurymedon": 1374,
+    "Bombus perplexus": 1375,
+    "Ixodes scapularis": 1376,
+    "Phyllopalpus pulchellus": 1377,
+    "Ascia monuste": 1378,
+    "Alypia octomaculata": 1379,
+    "Trichonephila clavata": 1380,
+    "Eristalis dimidiata": 1381,
+    "Ischnura cervula": 1382,
+    "Camponotus castaneus": 1383,
+    "Myodocha serripes": 1384,
+    "Dasymutilla occidentalis": 1385,
+    "Phymata americana": 1386,
+    "Hermeuptychia sosybius": 1387,
+    "Argia tibialis": 1388,
+    "Acanalonia conica": 1389,
+    "Fissicrambus mutabilis": 1390,
+    "Tapinoma sessile": 1391,
+    "Palpita magniferalis": 1392,
+    "Thyridopteryx ephemeraeformis": 1393,
+    "Corydalus cornutus": 1394,
+    "Scoparia biplagialis": 1395,
+    "Bombus fervidus": 1396,
+    "Hyalophora cecropia": 1397,
+    "Orthonama obstipata": 1398,
+    "Xylocopa tabaniformis": 1399,
+    "Argiope argentata": 1400,
+    "Enallagma basidens": 1401,
+    "Hexagenia limbata": 1402,
+    "Chlorochlamys chloroleucaria": 1403,
+    "Zale lunata": 1404,
+    "Sympetrum obtrusum": 1405,
+    "Enallagma signatum": 1406,
+    "Chrysodeixis includens": 1407,
+    "Agriphila vulgivagellus": 1408,
+    "Maevia inclemens": 1409,
+    "Dichromorpha viridis": 1410,
+    "Leucauge argyrobapta": 1411,
+    "Leptoglossus oppositus": 1412,
+    "Pseudeustrotia carneola": 1413,
+    "Lestes rectangularis": 1414,
+    "Pachypsylla celtidismamma": 1415,
+    "Linepithema humile": 1416,
+    "Chrysopa oculata": 1417,
+    "Magicicada septendecim": 1418,
+    "Pantala flavescens": 1419,
+    "Erythrodiplax umbrata": 1420,
+    "Anicla infecta": 1421,
+    "Lyssomanes viridis": 1422,
+    "Spoladea recurvalis": 1423,
+    "Lycaena hypophlaeas": 1424,
+    "Neoconocephalus triops": 1425,
+    "Tigrosa helluo": 1426,
+    "Brachymesia gravida": 1427,
+    "Ischnura hastata": 1428,
+    "Xylocopa sonorina": 1429,
+    "Cydia latiferreana": 1430,
+    "Gryllus pennsylvanicus": 1431,
+    "Conocephalus brevipennis": 1432,
+    "Bombus auricomus": 1433,
+    "Psyllobora vigintimaculata": 1434,
+    "Erythrodiplax berenice": 1435,
+    "Macaria aemulataria": 1436,
+    "Celastrina lucia": 1437,
+    "Centruroides vittatus": 1438,
+    "Hymenia perspectalis": 1439,
+    "Verrucosa arenata": 1440,
+    "Protodeltote muscosula": 1441,
+    "Autographa precationis": 1442,
+    "Polites themistocles": 1443,
+    "Cosmopepla lintneriana": 1444,
+    "Hypena baltimoralis": 1445,
+    "Cicindelidia punctulata": 1446,
+    "Adelpha californica": 1447,
+    "Nematocampa resistaria": 1448,
+    "Amorpha juglandis": 1449,
+    "Cycnia tenera": 1450,
+    "Chauliodes rastricornis": 1451,
+    "Melanoplus punctulatus": 1452,
+    "Erynnis funeralis": 1453,
+    "Burnsius oileus": 1454,
+    "Cecropterus pylades": 1455,
+    "Caenurgina erechtea": 1456,
+    "Feltia herilis": 1457,
+    "Polygonia faunus": 1458,
+    "Bombus mixtus": 1459,
+    "Rabdophaga strobiloides": 1460,
+    "Microcentrum rhombifolium": 1461,
+    "Pogonomyrmex barbatus": 1462,
+    "Parallelia bistriaris": 1463,
+    "Feltia jaculifera": 1464,
+    "Phidippus johnsoni": 1465,
+    "Hentzia mitrata": 1466,
+    "Cecropterus dorantes": 1467,
+    "Lambdina fiscellaria": 1468,
+    "Icaricia icarioides": 1469,
+    "Rhionaeschna multicolor": 1470,
+    "Attulus fasciger": 1471,
+    "Enallagma geminatum": 1472,
+    "Panoquina ocola": 1473,
+    "Poecilocapsus lineatus": 1474,
+    "Eudryas grata": 1475,
+    "Typocerus velutinus": 1476,
+    "Phyciodes pulchella": 1477,
+    "Oxyopes salticus": 1478,
+    "Patalene olyzonaria": 1479,
+    "Polystepha pilulae": 1480,
+    "Drepana arcuata": 1481,
+    "Zerene cesonia": 1482,
+    "Naphrys pulex": 1483,
+    "Chytolita morbidalis": 1484,
+    "Ladona deplanata": 1485,
+    "Bombus vagans": 1486,
+    "Enallagma exsulans": 1487,
+    "Bicyrtes quadrifasciatus": 1488,
+    "Lerodea eufala": 1489,
+    "Bombus vancouverensis": 1490,
+    "Aglais milberti": 1491,
+    "Argia translata": 1492,
+    "Anthanassa texana": 1493,
+    "Araniella displicata": 1494,
+    "Misumessus oblongus": 1495,
+    "Boisea rubrolineata": 1496,
+    "Amphibolips confluenta": 1497,
+    "Halictus rubicundus": 1498,
+    "Chrysopilus thoracicus": 1499,
+    "Phoebis agarithe": 1500,
+    "Polistes dorsalis": 1501,
+    "Misumenoides formosipes": 1502,
+    "Raphia frater": 1503,
+    "Aculops rhois": 1504,
+    "Papilio palamedes": 1505,
+    "Bleptina caradrinalis": 1506,
+    "Sehirus cinctus": 1507,
+    "Camponotus chromaiodes": 1508,
+    "Apantesis phalerata": 1509,
+    "Homalodisca vitripennis": 1510,
+    "Maliattha synochitis": 1511,
+    "Bembix americana": 1512,
+    "Pococera asperatella": 1513,
+    "Xylophanes tersa": 1514,
+    "Choristoneura fumiferana": 1515,
+    "Tramea onusta": 1516,
+    "Halysidota harrisii": 1517,
+    "Euphoria sepulcralis": 1518,
+    "Coelodasys unicornis": 1519,
+    "Tigrosa annexa": 1520,
+    "Eumorpha pandorus": 1521,
+    "Olla v-nigrum": 1522,
+    "Chrysoteuchia topiarius": 1523,
+    "Enallagma carunculatum": 1524,
+    "Nymphalis l-album": 1525,
+    "Uresiphita reversalis": 1526,
+    "Amblyomma americanum": 1527,
+    "Tetanolita mynesalis": 1528,
+    "Bombus flavifrons": 1529,
+    "Feltia subterranea": 1530,
+    "Aeshna umbrosa": 1531,
+    "Eupeodes volucris": 1532,
+    "Hormaphis hamamelidis": 1533,
+    "Glenoides texanaria": 1534,
+    "Paonias myops": 1535,
+    "Satyrium calanus": 1536,
+    "Trichodes ornatus": 1537,
+    "Cecrita guttivitta": 1538,
+    "Haploa clymene": 1539,
+    "Megalopyge opercularis": 1540,
+    "Panopoda rufimargo": 1541,
+    "Rivula propinqualis": 1542,
+    "Malacosoma californica": 1543,
+    "Oncometopia orbona": 1544,
+    "Phyllodesma americana": 1545,
+    "Cicindela repanda": 1546,
+    "Scarites subterraneus": 1547,
+    "Anageshna primordialis": 1548,
+    "Lascoria ambigualis": 1549,
+    "Idia lubricalis": 1550,
+    "Chauliodes pectinicornis": 1551,
+    "Leuconycta diphteroides": 1552,
+    "Datana integerrima": 1553,
+    "Sympetrum semicinctum": 1554,
+    "Plecia nearctica": 1555,
+    "Cyclocephala lurida": 1556,
+    "Pterophylla camellifolia": 1557,
+    "Melipotis indomita": 1558,
+    "Ochropleura implecta": 1559,
+    "Bombus citrinus": 1560,
+    "Nemoria bistriaria": 1561,
+    "Philanthus gibbosus": 1562,
+    "Anatrytone logan": 1563,
+    "Euphyia intermediata": 1564,
+    "Conocephalus fasciatus": 1565,
+    "Tabanus atratus": 1566,
+    "Spilosoma congrua": 1567,
+    "Polygonia satyrus": 1568,
+    "Orgyia detrita": 1569,
+    "Rhopalomyia solidaginis": 1570,
+    "Euborellia annulipes": 1571,
+    "Calopteron reticulatum": 1572,
+    "Harrisina americana": 1573,
+    "Nephrotoma ferruginea": 1574,
+    "Latrodectus mactans": 1575,
+    "Largus californicus": 1576,
+    "Macaria bisignata": 1577,
+    "Plusiodonta compressipalpis": 1578,
+    "Xylocopa micans": 1579,
+    "Dryas iulia": 1580,
+    "Lophocampa argentata": 1581,
+    "Peridea angulosa": 1582,
+    "Polites egeremet": 1583,
+    "Vernia verna": 1584,
+    "Euchromius ocellea": 1585,
+    "Condylostylus patibulatus": 1586,
+    "Phanogomphus exilis": 1587,
+    "Ammophila procera": 1588,
+    "Callirhytis seminator": 1589,
+    "Trichopoda pennipes": 1590,
+    "Ephestiodes gilvescentella": 1591,
+    "Reticulitermes flavipes": 1592,
+    "Athetis tarda": 1593,
+    "Sitochroa palealis": 1594,
+    "Lobocleta ossularia": 1595,
+    "Polygonia gracilis": 1596,
+    "Paropsis atomaria": 1597,
+    "Platynota idaeusalis": 1598,
+    "Autographa californica": 1599,
+    "Iridopsis larvaria": 1600,
+    "Phidippus clarus": 1601,
+    "Pachypsylla venusta": 1602,
+    "Synchlora frondaria": 1603,
+    "Psamatodes abydata": 1604,
+    "Elaphria grata": 1605,
+    "Banasa dimidiata": 1606,
+    "Phigalia strigataria": 1607,
+    "Dolomedes scriptus": 1608,
+    "Epitheca princeps": 1609,
+    "Pelecinus polyturator": 1610,
+    "Blepharomastix ranalis": 1611,
+    "Dolomedes albineus": 1612,
+    "Renia adspergillus": 1613,
+    "Halictus tripartitus": 1614,
+    "Bombus borealis": 1615,
+    "Euclea delphinii": 1616,
+    "Maladera formosae": 1617,
+    "Enallagma aspersum": 1618,
+    "Tigrosa georgicola": 1619,
+    "Pediasia trisecta": 1620,
+    "Asteromyia carbonifera": 1621,
+    "Colonus sylvanus": 1622,
+    "Anartia fatima": 1623,
+    "Archilestes grandis": 1624,
+    "Pelegrina galathea": 1625,
+    "Atlides halesus": 1626,
+    "Frontinella pyramitela": 1627,
+    "Entylia carinata": 1628,
+    "Apatelodes torrefacta": 1629,
+    "Euschistus tristigmus": 1630,
+    "Thyanta custator": 1631,
+    "Tramea carolina": 1632,
+    "Orthosia hibisci": 1633,
+    "Libellula forensis": 1634,
+    "Anaea andria": 1635,
+    "Cycloneda munda": 1636,
+    "Oxyopes scalaris": 1637,
+    "Euura californica": 1638,
+    "Dythemis velox": 1639,
+    "Eriophyes cerasicrumena": 1640,
+    "Dynastes tityus": 1641,
+    "Argia immunda": 1642,
+    "Pangaeus bilineatus": 1643,
+    "Promachus rufipes": 1644,
+    "Polygrammate hebraeicum": 1645,
+    "Burnsius albezens": 1646,
+    "Condylostylus longicornis": 1647,
+    "Phyllocnistis populiella": 1648,
+    "Forficula dentata": 1649,
+    "Tharsalea helloides": 1650,
+    "Cucullia convexipennis": 1651,
+    "Trichodezia albovittata": 1652,
+    "Bombus californicus": 1653,
+    "Prionus laticollis": 1654,
+    "Elophila gyralis": 1655,
+    "Libellula croceipennis": 1656,
+    "Orthosoma brunneum": 1657,
+    "Adelges tsugae": 1658,
+    "Clemensia albata": 1659,
+    "Pogonomyrmex rugosus": 1660,
+    "Eristalis stipator": 1661,
+    "Agrilus planipennis": 1662,
+    "Ceratomia catalpae": 1663,
+    "Lestes congener": 1664,
+    "Calopteron terminale": 1665,
+    "Euphoria kernii": 1666,
+    "Aphonopelma hentzi": 1667,
+    "Lomographa vestaliata": 1668,
+    "Leptoglossus zonatus": 1669,
+    "Anisomorpha buprestoides": 1670,
+    "Bombus terricola": 1671,
+    "Argia funebris": 1672,
+    "Phalaenophana pyramusalis": 1673,
+    "Lithacodes fasciola": 1674,
+    "Phoberia atomaris": 1675,
+    "Erynnis tristis": 1676,
+    "Phidippus putnami": 1677,
+    "Hentzia palmarum": 1678,
+    "Anticarsia gemmatalis": 1679,
+    "Eurema daira": 1680,
+    "Boloria bellona": 1681,
+    "Blastobasis glandulella": 1682,
+    "Callophrys augustinus": 1683,
+    "Hagenius brevistylus": 1684,
+    "Hibana gracilis": 1685,
+    "Neoxabea bipunctata": 1686,
+    "Acharia stimulea": 1687,
+    "Cyrtepistomus castaneus": 1688,
+    "Gryllodes sigillatus": 1689,
+    "Pseudomyrmex gracilis": 1690,
+    "Orgyia definita": 1691,
+    "Dromogomphus spinosus": 1692,
+    "Polistes aurifer": 1693,
+    "Strymon istapa": 1694,
+    "Chytonix palliatricula": 1695,
+    "Promachus hinei": 1696,
+    "Phymata pennsylvanica": 1697,
+    "Prionoxystus robiniae": 1698,
+    "Erythemis collocata": 1699,
+    "Lethe appalachia": 1700,
+    "Pachysphinx modesta": 1701,
+    "Virbia aurantiaca": 1702,
+    "Palpada vinetorum": 1703,
+    "Tachycines asynamorus": 1704,
+    "Phigalia titea": 1705,
+    "Mecaphesa asperata": 1706,
+    "Neotibicen pruinosus": 1707,
+    "Sphenarium purpurascens": 1708,
+    "Hedone vibex": 1709,
+    "Sparganothis sulfureana": 1710,
+    "Cenopis reticulatana": 1711,
+    "Megatibicen resh": 1712,
+    "Pholisora catullus": 1713,
+    "Anagrapha falcifera": 1714,
+    "Dioprosopa clavata": 1715,
+    "Schinia arcigera": 1716,
+    "Callima argenticinctella": 1717,
+    "Ennomos magnaria": 1718,
+    "Neurocolpus nubilus": 1719,
+    "Cyclophora pendulinaria": 1720,
+    "Eupeodes fumipennis": 1721,
+    "Dielis plumipes": 1722,
+    "Harpalus pensylvanicus": 1723,
+    "Callosamia promethea": 1724,
+    "Camponotus floridanus": 1725,
+    "Neoscona domiciliorum": 1726,
+    "Epitheca cynosura": 1727,
+    "Pieris marginalis": 1728,
+    "Oecanthus niveus": 1729,
+    "Icaricia saepiolus": 1730,
+    "Manduca rustica": 1731,
+    "Sympetrum illotum": 1732,
+    "Haploa lecontei": 1733,
+    "Euphydryas phaeton": 1734,
+    "Limochores mystic": 1735,
+    "Argynnis atlantis": 1736,
+    "Microcentrum retinerve": 1737,
+    "Alopecosa kochi": 1738,
+    "Nepytia canosaria": 1739,
+    "Melanoplus sanguinipes": 1740,
+    "Agapostemon splendens": 1741,
+    "Siproeta stelenes": 1742,
+    "Homoeosoma electella": 1743,
+    "Acronicta insita": 1744,
+    "Herpetogramma pertextalis": 1745,
+    "Idia rotundalis": 1746,
+    "Mestra amymone": 1747,
+    "Acanalonia bivittata": 1748,
+    "Asterocampa leilia": 1749,
+    "Tabanus lineola": 1750,
+    "Steatoda borealis": 1751,
+    "Scolia bicincta": 1752,
+    "Libellula cyanea": 1753,
+    "Ilexia intractata": 1754,
+    "Macrurocampa marthesia": 1755,
+    "Eriophora ravilla": 1756,
+    "Calosoma scrutator": 1757,
+    "Machimia tentoriferella": 1758,
+    "Olethreutes fasciatana": 1759,
+    "Chlosyne palla": 1760,
+    "Rheumaptera meadii": 1761,
+    "Neotibicen superbus": 1762,
+    "Ormenoides venusta": 1763,
+    "Euphydryas anicia": 1764,
+    "Euthochtha galeator": 1765,
+    "Polyphylla decemlineata": 1766,
+    "Samea castellalis": 1767,
+    "Zanclognatha jacchusalis": 1768,
+    "Caenurgia chloropha": 1769,
+    "Trypoxylon politum": 1770,
+    "Lepyronia quadrangularis": 1771,
+    "Elophila icciusalis": 1772,
+    "Agapostemon subtilior": 1773,
+    "Bombus nevadensis": 1774,
+    "Feron kingi": 1775,
+    "Cycloneda polita": 1776,
+    "Amphion floridensis": 1777,
+    "Syrphus opinator": 1778,
+    "Leptostales pannaria": 1779,
+    "Acronicta oblinita": 1780,
+    "Argynnis aphrodite": 1781,
+    "Leptinotarsa juncta": 1782,
+    "Herpetogramma phaeopteralis": 1783,
+    "Dicymolomia julianalis": 1784,
+    "Banasa euchlora": 1785,
+    "Clostera albosigma": 1786,
+    "Sassacus vitis": 1787,
+    "Physocephala tibialis": 1788,
+    "Pyrausta acrionalis": 1789,
+    "Leptoglossus clypealis": 1790,
+    "Leucauge argyra": 1791,
+    "Alsophila pometaria": 1792,
+    "Lethocerus americanus": 1793,
+    "Disholcaspis quercusglobulus": 1794,
+    "Agriphila ruricolellus": 1795,
+    "Sympetrum pallipes": 1796,
+    "Crambus praefectellus": 1797,
+    "Melanolophia signataria": 1798,
+    "Datana ministra": 1799,
+    "Amphibolips quercusinanis": 1800,
+    "Colletes inaequalis": 1801,
+    "Panthea furcilla": 1802,
+    "Orgyia vetusta": 1803,
+    "Kricogonia lyside": 1804,
+    "Loxosceles reclusa": 1805,
+    "Elaphria versicolor": 1806,
+    "Apodemia virgulti": 1807,
+    "Mydas clavatus": 1808,
+    "Formica subsericea": 1809,
+    "Mellilla xanthometata": 1810,
+    "Pantala hymenaea": 1811,
+    "Disclisioprocta stellata": 1812,
+    "Polites otho": 1813,
+    "Atalantycha bilineata": 1814,
+    "Milesia virginiensis": 1815,
+    "Daktulosphaira vitifoliae": 1816,
+    "Pycnoscelus surinamensis": 1817,
+    "Leptotes cassius": 1818,
+    "Operophtera bruceata": 1819,
+    "Chloridea virescens": 1820,
+    "Chlorochroa ligata": 1821,
+    "Menecles insertus": 1822,
+    "Everes amyntula": 1823,
+    "Megachile xylocopoides": 1824,
+    "Xestia smithii": 1825,
+    "Tetanolita floridana": 1826,
+    "Xanthorhoe lacustrata": 1827,
+    "Eucosma parmatana": 1828,
+    "Hypena madefactalis": 1829,
+    "Elaphria chalcedonia": 1830,
+    "Lochmaeus manteo": 1831,
+    "Euptoieta hegesia": 1832,
+    "Rhopalomyia californica": 1833,
+    "Gnophaela vermiculata": 1834,
+    "Acericecis ocellaris": 1835,
+    "Aeshna canadensis": 1836,
+    "Herpetogramma aquilonalis": 1837,
+    "Callosamia angulifera": 1838,
+    "Validiblatta fuliginosa": 1839,
+    "Acalymma vittatum": 1840,
+    "Scolia nobilitata": 1841,
+    "Telebasis salva": 1842,
+    "Pontia occidentalis": 1843,
+    "Chioides albofasciatus": 1844,
+    "Poecilanthrax lucifer": 1845,
+    "Eudryas unio": 1846,
+    "Archips argyrospila": 1847,
+    "Cladara limitaria": 1848,
+    "Evania appendigaster": 1849,
+    "Ponometia candefacta": 1850,
+    "Eumaeus atala": 1851,
+    "Ancistrocerus adiabatus": 1852,
+    "Megacopta cribraria": 1853,
+    "Metaltella simoni": 1854,
+    "Archytas apicifer": 1855,
+    "Micrathena sagittata": 1856,
+    "Araneus gemmoides": 1857,
+    "Catocala ilia": 1858,
+    "Epiaeschna heros": 1859,
+    "Micromus posticus": 1860,
+    "Prolimacodes badia": 1861,
+    "Renia discoloralis": 1862,
+    "Paraulacizes irrorata": 1863,
+    "Charidotella sexpunctata": 1864,
+    "Neriene radiata": 1865,
+    "Sympetrum ambiguum": 1866,
+    "Erythrodiplax minuscula": 1867,
+    "Euodynerus hidalgo": 1868,
+    "Calephelis nemesis": 1869,
+    "Hyalymenus tarsatus": 1870,
+    "Plebejus melissa": 1871,
+    "Amblycorypha oblongifolia": 1872,
+    "Hogna antelucana": 1873,
+    "Galasa nigrinodis": 1874,
+    "Graphocephala fennahi": 1875,
+    "Grylloprociphilus imbricator": 1876,
+    "Zanclognatha pedipilalis": 1877,
+    "Promalactis suzukiella": 1878,
+    "Tetracis cachexiata": 1879,
+    "Villa lateralis": 1880,
+    "Ogdoconta cinereola": 1881,
+    "Camponotus modoc": 1882,
+    "Polistes carolina": 1883,
+    "Dyspteris abortivaria": 1884,
+    "Cenopis pettitana": 1885,
+    "Argynnis mormonia": 1886,
+    "Tremex columba": 1887,
+    "Aculus tetanothrix": 1888,
+    "Argynnis hydaspe": 1889,
+    "Poanes viator": 1890,
+    "Parapoynx allionealis": 1891,
+    "Vespula alascensis": 1892,
+    "Dione moneta": 1893,
+    "Neochelas tranquillus": 1894,
+    "Chelinidea vittiger": 1895,
+    "Phidippus princeps": 1896,
+    "Oebalus pugnax": 1897,
+    "Largus succinctus": 1898,
+    "Panopoda carneicosta": 1899,
+    "Trimerotropis verruculata": 1900,
+    "Hapithus saltator": 1901,
+    "Vasates quadripedes": 1902,
+    "Brachymyrmex patagonicus": 1903,
+    "Megachile mendica": 1904,
+    "Asphondylia auripila": 1905,
+    "Eudonia heterosalis": 1906,
+    "Acronicta insularis": 1907,
+    "Colonus hesperus": 1908,
+    "Aidemona azteca": 1909,
+    "Cimbex americanus": 1910,
+    "Utetheisa ornatrix": 1911,
+    "Monocrepidius lividus": 1912,
+    "Rainieria antennaepes": 1913,
+    "Schizura ipomaeae": 1914,
+    "Oarisma minima": 1915,
+    "Syrbula admirabilis": 1916,
+    "Lochmaeus bilineata": 1917,
+    "Leucochrysa pavida": 1918,
+    "Digrammia ocellinata": 1919,
+    "Smerinthus jamaicensis": 1920,
+    "Sabulodes aegrotata": 1921,
+    "Celithemis fasciata": 1922,
+    "Phalaenostola larentioides": 1923,
+    "Tarache aprica": 1924,
+    "Chilocorus stigma": 1925,
+    "Zelus tetracanthus": 1926,
+    "Disholcaspis quercusmamma": 1927,
+    "Atta mexicana": 1928,
+    "Isa textula": 1929,
+    "Scaeva affinis": 1930,
+    "Neotibicen lyricen": 1931,
+    "Cicindela scutellaris": 1932,
+    "Metacyrba taeniola": 1933,
+    "Glaphyria sesquistrialis": 1934,
+    "Velarifictorus micado": 1935,
+    "Argyrotaenia quercifoliana": 1936,
+    "Ptecticus trivittatus": 1937,
+    "Besma quercivoraria": 1938,
+    "Horisme intestinata": 1939,
+    "Diastictis fracturalis": 1940,
+    "Epicauta pensylvanica": 1941,
+    "Anthidium oblongatum": 1942,
+    "Platycryptus californicus": 1943,
+    "Crambidia pallida": 1944,
+    "Plexippus paykulli": 1945,
+    "Chaoborus punctipennis": 1946,
+    "Nicrophorus orbicollis": 1947,
+    "Enyo lugubris": 1948,
+    "Neoalcis californiaria": 1949,
+    "Idaea demissaria": 1950,
+    "Magicicada cassinii": 1951,
+    "Phyciodes graphica": 1952,
+    "Polistes annularis": 1953,
+    "Chrysis fuscipennis": 1954,
+    "Prociphilus tessellatus": 1955,
+    "Nehalennia irene": 1956,
+    "Protodeltote albidula": 1957,
+    "Anisota virginiensis": 1958,
+    "Rhagio mystaceus": 1959,
+    "Fissicrambus haytiellus": 1960,
+    "Tipula furca": 1961,
+    "Acrolophus plumifrontella": 1962
   },
   "icons": {
-    "url": "https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/icons/eu-ce-icons-v2.bin",
-    "bytes": 10064004,
-    "md5": "83d6c9889a3b4278ea5ffbaacba96f47",
-    "version": 2,
+    "url": "https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/icons/eu-ce-icons-v3.bin",
+    "bytes": 10697536,
+    "md5": "c4085a8e2e9e7fec77e9e7ce00867d85",
+    "version": 3,
     "index": {
       "harl": [
         0,
@@ -44140,420 +47533,696 @@
         9133578,
         10042
       ],
-      "angerona-prunaria": [
+      "arion-vulgaris": [
         9143620,
+        9600
+      ],
+      "arion-ater": [
+        9153220,
+        7180
+      ],
+      "arion-subfuscus": [
+        9160400,
+        8128
+      ],
+      "deroceras-reticulatum": [
+        9168528,
+        6174
+      ],
+      "deroceras-laeve": [
+        9174702,
+        5500
+      ],
+      "limax-maximus": [
+        9180202,
+        7446
+      ],
+      "limacus-maculatus": [
+        9187648,
+        9592
+      ],
+      "cornu-aspersum": [
+        9197240,
+        9378
+      ],
+      "cepaea-nemoralis": [
+        9206618,
+        11478
+      ],
+      "cepaea-hortensis": [
+        9218096,
+        8196
+      ],
+      "helix-pomatia": [
+        9226292,
+        11636
+      ],
+      "theba-pisana": [
+        9237928,
+        7290
+      ],
+      "otala-lactea": [
+        9245218,
+        13052
+      ],
+      "icerya-purchasi": [
+        9258270,
+        6062
+      ],
+      "drosophila-suzukii": [
+        9264332,
+        7766
+      ],
+      "diabrotica-virgifera": [
+        9272098,
+        8632
+      ],
+      "oulema-melanopus": [
+        9280730,
+        10132
+      ],
+      "pyrrhalta-viburni": [
+        9290862,
+        9466
+      ],
+      "trichoplusia-ni": [
+        9300328,
+        8576
+      ],
+      "phymatocera-aterrima": [
+        9308904,
+        11708
+      ],
+      "gryllotalpa-gryllotalpa": [
+        9320612,
+        5738
+      ],
+      "aspila-funebrana": [
+        9326350,
+        8282
+      ],
+      "coccidae": [
+        9334632,
+        8096
+      ],
+      "anthomyiidae": [
+        9342728,
+        10884
+      ],
+      "pseudococcidae": [
+        9353612,
+        10906
+      ],
+      "aphididae": [
+        9364518,
+        7354
+      ],
+      "corythucha": [
+        9371872,
+        11086
+      ],
+      "cotesia": [
+        9382958,
+        10072
+      ],
+      "agriotes": [
+        9393030,
+        6962
+      ],
+      "thysanoptera": [
+        9399992,
+        7634
+      ],
+      "epitrix": [
+        9407626,
+        9964
+      ],
+      "tetranychidae": [
+        9417590,
+        5836
+      ],
+      "liriomyza": [
+        9423426,
+        13370
+      ],
+      "aleyrodidae": [
+        9436796,
+        11210
+      ],
+      "phyllotreta": [
+        9448006,
+        10246
+      ],
+      "danaus-plexippus": [
+        9458252,
+        14058
+      ],
+      "popillia-japonica": [
+        9472310,
+        8254
+      ],
+      "vanessa-virginiensis": [
+        9480564,
+        10982
+      ],
+      "hyphantria-cunea": [
+        9491546,
+        10506
+      ],
+      "aphis-nerii": [
+        9502052,
+        8350
+      ],
+      "argiope-trifasciata": [
+        9510402,
+        7650
+      ],
+      "jikradia-olitoria": [
+        9518052,
+        8464
+      ],
+      "clepsis-peritana": [
+        9526516,
+        9652
+      ],
+      "araneus-marmoreus": [
+        9536168,
+        12632
+      ],
+      "chalybion-californicum": [
+        9548800,
+        8356
+      ],
+      "dysdera-crocata": [
+        9557156,
+        9394
+      ],
+      "cheiracanthium-mildei": [
+        9566550,
+        11040
+      ],
+      "acanalonia-conica": [
+        9577590,
+        8988
+      ],
+      "orthonama-obstipata": [
+        9586578,
+        7340
+      ],
+      "linepithema-humile": [
+        9593918,
+        7518
+      ],
+      "spoladea-recurvalis": [
+        9601436,
+        10790
+      ],
+      "araniella-displicata": [
+        9612226,
+        7266
+      ],
+      "halictus-rubicundus": [
+        9619492,
+        8746
+      ],
+      "nymphalis-l-album": [
+        9628238,
+        8386
+      ],
+      "euborellia-annulipes": [
+        9636624,
+        7598
+      ],
+      "euchromius-ocellea": [
+        9644222,
+        8584
+      ],
+      "sitochroa-palealis": [
+        9652806,
+        9618
+      ],
+      "forficula-dentata": [
+        9662424,
+        6218
+      ],
+      "agrilus-planipennis": [
+        9668642,
+        7374
+      ],
+      "blastobasis-glandulella": [
+        9676016,
+        4526
+      ],
+      "tachycines-asynamorus": [
+        9680542,
+        9802
+      ],
+      "daktulosphaira-vitifoliae": [
+        9690344,
+        10996
+      ],
+      "evania-appendigaster": [
+        9701340,
+        9226
+      ],
+      "ponometia-candefacta": [
+        9710566,
+        8156
+      ],
+      "neriene-radiata": [
+        9718722,
+        12532
+      ],
+      "graphocephala-fennahi": [
+        9731254,
+        8770
+      ],
+      "aculus-tetanothrix": [
+        9740024,
+        11160
+      ],
+      "vasates-quadripedes": [
+        9751184,
+        9010
+      ],
+      "brachymyrmex-patagonicus": [
+        9760194,
+        8954
+      ],
+      "anthidium-oblongatum": [
+        9769148,
+        10372
+      ],
+      "plexippus-paykulli": [
+        9779520,
+        12140
+      ],
+      "angerona-prunaria": [
+        9791660,
         10582
       ],
       "pheosia-gnoma": [
-        9154202,
+        9802242,
         8204
       ],
       "peridea-anceps": [
-        9162406,
+        9810446,
         8654
       ],
       "graphosoma-semipunctatum": [
-        9171060,
+        9819100,
         7736
       ],
       "cheilosia-illustrata": [
-        9178796,
+        9826836,
         8258
       ],
       "nyctophila-reichii": [
-        9187054,
+        9835094,
         8266
       ],
       "anthaxia-hungarica": [
-        9195320,
+        9843360,
         9778
       ],
       "chlorophorus-varius": [
-        9205098,
+        9853138,
         6830
       ],
       "olios-argelasius": [
-        9211928,
+        9859968,
         14488
       ],
       "cydnus-aterrimus": [
-        9226416,
+        9874456,
         6988
       ],
       "aglia-tau": [
-        9233404,
+        9881444,
         9336
       ],
       "lamia-textor": [
-        9242740,
+        9890780,
         5988
       ],
       "plagodis-dolabraria": [
-        9248728,
+        9896768,
         9148
       ],
       "ceriagrion-tenellum": [
-        9257876,
+        9905916,
         6972
       ],
       "zygaena-carniolica": [
-        9264848,
+        9912888,
         12710
       ],
       "chalcophora-mariana": [
-        9277558,
+        9925598,
         8596
       ],
       "olethreutes-arcuella": [
-        9286154,
+        9934194,
         9006
       ],
       "leucorrhinia-dubia": [
-        9295160,
+        9943200,
         7316
       ],
       "mystacides-longicornis": [
-        9302476,
+        9950516,
         5602
       ],
       "beosus-maritimus": [
-        9308078,
+        9956118,
         6520
       ],
       "chilocorus-renipustulatus": [
-        9314598,
+        9962638,
         7758
       ],
       "gryllus-bimaculatus": [
-        9322356,
+        9970396,
         5268
       ],
       "tylopsis-lilifolia": [
-        9327624,
+        9975664,
         7374
       ],
       "lixus-iridis": [
-        9334998,
+        9983038,
         9256
       ],
       "agapeta-zoegana": [
-        9344254,
+        9992294,
         7456
       ],
       "sympetrum-pedemontanum": [
-        9351710,
+        9999750,
         6596
       ],
       "spondylis-buprestoides": [
-        9358306,
+        10006346,
         8484
       ],
-      "graphocephala-fennahi": [
-        9366790,
-        8770
-      ],
       "nagusta-goedelii": [
-        9375560,
+        10014830,
         11826
       ],
       "elaphria-venustula": [
-        9387386,
+        10026656,
         7420
       ],
       "aceria-erinea": [
-        9394806,
+        10034076,
         7884
       ],
       "abraxas-sylvata": [
-        9402690,
+        10041960,
         7150
       ],
       "polyphaenis-sericata": [
-        9409840,
+        10049110,
         11490
       ],
       "stegania-trimaculata": [
-        9421330,
+        10060600,
         8558
       ],
       "hydriomena-furcata": [
-        9429888,
+        10069158,
         8546
       ],
       "aedia-leucomelas": [
-        9438434,
+        10077704,
         7578
       ],
       "eupithecia-icterata": [
-        9446012,
+        10085282,
         7534
       ],
       "alsophila-aescularia": [
-        9453546,
+        10092816,
         6678
       ],
       "tritomegas-sexmaculatus": [
-        9460224,
+        10099494,
         8996
       ],
       "aporophyla-nigra": [
-        9469220,
+        10108490,
         7570
       ],
       "pholidoptera-aptera": [
-        9476790,
+        10116060,
         9180
       ],
       "udea-lutealis": [
-        9485970,
+        10125240,
         9086
       ],
       "rhynchophorus-ferrugineus": [
-        9495056,
+        10134326,
         6890
       ],
       "dasysyrphus-albostriatus": [
-        9501946,
+        10141216,
         9944
       ],
       "miris-striatus": [
-        9511890,
+        10151160,
         8056
       ],
       "xanthorhoe-designata": [
-        9519946,
+        10159216,
         9890
       ],
       "euplexia-lucipara": [
-        9529836,
+        10169106,
         11588
       ],
       "cynips-longiventris": [
-        9541424,
+        10180694,
         16782
       ],
       "uresiphita-gilvata": [
-        9558206,
+        10197476,
         5156
       ],
       "satyrium-esculi": [
-        9563362,
+        10202632,
         9184
       ],
       "brachytron-pratense": [
-        9572546,
+        10211816,
         10658
       ],
-      "gryllotalpa-gryllotalpa": [
-        9583204,
-        5738
-      ],
       "libythea-celtis": [
-        9588942,
+        10222474,
         10612
       ],
       "ennomos-alniaria": [
-        9599554,
+        10233086,
         9544
       ],
       "lacanobia-w-latinum": [
-        9609098,
+        10242630,
         9332
       ],
       "hydrometra-stagnorum": [
-        9618430,
+        10251962,
         5982
       ],
       "dolichovespula-media": [
-        9624412,
+        10257944,
         10558
       ],
       "ischnura-pumilio": [
-        9634970,
+        10268502,
         8770
       ],
       "bryophila-domestica": [
-        9643740,
+        10277272,
         13560
       ],
       "amphipyra-tragopoginis": [
-        9657300,
+        10290832,
         9374
       ],
       "dryophilocoris-flavoquadrimaculatus": [
-        9666674,
+        10300206,
         5582
       ],
       "dypterygia-scabriuscula": [
-        9672256,
+        10305788,
         7826
       ],
       "phasia-hemiptera": [
-        9680082,
+        10313614,
         10218
       ],
       "silpha-obscura": [
-        9690300,
+        10323832,
         6760
       ],
       "ceratomegilla-notata": [
-        9697060,
+        10330592,
         12344
       ],
       "cassida-rubiginosa": [
-        9709404,
+        10342936,
         9744
       ],
       "gaurotes-virginea": [
-        9719148,
+        10352680,
         8170
       ],
       "stictoleptura-cordigera": [
-        9727318,
+        10360850,
         9002
       ],
       "coenagrion-scitulum": [
-        9736320,
+        10369852,
         6186
       ],
       "notocelia-uddmanniana": [
-        9742506,
+        10376038,
         10354
       ],
       "melanchra-persicariae": [
-        9752860,
+        10386392,
         10334
       ],
       "mecostethus-parapleurus": [
-        9763194,
+        10396726,
         9610
       ],
       "scolitantides-orion": [
-        9772804,
+        10406336,
         13166
       ],
       "chilocorus-bipustulatus": [
-        9785970,
+        10419502,
         7900
       ],
       "camponotus-lateralis": [
-        9793870,
+        10427402,
         9892
       ],
       "silpha-tristis": [
-        9803762,
+        10437294,
         8438
       ],
       "eumodicogryllus-bordigalensis": [
-        9812200,
+        10445732,
         7188
       ],
       "anthrax-anthrax": [
-        9819388,
+        10452920,
         8422
       ],
       "acrosternum-heegeri": [
-        9827810,
+        10461342,
         7116
       ],
       "endomychus-coccineus": [
-        9834926,
+        10468458,
         10664
       ],
       "neuroterus-anthracinus": [
-        9845590,
+        10479122,
         5898
       ],
       "moma-alpium": [
-        9851488,
+        10485020,
         11950
       ],
       "bombus-campestris": [
-        9863438,
+        10496970,
         12188
       ],
       "monochamus-galloprovincialis": [
-        9875626,
+        10509158,
         6844
       ],
       "catoptria-pinella": [
-        9882470,
+        10516002,
         6670
       ],
       "paracolax-tristalis": [
-        9889140,
+        10522672,
         6858
       ],
       "platystomos-albinus": [
-        9895998,
+        10529530,
         10520
       ],
       "polyphylla-fullo": [
-        9906518,
+        10540050,
         12900
       ],
       "hypena-obsitalis": [
-        9919418,
+        10552950,
         10624
       ],
       "hipparchia-fidia": [
-        9930042,
+        10563574,
         11930
       ],
       "lestes-dryas": [
-        9941972,
+        10575504,
         9740
       ],
       "cyclophora-annularia": [
-        9951712,
+        10585244,
         7392
       ],
       "arge-pagana": [
-        9959104,
+        10592636,
         6678
       ],
       "aegosoma-scabricorne": [
-        9965782,
+        10599314,
         8720
       ],
       "neriene-montana": [
-        9974502,
+        10608034,
         10692
       ],
       "andrena-vaga": [
-        9985194,
+        10618726,
         10070
       ],
       "barbitistes-serricauda": [
-        9995264,
+        10628796,
         12944
       ],
       "aeshna-affinis": [
-        10008208,
+        10641740,
         5366
       ],
       "dinoptera-collaris": [
-        10013574,
+        10647106,
         7658
       ],
       "anastrangalia-sanguinolenta": [
-        10021232,
+        10654764,
         7302
       ],
       "cerura-vinula": [
-        10028534,
+        10662066,
         7930
       ],
       "acleris-variegana": [
-        10036464,
+        10669996,
         5984
       ],
       "acronicta-leporina": [
-        10042448,
+        10675980,
         9584
       ],
       "selenia-tetralunaria": [
-        10052032,
+        10685564,
         11972
       ]
     }

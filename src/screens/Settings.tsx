@@ -17,7 +17,7 @@ import {
 	type PackManifest,
 	type RegionPack,
 } from "@/data/regionPacks";
-import { AVAILABLE_REGION_IDS, REGIONS, type Region, type RegionStatus } from "@/data/regions";
+import { AVAILABLE_REGION_IDS, REGIONS, type Region, type RegionStatus, suggestedRegionId } from "@/data/regions";
 import { VISION_MODEL } from "@/data/visionModel";
 import { LANG_META, type LangId } from "@/i18n";
 import { useT } from "@/i18n/helpers";
@@ -49,6 +49,8 @@ export function Settings() {
 	const installedRegions = useAppStore((s) => s.installedRegions);
 	const activeRegion = useAppStore((s) => s.activeRegion);
 	const setActiveRegion = useAppStore((s) => s.setActiveRegion);
+	const suggestedId = suggestedRegionId(Intl.DateTimeFormat().resolvedOptions().timeZone);
+	const suggested = REGIONS.find((r) => r.id === suggestedId)!;
 	const installRegion = useAppStore((s) => s.installRegion);
 	const P = usePersona(persona);
 	const t = useT();
@@ -369,11 +371,11 @@ export function Settings() {
 					{!activeRegion && !Object.values(regions).some((r) => typeof r === "object") && (
 						<View style={{ paddingHorizontal: 10, paddingTop: 10, gap: 8 }}>
 							<Text style={styles.regionFoot}>{t("settings.packHint")}</Text>
-							<Pressable onPress={() => startDownload(REGIONS.find((r) => r.id === "eu-ce")!)} style={styles.packCta}>
+							<Pressable onPress={() => startDownload(suggested)} style={styles.packCta}>
 								<Text style={styles.packCtaText}>
 									{t("settings.packCta", {
-										name: t("regions.list.eu-ce.name"),
-										mb: REGIONS.find((r) => r.id === "eu-ce")!.size,
+										name: t(`regions.list.${suggested.id}.name`),
+										mb: suggested.size,
 									})}
 								</Text>
 							</Pressable>

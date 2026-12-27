@@ -32,22 +32,22 @@ const DEV_LIBRARIES = toLibraries(pkg.devDependencies);
 const REPO = "https://github.com/krzysztofradomski/critterboard/blob/main";
 
 /**
- * Licence notices for the on-device models: species ID (eu-1k-field-v7),
+ * Licence notices for the on-device models: species ID (nh-2k-v1),
  * and species icons. (Chat runs on Apple Intelligence, part of iOS: nothing to credit.)
  * Apache 2.0 asks for the licence + a notice with redistributed weights;
  * CC BY asks for credit to the photographers whose photos trained it
- * (species icons are drawn from CC0 photos, credited as a courtesy).
+ * (species icons too: each is credited in packs/icons/CREDITS.md).
  */
 const MODEL_CREDITS: readonly { name: string; detail: string; url: string }[] = [
 	{
 		name: `Species model: ${VISION_MODEL_LABEL}`,
 		detail: "Fine-tuned for insects by Critterboard. Model card, sources, accuracy",
-		url: `${REPO}/training/vision/results/field-v7/MODEL_CARD.md`,
+		url: `${REPO}/training/vision/results/nh-2k-v1/MODEL_CARD.md`,
 	},
 	{
-		name: "Training photos: 7,101 iNaturalist contributors",
+		name: "Training photos: 12,001 iNaturalist contributors",
 		detail: "CC BY 4.0 / CC0. Photos used for training only; full credits list",
-		url: `${REPO}/training/vision/results/field-v7/ATTRIBUTION.md`,
+		url: `${REPO}/training/vision/results/nh-2k-v1/ATTRIBUTION.md`,
 	},
 	{
 		name: "Base weights: Google Vision Transformer (AugReg)",
@@ -62,7 +62,7 @@ const MODEL_CREDITS: readonly { name: string; detail: string; url: string }[] = 
 	},
 	{
 		name: "Species icons: drawn from iNaturalist photos",
-		detail: "One CC0 photo per species, cartoonised; photo and photographer per icon",
+		detail: "One CC0 or CC BY photo per species, cartoonised; photo and photographer per icon",
 		url: `${REPO}/packs/icons/CREDITS.md`,
 	},
 ];

@@ -97,6 +97,18 @@ const PEST_GENERA = new Set([
 	"Sitona",
 	"Hylobius",
 	"Pyralis",
+	// Genera, families and orders the model names as one group
+	"Agriotes",
+	"Epitrix",
+	"Phyllotreta",
+	"Liriomyza",
+	"Corythucha",
+	"Aphididae",
+	"Aleyrodidae",
+	"Coccidae",
+	"Pseudococcidae",
+	"Tetranychidae",
+	"Thysanoptera",
 ]);
 const PEST_SPECIES = new Set([
 	"Pieris brassicae",
@@ -113,6 +125,64 @@ const PEST_SPECIES = new Set([
 	"Archips podana",
 	"Xanthogaleruca luteola",
 	"Euproctis chrysorrhoea",
+	"Arion vulgaris",
+	"Deroceras reticulatum",
+	"Cornu aspersum",
+	"Popillia japonica",
+	"Diabrotica virgifera",
+	"Oulema melanopus",
+	"Pyrrhalta viburni",
+	"Agrilus planipennis",
+	"Phymatocera aterrima",
+	"Aspila funebrana",
+	"Hyphantria cunea",
+	"Trichoplusia ni",
+	"Icerya purchasi",
+	"Daktulosphaira vitifoliae",
+	"Linepithema humile",
+	"Malacosoma americana",
+	"Malacosoma disstria",
+	"Malacosoma californica",
+	"Malacosoma neustria",
+	"Evergestis rimosalis",
+	"Manduca quinquemaculatus",
+	"Manduca sexta",
+	"Pontia protodice",
+	"Ascia monuste",
+	"Spodoptera exigua",
+	"Spodoptera ornithogalli",
+	"Spodoptera frugiperda",
+	"Choristoneura rosaceana",
+	"Helicoverpa zea",
+	"Helicoverpa armigera",
+	"Chrysodeixis includens",
+	"Autographa californica",
+	"Chloridea virescens",
+	"Archips argyrospila",
+	"Plutella xylostella",
+	"Mamestra brassicae",
+	"Halyomorpha halys",
+	"Nezara viridula",
+	"Anasa tristis",
+	"Euschistus servus",
+	"Chinavia hilaris",
+	"Leptoglossus phyllopus",
+	"Lygus lineolaris",
+	"Murgantia histrionica",
+	"Poecilocapsus lineatus",
+	"Diabrotica balteata",
+	"Diabrotica undecimpunctata",
+	"Macrodactylus subspinosus",
+	"Lema daturaphila",
+	"Cerotoma trifurcata",
+	"Acalymma vittatum",
+	"Metcalfa pruinosa",
+	"Lycorma delicatula",
+	"Homalodisca vitripennis",
+	"Conotrachelus nenuphar",
+	"Eichlinia cucurbitae",
+	"Exomala orientalis",
+	"Maladera formosae",
 ]);
 
 export type Badge = "pollinator" | "aphidHunter" | "hunter" | "recycler";
@@ -135,9 +205,21 @@ export function gardenRole(bug: Bug): "friend" | "pest" | null {
 	return helps ? "friend" : null;
 }
 
-export type Safety = "sting" | "bite" | "tick" | "irritant" | "harmless";
+export type Safety = "danger" | "sting" | "bite" | "tick" | "irritant" | "harmless";
 
-const STING_FAMILIES = new Set(["Vespidae", "Apidae", "Pompilidae", "Mutillidae"]);
+/** Venom that can need a doctor: widows, recluses, flannel moth caterpillars (and all scorpions, below). */
+const DANGER_GENERA = new Set(["Latrodectus", "Loxosceles", "Megalopyge"]);
+const STING_FAMILIES = new Set([
+	"Vespidae",
+	"Eumenidae", // GBIF files Polistes here
+	"Apidae",
+	"Pompilidae",
+	"Mutillidae",
+	"Sphecidae",
+	"Crabronidae",
+	"Scoliidae",
+]);
+const STING_GENERA = new Set(["Myrmica", "Solenopsis", "Pogonomyrmex", "Pseudomyrmex"]);
 const BITE_FAMILIES = new Set([
 	"Formicidae",
 	"Culicidae",
@@ -147,26 +229,61 @@ const BITE_FAMILIES = new Set([
 	"Cimicidae",
 	"Reduviidae",
 	"Notonectidae",
+	"Belostomatidae",
+	"Corydalidae",
 ]);
 const BITE_GENERA = new Set(["Ctenocephalides", "Stomoxys", "Cheiracanthium"]);
-const IRRITANT_GENERA = new Set(["Thaumetopoea", "Euproctis", "Sphrageidus", "Lymantria", "Paederus"]);
+const IRRITANT_GENERA = new Set([
+	"Thaumetopoea",
+	"Euproctis",
+	"Sphrageidus",
+	"Lymantria",
+	"Paederus",
+	"Automeris",
+	"Lophocampa",
+	"Halysidota",
+	"Orgyia",
+	"Anisomorpha",
+	"Aphonopelma",
+	"Acharia",
+	"Euclea",
+	"Isa",
+]);
 
 /** Is it safe to handle? By family and genus; null when the order is unknown. */
 export function safety(bug: Bug): Safety | null {
 	const f = bug.facts;
 	if (!f?.o) return null;
 	const g = genus(bug);
+	if (f.o === "Scorpiones" || DANGER_GENERA.has(g)) return "danger";
 	if (f.o === "Ixodida") return "tick";
 	if (IRRITANT_GENERA.has(g) || f.fa === "Meloidae") return "irritant";
-	if (g === "Myrmica" || (f.fa && STING_FAMILIES.has(f.fa))) return "sting";
+	if (STING_GENERA.has(g) || (f.fa && STING_FAMILIES.has(f.fa))) return "sting";
 	if (BITE_GENERA.has(g) || (f.fa && BITE_FAMILIES.has(f.fa))) return "bite";
 	return "harmless";
 }
 
 export type LifeCycle = { kind: "complete" | "incomplete" | "direct" | "mite"; stages: string[] };
 
-const COMPLETE = new Set(["Coleoptera", "Hymenoptera", "Diptera", "Neuroptera", "Mecoptera", "Siphonaptera"]);
-const INCOMPLETE = new Set(["Hemiptera", "Orthoptera", "Mantodea", "Blattodea", "Dermaptera", "Psocodea"]);
+const COMPLETE = new Set([
+	"Coleoptera",
+	"Hymenoptera",
+	"Diptera",
+	"Neuroptera",
+	"Mecoptera",
+	"Siphonaptera",
+	"Megaloptera",
+]);
+const INCOMPLETE = new Set([
+	"Hemiptera",
+	"Orthoptera",
+	"Mantodea",
+	"Blattodea",
+	"Dermaptera",
+	"Psocodea",
+	"Thysanoptera",
+	"Phasmida",
+]);
 const WATER_NYMPHS = new Set(["Odonata", "Ephemeroptera", "Plecoptera"]);
 
 /** Life stages from the order, as keys under `facts.stage.*`; null for an order not covered. */
@@ -178,7 +295,7 @@ export function lifeCycle(bug: Bug): LifeCycle | null {
 	if (COMPLETE.has(o)) return { kind: "complete", stages: ["egg", "larva", "pupa", "adult"] };
 	if (WATER_NYMPHS.has(o)) return { kind: "incomplete", stages: ["egg", "nymphWater", "adult"] };
 	if (INCOMPLETE.has(o)) return { kind: "incomplete", stages: ["egg", "nymph", "adult"] };
-	if (o === "Araneae" || o === "Opiliones" || o === "Zygentoma")
+	if (o === "Araneae" || o === "Opiliones" || o === "Zygentoma" || o === "Stylommatophora" || o === "Scorpiones")
 		return { kind: "direct", stages: ["egg", "young", "adult"] };
 	if (o === "Ixodida" || o === "Trombidiformes") return { kind: "mite", stages: ["egg", "larva", "nymph", "adult"] };
 	return null;

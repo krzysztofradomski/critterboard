@@ -77,7 +77,7 @@
       "takePhoto": "Foto aufnehmen",
       "matching": "vergleiche…",
       "needPackTitle": "Artenpaket holen",
-      "needPackBody": "Die Bestimmung läuft auf deinem Handy. Installiere einmal das Paket Mitteleuropa (1.000+ Arten und die Offline-Karte, ca. 80 MB), um loszulegen.",
+      "needPackBody": "Die Bestimmung läuft auf deinem Handy. Installiere einmal ein Regionspaket, Europa oder Nordamerika (über 1.000 Arten und die Offline-Karte, bis zu 95 MB), um loszulegen.",
       "needPackCta": "Artenpakete öffnen",
       "modelNotReady": "Das Artenmodell lädt noch. Versuch es gleich noch einmal.",
       "modelFetching": "Modell wird geladen… {pct}%",
@@ -116,6 +116,7 @@
       "seasonPeak": "Am häufigsten {from}–{to}",
       "seasonPeakOne": "Am häufigsten im {month}",
       "seasonNote": "Funde in Europa pro Monat (GBIF)",
+      "seasonNoteNa": "Funde in Nordamerika pro Monat (GBIF)",
       "lifeTitle": "LEBENSZYKLUS",
       "safetyTitle": "SICHERHEIT",
       "nearby": "👀 {n}× in deiner Nähe gesehen (letztes Jahr)",
@@ -198,7 +199,12 @@
         "Psocodea": "Staubläuse und Läuse",
         "Ephemeroptera": "Eintagsfliegen",
         "Zygentoma": "Fischchen",
-        "Siphonaptera": "Flöhe"
+        "Siphonaptera": "Flöhe",
+        "Stylommatophora": "Schnecken",
+        "Thysanoptera": "Fransenflügler (Thripse)",
+        "Scorpiones": "Skorpione",
+        "Megaloptera": "Großflügler",
+        "Phasmida": "Gespenstschrecken"
       },
       "badge": {
         "pollinator": "🌼 Bestäuber",
@@ -211,6 +217,7 @@
         "pest": "⚠️ Kann ein Schädling sein"
       },
       "safety": {
+        "danger": "Gefährliches Gift. Niemals anfassen. Nach einem Biss oder Stich ärztliche Hilfe holen.",
         "sting": "Kann stechen. Nur schauen, nicht anfassen.",
         "bite": "Kann beißen.",
         "tick": "Sticht und kann Krankheiten übertragen. Nach Spaziergängen die Haut absuchen.",
@@ -877,13 +884,9 @@
           "name": "Mitteleuropa",
           "sub": "1.000+ Arten · die meistbeobachteten Europas"
         },
-        "na-ne": {
-          "name": "Nordosten NA",
-          "sub": "2.140 Arten · Bäume, Teiche, Feuchtgebiete"
-        },
-        "na-sw": {
-          "name": "Südwesten NA",
-          "sub": "1.880 Arten · Wüste & Chaparral"
+        "na": {
+          "name": "Nordamerika",
+          "sub": "1.190+ Arten · die meistbeobachteten in den USA und Kanada"
         },
         "eu-uk": {
           "name": "UK & Irland",
@@ -919,51 +922,28 @@
         "modelNotes": "MODELL-NOTIZEN",
         "foot": "Zuletzt aktualisiert {date} · Prüfsumme verifiziert",
         "remove": "🗑 Paket entfernen ({mb} MB)",
-        "na-ne": {
-          "tagline": "Hartholzwälder, Biberteiche, Salzmarschen.",
+        "na": {
+          "tagline": "Gärten, Prärien, Waldränder.",
           "fam": {
-            "lep": "Lepidoptera (Motten & Schmetterlinge)",
-            "col": "Coleoptera (Käfer)",
-            "hym": "Hymenoptera (Wespen & Bienen)",
-            "dip": "Diptera (Fliegen)",
-            "odo": "Odonata (Libellen)",
+            "lep": "Schmetterlinge (Lepidoptera)",
+            "hym": "Hautflügler (Bienen & Wespen)",
+            "col": "Käfer (Coleoptera)",
+            "hem": "Wanzen (Hemiptera)",
+            "odo": "Libellen (Odonata)",
             "oth": "Andere"
           },
           "why": {
-            "lady": "weit verbreitet",
-            "peac": "Gartenbesucher",
-            "swal": "Art offener Wiesen",
-            "stag": "Zeiger für alte Wälder",
-            "hcat": "häufiger Bestäuber",
-            "bdam": "Süßwasser-Uferzone"
+            "monarch": "wandert über den ganzen Kontinent",
+            "tiger": "großer gelber Schwalbenschwanz des Ostens",
+            "luna": "blassgrüner Nachtfalter",
+            "bumble": "häufigste Hummel im Osten",
+            "garden": "Zickzack-Netz im Garten",
+            "lantern": "invasiv: melden, wo sie neu ist"
           },
           "notes": [
-            "Salzmarschen-Arten höher gewichtet als der Binnen-Durchschnitt.",
-            "Frühling–Sommer-Phänologie fest verankert; IDs außerhalb der Saison können um ~6% sinken.",
-            "Klimawandel-Anpassungen für 2025er Verbreitungen angewendet."
-          ]
-        },
-        "na-sw": {
-          "tagline": "Wüste, Chaparral, montane Himmelsinseln.",
-          "fam": {
-            "hym": "Hymenoptera (heim. Bienen + Ameisen)",
-            "col": "Coleoptera (Schwarzkäfer)",
-            "lep": "Lepidoptera",
-            "hem": "Hemiptera (Wanzen)",
-            "ort": "Orthoptera",
-            "oth": "Andere"
-          },
-          "why": {
-            "lady": "weit verbreitet",
-            "buff": "weit verbreitete Hummel",
-            "rchf": "schillernder Blütenbesucher",
-            "tort": "Brennnessel- & Gartenart",
-            "brim": "früher Frühlingsflieger",
-            "harl": "invasiv, aber unverwechselbar"
-          },
-          "notes": [
-            "Heimische Bienenfauna im Vergleich zu Honigbienen überrepräsentiert.",
-            "Wüstenameisen-Taxonomie im Fluss — Sicherheit bei 92% gedeckelt."
+            "1.190+ Arten aus Gärten, Prärien und Wäldern der USA und Kanadas.",
+            "BugNet: ein Bildmodell, trainiert mit iNaturalist-Fotos (CC BY / CC0).",
+            "Funktioniert nach dem Download komplett offline: Modell, Artenliste, Icons und Karte."
           ]
         },
         "eu-ce": {

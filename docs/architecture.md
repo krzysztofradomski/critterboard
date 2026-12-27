@@ -26,7 +26,7 @@ flowchart TB
 
   subgraph Remote["🌐 Remote (all optional)"]
     Worker[worker/ Cloudflare Worker<br/>D1 · KV · Durable Object · Cron]
-    GH[GitHub raw + Releases<br/>packs/*.json, eu-ce.pte]
+    GH[GitHub raw + Releases<br/>packs/: species, models,<br/>icons, maps per region]
     Maywind[Maywind<br/>statistics and errors, opt-in]
     Search[Google Lens / Bing<br/>photo search on tap]
   end

@@ -26,11 +26,11 @@
 
 Point the camera at an insect (or pick a photo) and the phone names it. Nothing is uploaded: the species model runs on the device.
 
-- **Scan & ID:** 1,000+ Central European insects and spiders, recognised on-device. Unsure results show the top candidates; anything under your confidence floor (default 33%) can't enter the Dex. Tap the photo on a species page to zoom in.
+- **Scan & ID:** 1,963 European and North American insects, spiders, slugs and snails, recognised on-device. Unsure results show the top candidates; anything under your confidence floor (default 33%) can't enter the Dex. Tap the photo on a species page to zoom in.
 - **Name it yourself:** when the model gets it wrong or finds nothing, search the region's species by name (your language, English or Latin) and add it. It counts for the Dex, quests and streak, but not for the leaderboard.
 - **Dex:** every species as a sticker icon drawn from a real photo, with habitat, size, range and diet. Uncaught species show as silhouettes.
 - **Hunt & level up:** XP per species by rarity, daily and weekly quests, badges, levels and day streaks (with freezes that cover a missed day).
-- **Offline map:** a map of Europe that works with no signal, with your catches as pins, and (if you turn it on) other players' nearby sightings.
+- **Offline map:** a map of Europe or North America that works with no signal, with your catches as pins, and (if you turn it on) other players' nearby sightings.
 - **Guides:** three personas (snarky Prof. Larva, calm Dr. Snail, cheerful R.A. Maywind) to chat with about what you found, run on the phone by Apple Intelligence (iPhone 15 Pro or later, iOS 26+; not in Polish yet). Nothing to download.
 - **4 languages:** English, Polski, Deutsch, Español.
 - **Your data stays yours:** backup and restore to a file, clear scan photos, wipe everything. Models can be unloaded from memory or deleted, and Brains checks for newer packs and models.
@@ -44,8 +44,9 @@ The app itself is small. Species and the map come as a **region pack**, download
 
 | Download | Size | Needed for |
 | --- | --- | --- |
-| Central Europe pack: species model | 24 MB | Scan |
-| Central Europe pack: offline map of Europe | 56 MB | Map |
+| Species model (one per region) | 24 MB | Scan |
+| Offline map of Europe | 56 MB | Map |
+| Offline map of North America | 45 MB | Map |
 
 ### Optional social (opt-in)
 
@@ -55,7 +56,7 @@ Bug ID and chat always stay on-device. If you turn **Network** on in Brains, the
 
 Status lives in [`tasks/todo.md`](tasks/todo.md), the living checklist of what's shipped and what's next.
 
-- **Vision:** `eu-1k-field-v7`, 1,004 European insects and spiders, 81.7% top-1 and 92.3% top-3 on held-out photos no earlier model trained on, a 24 MB int8 download, and trained on fake phone shots so small bugs in real photos are found about twice as often as before. Runs through `react-native-executorch`. Licence-clean for commercial use: trained only on CC0/CC-BY photos on Google's Apache-2.0 base. See [`training/vision/README.md`](training/vision/README.md) and the [model card](training/vision/results/field-v7/MODEL_CARD.md).
+- **Vision:** `nh-2k-v1`, 1,963 European and North American insects, spiders, slugs and snails, a 24 MB int8 download per region. With the region's prior: 81.2% top-1 in Europe and 76.6% in North America, on photos never trained on. It still names some animals it has no class for. Runs through `react-native-executorch`. Licence-clean for commercial use: trained only on CC0/CC-BY photos on Google's Apache-2.0 base. See [`training/vision/README.md`](training/vision/README.md) and the [model card](training/vision/results/nh-2k-v1/MODEL_CARD.md).
 - **Chat:** Apple's on-device model (Foundation Models, Apple Intelligence) through our own Expo module in [`modules/apple-chat`](modules/apple-chat/). It replaced the downloaded Qwen3 1.7B, which overheated and froze a 4 GB iPhone ([ADR 009](docs/decisions/009-apple-intelligence-chat.md)). Chat is off on older iPhones, Android, web and in Polish. No scripted fallback. Personas are system prompts; a LoRA pipeline for per-persona adapters is in [`training/personas/`](training/personas/), not shipped.
 - **Map:** MapLibre Native drawing a local PMTiles file in the app's sticker style ([`docs/modules/offline-map.md`](docs/modules/offline-map.md)).
 - **Backend:** live on Cloudflare Workers (D1, KV, a Durable Object), deployed 2 Oct 2026 ([`docs/modules/backend-adapter.md`](docs/modules/backend-adapter.md)). Training contributions add an R2 bucket and need a deploy ([`docs/modules/training-contributions.md`](docs/modules/training-contributions.md)).

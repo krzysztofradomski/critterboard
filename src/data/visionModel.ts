@@ -6,9 +6,10 @@
  */
 export const VISION_MODEL = {
 	name: "BugNet",
-	id: "eu-1k-field-v7",
+	id: "nh-2k-v1",
 	sizeMb: 24,
-	species: 1004,
+	/** All species the model knows; each region pack names the ones seen there (see regions.ts). */
+	species: 1963,
 } as const;
 
 /** Name + exact model id, for places that cite the model (exports, licences). */

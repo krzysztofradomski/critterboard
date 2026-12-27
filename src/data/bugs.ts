@@ -22,7 +22,7 @@ export type Bug = {
 	/**
 	 * Educational facts for pack species (tools/facts/): order, family, typical habitat and diet
 	 * keys, size in mm (k: length or wingspan), GBIF regions where it is recorded, records per
-	 * month in Europe (m: 12 digits 0–9, Jan..Dec) and a short Wikipedia description per language.
+	 * month in Europe, or in North America with `na` (m: 12 digits 0–9, Jan..Dec) and a short Wikipedia description per language.
 	 */
 	facts?: {
 		o?: string;
@@ -33,6 +33,7 @@ export type Bug = {
 		k?: "l" | "w";
 		r?: string[];
 		m?: string;
+		na?: boolean;
 		ab?: Partial<Record<"en" | "pl" | "de" | "es", string>>;
 	};
 };

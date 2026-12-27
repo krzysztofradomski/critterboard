@@ -83,6 +83,16 @@ describe("order, badges and garden role", () => {
 		expect(gardenRole(bug({ o: "Hemiptera", d: "sap" }, "Aphis fabae"))).toBe("pest");
 	});
 
+	it("knows the pests the Northern Hemisphere model added, by species, genus and group", () => {
+		expect(gardenRole(bug({ o: "Stylommatophora", d: "leaves" }, "Arion vulgaris"))).toBe("pest");
+		expect(gardenRole(bug({ o: "Coleoptera", d: "beetle_mixed" }, "Popillia japonica"))).toBe("pest");
+		expect(gardenRole(bug({ o: "Hemiptera", d: "sap" }, "Pseudococcidae"))).toBe("pest");
+		expect(gardenRole(bug({ o: "Hemiptera", d: "sap" }, "Lycorma delicatula"))).toBe("pest");
+		expect(gardenRole(bug({ o: "Lepidoptera", d: "lepi" }, "Manduca sexta"))).toBe("pest");
+		expect(gardenRole(bug({ o: "Stylommatophora", d: "leaves" }, "Helix pomatia"))).toBeNull();
+		expect(gardenRole(bug({ o: "Hymenoptera", d: "parasitoid" }, "Cotesia"))).toBe("friend");
+	});
+
 	it("a recycler alone is neither friend nor pest", () => {
 		const b = bug({ o: "Blattodea", d: "detritus" }, "Ectobius sylvestris");
 		expect(badges(b)).toEqual(["recycler"]);
@@ -99,6 +109,19 @@ describe("safety", () => {
 		expect(safety(bug({ o: "Lepidoptera", fa: "Notodontidae" }, "Thaumetopoea processionea"))).toBe("irritant");
 		expect(safety(bug({ o: "Coleoptera", fa: "Meloidae" }, "Meloe violaceus"))).toBe("irritant");
 		expect(safety(bug({ o: "Lepidoptera", fa: "Nymphalidae" }, "Aglais io"))).toBe("harmless");
+	});
+
+	it("warns about the dangerous animals of the North America pack", () => {
+		expect(safety(bug({ o: "Araneae", fa: "Theridiidae" }, "Latrodectus mactans"))).toBe("danger");
+		expect(safety(bug({ o: "Araneae", fa: "Sicariidae" }, "Loxosceles reclusa"))).toBe("danger");
+		expect(safety(bug({ o: "Scorpiones", fa: "Buthidae" }, "Centruroides vittatus"))).toBe("danger");
+		expect(safety(bug({ o: "Lepidoptera", fa: "Megalopygidae" }, "Megalopyge opercularis"))).toBe("danger");
+		expect(safety(bug({ o: "Lepidoptera", fa: "Limacodidae" }, "Acharia stimulea"))).toBe("irritant");
+		expect(safety(bug({ o: "Lepidoptera", fa: "Saturniidae" }, "Automeris io"))).toBe("irritant");
+		expect(safety(bug({ o: "Hymenoptera", fa: "Formicidae" }, "Solenopsis invicta"))).toBe("sting");
+		expect(safety(bug({ o: "Hymenoptera", fa: "Eumenidae" }, "Polistes fuscatus"))).toBe("sting");
+		expect(safety(bug({ o: "Hemiptera", fa: "Belostomatidae" }, "Lethocerus americanus"))).toBe("bite");
+		expect(safety(bug({ o: "Lepidoptera", fa: "Saturniidae" }, "Actias luna"))).toBe("harmless");
 	});
 
 	it("says nothing when the order is unknown", () => {
@@ -121,6 +144,11 @@ describe("lifeCycle", () => {
 	it("spiders hatch as small adults; ticks pass a larva and a nymph", () => {
 		expect(lifeCycle(bug({ o: "Araneae" }))!.kind).toBe("direct");
 		expect(lifeCycle(bug({ o: "Ixodida" }))!.stages).toEqual(["egg", "larva", "nymph", "adult"]);
+	});
+
+	it("snails hatch as small adults; thrips skip the pupa", () => {
+		expect(lifeCycle(bug({ o: "Stylommatophora" }))).toEqual({ kind: "direct", stages: ["egg", "young", "adult"] });
+		expect(lifeCycle(bug({ o: "Thysanoptera" }))!.kind).toBe("incomplete");
 	});
 
 	it("is null for an unknown order", () => {

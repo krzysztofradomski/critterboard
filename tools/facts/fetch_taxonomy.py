@@ -7,7 +7,9 @@ import json, pathlib, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-latins = sorted({b["latin"] for b in json.load(open(ROOT / "packs/eu-ce.json"))["bugs"]})
+OUT = ROOT / "tools/facts/taxa.json"
+known = json.load(open(OUT))  # delete the file to fetch every species again
+latins = sorted({b["latin"] for p in (ROOT / "packs").glob("*.json") if p.name != "manifest.json" for b in json.load(open(p))["bugs"]} - known.keys())
 
 def get(url):
     for attempt in range(5):
@@ -31,7 +33,7 @@ def one(latin):
     return latin, out
 
 with ThreadPoolExecutor(3) as ex:
-    res = dict(ex.map(one, latins))
+    res = known | dict(ex.map(one, latins))
 json.dump(res, open(ROOT / "tools/facts/taxa.json", "w"), ensure_ascii=False, indent=1, sort_keys=True)
 import collections
 print("orders", collections.Counter(v.get("order") for v in res.values()).most_common(30))

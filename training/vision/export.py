@@ -52,6 +52,31 @@ class Scaled(torch.nn.Module):
         return self.model(x) / self.t
 
 
+class ForPack(torch.nn.Module):
+    """The model as a region pack uses it: classes never seen in the region held back (as eval_garden.py's
+    apply_prior), and the last class, "No animal", removed by spreading its share evenly over the species.
+
+    The app classifies tiles of a photo and trusts the most confident one. As a class of its own, "No animal" on an
+    empty tile would beat the tile with the bug; spread out, an empty tile is simply sure of nothing.
+    """
+
+    def __init__(self, model, weights):
+        super().__init__()
+        self.model = model
+        self.register_buffer("weights", weights[None])
+
+    def forward(self, x):
+        p = torch.softmax(self.model(x), dim=1) * self.weights
+        n = p.shape[1] - 1
+        return torch.log(torch.clamp(p[:, :n] + p[:, n:] / n, min=1e-9))
+
+
+def region_weights(species, regions_csv: Path, region: str, floor=0.05):
+    with regions_csv.open() as f:
+        seen = {r["taxon_id"]: int(r[region]) for r in csv.DictReader(f)}
+    return torch.tensor([1.0 if seen.get(s["taxon_id"], 1) > 0 else floor for s in species])
+
+
 def quantize_int8(model, example, calib_loader, n_batches, dynamic=False):
     from executorch.backends.xnnpack.quantizer.xnnpack_quantizer import (
         XNNPACKQuantizer,
@@ -117,6 +142,8 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="smoke test: score only N test images")
     ap.add_argument("--temperature", type=float, default=1.0,
                     help="divide the logits by T inside the .pte (calibrate.py fits T)")
+    ap.add_argument("--pack-region", help="column of --regions (europe, north_america): export for that region's pack")
+    ap.add_argument("--regions", type=Path)
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(4)
@@ -125,6 +152,10 @@ def main():
     model = build(args.arch, args.ckpt, len(species), args.size)
     if args.temperature != 1.0:
         model = Scaled(model, args.temperature).eval()
+    if args.pack_region:
+        assert species[-1]["latin"] == "No animal"
+        model = ForPack(model, region_weights(species, args.regions, args.pack_region)).eval()
+        species = species[:-1]
     example = torch.randn(1, 3, args.size, args.size)
     test_loader = DataLoader(Photos(args.data, "test", species, eval_tf(args.size)),
                              batch_size=64, shuffle=bool(args.limit))

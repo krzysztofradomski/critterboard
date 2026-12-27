@@ -2,15 +2,23 @@ import { describe, expect, it } from "vitest";
 import { BUGS, type Bug } from "@/data/bugs";
 import { VISION_MODEL } from "@/data/visionModel";
 import { RARITY_COLOR } from "@/tokens/pb";
-import pack from "../../../../packs/eu-ce.json";
+import de from "../../../../assets/i18n/de.json";
+import en from "../../../../assets/i18n/en.json";
+import es from "../../../../assets/i18n/es.json";
+import pl from "../../../../assets/i18n/pl.json";
+import europe from "../../../../packs/eu-ce.json";
 import manifest from "../../../../packs/manifest.json";
+import northAmerica from "../../../../packs/na.json";
 
 const TRAITS = new Set(["pollinator", "beetle", "butterfly", "wasp", "damselfly", "bug"]);
-const bugs = pack.bugs as Bug[];
+describe.each([
+	["eu-ce", europe],
+	["na", northAmerica],
+] as const)("packs/%s.json", (id, pack) => {
+	const bugs = pack.bugs as Bug[];
 
-describe("packs/eu-ce.json", () => {
 	it("matches the manifest version", () => {
-		expect(manifest.packs["eu-ce"].version).toBe(pack.version);
+		expect(manifest.packs[id].version).toBe(pack.version);
 		// A pack update may keep its model (e.g. v5 only added icons).
 		expect(pack.modelVersion).toBeLessThanOrEqual(pack.version);
 	});
@@ -20,10 +28,20 @@ describe("packs/eu-ce.json", () => {
 		expect(VISION_MODEL.sizeMb).toBe(Math.round(pack.modelBytes / 1e6));
 	});
 
-	it("has an icon for every species the model knows, packed back to back in the atlas", () => {
+	it("has a name in every language for the order of every species", () => {
+		for (const strings of [en, pl, de, es]) {
+			const orders: Record<string, string> = strings.strings.facts.order;
+			for (const b of bugs) if (b.facts?.o) expect(orders[b.facts.o], b.facts.o).toBeTruthy();
+		}
+	});
+
+	it("has an icon for every species in the pack that the model knows, packed back to back in the atlas", () => {
 		const icons = pack.icons as { url: string; index: Record<string, number[]> };
 		const idOf = new Map(bugs.map((b) => [b.latin, b.id]));
-		for (const latin of Object.keys(pack.labelMap)) expect(icons.index[idOf.get(latin)!]).toBeDefined();
+		for (const latin of Object.keys(pack.labelMap)) {
+			const id = idOf.get(latin);
+			if (id) expect(icons.index[id], latin).toBeDefined();
+		}
 		const ranges = Object.values(icons.index).sort((x, y) => x[0] - y[0]);
 		let next = 0;
 		for (const [offset = -1, length = 0] of ranges) {
@@ -34,14 +52,12 @@ describe("packs/eu-ce.json", () => {
 		expect(icons.url).toMatch(/^https:\/\//);
 	});
 
-	it("has a labelMap covering exactly 0..N-1 with a bug for every label", () => {
+	it("has a labelMap covering exactly 0..N-1, one entry per species the model is said to know", () => {
 		const idx = Object.values(pack.labelMap).sort((a, b) => a - b);
 		expect(idx).toEqual(Array.from({ length: idx.length }, (_, i) => i));
-		const latins = new Set(bugs.map((b) => b.latin));
-		for (const latin of Object.keys(pack.labelMap)) expect(latins.has(latin)).toBe(true);
-		// Extra entries are allowed: species from older packs are kept so
-		// earlier catches still resolve.
-		expect(bugs.length).toBeGreaterThanOrEqual(idx.length);
+		// The model also knows species of other continents; the app drops labels without a bug.
+		// Bugs without a label are kept from older packs so earlier catches still resolve.
+		expect(VISION_MODEL.species).toBe(idx.length);
 	});
 
 	it("names every species (English common name or its Latin name)", () => {
@@ -59,14 +75,20 @@ describe("packs/eu-ce.json", () => {
 
 	it("keeps the ids of the bundled species so existing catches stay valid", () => {
 		const byLatin = new Map(bugs.map((b) => [b.latin, b.id]));
-		for (const b of BUGS) expect(byLatin.get(b.latin)).toBe(b.id);
+		for (const b of BUGS) {
+			if (id === "eu-ce") expect(byLatin.get(b.latin)).toBe(b.id);
+			else expect(byLatin.get(b.latin) ?? b.id).toBe(b.id);
+		}
 	});
 });
 
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
-describe("packs/eu-ce.json pinned checksums", () => {
+describe.each([
+	["eu-ce", europe],
+	["na", northAmerica],
+] as const)("packs/%s.json pinned checksums", (_id, pack) => {
 	// The app discards a download that doesn't match; a stale pin would break every install.
 	// Re-pin with: python3 tools/packs/pin_checksums.py
 	const local = (url: string) => readFileSync(url.replace(/^.*\/critterboard\/main\//, ""));

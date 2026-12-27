@@ -39,12 +39,12 @@ Protomaps basemap v4 layers: `earth`, `water`, `landcover`, `landuse`, `roads`, 
 
 ## Coverage and zoom
 
-The app ships one pack for the whole supported area: **Europe, zoom ≤ 7** (`tools/map/extract.sh europe -25,34,45,72 7`, ~56 MB). That is country and region level: coastlines, lakes, rivers, borders, land cover and motorways. Street detail would be 187 MB at zoom 8 and 546 MB at zoom 9, which is too large to ship; a smaller "my city in detail" pack is a possible later add-on.
+There is one map per region pack: **Europe, zoom ≤ 7** (`tools/map/extract.sh europe -25,34,45,72 7`, ~56 MB) and **North America, zoom ≤ 7** (`tools/map/extract.sh north-america -170,14,-50,72 7`, ~45 MB). That is country and region level: coastlines, lakes, rivers, borders, land cover and motorways. Street detail would be 187 MB at zoom 8 and 546 MB at zoom 9, which is too large to ship; a smaller "my city in detail" pack is a possible later add-on.
 
 - The pack's header (`parsePmtilesHeader`, bytes 100..117) gives its bounds and deepest zoom. The map limits zoom to that depth plus 3 levels of over-zoom, so it never magnifies into mush.
 - Outside the pack the background is a muted "no data" paper with a pixel-dot pattern (`assets/map/nodata.png`); the sea is drawn from a GeoJSON box of the pack's bounds (`coverage_sea` / `coverage_waves`) with real water polygons on top.
 - `+` / `−` buttons call `OfflineMapHandle.zoomBy` (whole levels).
-- The pack id is `europe`; a legacy spike pack (`dev`) is deleted on sight.
+- The map ids are `europe` and `north-america`; a legacy spike pack (`dev`) is deleted on sight.
 - Landmark icons (trees, peaks) only show at zoom 13+, so they need a street-detail pack and won't appear with the Europe pack.
 
 **Icons need a `glyphs` entry.** MapLibre Native draws no symbol layers (our pixel POI icons) unless the style has a `glyphs` URL, even though we draw no text. The style sets `GLYPHS_PLACEHOLDER` (a local `file:` URL that is never requested), so it stays offline. Found by experiment: with the entry the trees and peaks appear, without it nothing does.

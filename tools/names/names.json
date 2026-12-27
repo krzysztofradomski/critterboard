@@ -11,12 +11,27 @@
   "de": "Silbergraue Nessel-Höckereule",
   "pl": "Zgrzeblica trojaczka"
  },
+ "Acalymma vittatum": {
+  "es": "Escarabajo rayado del pepino"
+ },
+ "Acanalonia conica": {
+  "de": "Grüne Kegelkopfzikade"
+ },
+ "Acanthocephala terminalis": {
+  "es": "Chinche gigante de cabeza espinosa"
+ },
  "Acanthosoma haemorrhoidale": {
   "de": "Wipfel-Stachelwanze",
   "pl": "Puklica rudnica"
  },
+ "Aceria cephalonea": {
+  "pl": "Szpeciel jaworowy"
+ },
  "Aceria erinea": {
   "de": "Walnuss-Filzgallmilbe"
+ },
+ "Acharia stimulea": {
+  "es": "Polilla de oruga ensillada"
  },
  "Acherontia atropos": {
   "de": "Totenkopfschwärmer",
@@ -42,6 +57,9 @@
   "de": "Ahorn-Rindeneule",
   "pl": "Wieczernica klonówka"
  },
+ "Acronicta insularis": {
+  "es": "Polilla cola de gato"
+ },
  "Acronicta leporina": {
   "de": "Woll-Rindeneule",
   "pl": "Wieczernica królica"
@@ -59,10 +77,18 @@
   "es": "Polilla de la Acedera",
   "pl": "Wieczernica szczawiówka"
  },
+ "Actias luna": {
+  "es": "Polilla Luna Norteamericana",
+  "pl": "Księżycówka amerykańska"
+ },
  "Aculepeira ceropegia": {
   "de": "Eichblatt-Radspinne",
   "es": "Araña hoja de roble",
   "pl": "kołosz wielobarwny"
+ },
+ "Aculus tetanothrix": {
+  "de": "Weidenblattpusteln-Gallmilbe",
+  "es": "Ácaro de agalla roja"
  },
  "Adalia bipunctata": {
   "de": "Zweipunkt-Marienkäfer",
@@ -77,6 +103,9 @@
   "de": "Grüne Langfühlermotte",
   "pl": "wąsik zielonaczek"
  },
+ "Adelpha californica": {
+  "es": "Mariposa monjita de California"
+ },
  "Adelphocoris lineolatus": {
   "de": "Gemeine Zierwanze",
   "es": "Chinche de la Alfalfa",
@@ -85,6 +114,11 @@
  "Adscita statices": {
   "de": "Ampfer-Grünwidderchen",
   "pl": "lśniak szmaragdek"
+ },
+ "Aedes albopictus": {
+  "de": "Asiatische Tigermücke",
+  "es": "Mosquito tigre asiático",
+  "pl": "Komar tygrysi"
  },
  "Aedia leucomelas": {
   "de": "Südliche Zaunwinden-Trauereule"
@@ -122,6 +156,9 @@
   "es": "Esna Falso zafiro",
   "pl": "Żagnica jesienna"
  },
+ "Aeshna umbrosa": {
+  "es": "Zurcidora de la sombra"
+ },
  "Agalenatea redii": {
   "de": "Körbchenspinne",
   "pl": "Krzyżaczek ugorowy"
@@ -136,6 +173,9 @@
  "Agapeta zoegana": {
   "de": "Flockenblumen-Wickler",
   "pl": "Pańdrożyca strzemioneczka"
+ },
+ "Agapostemon splendens": {
+  "es": "Abeja del sudor rayada"
  },
  "Agelastica alni": {
   "de": "Blauer Erlenblattkäfer",
@@ -163,6 +203,11 @@
  "Aglossa pinguinalis": {
   "de": "Fettzünsler",
   "pl": "zadarlica tłuszczówka"
+ },
+ "Agrilus planipennis": {
+  "de": "Asiatischer Eschenprachtkäfer",
+  "es": "Barrenador Esmeralda del Fresno",
+  "pl": "Opiętek jesionowiec"
  },
  "Agriopis marginaria": {
   "de": "Graugelber Breitflügelspanner",
@@ -222,6 +267,9 @@
   "de": "Mausgrauer Schnellkäfer",
   "pl": "Podrzut myszaty"
  },
+ "Aidemona azteca": {
+  "es": "Chapulín azteca"
+ },
  "Aiolopus strepens": {
   "de": "Braune Strandschrecke",
   "pl": "Sinica jesienna"
@@ -229,6 +277,14 @@
  "Alcis repandata": {
   "de": "Wellenlinien-Rindenspanner",
   "pl": "Przylepek nagrabek"
+ },
+ "Aleyrodidae": {
+  "de": "Mottenschildläuse",
+  "es": "Mosquitas blancas y parientes",
+  "pl": "Mączlikowate"
+ },
+ "Allograpta obliqua": {
+  "es": "Mosca avispa de cola rayada"
  },
  "Allophyes oxyacanthae": {
   "de": "Weißdorneule",
@@ -246,12 +302,45 @@
   "de": "Geißblattgeistchen",
   "pl": "Rozstrzępiak wiciokrzewowiec"
  },
+ "Alypia octomaculata": {
+  "es": "Polilla de ocho manchas"
+ },
+ "Amara aenea": {
+  "de": "Erzfarbener Kanalkäfer",
+  "pl": "Skorobieżek miedziak"
+ },
  "Amata phegea": {
   "de": "Weißfleck-Widderchen",
   "pl": "oblaczek granatek"
  },
+ "Amaurobius ferox": {
+  "de": "Kellerspinne",
+  "pl": "Sidlisz piwniczny"
+ },
+ "Amblyomma americanum": {
+  "de": "Lone-Star-Zecke",
+  "es": "Garrapata estrella solitaria"
+ },
+ "Amblyptilia acanthadactyla": {
+  "de": "Braune Federmotte"
+ },
+ "Amblyteles armatorius": {
+  "de": "Gelbe Schlupfwespe",
+  "pl": "Tęposz czarnożółty"
+ },
  "Ameles spallanzania": {
-  "de": "Kleine Fangschrecke"
+  "de": "Kleine Fangschrecke",
+  "es": "Mantis enana Europea"
+ },
+ "Ammophila procera": {
+  "es": "Avispita  cintura de hilo"
+ },
+ "Ammophila sabulosa": {
+  "de": "Gemeine Sandwespe",
+  "pl": "Szczerklina piaskowa"
+ },
+ "Amphibolips confluenta": {
+  "es": "Avispa de agallas de encino"
  },
  "Amphimallon solstitiale": {
   "de": "Gerippter Brachkäfer",
@@ -260,6 +349,9 @@
  "Amphipyra pyramidea": {
   "de": "Pyramideneule",
   "pl": "Opłonka stogowica"
+ },
+ "Amphipyra pyramidoides": {
+  "es": "Polilla de cobre"
  },
  "Amphipyra tragopoginis": {
   "de": "Dreipunkt-Glanzeule",
@@ -270,6 +362,9 @@
   "es": "Langosta Egipcia",
   "pl": "Szarańcza egipska"
  },
+ "Anaea andria": {
+  "es": "Mariposa hojarasca norteña"
+ },
  "Anania hortulata": {
   "de": "Brennnesselzünsler",
   "pl": "Przezierka pokrzywianka"
@@ -278,6 +373,15 @@
   "de": "Meldenflureule",
   "es": "Polilla del Trébol",
   "pl": "okrzętnica chwastówka"
+ },
+ "Anartia fatima": {
+  "es": "Mariposa Pavo Real Común"
+ },
+ "Anartia jatrophae": {
+  "es": "Mariposa Pavo Real Blanca"
+ },
+ "Anasa tristis": {
+  "es": "Chinche de la calabaza"
  },
  "Anastrangalia sanguinolenta": {
   "de": "Blutroter Halsbock",
@@ -293,14 +397,26 @@
   "es": "Emperador azul",
   "pl": "Husarz władca"
  },
+ "Anax junius": {
+  "de": "Amerikanische Königslibelle",
+  "es": "Zurcidora migratoria común",
+  "pl": "Husarz zielony"
+ },
  "Anax parthenope": {
   "de": "Kleine Königslibelle",
   "es": "Emperador pardo",
   "pl": "Husarz mniejszy"
  },
+ "Ancyloxypha numitor": {
+  "es": "Saltarina mínima norteña"
+ },
  "Andrena cineraria": {
   "de": "Graue Sandbiene",
   "pl": "Pszczolinka niebieskawa"
+ },
+ "Andrena flavipes": {
+  "de": "Gemeine Sandbiene",
+  "pl": "Pszczolinka pospolita"
  },
  "Andrena fulva": {
   "de": "Rotpelzige Sandbiene",
@@ -314,6 +430,14 @@
  "Andrena hattorfiana": {
   "de": "Knautien-Sandbiene",
   "pl": "Pszczolinka świerzbnicówka"
+ },
+ "Andrena nitida": {
+  "de": "Glänzende Düstersandbiene",
+  "pl": "Pszczolinka wierzbowo-mniszkowa"
+ },
+ "Andrena scotica": {
+  "de": "Schottische Erdbiene",
+  "pl": "Pszczolinka wierzbinówka"
  },
  "Andrena vaga": {
   "de": "Weiden-Sandbiene",
@@ -344,6 +468,9 @@
   "es": "Escarabajo Pelotero Zumbador",
   "pl": "żuk leśny"
  },
+ "Anthanassa texana": {
+  "es": "Mariposa Lunita tejana"
+ },
  "Anthaxia hungarica": {
   "de": "Ungarischer Prachtkäfer",
   "es": "Carcoma Metálica"
@@ -351,6 +478,10 @@
  "Anthaxia nitidula": {
   "de": "Glänzender Blütenprachtkäfer",
   "pl": "Kwietniczek dwojaczek"
+ },
+ "Antheraea polyphemus": {
+  "es": "Polilla Polifemo",
+  "pl": "Cyklopka polifem"
  },
  "Anthidium florentinum": {
   "de": "Florentiner Wollbiene",
@@ -360,10 +491,22 @@
   "de": "Große Wollbiene",
   "pl": "Makatka zbójnica"
  },
+ "Anthidium oblongatum": {
+  "de": "Spalten-Wollbiene"
+ },
  "Anthocharis cardamines": {
   "de": "Aurorafalter",
   "es": "Aurora Blanca",
   "pl": "Zorzynek rzeżuchowiec"
+ },
+ "Anthocoris nemorum": {
+  "de": "Wahlloser Lausjäger",
+  "pl": "Dziubałek gajowy"
+ },
+ "Anthomyiidae": {
+  "de": "Blumenfliegen",
+  "es": "Moscas del gusano de la raíz",
+  "pl": "Śmietkowate"
  },
  "Anthophila fabriciana": {
   "de": "Brennnessel-Spreizflügelfalter",
@@ -381,6 +524,9 @@
   "de": "Wollkrautblütenkäfer",
   "es": "Escarabajo Común de las Alfombras",
   "pl": "Mrzyk dziewannowiec"
+ },
+ "Anticarsia gemmatalis": {
+  "es": "Gusano terciopelo"
  },
  "Anyphaena accentuata": {
   "de": "Vierfleck-Zartspinne",
@@ -405,9 +551,26 @@
   "es": "Sortijitas",
   "pl": "Przestrojnik trawnik"
  },
+ "Aphididae": {
+  "de": "Röhrenläuse",
+  "es": "Pulgones",
+  "pl": "Mszycowate"
+ },
+ "Aphis fabae": {
+  "de": "Schwarze Bohnenlaus",
+  "es": "Pulgon negro de las habas y judias",
+  "pl": "Mszyca burakowa"
+ },
+ "Aphis nerii": {
+  "de": "Oleanderblattlaus",
+  "es": "Pulgón de la adelfa"
+ },
  "Aphomia sociella": {
   "de": "Hummelnestmotte",
   "pl": "Żłobik gniazdoszek"
+ },
+ "Aphonopelma hentzi": {
+  "es": "Tarántula café chocolate"
  },
  "Aphrophora alni": {
   "de": "Erlenschaumzikade",
@@ -421,6 +584,9 @@
  "Apoda limacodes": {
   "de": "Großer Schneckenspinner",
   "pl": "pomrowica leszczynówka"
+ },
+ "Apodemia virgulti": {
+  "es": "Mariposa jaspeada"
  },
  "Apoderus coryli": {
   "de": "Haselblattroller",
@@ -437,6 +603,9 @@
  "Aquarius paludum": {
   "de": "Flussläufer"
  },
+ "Aquarius remigis": {
+  "es": "Patinador"
+ },
  "Araneus angulatus": {
   "de": "Gehörnte Kreuzspinne",
   "pl": "Krzyżak rogaty"
@@ -446,14 +615,31 @@
   "es": "Araña Europea de Jardín",
   "pl": "Krzyżak ogrodowy"
  },
+ "Araneus marmoreus": {
+  "de": "Marmorierte Kreuzspinne",
+  "es": "Araña calabaza",
+  "pl": "Krzyżak dwubarwny"
+ },
  "Araneus quadratus": {
   "de": "Vierfleckkreuzspinne",
   "pl": "Krzyżak łąkowy"
+ },
+ "Araniella cucurbitina": {
+  "de": "Gewöhnliche Kürbisspinne",
+  "es": "Araña Verde Común",
+  "pl": "Krzyżak zielony"
+ },
+ "Araniella displicata": {
+  "de": "Rote Kürbisspinne",
+  "pl": "Nalistnik czerwieniejący"
  },
  "Araschnia levana": {
   "de": "Landkärtchen",
   "es": "Levana",
   "pl": "Rusałka kratkowiec"
+ },
+ "Archilestes grandis": {
+  "es": "Caballito crucifijo mayor"
  },
  "Archips podana": {
   "de": "Eschenzwieselwickler",
@@ -462,6 +648,9 @@
  "Archips xylosteana": {
   "de": "Aprikosenwickler",
   "pl": "Zwójka dębówka"
+ },
+ "Archytas apicifer": {
+  "es": "Mosca parásita de orugas"
  },
  "Arctia caja": {
   "de": "Brauner Bär",
@@ -477,6 +666,38 @@
   "de": "Blauschwarze Rosenbürstenhornblattwespe",
   "pl": "Obnażacz kopciuszek"
  },
+ "Argia apicalis": {
+  "es": "Azulilla de arroyo apical"
+ },
+ "Argia fumipennis": {
+  "es": "Azulilla de arroyo versátil"
+ },
+ "Argia funebris": {
+  "es": "Azulilla de arroyo fúnebre"
+ },
+ "Argia immunda": {
+  "es": "Azulilla de arroyo sórdida"
+ },
+ "Argia moesta": {
+  "es": "Azulilla de arroyo empolvada"
+ },
+ "Argia sedula": {
+  "es": "Azulilla de arroyo anillada"
+ },
+ "Argia translata": {
+  "es": "Azulilla de arroyo fusca"
+ },
+ "Argia vivida": {
+  "es": "Azulilla de arroyo vivaz"
+ },
+ "Argiope argentata": {
+  "es": "Araña plateada de jardín"
+ },
+ "Argiope aurantia": {
+  "de": "Gold-Wespenspinne",
+  "es": "Araña amarilla de jardín",
+  "pl": "Tygrzyk zygzakowiec"
+ },
  "Argiope bruennichi": {
   "de": "Wespenspinne",
   "es": "Araña tigre",
@@ -484,6 +705,9 @@
  },
  "Argiope lobata": {
   "de": "Seidenglänzende Radspinne"
+ },
+ "Argiope trifasciata": {
+  "es": "Araña de jardín bandeada"
  },
  "Argynnis adippe": {
   "de": "Feuriger Perlmuttfalter",
@@ -518,16 +742,64 @@
  "Aricia cramera": {
   "es": "Morena"
  },
+ "Arilus cristatus": {
+  "es": "Chinche Crestada Norteamericana"
+ },
+ "Ariolimax columbianus": {
+  "de": "Pazifische Bananenschnecke"
+ },
+ "Arion ater": {
+  "de": "Schwarze Wegschnecke",
+  "es": "Babosa Común",
+  "pl": "Ślinik czarny"
+ },
+ "Arion subfuscus": {
+  "de": "Hellbraune Wegschnecke"
+ },
+ "Arion vulgaris": {
+  "de": "Spanische Wegschnecke",
+  "es": "Babosa europea",
+  "pl": "Ślinik pospolity"
+ },
  "Aromia moschata": {
   "de": "Moschusbock",
   "pl": "wonnica piżmówka"
+ },
+ "Ascalapha odorata": {
+  "de": "Schwarze Hexe",
+  "es": "Polilla Bruja"
+ },
+ "Ascia monuste": {
+  "de": "Amerikanischer Kohlweißling",
+  "es": "Mariposa blanca gigante"
  },
  "Ascotis selenaria": {
   "de": "Schlehenhecken-Grauspanner",
   "pl": "Przylepek księżycowiak"
  },
+ "Asphondylia auripila": {
+  "es": "Agalla del creosote"
+ },
+ "Aspila funebrana": {
+  "de": "Pflaumenwickler"
+ },
  "Aspitates ochrearia": {
   "de": "Gelber Küstenspanner"
+ },
+ "Asterocampa celtis": {
+  "es": "Mariposa emperatriz de manchas blancas"
+ },
+ "Asterocampa clyton": {
+  "es": "Mariposa emperatriz Tejana"
+ },
+ "Asterocampa leilia": {
+  "es": "Mariposa emperatriz de manchas negras"
+ },
+ "Asteromyia carbonifera": {
+  "es": "Mosquito de la agalla"
+ },
+ "Atalopedes huron": {
+  "es": "Saltarina campestre Norteamericana"
  },
  "Atethmia centrago": {
   "de": "Ockergelbe Escheneule",
@@ -537,18 +809,33 @@
   "de": "Rübsen-Blattwespe",
   "pl": "Gnatarz rzepakowiec"
  },
+ "Athetis hospes": {
+  "de": "Mittelmeer-Staubeule"
+ },
  "Athous haemorrhoidalis": {
   "de": "Rotbauchiger Laubschnellkäfer",
   "pl": "Nieskorek rudobrzuchy"
+ },
+ "Atlides halesus": {
+  "es": "Mariposa sedosa gigante azul"
  },
  "Atolmis rubricollis": {
   "de": "Rotkragen-Flechtenbärchen",
   "pl": "powrózka rudoszyjka"
  },
+ "Atta mexicana": {
+  "es": "Hormiga chicatana negra"
+ },
+ "Atteva aurea": {
+  "es": "Polilla pintada"
+ },
  "Autographa gamma": {
   "de": "Gammaeule",
   "es": "Plusia Gamma",
   "pl": "błyszczka jarzynówka"
+ },
+ "Automeris io": {
+  "es": "Polilla amarilla ojos de venado"
  },
  "Axylia putris": {
   "de": "Putris-Erdeule",
@@ -559,9 +846,15 @@
   "de": "Laubholz-Säbelschrecke",
   "pl": "Opaślik nadrzewny"
  },
+ "Battus philenor": {
+  "es": "Cola de golondrina azul"
+ },
  "Beosus maritimus": {
   "de": "Tappert",
   "pl": "Bodzik nadmorski"
+ },
+ "Besma quercivoraria": {
+  "es": "Polilla del encino"
  },
  "Bibio marci": {
   "de": "Märzfliege",
@@ -585,6 +878,14 @@
   "es": "cucaracha oriental",
   "pl": "karaluch"
  },
+ "Blattella germanica": {
+  "de": "Deutsche Schabe",
+  "es": "Cucaracha rubia",
+  "pl": "Karaczan prusak"
+ },
+ "Boisea trivittata": {
+  "es": "Chinche del maple"
+ },
  "Boloria dia": {
   "de": "Magerrasen-Perlmutterfalter",
   "es": "Perlada Violeta",
@@ -600,9 +901,18 @@
   "es": "Perlada Castaña",
   "pl": "dostojka selene"
  },
+ "Bombus californicus": {
+  "es": "Abejorro californiano"
+ },
  "Bombus campestris": {
   "de": "Feld-Kuckuckshummel",
   "pl": "Trzmielec żółty"
+ },
+ "Bombus fervidus": {
+  "es": "Abejorro amarillo"
+ },
+ "Bombus griseocollis": {
+  "es": "Abejorro de cinturón café"
  },
  "Bombus hortorum": {
   "de": "Gartenhummel",
@@ -613,9 +923,15 @@
   "es": "Abejorro variable",
   "pl": "Trzmiel zmienny"
  },
+ "Bombus huntii": {
+  "es": "Abejorro de Hunt"
+ },
  "Bombus hypnorum": {
   "de": "Baumhummel",
   "pl": "Trzmiel drzewny"
+ },
+ "Bombus impatiens": {
+  "es": "Abejorro del noreste de Estados Unidos"
  },
  "Bombus lapidarius": {
   "de": "Steinhummel",
@@ -632,6 +948,9 @@
   "es": "Abejorro de campo",
   "pl": "trzmiel rudy"
  },
+ "Bombus pensylvanicus": {
+  "es": "Abejorro americano"
+ },
  "Bombus pratorum": {
   "de": "Wiesenhummel",
   "pl": "Trzmiel łąkowy"
@@ -639,6 +958,9 @@
  "Bombus rupestris": {
   "de": "Felsen-Kuckuckshummel",
   "pl": "Trzmielec czarny"
+ },
+ "Bombus sonorus": {
+  "es": "Abejorro zumbador"
  },
  "Bombus sylvarum": {
   "de": "Waldhummel",
@@ -650,18 +972,31 @@
   "es": "Abejorro común",
   "pl": "Trzmiel ziemny"
  },
+ "Bombus terricola": {
+  "es": "Abejorro americano terrestre"
+ },
  "Bombus vestalis": {
   "de": "Keusche Kuckuckshummel",
   "pl": "Trzmielec ziemny"
+ },
+ "Bombus vosnesenskii": {
+  "es": "Abejorro de cara amarilla"
  },
  "Bombylius major": {
   "de": "Großer Wollschweber",
   "pl": "Bujanka większa"
  },
+ "Brachymesia gravida": {
+  "es": "Rayadora de cuatro manchas"
+ },
  "Brachytron pratense": {
   "de": "Früher Schilfjäger",
   "es": "Esna primaveral",
   "pl": "Żagniczka zwyczajna"
+ },
+ "Brassicogethes aeneus": {
+  "de": "Rapsglanzkäfer",
+  "pl": "Słodyszek rzepakowiec"
  },
  "Brenthis daphne": {
   "de": "Brombeer-Perlmutterfalter",
@@ -672,6 +1007,14 @@
   "de": "Mädesüß-Perlmuttfalter",
   "es": "Laurel menor",
   "pl": "Dostojka ino"
+ },
+ "Brephidium exilis": {
+  "es": "Mariposa Azul pigmea"
+ },
+ "Brevicoryne brassicae": {
+  "de": "Mehlige Kohlblattlaus",
+  "es": "Pulgón de la col",
+  "pl": "Mszyca kapuściana"
  },
  "Brintesia circe": {
   "de": "Weißer Waldportier",
@@ -686,6 +1029,19 @@
   "de": "Hellgrüne Flechteneule",
   "es": "La Verde jaspeada"
  },
+ "Burnsius albezens": {
+  "es": "Saltarina de tablero blanco"
+ },
+ "Burnsius communis": {
+  "es": "Saltarina de tablero común"
+ },
+ "Burnsius oileus": {
+  "es": "Saltarina de tablero tropical"
+ },
+ "Byturus ochraceus": {
+  "de": "Großäugiger Himbeerkäfer",
+  "pl": "Kistnik kuklikowiec"
+ },
  "Cabera exanthemata": {
   "de": "Braunstirn-Weißspanner",
   "pl": "Ciemnokres brzozowiec"
@@ -698,9 +1054,17 @@
   "de": "Pelargonien-Bläuling",
   "es": "Taladro del Geranio"
  },
+ "Calephelis nemesis": {
+  "es": "Mariposa marcas de metal fatal"
+ },
  "Callimorpha dominula": {
   "de": "Schönbär",
   "pl": "Krasopani poziomkówka"
+ },
+ "Calliphora vicina": {
+  "de": "Blaue Schmeißfliege",
+  "es": "Moscarda azul",
+  "pl": "Plujka pospolita"
  },
  "Calliptamus barbarus": {
   "de": "Costas Schönschrecke"
@@ -718,14 +1082,27 @@
   "de": "Buchen-Streckfuß",
   "pl": "szczotecznica szarawka"
  },
+ "Callophrys gryneus": {
+  "es": "Mariposa sedosa verde de Coahuila"
+ },
  "Callophrys rubi": {
   "de": "Grüner Zipfelfalter",
   "es": "Cejialba",
   "pl": "Zieleńczyk ostrężyniec"
  },
+ "Calopteron reticulatum": {
+  "es": "Padrecito con alas de red"
+ },
+ "Calopteron terminale": {
+  "es": "Padrecito cola negra"
+ },
  "Calopteryx haemorrhoidalis": {
   "de": "Bronzene Prachtlibelle",
   "es": "Damisela cobriza"
+ },
+ "Calopteryx maculata": {
+  "de": "Gefleckte Prachtlibelle",
+  "es": "Gaitero alinegro"
  },
  "Calopteryx splendens": {
   "de": "Gebänderte Prachtlibelle",
@@ -736,6 +1113,9 @@
   "de": "Blauflügel-Prachtlibelle",
   "es": "Damisela añil",
   "pl": "Świtezianka dziewica"
+ },
+ "Calosoma scrutator": {
+  "es": "Escarabajo come orugas"
  },
  "Calvia decemguttata": {
   "de": "Licht-Marienkäfer",
@@ -763,6 +1143,9 @@
  "Camponotus ligniperda": {
   "de": "Braunschwarze Rossameise",
   "pl": "Gmachówka drzewotoczna"
+ },
+ "Camponotus pennsylvanicus": {
+  "pl": "Cieśla czarna"
  },
  "Camponotus vagus": {
   "de": "Haarige Holzameise",
@@ -890,10 +1273,22 @@
   "de": "Trockenwald-Mooszünsler",
   "pl": "Wachlarzyk sosnowy"
  },
+ "Cecropterus dorantes": {
+  "es": "Saltarina común de Cola Larga"
+ },
+ "Cecropterus pylades": {
+  "es": "Saltarina de Alas Nubosas Norteña"
+ },
  "Celastrina argiolus": {
   "de": "Faulbaum-Bläuling",
   "es": "Náyade",
   "pl": "Modraszek wieszczek"
+ },
+ "Celastrina echo": {
+  "es": "Mariposa azul Mexicana"
+ },
+ "Celithemis eponina": {
+  "es": "Rayadora de Halloween"
  },
  "Celypha striana": {
   "de": "Löwenzahn-Wurzelwickler"
@@ -901,6 +1296,18 @@
  "Centrotus cornutus": {
   "de": "Dornzikade",
   "pl": "zgarb rogaty"
+ },
+ "Centruroides vittatus": {
+  "es": "Alacrán rayado"
+ },
+ "Cepaea hortensis": {
+  "de": "Garten-Bänderschnecke",
+  "pl": "Wstężyk ogrodowy"
+ },
+ "Cepaea nemoralis": {
+  "de": "Hain-Bänderschnecke",
+  "es": "Caracol moro",
+  "pl": "Wstężyk gajowy"
  },
  "Cerambyx cerdo": {
   "de": "Großer Eichenbock",
@@ -919,6 +1326,13 @@
   "de": "Berg-Marienkäfer",
   "pl": "Biedronka pokrzywianka"
  },
+ "Ceratomia undulosa": {
+  "es": "Polilla esfinge ondulada"
+ },
+ "Cerceris rybyensis": {
+  "de": "Bienenjagende Knotenwespe",
+  "pl": "Osmyk pszczolinkowiec"
+ },
  "Cercopis intermedia": {
   "de": "Rotknie-Blutzikade",
   "pl": "Krasanka krasnonóżka"
@@ -927,6 +1341,9 @@
   "de": "Blutzikade",
   "es": "Saltador rojo y negro",
   "pl": "Krasanka natrawka"
+ },
+ "Cercyonis pegala": {
+  "es": "Mariposa Ninfa común de Bosque"
  },
  "Ceriagrion tenellum": {
   "de": "Scharlachlibelle",
@@ -950,6 +1367,12 @@
   "de": "Marienprachtkäfer",
   "pl": "Miedziak sosnowiec"
  },
+ "Chalybion californicum": {
+  "es": "Avispa  azul metálico de lodo"
+ },
+ "Chaoborus punctipennis": {
+  "es": "Mosquito fantasma"
+ },
  "Charanyca trigrammica": {
   "de": "Dreilinieneule",
   "pl": "Światłówka potrójnica"
@@ -959,9 +1382,20 @@
   "es": "Bajá",
   "pl": "Piękniś sułtanek"
  },
+ "Charidotella sexpunctata": {
+  "es": "Escarabajo tortuga de oro"
+ },
  "Cheilosia illustrata": {
   "de": "Bunte Erzschwebfliege",
   "pl": "Wyrówka włochata"
+ },
+ "Cheiracanthium mildei": {
+  "de": "Hausdornfinger",
+  "es": "Araña amarilla de saco",
+  "pl": "Kolczak śródziemnomorski"
+ },
+ "Chelinidea vittiger": {
+  "es": "Chinche de los cactos"
  },
  "Chiasmia clathrata": {
   "de": "Gitterspanner",
@@ -974,6 +1408,21 @@
  "Chilocorus renipustulatus": {
   "de": "Nierenfleckiger Kugelmarienkäfer",
   "pl": "Okrajka okrągłoplamka"
+ },
+ "Chinavia hilaris": {
+  "es": "Chinche verde apestosa"
+ },
+ "Chioides albofasciatus": {
+  "es": "Saltarina de Cola larga de banda blanca"
+ },
+ "Chloridea virescens": {
+  "es": "Polilla del tabaco"
+ },
+ "Chlorochlamys chloroleucaria": {
+  "es": "Polilla zarzamora"
+ },
+ "Chlorochroa ligata": {
+  "es": "Chinche conchuela"
  },
  "Chloroclysta siterata": {
   "de": "Olivgrüner Bindenspanner",
@@ -990,6 +1439,9 @@
  "Chlorophorus varius": {
   "de": "Variabler Widderbock",
   "pl": "Tryk klonowiec"
+ },
+ "Chlosyne lacinia": {
+  "es": "Mariposa de parche bordeado"
  },
  "Chorthippus albomarginatus": {
   "de": "Weißrandiger Grashüpfer",
@@ -1009,9 +1461,15 @@
   "de": "Wiesengrashüpfer",
   "pl": "Konik osiodłany"
  },
+ "Chortophaga viridifasciata": {
+  "es": "Chapulín verde rayado"
+ },
  "Chrysochraon dispar": {
   "de": "Große Goldschrecke",
   "pl": "Złotawek nieparek"
+ },
+ "Chrysodeixis includens": {
+  "es": "Falso medidor de la soya"
  },
  "Chrysolina americana": {
   "de": "Rosmarin-Blattkäfer",
@@ -1021,6 +1479,10 @@
  "Chrysolina bankii": {
   "es": "Crisomélido de Bank",
   "pl": "Złotka brązówka"
+ },
+ "Chrysolina herbacea": {
+  "de": "Grüner Minzen-Blattkäfer",
+  "pl": "Złotka miętówka"
  },
  "Chrysolina polita": {
   "de": "Geglätteter Blattkäfer",
@@ -1033,6 +1495,13 @@
  "Chrysopa perla": {
   "de": "Grünes Perlenauge",
   "pl": "złotook większy"
+ },
+ "Chrysoperla carnea": {
+  "de": "Gemeine Florfliege",
+  "pl": "Złotook zwyczajny"
+ },
+ "Chrysoperla rufilabris": {
+  "es": "Crisopa de labios rojos"
  },
  "Chrysoteuchia culmella": {
   "de": "Rispengraszünsler",
@@ -1053,18 +1522,34 @@
  },
  "Cicindela campestris": {
   "de": "Feld-Sandlaufkäfer",
+  "es": "Cicindela Campestre",
   "pl": "trzyszcz polny"
  },
  "Cicindela hybrida": {
   "de": "Dünen-Sandlaufkäfer",
   "pl": "Trzyszcz piaskowy"
  },
+ "Cicindela sexguttata": {
+  "de": "Sechspunktiger Sandlaufkäfer"
+ },
  "Cilix glaucata": {
   "de": "Weißer Sichelflügler",
   "pl": "Bodlica sinica"
  },
+ "Cimex lectularius": {
+  "de": "Bettwanze",
+  "es": "Chinche de cama",
+  "pl": "Pluskwa domowa"
+ },
  "Clepsis consimilana": {
   "de": "Ligusterwickler"
+ },
+ "Clepsis peritana": {
+  "es": "Polilla de jardín"
+ },
+ "Cloeon dipterum": {
+  "de": "Fliegenhaft",
+  "pl": "Murzyłka dwuskrzydła"
  },
  "Clogmia albipunctata": {
   "de": "Weißpunktierte Schmetterlingsmücke",
@@ -1088,6 +1573,9 @@
   "de": "Echter Widderbock",
   "es": "Escarabajo avispa",
   "pl": "Biegowiec osowaty"
+ },
+ "Coccidae": {
+  "es": "Escamas blandas"
  },
  "Coccinella septempunctata": {
   "de": "Siebenpunkt-Marienkäfer",
@@ -1123,6 +1611,9 @@
   "es": "Ninfa Perlada",
   "pl": "strzępotek perełkowiec"
  },
+ "Coenonympha california": {
+  "es": "Mariposa Ninfa común de California"
+ },
  "Coenonympha glycerion": {
   "de": "Rotbraunes Wiesenvögelchen",
   "es": "Ocelada uniforme",
@@ -1133,10 +1624,19 @@
   "es": "Ocelada común",
   "pl": "strzępotek ruczajnik"
  },
+ "Coleomegilla maculata": {
+  "es": "Catarinita rosa manchada"
+ },
  "Colias crocea": {
   "de": "Postillon",
   "es": "Colias común",
   "pl": "Szlaczkoń sylwetnik"
+ },
+ "Colias eurytheme": {
+  "es": "Mariposa azufre naranja"
+ },
+ "Colias philodice": {
+  "es": "Mariposa azufre nublada Americana"
  },
  "Colletes cunicularius": {
   "de": "Frühlings-Seidenbiene",
@@ -1151,6 +1651,9 @@
   "de": "Haseleule",
   "pl": "Połacica leszczynówka"
  },
+ "Colonus sylvanus": {
+  "es": "Araña saltarina de dos líneas"
+ },
  "Colostygia pectinataria": {
   "de": "Prachtgrüner Bindenspanner",
   "pl": "Paśnik zieleniak"
@@ -1158,6 +1661,9 @@
  "Colotois pennaria": {
   "de": "Federfühler-Herbstspanner",
   "pl": "mrzonka piórkowąs"
+ },
+ "Condylostylus longicornis": {
+  "es": "Mosca verde patona"
  },
  "Conistra vaccinii": {
   "de": "Heidelbeer-Wintereule",
@@ -1185,6 +1691,14 @@
   "de": "Zimtwanze",
   "pl": "Glinik lulkarz"
  },
+ "Cornu aspersum": {
+  "de": "Gefleckte Weinbergschnecke",
+  "es": "Caracol europeo de jardín",
+  "pl": "Ślimak szary"
+ },
+ "Corydalus cornutus": {
+  "es": "Mosca de pescar oriental"
+ },
  "Corythucha arcuata": {
   "de": "Eichennetzwanze",
   "pl": "Prześwietlik dębowy"
@@ -1207,6 +1721,9 @@
   "es": "Polilla taladro rojo",
   "pl": "trociniarka czerwica"
  },
+ "Cotinis mutabilis": {
+  "es": "Mayate esmeralda"
+ },
  "Crambus lathoniellus": {
   "de": "Hain-Graszünsler",
   "pl": "Wachlarzyk natrawny"
@@ -1227,6 +1744,15 @@
   "de": "Kippleib-Ameise",
   "es": "Fraile"
  },
+ "Crepidodera aurata": {
+  "de": "Weiden-Erdfloh",
+  "pl": "Łozówka złotawa"
+ },
+ "Crioceris asparagi": {
+  "de": "Gemeines Spargelhähnchen",
+  "es": "Críocero del Espárrago",
+  "pl": "Poskrzypka szparagowa"
+ },
  "Crocallis elinguaria": {
   "de": "Heller Schmuckspanner",
   "pl": "głazik nacierniak"
@@ -1240,14 +1766,36 @@
   "de": "Dunkelgrüne Flechteneule",
   "pl": "Porostnica glonówka"
  },
+ "Cryptocephalus sericeus": {
+  "de": "Seidiger Fallkäfer",
+  "pl": "Zmróżka złotawa"
+ },
  "Cteniopus sulphureus": {
   "de": "Schwefelkäfer",
   "pl": "Grzebyczak żółtawy"
+ },
+ "Ctenocephalides felis": {
+  "de": "Katzenfloh",
+  "es": "Pulga de gato",
+  "pl": "Pchła kocia"
+ },
+ "Ctenolepisma longicaudatum": {
+  "de": "Papierfischchen",
+  "es": "Pececillo de plata gris",
+  "pl": "Rybik długoogonowy"
  },
  "Cucullia verbasci": {
   "de": "Königskerzen-Mönch",
   "es": "Polilla de la gordolobo",
   "pl": "Kapturnica dziewannówka"
+ },
+ "Culex pipiens": {
+  "de": "Gemeine Stechmücke",
+  "es": "Mosquito casero",
+  "pl": "Komar brzęczący"
+ },
+ "Culiseta annulata": {
+  "de": "Ringelmücke"
  },
  "Cupido minimus": {
   "de": "Zwerg-Bläuling",
@@ -1262,6 +1810,9 @@
   "de": "Rotklee-Bläuling",
   "es": "Semiargus",
   "pl": "Modraszek semiargus"
+ },
+ "Cycloneda sanguinea": {
+  "es": "Catarina sin manchas"
  },
  "Cyclophora annularia": {
   "de": "Ahorn-Gürtelpuppenspanner",
@@ -1315,6 +1866,24 @@
   "es": "Araña de Tela Carpa Tropical",
   "pl": "Namiotowiec opuncjowy"
  },
+ "Daktulosphaira vitifoliae": {
+  "de": "Reblaus",
+  "es": "Filoxera de la vid",
+  "pl": "Filoksera winiec"
+ },
+ "Danaus gilippus": {
+  "es": "Mariposa reina"
+ },
+ "Danaus plexippus": {
+  "es": "Mariposa monarca",
+  "pl": "Danaid wędrowny"
+ },
+ "Darapsa myron": {
+  "es": "Polilla esfinge de enredadera"
+ },
+ "Dasymutilla occidentalis": {
+  "pl": "Aksamitka jadowita"
+ },
  "Dasypoda hirtipes": {
   "de": "Dunkelfransige Hosenbiene",
   "pl": "obrostka letnia"
@@ -1322,6 +1891,9 @@
  "Dasysyrphus albostriatus": {
   "de": "Gestreifte Waldschwebfliege",
   "pl": "Mszycznik jodełkowany"
+ },
+ "Datana integerrima": {
+  "es": "Gusano de la hoja del nogal"
  },
  "Decticus albifrons": {
   "de": "Südlicher Warzenbeißer",
@@ -1365,6 +1937,35 @@
   "de": "Rote Weichwanze",
   "pl": "Błyszczek elegancik"
  },
+ "Dermacentor reticulatus": {
+  "de": "Wiesenzecke",
+  "pl": "Kleszcz łąkowy"
+ },
+ "Dermacentor variabilis": {
+  "de": "Amerikanische Hundezecke",
+  "es": "Garrapata americana de perro",
+  "pl": "Kleszcz łąkowy"
+ },
+ "Deroceras laeve": {
+  "de": "Wasserschnegel",
+  "es": "Babosa de pantano",
+  "pl": "Pomrowik mały"
+ },
+ "Deroceras reticulatum": {
+  "de": "Genetzte Ackerschnecke",
+  "es": "Babosa gris de jardín",
+  "pl": "Pomrowik plamisty"
+ },
+ "Diabrotica balteata": {
+  "es": "Escarabajo de bandas del pepino"
+ },
+ "Diabrotica undecimpunctata": {
+  "es": "Doradilla"
+ },
+ "Diabrotica virgifera": {
+  "de": "Westlicher Maiswurzelbohrer",
+  "pl": "Stonka kukurydziana"
+ },
  "Diachrysia chrysitis": {
   "de": "Messingeule",
   "pl": "Błyszczka spiżówka"
@@ -1381,6 +1982,9 @@
   "de": "Gelbbindiger Schwarzkäfer",
   "pl": "borzewka"
  },
+ "Diapheromera femorata": {
+  "es": "Insecto palo norteño"
+ },
  "Diaphora mendica": {
   "de": "Graubär",
   "pl": "Misiówka gołotka"
@@ -1389,9 +1993,16 @@
   "de": "Wegerich-Erdeule",
   "pl": "Rolnica malinówka"
  },
+ "Diastictis fracturalis": {
+  "es": "Polilla hocicuda fracturada"
+ },
  "Dicranopalpus ramosus": {
   "de": "Streckfuß",
   "pl": "Gałęziak"
+ },
+ "Dilophus febrilis": {
+  "de": "Dunkelflügelige Haarmücke",
+  "pl": "Leniec czarny"
  },
  "Dinoptera collaris": {
   "de": "Blauschwarzer Kugelhalsbock",
@@ -1401,10 +2012,26 @@
   "de": "Gemeine Habichtsfliege",
   "pl": "Pędźka szklistoskrzydła"
  },
+ "Dione moneta": {
+  "es": "Mariposa pasionaria"
+ },
+ "Dione vanillae": {
+  "es": "Mariposa pasionaria motas blancas"
+ },
+ "Dioprosopa clavata": {
+  "es": "Mosca flotadora de cuatro manchas"
+ },
+ "Dioryctria abietella": {
+  "de": "Fichtenzapfenzünsler",
+  "pl": "Szyszeń pospolity"
+ },
  "Diplolepis rosae": {
   "de": "Gemeine Rosengallwespe",
   "es": "gallarita del rosal",
   "pl": "szypszyniec różany"
+ },
+ "Disclisioprocta stellata": {
+  "es": "Palomilla de la Buganvilia"
  },
  "Distoleon tetragrammicus": {
   "de": "Vierfleckige Ameisenjungfer"
@@ -1417,9 +2044,28 @@
   "de": "Vierpunktameise",
   "pl": "Nadrzewnica czteroplamka"
  },
+ "Dolichovespula arenaria": {
+  "es": "Avispa chaqueta amarilla de altura común"
+ },
+ "Dolichovespula maculata": {
+  "es": "Avispón de cara blanca"
+ },
  "Dolichovespula media": {
   "de": "Mittlere Wespe",
   "pl": "Osa średnia"
+ },
+ "Dolichovespula saxonica": {
+  "de": "Sächsische Wespe",
+  "pl": "Osa saksońska"
+ },
+ "Dolomedes albineus": {
+  "es": "Araña pescadora de banda blanca"
+ },
+ "Dolomedes tenebrosus": {
+  "es": "Araña pescadora oscura"
+ },
+ "Dolomedes triton": {
+  "es": "Araña pescadora"
  },
  "Dolycoris baccarum": {
   "de": "Beerenwanze",
@@ -1435,13 +2081,38 @@
   "de": "Heller Sichelflügler",
   "pl": "Wycinka sierpianka"
  },
+ "Drosophila melanogaster": {
+  "de": "Schwarzbäuchige Taufliege",
+  "es": "Mosca del vinagre",
+  "pl": "Wywilżna karłowata"
+ },
+ "Drosophila suzukii": {
+  "de": "Kirschessigfliege",
+  "es": "Mosca del vinagre de alas manchadas",
+  "pl": "Wywilżna plamoskrzydła"
+ },
+ "Dryas iulia": {
+  "de": "Julia",
+  "es": "Mariposa Julia"
+ },
+ "Dryocampa rubicunda": {
+  "es": "Polilla Rosada del Arce"
+ },
  "Dryophilocoris flavoquadrimaculatus": {
   "de": "Vierfleck-Weichwanze",
   "pl": "Raptun mszycołów"
  },
+ "Dynastes tityus": {
+  "es": "Escarabajo unicornio"
+ },
  "Dypterygia scabriuscula": {
   "de": "Dunkle Knötericheule",
   "pl": "Napleczka szczawnica"
+ },
+ "Dysdera crocata": {
+  "de": "Großer Asseljäger",
+  "es": "Araña caza cochinillas",
+  "pl": "Komórczak okazały"
  },
  "Dysgonia algira": {
   "de": "Brombeereule",
@@ -1452,9 +2123,18 @@
   "de": "Möndchenflecken-Bindenspanner",
   "pl": "Paśnik obcinek"
  },
+ "Dythemis velox": {
+  "es": "Rayadora vigilante veloz"
+ },
+ "Eacles imperialis": {
+  "es": "Polilla Imperial"
+ },
  "Ebrechtella tricuspidata": {
   "de": "Grüne Blattkrabbenspinne",
   "pl": "Krabek"
+ },
+ "Echinargus isola": {
+  "es": "Mariposa Azul del mezquite"
  },
  "Ecliptopera silaceata": {
   "de": "Braunleibiger Springkrautspanner",
@@ -1534,6 +2214,10 @@
   "es": "Polilla pluma comun",
   "pl": "piórolotek zwyczajny"
  },
+ "Empis livida": {
+  "de": "Helle Tanzfliege",
+  "pl": "Wójek żółtaczek"
+ },
  "Empis tessellata": {
   "de": "Gewürfelte Tanzfliege",
   "pl": "Wójek okazały"
@@ -1543,10 +2227,25 @@
   "es": "mantis palo",
   "pl": "Modliszka śródziemnomorska"
  },
+ "Enallagma basidens": {
+  "es": "Azulilla de estanque de franja doble"
+ },
+ "Enallagma carunculatum": {
+  "es": "Azulilla del tule"
+ },
+ "Enallagma civile": {
+  "es": "Azulilla de estanque común"
+ },
  "Enallagma cyathigerum": {
   "de": "Gemeine Becherjungfer",
   "es": "Agrion Enallagma",
   "pl": "nimfa stawowa"
+ },
+ "Enallagma exsulans": {
+  "es": "Azulilla de estanque del Este"
+ },
+ "Enallagma signatum": {
+  "es": "Azulilla de estanque naranja"
  },
  "Endomychus coccineus": {
   "de": "Scharlachroter Stäublingskäfer",
@@ -1567,6 +2266,14 @@
   "de": "Eschen-Zackenrandspanner",
   "pl": "Latalec najesioniak"
  },
+ "Enoplognatha ovata": {
+  "de": "Gemeine Kugelspinne",
+  "es": "Araña rayos de dulce",
+  "pl": "Zawijak żółtawy"
+ },
+ "Epargyreus clarus": {
+  "es": "Saltarina gota de plata Norteña"
+ },
  "Ephemera danica": {
   "de": "Große Eintagsfliege",
   "es": "Mosca de Mayo",
@@ -1575,6 +2282,9 @@
  "Ephippiger diurnus": {
   "de": "Westliche Sattelschrecke",
   "es": "Chicharra alicorta"
+ },
+ "Epiaeschna heros": {
+  "es": "Zurcidora de pantano"
  },
  "Epiphyas postvittana": {
   "de": "Australischer Apfelwickler",
@@ -1593,6 +2303,12 @@
   "es": "Mosca cernidora",
   "pl": "bzyg prążkowany"
  },
+ "Epitheca cynosura": {
+  "es": "Libélula esmeralda"
+ },
+ "Epitheca princeps": {
+  "es": "Libélula esmeralda príncipe"
+ },
  "Erannis defoliaria": {
   "de": "Großer Frostspanner",
   "pl": "zimowek ogołotniak"
@@ -1601,8 +2317,12 @@
   "de": "Große Winkelspinne",
   "pl": "Kątnik większy"
  },
+ "Eratigena duellica": {
+  "pl": "Kątnik olbrzymi"
+ },
  "Erebia aethiops": {
   "de": "Graubindiger Mohrenfalter",
+  "es": "Erebia Clara de Esper",
   "pl": "górówka medea"
  },
  "Erebia euryale": {
@@ -1617,6 +2337,9 @@
  "Erebia medusa": {
   "de": "Rundaugen-Mohrenfalter",
   "pl": "górówka meduza"
+ },
+ "Eriophora ravilla": {
+  "es": "Araña tropical de tela orbicular"
  },
  "Eriophyes tiliae": {
   "de": "Lindengallmilbe",
@@ -1651,10 +2374,34 @@
   "es": "Mosca Abeja",
   "pl": "Gnojka wytrwała"
  },
+ "Erynnis baptisiae": {
+  "es": "Saltarina índigo de alas oscuras"
+ },
+ "Erynnis funeralis": {
+  "es": "Saltarina de alas oscuras de manchas pálidas"
+ },
+ "Erynnis juvenalis": {
+  "es": "Saltarina de alas oscuras de manchas blancas"
+ },
  "Erynnis tages": {
   "de": "Kronwicken-Dickkopffalter",
   "es": "Cervantes",
   "pl": "powszelatek brunatek"
+ },
+ "Erynnis tristis": {
+  "es": "Saltarina de alas oscuras triste"
+ },
+ "Erythemis collocata": {
+  "es": "Rayadora espinosa del oeste"
+ },
+ "Erythemis simplicicollis": {
+  "es": "Rayadora espinosa del este"
+ },
+ "Erythrodiplax berenice": {
+  "es": "Rayadora de la costa"
+ },
+ "Erythrodiplax umbrata": {
+  "es": "Rayadora de bandas negras"
  },
  "Erythromma lindenii": {
   "de": "Pokaljungfer",
@@ -1671,11 +2418,23 @@
   "es": "Agrion de ojos rojos",
   "pl": "Oczobarwnica mniejsza"
  },
+ "Estigmene acrea": {
+  "es": "Polilla blanca de salares"
+ },
  "Ethmia bipunctella": {
   "de": "Natternkopf-Grasminiermotte"
  },
+ "Euborellia annulipes": {
+  "es": "Tijerilla de patas anilladas"
+ },
+ "Euchaetes egle": {
+  "es": "Polilla tigre del algodoncillo"
+ },
  "Euchorthippus declivus": {
   "de": "Gewöhnlicher Dickkopf-Grashüpfer"
+ },
+ "Euchromius ocellea": {
+  "pl": "Eukolorek oczaty"
  },
  "Euclidia glyphica": {
   "de": "Braune Tageule",
@@ -1689,9 +2448,15 @@
   "de": "Kleiner Grauzünsler",
   "pl": "Mietliczka znaczona"
  },
+ "Eumaeus atala": {
+  "es": "Mariposa sedosa de las cícadas de Florida"
+ },
  "Eumodicogryllus bordigalensis": {
   "de": "Südliche Grille",
   "pl": "Świerszcz południowy"
+ },
+ "Eumorpha pandorus": {
+  "es": "Polilla esfinge pandora"
  },
  "Eupeodes corollae": {
   "de": "Gemeine Feldschwebfliege",
@@ -1701,10 +2466,20 @@
   "de": "Mondfleck-Feldschwebfliege",
   "pl": "Bzyg lustrzyk"
  },
+ "Eupeodes volucris": {
+  "es": "Mosca flotadora de cola larga"
+ },
  "Euphydryas aurinia": {
   "de": "Skabiosen-Scheckenfalter",
   "es": "Doncella de Ondas Rojas",
   "pl": "przeplatka aurinia"
+ },
+ "Euphydryas chalcedona": {
+  "es": "Mariposa parche rojo"
+ },
+ "Eupithecia abbreviata": {
+  "de": "Eichen-Blütenspanner",
+  "pl": "Grotnik skrótnik"
  },
  "Eupithecia centaureata": {
   "de": "Mondfleckiger Blütenspanner",
@@ -1713,6 +2488,10 @@
  "Eupithecia icterata": {
   "de": "Schafgarben-Blütenspanner",
   "pl": "Grotnik wrotyczak"
+ },
+ "Eupithecia vulgata": {
+  "de": "Falllaub-Blütenspanner",
+  "pl": "Grotnik pospolity"
  },
  "Euplagia quadripunctaria": {
   "de": "Russischer Bär",
@@ -1731,6 +2510,21 @@
  "Eupsilia transversa": {
   "de": "Satellit-Wintereule",
   "pl": "Zimsterla bukówka"
+ },
+ "Euptoieta claudia": {
+  "es": "Mariposa organillo oscura"
+ },
+ "Euptoieta hegesia": {
+  "es": "Mariposa organillo clara"
+ },
+ "Eurema daira": {
+  "es": "Mariposa Amarilla Barrada"
+ },
+ "Eurema lisa": {
+  "es": "Mariposa amarilla pequeña"
+ },
+ "Eurema nicippe": {
+  "es": "Mariposa dormilona naranja"
  },
  "Eurydema oleracea": {
   "de": "Kohlwanze",
@@ -1754,6 +2548,16 @@
   "es": "Chinche tortuga",
   "pl": "Żółwinek żółwik"
  },
+ "Eurytides marcellus": {
+  "de": "Zebra-Schwalbenschwanz",
+  "es": "Mariposa cometa cebra"
+ },
+ "Euschistus servus": {
+  "es": "Jumil pardo"
+ },
+ "Euschistus tristigmus": {
+  "es": "Chinche oscura"
+ },
  "Euthrix potatoria": {
   "de": "Grasglucke",
   "pl": "Barczatka napójka"
@@ -1765,6 +2569,13 @@
  "Euura proxima": {
   "de": "Weidennieren-Blattwespe",
   "pl": "listnica wierzbowa"
+ },
+ "Euura ribesii": {
+  "de": "Gelbe Stachelbeerblattwespe",
+  "pl": "Brzęczak porzeczkowy"
+ },
+ "Evania appendigaster": {
+  "es": "Avispa Bandera de Ojos Azules"
  },
  "Evarcha arcuata": {
   "de": "Dunkler Sichelspringer",
@@ -1778,9 +2589,20 @@
   "es": "Naranjitas Rabicorta",
   "pl": "Modraszek argiades"
  },
+ "Everes comyntas": {
+  "es": "Mariposa azul con cola"
+ },
  "Exochomus quadripustulatus": {
   "de": "Vierfleckiger Kugelmarienkäfer",
   "pl": "Gałecznik czteroplamek"
+ },
+ "Exosoma lusitanicum": {
+  "es": "Galeruca de los narcisos"
+ },
+ "Fannia canicularis": {
+  "de": "Kleine Stubenfliege",
+  "es": "Mosca Doméstica Menor",
+  "pl": "Zgniłówka pokojowa"
  },
  "Fasta fastuosa": {
   "de": "Prächtiger Blattkäfer",
@@ -1791,14 +2613,31 @@
   "es": "Nazarena",
   "pl": "pazik dębowiec"
  },
+ "Feltia subterranea": {
+  "es": "Polilla granulada"
+ },
  "Forficula auricularia": {
   "de": "Gemeiner Ohrwurm",
   "es": "Cortapichas",
   "pl": "Skorek pospolity"
  },
+ "Forficula dentata": {
+  "es": "Tijereta común"
+ },
+ "Formica rufa": {
+  "de": "Rote Waldameise",
+  "es": "Hormiga roja de la madera del sur",
+  "pl": "Mrówka rudnica"
+ },
  "Galeruca tanaceti": {
   "de": "Rainfarn-Blattkäfer",
   "pl": "Rozdestnica wrotyczówka"
+ },
+ "Galgula partita": {
+  "es": "Polilla de cuña"
+ },
+ "Gasteracantha cancriformis": {
+  "es": "Araña tejedora espinosa"
  },
  "Gastrophysa viridula": {
   "de": "Grüner Sauerampferkäfer",
@@ -1820,7 +2659,8 @@
   "pl": "Modraszek aleksis"
  },
  "Glyphotaelius pellucidus": {
-  "de": "Blattköcherfliege"
+  "de": "Blattköcherfliege",
+  "pl": "Wyrzynek marmurkowany"
  },
  "Gomphocerippus rufus": {
   "de": "Rote Keulenschrecke",
@@ -1850,9 +2690,15 @@
   "de": "Mattschwarzer Blütenbock",
   "pl": "Kruszynka rdzawoczułka"
  },
+ "Graphocephala coccinea": {
+  "es": "Chicharrita de bandas rojas"
+ },
  "Graphocephala fennahi": {
   "de": "Rhododendronzikade",
   "pl": "Pisogłówka różanecznikowa"
+ },
+ "Graphocephala versuta": {
+  "es": "Chicharrita de raya azul"
  },
  "Graphopsocus cruciatus": {
   "de": "Kreuztragende Rindenlaus",
@@ -1866,6 +2712,11 @@
  "Graphosoma semipunctatum": {
   "de": "Fleckige Streifenwanze",
   "pl": "Strojnica plamista"
+ },
+ "Gryllodes sigillatus": {
+  "de": "Kurzflügelgrille",
+  "es": "Grillo doméstico tropical",
+  "pl": "Świerszcz bananowy"
  },
  "Gryllotalpa gryllotalpa": {
   "de": "Europäische Maulwurfsgrille",
@@ -1892,6 +2743,17 @@
   "de": "Zahneule",
   "pl": "Piętnówka brodawnica"
  },
+ "Haematopota pluvialis": {
+  "de": "Regenbremse",
+  "pl": "Jusznica deszczowa"
+ },
+ "Halictus ligatus": {
+  "es": "Abeja de surcos"
+ },
+ "Halictus rubicundus": {
+  "de": "Rotbeinige Furchenbiene",
+  "pl": "Smuklik Rdzawonogi"
+ },
  "Halictus scabiosae": {
   "de": "Gelbbindige Furchenbiene",
   "pl": "Smuklik szerokopasy"
@@ -1900,6 +2762,9 @@
   "de": "Marmorierte Baumwanze",
   "es": "Chinche marmolada asiática",
   "pl": "Tarczówka marmurkowata"
+ },
+ "Halysidota tessellaris": {
+  "es": "Polilla pálida de Tussock"
  },
  "Halyzia sedecimguttata": {
   "de": "Sechzehnfleckiger Marienkäfer",
@@ -1918,6 +2783,10 @@
  "Harmonia quadripunctata": {
   "de": "Vierpunkt-Marienkäfer"
  },
+ "Harpalus affinis": {
+  "de": "Metallischer Schnellläufer",
+  "pl": "Dzier kruszcowy"
+ },
  "Harpalus rufipes": {
   "de": "Behaarter Erdbeersamenlaufkäfer",
   "pl": "Dzier włochaty"
@@ -1926,14 +2795,29 @@
   "de": "Eichenwanze",
   "pl": "Więźlec zmienny"
  },
+ "Harrisina americana": {
+  "es": "Polilla defoliadora de la vid"
+ },
+ "Hedone vibex": {
+  "es": "Saltarina remolino"
+ },
  "Hedya nubiferana": {
   "de": "Grauer Knospenwickler",
   "pl": "Płatkówka pstrocineczka"
+ },
+ "Heliconius charithonia": {
+  "de": "Zebrafalter",
+  "es": "Mariposa cebra de alas largas"
  },
  "Helicoverpa armigera": {
   "de": "Baumwoll-Kapseleule",
   "es": "Oruga del tomate y de la mazorca",
   "pl": "Słonecznica orężówka"
+ },
+ "Helicoverpa zea": {
+  "de": "Baumwollkapselbohrer",
+  "es": "Polilla y Gusano elotero",
+  "pl": "Słonecznica amerykańska"
  },
  "Heliophanus cupreus": {
   "de": "Kupfrige Sonnenspringspinne",
@@ -1946,6 +2830,11 @@
   "de": "Bilsenkraut-Blüteneule",
   "es": "Polilla de la paja bordeada",
   "pl": "słonecznica tarczówka"
+ },
+ "Helix pomatia": {
+  "de": "Weinbergschnecke",
+  "es": "Caracol romano",
+  "pl": "Ślimak winniczek"
  },
  "Helophilus pendulus": {
   "de": "Gemeine Sumpfschwebfliege",
@@ -1960,6 +2849,12 @@
   "es": "Esfinge abejorro de orla ancha",
   "pl": "Fruczak bujankowiec"
  },
+ "Hemaris thysbe": {
+  "es": "Polilla Esfinge Abejorro Colibrí"
+ },
+ "Hemiargus ceraunus": {
+  "es": "Mariposa átomo"
+ },
  "Hemipenthes morio": {
   "de": "Zickzack-Trauerschweber",
   "pl": "Drogosz żałobny"
@@ -1968,14 +2863,42 @@
   "de": "Gebüsch-Grünspanner",
   "pl": "miernik kreskowiak"
  },
+ "Hentzia palmarum": {
+  "es": "Saltarina rayada de mandíbulas largas"
+ },
+ "Heraclides cresphontes": {
+  "es": "Cometa gigante del Norte"
+ },
+ "Heraclides rumiko": {
+  "es": "Cometa gigante Común"
+ },
  "Hermetia illucens": {
   "de": "Schwarze Soldatenfliege",
   "es": "Mosca soldado negra"
+ },
+ "Hermeuptychia sosybius": {
+  "es": "Mariposa sátira de Carolina"
+ },
+ "Herpetogramma phaeopteralis": {
+  "es": "Palomilla oscura del pasto"
+ },
+ "Herpyllus ecclesiasticus": {
+  "es": "Araña de tierra"
  },
  "Hesperia comma": {
   "de": "Komma-Dickkopffalter",
   "es": "Dorada de Manchas Blancas",
   "pl": "karłątek klinek"
+ },
+ "Hetaerina americana": {
+  "es": "Caballito escarlata común"
+ },
+ "Heterotoma planicornis": {
+  "de": "Dickfühler-Weichwanze",
+  "pl": "Pierzak miejski"
+ },
+ "Hibana gracilis": {
+  "es": "Araña Fantasma de Jardín"
  },
  "Himacerus apterus": {
   "de": "Baumsichelwanze",
@@ -1984,6 +2907,11 @@
  "Himacerus mirmicoides": {
   "de": "Ameisen-Sichelwanze",
   "pl": "Zażartka mrówkowata"
+ },
+ "Hipparchia fagi": {
+  "de": "Großer Waldportier",
+  "es": "Banda Curva",
+  "pl": "Skalnik hermiona"
  },
  "Hipparchia fidia": {
   "es": "Festón Blanco"
@@ -1998,6 +2926,10 @@
   "es": "Satiro moreno",
   "pl": "Skalnik statilinus"
  },
+ "Hippodamia convergens": {
+  "es": "Catarina convergente",
+  "pl": "Czerwonka gromadna"
+ },
  "Hippodamia variegata": {
   "de": "Variabler Flach-Marienkäfer",
   "es": "mariquita de Adonis",
@@ -2008,6 +2940,9 @@
   "es": "Polilla casera marrona",
   "pl": "Mól nasienniczek"
  },
+ "Hogna antelucana": {
+  "es": "Araña lobo excavadora"
+ },
  "Hogna radiata": {
   "de": "Schwarzbäuchige Tarantel",
   "es": "Araña Lobo Europea"
@@ -2015,6 +2950,9 @@
  "Holocnemus pluchei": {
   "de": "Marmorzitterspinne",
   "es": "Araña de bodega jaspeada"
+ },
+ "Homalodisca vitripennis": {
+  "es": "Chicharrita de alas cristalinas"
  },
  "Homoeosoma sinuella": {
   "de": "Spitzwegerich-Zünsler"
@@ -2024,9 +2962,18 @@
   "es": "Polilla Rústica de la Vid",
   "pl": "Światłówka babczarka"
  },
+ "Hoplodrina blanda": {
+  "de": "Graubraune Staubeule"
+ },
  "Hoplodrina octogenaria": {
   "de": "Gemeine Staubeule",
   "pl": "Światłówka mysiotrzewka"
+ },
+ "Hyalophora cecropia": {
+  "es": "Polilla del guarumo"
+ },
+ "Hyalymenus tarsatus": {
+  "es": "Chinche piernas de arco"
  },
  "Hydraecia micacea": {
   "de": "Markeule",
@@ -2041,6 +2988,9 @@
   "es": "Chinche acuático",
   "pl": "Poślizg wysmukły"
  },
+ "Hylephila phyleus": {
+  "es": "Saltarina encendida"
+ },
  "Hyles euphorbiae": {
   "de": "Wolfsmilchschwärmer",
   "es": "Esfinge de la lechetrezna",
@@ -2050,6 +3000,10 @@
   "de": "Labkrautschwärmer",
   "pl": "zmrocznik przytuliak"
  },
+ "Hyles lineata": {
+  "de": "Neuweltlicher Linienschwärmer",
+  "es": "Polilla esfinge de rayas blancas"
+ },
  "Hyles livornica": {
   "de": "Linienschwärmer",
   "pl": "zmrocznik liguryjski"
@@ -2057,6 +3011,9 @@
  "Hylobius abietis": {
   "de": "Fichtenrüsselkäfer",
   "pl": "szeliniak sosnowy"
+ },
+ "Hymenia perspectalis": {
+  "es": "Polilla Manchada de la Remolacha"
  },
  "Hypena obsitalis": {
   "de": "Südwestliche Schnabeleule"
@@ -2069,12 +3026,30 @@
   "de": "Hopfen-Zünslereule",
   "pl": "Rozszczepka nosatka"
  },
+ "Hypercompe scribonia": {
+  "de": "Großer Leoparden-Bärenspinner",
+  "es": "Polilla leopardo gigante",
+  "pl": "Leopardia żarłoczna"
+ },
+ "Hyphantria cunea": {
+  "de": "Amerikanischer Webebär",
+  "es": "Gusano de Bolsa",
+  "pl": "Oprzędnica jesienna"
+ },
  "Hypomecis punctinalis": {
   "de": "Aschgrauer Baumspanner",
   "pl": "Przylepek sęczak"
  },
  "Hypsopygia costalis": {
   "de": "Heuzünsler"
+ },
+ "Icaricia acmon": {
+  "es": "Mariposa sedosa azul de California"
+ },
+ "Icerya purchasi": {
+  "de": "Australische Wollschildlaus",
+  "es": "Cochinilla australiana",
+  "pl": "Czerwiec biały"
  },
  "Idaea aversata": {
   "de": "Breitgebänderter Staudenspanner",
@@ -2120,19 +3095,40 @@
   "es": "Podalirio",
   "pl": "paź żeglarz"
  },
+ "Iridopsis defectaria": {
+  "es": "Polilla gris de sombras pardas"
+ },
  "Iris oratoria": {
   "de": "Mittelmeer-Gottesanbeterin",
+  "es": "Mantis Mediterránea",
   "pl": "Modliszka wspaniała"
+ },
+ "Ischnura cervula": {
+  "es": "Caballito pigmeo del Pacífico"
  },
  "Ischnura elegans": {
   "de": "Große Pechlibelle",
   "es": "Agrion elegante",
   "pl": "Tężnica wytworna"
  },
+ "Ischnura graellsii": {
+  "de": "Spanische Pechlibelle",
+  "es": "Azulillo de Graells"
+ },
+ "Ischnura hastata": {
+  "de": "Rätselhafte Pechlibelle",
+  "es": "Caballito pigmeo amarillo"
+ },
+ "Ischnura posita": {
+  "es": "Caballito pigmeo del Este"
+ },
  "Ischnura pumilio": {
   "de": "Kleine Pechlibelle",
   "es": "Agrion menor",
   "pl": "Tężnica mała"
+ },
+ "Ischnura ramburii": {
+  "es": "Caballito pigmeo de Rambur"
  },
  "Isoaeschna isoceles": {
   "de": "Keilflecklibelle",
@@ -2156,9 +3152,26 @@
   "es": "La garrapata de las semillas del ricino",
   "pl": "kleszcz pospolity"
  },
+ "Ixodes scapularis": {
+  "de": "Hirschzecke",
+  "es": "Garrapata de patas negras"
+ },
+ "Jadera haematoloma": {
+  "es": "Chinche de hombros rojos"
+ },
+ "Jikradia olitoria": {
+  "de": "Amerikanische Großaugenzikade"
+ },
  "Judolia cerambyciformis": {
   "de": "Gefleckter Blütenhalsbock",
   "pl": "Krępień górski"
+ },
+ "Junonia coenia": {
+  "de": "Nordamerikanisches Pfauenauge",
+  "es": "Mariposa ojo de venado común"
+ },
+ "Junonia grisea": {
+  "es": "Mariposa ojo de venado de California"
  },
  "Kleidocerys resedae": {
   "de": "Birkenwanze",
@@ -2168,6 +3181,9 @@
  "Korscheltellus lupulina": {
   "de": "Kleiner Hopfen-Wurzelbohrer",
   "pl": "Niesobka pniówka"
+ },
+ "Kricogonia lyside": {
+  "es": "Mariposa azufre guayacana"
  },
  "Lacanobia oleracea": {
   "de": "Gemüseeule",
@@ -2201,6 +3217,10 @@
   "es": "Esfinge del chopo",
   "pl": "nastrosz topolowiec"
  },
+ "Larinioides cornutus": {
+  "de": "Gewöhnliche Schilfradspinne",
+  "pl": "Krzyżak nadwodny"
+ },
  "Larinioides sclopetarius": {
   "de": "Brückenkreuzspinne",
   "es": "Araña de Puente",
@@ -2232,22 +3252,52 @@
  "Lasius emarginatus": {
   "de": "Zweifarbige Wegameise"
  },
+ "Lasius flavus": {
+  "de": "Gelbe Wiesenameise",
+  "pl": "Podziemnica zwyczajna"
+ },
  "Lasius fuliginosus": {
   "de": "Glänzendschwarze Holzameise",
   "pl": "Kartonówka zwyczajna"
+ },
+ "Lasius niger": {
+  "de": "Schwarze Wegameise",
+  "es": "Hormiga Negra de Jardín",
+  "pl": "Hurtnica pospolita"
  },
  "Laspeyria flexula": {
   "de": "Sicheleule",
   "pl": "Lasperia zatokobrzeżka"
  },
+ "Latrodectus geometricus": {
+  "de": "Braune Witwe",
+  "es": "Viuda café"
+ },
+ "Latrodectus hesperus": {
+  "de": "Westliche Schwarze Witwe",
+  "es": "Viuda negra norteña"
+ },
+ "Latrodectus mactans": {
+  "de": "Südliche Schwarze Witwe",
+  "es": "Viuda negra norteamericana",
+  "pl": "Czarna wdowa"
+ },
  "Leiobunum rotundum": {
   "de": "Braunrückenkanker",
   "pl": "Łabuń czerwonawy"
+ },
+ "Lema daturaphila": {
+  "es": "Escarabajo de tres líneas"
  },
  "Lepisma saccharinum": {
   "de": "Silberfischchen",
   "es": "Pececillo de plata",
   "pl": "Rybik cukrowy"
+ },
+ "Leptidea sinapis": {
+  "de": "Echter Tintenfleck-Weißling",
+  "es": "Esbelta Común",
+  "pl": "Wietek gorczycznik"
  },
  "Leptinotarsa decemlineata": {
   "de": "Kartoffelkäfer",
@@ -2258,6 +3308,16 @@
   "de": "Amerikanische Kiefernwanze",
   "es": "Chinche americana del pino",
   "pl": "Wtyk amerykański"
+ },
+ "Leptoglossus oppositus": {
+  "pl": "Płatonóg kasztanowy"
+ },
+ "Leptoglossus phyllopus": {
+  "es": "Chinche con cinturón"
+ },
+ "Leptoglossus zonatus": {
+  "es": "Chinche Gaucha Manchada",
+  "pl": "Płatonóg nakłuwacz"
  },
  "Leptophyes albovittata": {
   "de": "Gestreifte Zartschrecke",
@@ -2272,6 +3332,12 @@
   "de": "Graswanze",
   "pl": "Ścięga łąkowa"
  },
+ "Leptotes cassius": {
+  "es": "Mariposa Blanquiazul"
+ },
+ "Leptotes marina": {
+  "es": "Mariposa Azul marina"
+ },
  "Leptotes pirithous": {
   "de": "Kleiner Wanderbläuling",
   "es": "Gris estriada",
@@ -2280,6 +3346,12 @@
  "Leptura quadrifasciata": {
   "de": "Vierbindiger Schmalbock",
   "pl": "Baldurek pręgowany"
+ },
+ "Lerema accius": {
+  "es": "Saltarina nublada del sudeste"
+ },
+ "Lerodea eufala": {
+  "es": "Saltarina Nublada Gris"
  },
  "Lestes barbarus": {
   "de": "Südliche Binsenjungfer",
@@ -2292,11 +3364,22 @@
  },
  "Lestes sponsa": {
   "de": "Gemeine Binsenjungfer",
+  "es": "Lestes norteño",
   "pl": "Pałątka pospolita"
  },
  "Lestes virens": {
   "de": "Kleine Binsenjungfer",
+  "es": "Lestes menor",
   "pl": "Pałątka mała"
+ },
+ "Leucauge argyra": {
+  "es": "Araña de franjas blancas"
+ },
+ "Leucauge argyrobapta": {
+  "es": "Araña tejedora de huerto"
+ },
+ "Leucauge venusta": {
+  "es": "Tejedora de huertos"
  },
  "Leucorrhinia dubia": {
   "de": "Kleine Moosjungfer",
@@ -2305,6 +3388,9 @@
  },
  "Libelloides coccajus": {
   "de": "Libellen-Schmetterlingshaft"
+ },
+ "Libellula croceipennis": {
+  "es": "Rayadora neón"
  },
  "Libellula depressa": {
   "de": "Plattbauch",
@@ -2316,14 +3402,32 @@
   "es": "Libélula escasa",
   "pl": "Ważka żółta"
  },
+ "Libellula incesta": {
+  "de": "Schiefersegellibelle"
+ },
+ "Libellula luctuosa": {
+  "es": "Rayadora luctuosa"
+ },
+ "Libellula needhami": {
+  "es": "Rayadora de Needham"
+ },
+ "Libellula pulchella": {
+  "es": "Rayadora de doce manchas"
+ },
  "Libellula quadrimaculata": {
   "de": "Vierfleck",
   "es": "Libélula de 4 manchas",
   "pl": "ważka czteroplama"
  },
+ "Libellula saturata": {
+  "es": "Rayadora flameada"
+ },
  "Libythea celtis": {
   "de": "Zürgelbaumfalter",
   "es": "Repicoteada"
+ },
+ "Libytheana carinenta": {
+  "es": "Mariposa pinocho"
  },
  "Ligdia adustata": {
   "de": "Pfaffenhütchen-Harlekin",
@@ -2334,14 +3438,38 @@
   "es": "Escarabajo de las hojas",
   "pl": "Poskrzypka liliowa"
  },
+ "Limax maximus": {
+  "de": "Tigerschnegel",
+  "es": "Babosa europea tigre",
+  "pl": "Pomrów wielki"
+ },
+ "Limenitis archippus": {
+  "de": "Vizekönig",
+  "es": "Mariposa virrey"
+ },
+ "Limenitis arthemis": {
+  "es": "Mariposa almirante"
+ },
  "Limenitis camilla": {
   "de": "Kleiner Eisvogel",
   "es": "Mariposas patas de cepillo",
   "pl": "Pokłonnik kamilla"
  },
+ "Limenitis lorquini": {
+  "es": "Mariposa almirante del oeste"
+ },
  "Limenitis reducta": {
   "de": "Blauschwarzer Eisvogel",
   "es": "Ninfa de los Arroyos"
+ },
+ "Linepithema humile": {
+  "de": "Argentinische Ameise",
+  "es": "Hormiga sudamericana",
+  "pl": "Mrówka argentyńska"
+ },
+ "Linyphia triangularis": {
+  "de": "Gemeine Baldachinspinne",
+  "pl": "Osnuwik pospolity"
  },
  "Liocoris tripustulatus": {
   "de": "Gepunktete Nesselwanze",
@@ -2364,6 +3492,9 @@
   "es": "Picudo de las Malvas",
   "pl": "Kulczanka ślazówka"
  },
+ "Lochmaeus bilineata": {
+  "es": "Polilla de dos líneas"
+ },
  "Locusta migratoria": {
   "de": "Europäische Wanderheuschrecke",
   "es": "Langosta migratoria",
@@ -2377,6 +3508,25 @@
   "de": "Schattenbinden-Weißspanner",
   "pl": "Ciemnokres czeremszak"
  },
+ "Lon melane": {
+  "es": "Saltarina de la sombra"
+ },
+ "Lon zabulon": {
+  "es": "Saltarina mostaza Americana"
+ },
+ "Lophocampa argentata": {
+  "es": "Polilla tigre de manchas plateadas"
+ },
+ "Lophocampa caryae": {
+  "es": "Polilla del tigre de nogal"
+ },
+ "Lophocampa maculata": {
+  "es": "Polilla manchada de pasto"
+ },
+ "Loxosceles reclusa": {
+  "de": "Braune Einsiedlerspinne",
+  "es": "Araña violinista café norteamericana"
+ },
  "Loxostege sticticalis": {
   "de": "Rübenzünsler",
   "pl": "przezierka byliczanka"
@@ -2385,6 +3535,11 @@
   "de": "Hirschkäfer",
   "es": "Ciervo Volante",
   "pl": "Jelonek rogacz"
+ },
+ "Lucilia sericata": {
+  "de": "Goldfliege",
+  "es": "Mosca verde metálica",
+  "pl": "Padlinówka skórnica"
  },
  "Luperina testacea": {
   "de": "Lehmfarbige Graswurzeleule",
@@ -2424,13 +3579,31 @@
   "de": "Schwarzfühler-Dickleibspanner",
   "pl": "krępak nalipek"
  },
+ "Lycorma delicatula": {
+  "de": "Gepunktete Laternenträgerzikade",
+  "es": "Chinche linterna manchada"
+ },
  "Lygaeus equestris": {
   "de": "Ritterwanze",
   "pl": "Zwiniec rycerzyk"
  },
+ "Lygaeus turcicus": {
+  "es": "Chinche falsa del algodoncillo"
+ },
  "Lygistopterus sanguineus": {
   "de": "Rüssel-Rotdeckenkäfer",
   "pl": "Karmazynek szkarłatny"
+ },
+ "Lygus lineolaris": {
+  "es": "Chinche opaca de las plantas"
+ },
+ "Lygus pratensis": {
+  "de": "Gemeine Wiesenwanze",
+  "pl": "Zmienik ziemniaczak"
+ },
+ "Lygus rugulipennis": {
+  "de": "Behaarte Wiesenwanze",
+  "pl": "Zmienik lucernowiec"
  },
  "Lymantria dispar": {
   "de": "Schwammspinner",
@@ -2446,9 +3619,15 @@
   "es": "Mayor cigarra común",
   "pl": "Piewik wielkogłowy"
  },
+ "Lyssomanes viridis": {
+  "es": "Araña saltarina verde enmascarada"
+ },
  "Lythria purpuraria": {
   "de": "Knöterich-Purpurspanner",
   "pl": "Sudamek purpurek"
+ },
+ "Macaria aemulataria": {
+  "es": "Polilla angulada"
  },
  "Macaria alternata": {
   "de": "Dunkelgrauer Eckflügelspanner",
@@ -2471,14 +3650,29 @@
   "de": "Bergblattwespe",
   "pl": "Brosznica jeżynówka"
  },
+ "Macrosiphum rosae": {
+  "de": "Große Rosenblattlaus",
+  "es": "Pulgón rojo del rosal",
+  "pl": "Mszyca różano-szczeciowa"
+ },
  "Macrothylacia rubi": {
   "de": "Brombeerspinner",
   "es": "Polilla de la zarzamora",
   "pl": "barczatka malinówka"
  },
+ "Maevia inclemens": {
+  "es": "Saltarina rayada de dos colores"
+ },
  "Malachius bipustulatus": {
   "de": "Zweifleckiger Zipfelkäfer",
   "pl": "Bęblik dwuplamek"
+ },
+ "Malacosoma californica": {
+  "es": "Polilla de tienda del oeste"
+ },
+ "Malacosoma castrensis": {
+  "de": "Wolfsmilch-Ringelspinner",
+  "pl": "Barczatka wilczomleczówka"
  },
  "Malacosoma neustria": {
   "de": "Ringelspinner",
@@ -2488,8 +3682,19 @@
   "de": "Kohleule",
   "pl": "piętnówka kapustnica"
  },
+ "Manduca quinquemaculatus": {
+  "es": "Polilla halcón de cinco manchas"
+ },
+ "Manduca rustica": {
+  "es": "Esfinge Rústica"
+ },
+ "Manduca sexta": {
+  "de": "Tabakschwärmer",
+  "es": "Polilla del cuerno del tabaco"
+ },
  "Mangora acalypha": {
-  "de": "Streifenkreuzspinne"
+  "de": "Streifenkreuzspinne",
+  "pl": "Mangora"
  },
  "Maniola jurtina": {
   "de": "Großes Ochsenauge",
@@ -2504,6 +3709,9 @@
   "de": "Rindenspringspinne",
   "pl": "Rozciągnik mchuś"
  },
+ "Mecaphesa asperata": {
+  "es": "Araña cangrejo norteña"
+ },
  "Meconema meridionale": {
   "de": "Südliche Eichenschrecke",
   "pl": "Nadrzewek południowy"
@@ -2515,6 +3723,13 @@
  "Mecostethus parapleurus": {
   "de": "Lauchschrecke",
   "pl": "Naboczeń"
+ },
+ "Megacyllene robiniae": {
+  "es": "Barrenador de la falsa acacia"
+ },
+ "Megalopyge opercularis": {
+  "de": "Südliche Flanellmotte",
+  "es": "Polilla de franela"
  },
  "Melanargia galathea": {
   "de": "Schachbrettfalter",
@@ -2532,9 +3747,29 @@
  "Melanocoryphus albomaculatus": {
   "de": "Weißpunkt-Bodenwanze"
  },
+ "Melanoplus bivittatus": {
+  "es": "Chapulín rayado"
+ },
+ "Melanoplus differentialis": {
+  "es": "Chapulín diferencial",
+  "pl": "Szarańcza północnoamerykańska"
+ },
+ "Melanoplus femurrubrum": {
+  "es": "Chapulín de patas rojas"
+ },
+ "Melanoplus sanguinipes": {
+  "es": "Chapulín migratorio menor"
+ },
+ "Melanostoma mellinum": {
+  "de": "Glänzende Schwarzkopf-Schwebfliege",
+  "pl": "Czernich ugorowy"
+ },
  "Melanostoma scalare": {
   "de": "Matte Schwarzkopfschwebfliege",
   "pl": "Czernich łąkowy"
+ },
+ "Melipotis indomita": {
+  "es": "Polilla indomable"
  },
  "Meliscaeva auricollis": {
   "de": "Goldhalsschwebfliege",
@@ -2544,6 +3779,10 @@
   "de": "Wachtelweizen-Scheckenfalter",
   "es": "Doncella Atalía",
   "pl": "Przeplatka atalia"
+ },
+ "Melitaea celadussa": {
+  "de": "Südwestlicher Wachtelweizen-Scheckenfalter",
+  "es": "Doncella Meridional"
  },
  "Melitaea cinxia": {
   "de": "Wegerich-Scheckenfalter",
@@ -2565,6 +3804,10 @@
   "es": "Doncella Mayor",
   "pl": "przeplatka febe"
  },
+ "Mellinus arvensis": {
+  "de": "Kotwespe",
+  "pl": "Miodwa łąkowa"
+ },
  "Meloe proscarabaeus": {
   "de": "Schwarzblauer Ölkäfer",
   "pl": "Oleica krówka"
@@ -2579,6 +3822,9 @@
   "es": "Escarabajo Sanjuanero",
   "pl": "chrabąszcz majowy"
  },
+ "Menemerus bivittatus": {
+  "es": "Araña saltarina gris de pared"
+ },
  "Menemerus semilimbatus": {
   "de": "Halbeingefasster Springer",
   "es": "Araña atrapamoscas del Mediterráneo"
@@ -2589,6 +3835,10 @@
  "Merodon equestris": {
   "de": "Gemeine Narzissenschwebfliege",
   "pl": "Pobzyga cebularz"
+ },
+ "Mesapamea secalis": {
+  "de": "Getreide-Halmeule",
+  "pl": "Sówka żytnica"
  },
  "Mesembrina meridiana": {
   "de": "Rinderfliege",
@@ -2603,12 +3853,34 @@
   "es": "Hormiga Granera",
   "pl": "Mrówka żniwiarka"
  },
+ "Mestra amymone": {
+  "es": "Mariposa blanca de borde anaranjado"
+ },
+ "Metaltella simoni": {
+  "es": "Araña tejedora sudamericana"
+ },
  "Metcalfa pruinosa": {
   "de": "Bläulingszikade"
  },
  "Metellina merianae": {
   "de": "Kleine Höhlenspinne",
   "pl": "Czaik jaskiniowy"
+ },
+ "Metellina segmentata": {
+  "de": "Herbstspinne",
+  "pl": "Czaik jesienny"
+ },
+ "Micrathena gracilis": {
+  "es": "Araña de panza espinosa"
+ },
+ "Micrathena sagittata": {
+  "es": "Araña punta de flecha"
+ },
+ "Microcentrum retinerve": {
+  "es": "Esperanza de alas angulares menores"
+ },
+ "Microcentrum rhombifolium": {
+  "es": "Esperanza de alas angulares mayor"
  },
  "Micrommata ligurina": {
   "de": "Ligurische Huschspinne",
@@ -2621,6 +3893,9 @@
  "Mikiola fagi": {
   "de": "Buchengallmücke",
   "pl": "pryszczarek bukowiec"
+ },
+ "Milesia virginiensis": {
+  "es": "Mosca gigante de la fruta"
  },
  "Miltochrista miniata": {
   "de": "Rosen-Flechtenbärchen",
@@ -2649,6 +3924,12 @@
   "es": "Araña camuflada de las flores",
   "pl": "kwietnik"
  },
+ "Misumenoides formosipes": {
+  "es": "Araña cangrejo de banda blanca"
+ },
+ "Misumessus oblongus": {
+  "es": "Araña cangrejo verde"
+ },
  "Mitopus morio": {
   "de": "Gemeiner Gebirgsweberknecht",
   "pl": "Mitek pstry"
@@ -2661,6 +3942,11 @@
   "de": "Bäckerbock",
   "pl": "Żerdzianka sosnówka"
  },
+ "Monomorium pharaonis": {
+  "de": "Pharaoameise",
+  "es": "Hormiga faraón",
+  "pl": "Mrówka faraona"
+ },
  "Mononychus punctumalbum": {
   "de": "Weißpunktiger Schwertlilienrüssler",
   "pl": "Jednorek kosaćcowy"
@@ -2668,6 +3954,14 @@
  "Mormo maura": {
   "de": "Schwarzes Ordensband",
   "pl": "straszka"
+ },
+ "Murgantia histrionica": {
+  "es": "Chinche arlequín"
+ },
+ "Musca domestica": {
+  "de": "Stubenfliege",
+  "es": "Mosca doméstica",
+  "pl": "Mucha domowa"
  },
  "Myathropa florea": {
   "de": "Totenkopfschwebfliege",
@@ -2685,6 +3979,10 @@
   "es": "Saltamontes Moteado",
   "pl": "Pałkowiak plamisty"
  },
+ "Myrmica rubra": {
+  "de": "Rote Gartenameise",
+  "pl": "Wścieklica zwyczajna"
+ },
  "Mystacides longicornis": {
   "pl": "Orzęsica długoroga"
  },
@@ -2696,6 +3994,10 @@
   "de": "Kapuzen-Graseule",
   "pl": "Mokradlica rdzawka"
  },
+ "Mythimna impura": {
+  "de": "Stumpfflügel-Graseule",
+  "pl": "Mokradlica bezwstydniczka"
+ },
  "Mythimna pallens": {
   "de": "Bleiche Graseule",
   "pl": "Mokradlica blednica"
@@ -2705,8 +4007,19 @@
   "es": "Palomilla delcada",
   "pl": "Mokradlica żółtawa"
  },
+ "Myzus persicae": {
+  "es": "Pulgón verde del durazno",
+  "pl": "Mszyca brzoskwiniowo-ziemniaczana"
+ },
  "Nagusta goedelii": {
   "de": "Gödels Raubwanze"
+ },
+ "Nathalis iole": {
+  "es": "Mariposa azufre elegante"
+ },
+ "Nebria brevicollis": {
+  "de": "Gewöhnlicher Dammläufer",
+  "pl": "Lesz truskawczak"
  },
  "Nemobius sylvestris": {
   "de": "Waldgrille",
@@ -2717,18 +4030,60 @@
   "de": "Gelbband-Langhornmotte",
   "pl": "Wąsateczka zawilczaneczka"
  },
+ "Nemophora metallica": {
+  "de": "Witwenblumen-Langhornfalter",
+  "pl": "Wąsateczka lśniaczek"
+ },
+ "Nemoria bistriaria": {
+  "es": "Polilla verde esmeralda"
+ },
+ "Neoconocephalus triops": {
+  "es": "Esperanza cabeza de cono"
+ },
  "Neoscona adianta": {
   "de": "Heideradspinne",
   "pl": "Potul kłosowiec"
+ },
+ "Neoscona arabesca": {
+  "es": "Araña tejedora arabesca"
+ },
+ "Neoscona crucifera": {
+  "es": "Araña de cruz"
+ },
+ "Neoscona domiciliorum": {
+  "es": "Araña tejedora manchada de fémures rojos"
+ },
+ "Neoscona oaxacensis": {
+  "es": "Araña manchada de jardín"
+ },
+ "Neotibicen superbus": {
+  "es": "Chicharra norteamericana verde"
+ },
+ "Neotibicen tibicen": {
+  "es": "Chicharra de pantano"
  },
  "Nepa cinerea": {
   "de": "Wasserskorpion",
   "es": "Escorpión de agua",
   "pl": "Płoszczyca szara"
  },
+ "Nephrotoma appendiculata": {
+  "de": "Gefleckte Wiesenschnake",
+  "pl": "Nerkosz trawny"
+ },
+ "Nephrotoma ferruginea": {
+  "es": "Zancudo tigre"
+ },
  "Neriene montana": {
   "de": "Frühlingsgroßweber",
   "pl": "Snówek okazały"
+ },
+ "Neriene radiata": {
+  "de": "Weißrandiger Großweber",
+  "pl": "Snówek okrajkowy"
+ },
+ "Neurocolpus nubilus": {
+  "es": "Chinche de plantas nublada"
  },
  "Neuroterus anthracinus": {
   "de": "Eichenaustern-Gallwespe",
@@ -2744,7 +4099,11 @@
  },
  "Nezara viridula": {
   "de": "Grüne Reiswanze",
-  "es": "Chinche verde"
+  "es": "Chinche verde",
+  "pl": "Nezara zielona"
+ },
+ "Nicrophorus orbicollis": {
+  "es": "Escarabajo sacristán de cuello redondo"
  },
  "Nicrophorus vespillo": {
   "de": "Gemeiner Totengräber",
@@ -2770,6 +4129,7 @@
  },
  "Noctua janthe": {
   "de": "Janthe-Bandeule",
+  "es": "Noctua de borde amarillo menor",
   "pl": "Rolnica wąskopaska"
  },
  "Noctua pronuba": {
@@ -2805,6 +4165,12 @@
   "es": "Antíope",
   "pl": "rusałka żałobnik"
  },
+ "Nymphalis californica": {
+  "es": "Mariposa carey californiana"
+ },
+ "Nymphalis l-album": {
+  "de": "Weißes L"
+ },
  "Nymphalis polychloros": {
   "de": "Großer Fuchs",
   "es": "Olmera",
@@ -2813,6 +4179,9 @@
  "Nymphalis xanthomelas": {
   "de": "Östlicher Großer Fuchs",
   "pl": "Rusałka drzewoszek"
+ },
+ "Oarisma minima": {
+  "es": "Minisaltarina naranja sureña"
  },
  "Ochlodes sylvanus": {
   "de": "Rostfarbiger Dickkopffalter",
@@ -2843,6 +4212,10 @@
   "de": "Gelbbeiniger Scheinbockkäfer",
   "pl": "Zalęszczyca kózkowata"
  },
+ "Oedemera lurida": {
+  "de": "Grünlicher Scheinbockkäfer",
+  "pl": "Zalęszczyca drobna"
+ },
  "Oedemera nobilis": {
   "de": "Grüner Scheinbockkäfer",
   "es": "Escarabajo metálico de fémur grueso",
@@ -2851,6 +4224,10 @@
  "Oedemera podagrariae": {
   "de": "Echter Schenkelkäfer",
   "pl": "Zalęszczyca żółtawa"
+ },
+ "Oedemera virescens": {
+  "de": "Graugrüner Schenkelkäfer",
+  "pl": "Zalęszczyca zielona"
  },
  "Oedipoda caerulescens": {
   "de": "Blauflügelige Ödlandschrecke",
@@ -2871,8 +4248,20 @@
   "de": "Prachtwickler",
   "pl": "zwójka tęczowana"
  },
+ "Oligia latruncula": {
+  "de": "Dunkles Halmeulchen",
+  "pl": "Sówka ociemnica"
+ },
+ "Oligia strigilis": {
+  "de": "Striegel-Halmeulchen",
+  "pl": "Sówka trawnica"
+ },
  "Olios argelasius": {
   "de": "Braune Jägerspinne"
+ },
+ "Olla v-nigrum": {
+  "es": "Catarina dálmata",
+  "pl": "Popielatka pastelowa"
  },
  "Omocestus rufipes": {
   "de": "Buntbäuchiger Grashüpfer",
@@ -2887,6 +4276,9 @@
  "Oncocera semirubella": {
   "de": "Rhabarberzünsler"
  },
+ "Oncopeltus fasciatus": {
+  "es": "Gran chinche del algodoncillo"
+ },
  "Onychogomphus forcipatus": {
   "de": "Kleine Zangenlibelle",
   "es": "Alguacil-pinzas",
@@ -2895,6 +4287,10 @@
  "Onychogomphus uncatus": {
   "de": "Große Zangenlibelle",
   "es": "Alguacil-gancho"
+ },
+ "Opatrum sabulosum": {
+  "de": "Gemeiner Staubkäfer",
+  "pl": "Omrzel piaskowy"
  },
  "Operophtera brumata": {
   "de": "Kleiner Frostspanner",
@@ -2915,6 +4311,15 @@
   "es": "Gusano de los penachos",
   "pl": "znamionówka starka"
  },
+ "Orgyia leucostigma": {
+  "es": "Polilla de la mata de marcas blancas"
+ },
+ "Orgyia vetusta": {
+  "es": "Polilla con mechones del oeste"
+ },
+ "Orthemis ferruginea": {
+  "es": "Rayadora rosácea"
+ },
  "Orthetrum albistylum": {
   "de": "Östlicher Blaupfeil",
   "es": "Centinela puntiblanca",
@@ -2934,6 +4339,9 @@
   "de": "Kleiner Blaupfeil",
   "es": "Libélula cobalto",
   "pl": "Lecicha mała"
+ },
+ "Orthonama obstipata": {
+  "de": "Wandernder Blattspanner"
  },
  "Orthosia cerasi": {
   "de": "Rundflügel-Kätzcheneule",
@@ -2976,9 +4384,18 @@
   "es": "Barrenador europeo del maíz",
   "pl": "przezierka prosowianka"
  },
+ "Otala lactea": {
+  "de": "Schwarzmund-Feldschnecke",
+  "es": "Caracol de leche"
+ },
  "Otiorhynchus sulcatus": {
   "de": "Gefurchter Dickmaulrüssler",
   "pl": "Opuchlak truskawkowiec"
+ },
+ "Oulema melanopus": {
+  "de": "Rothalsiges Getreidehähnchen",
+  "es": "Escarabajo de la hoja del cereal",
+  "pl": "Skrzypionka zbożowa"
  },
  "Ourapteryx sambucaria": {
   "de": "Holunderspanner",
@@ -2989,18 +4406,35 @@
   "es": "Chinche Roja del Melocotonero",
   "pl": "skupieniec lipowy"
  },
+ "Oxyopes salticus": {
+  "es": "Araña lince rayada"
+ },
  "Oxythyrea funesta": {
   "de": "Trauer-Rosenkäfer",
   "es": "Brunidora",
   "pl": "Łanocha pobrzęcz"
  },
+ "Pachydiplax longipennis": {
+  "es": "Rayadora azul"
+ },
  "Palomena prasina": {
   "de": "Grüne Stinkwanze",
   "pl": "odorek zieleniak"
  },
+ "Palpada vinetorum": {
+  "es": "Mosca norteña de felpa"
+ },
  "Palpita vitrealis": {
   "de": "Olivenbaum-Zünsler",
-  "es": "Polilla del Jazmín"
+  "es": "Polilla del Jazmín",
+  "pl": "Palpita przejrzysta"
+ },
+ "Pandemis heparana": {
+  "de": "Dunkler Obstbaumwickler",
+  "pl": "Zwójkówka sadówka"
+ },
+ "Panoquina ocola": {
+  "es": "Saltarina de ala larga café"
  },
  "Panorpa communis": {
   "de": "Gemeine Skorpionsfliege",
@@ -3015,10 +4449,47 @@
   "de": "Gemeine Skorpionsfliege",
   "pl": "wojsiłka zwyczajna"
  },
+ "Pantala flavescens": {
+  "de": "Wanderlibelle",
+  "es": "Libélula planeadora amarilla",
+  "pl": "Nomadka żółtawa"
+ },
+ "Pantala hymenaea": {
+  "es": "Libélula planeadora manchada"
+ },
+ "Papilio canadensis": {
+  "de": "Kanadischer Tigerschwalbenschwanz",
+  "es": "Mariposa Cometa Canadiense"
+ },
+ "Papilio eurymedon": {
+  "es": "Mariposa Cometa golondrina pálida"
+ },
+ "Papilio glaucus": {
+  "de": "Östlicher Tigerschwalbenschwanz",
+  "es": "Mariposa cometa oriental",
+  "pl": "Cyprysowiec żółtawoskrzydły"
+ },
  "Papilio machaon": {
   "de": "Schwalbenschwanz",
   "es": "Makaon",
   "pl": "paź królowej"
+ },
+ "Papilio multicaudata": {
+  "es": "Mariposa cometa xochiquetzal"
+ },
+ "Papilio palamedes": {
+  "es": "Mariposa cometa tigre del noreste"
+ },
+ "Papilio polyxenes": {
+  "es": "Mariposa cometa negra",
+  "pl": "Paź czarny"
+ },
+ "Papilio rutulus": {
+  "de": "Westlicher Tigerschwalbenschwanz",
+  "es": "Mariposa cometa tigre de Baja California"
+ },
+ "Papilio zelicaon": {
+  "es": "Mariposa cometa golondrina del Anís"
  },
  "Paracolax tristalis": {
   "de": "Trübgelbe Spannereule",
@@ -3031,6 +4502,9 @@
   "de": "Fleckenhörniger Halsbock",
   "pl": "Zmorsznik paskoczułki"
  },
+ "Paraphidippus aurantius": {
+  "es": "Araña saltarina verde dorada"
+ },
  "Parapoynx stratiotata": {
   "de": "Wasseraloe-Zünsler",
   "pl": "Nimfa osoczanka"
@@ -3039,6 +4513,14 @@
   "de": "Waldbrettspiel",
   "es": "Maculada",
   "pl": "Osadnik egeria"
+ },
+ "Parasteatoda tepidariorum": {
+  "de": "Gewächshausspinne",
+  "pl": "Omatnik pospolity"
+ },
+ "Pardosa amentata": {
+  "de": "Dunkle Wolfsspinne",
+  "pl": "Wałęsak zwyczajny"
  },
  "Parnassius apollo": {
   "de": "Roter Apollo",
@@ -3062,6 +4544,9 @@
   "de": "Orangebrauner Graszünsler",
   "pl": "Wachlarzyk trawnik"
  },
+ "Pelecinus polyturator": {
+  "es": "Avispa negra cola larga"
+ },
  "Pentatoma rufipes": {
   "de": "Rotbeinige Baumwanze",
   "es": "Chinche de bosque",
@@ -3084,6 +4569,14 @@
   "de": "Grassteppen-Bodeneule",
   "es": "Gusano saltarín"
  },
+ "Periplaneta americana": {
+  "de": "Amerikanische Schabe",
+  "es": "Cucaracha roja africana",
+  "pl": "Przybyszka amerykańska"
+ },
+ "Perithemis tenera": {
+  "es": "Rayadora ambarina pigmea"
+ },
  "Perizoma alchemillata": {
   "de": "Hohlzahn-Kapselspanner",
   "pl": "Peryzoma przywrotnica"
@@ -3092,9 +4585,15 @@
   "de": "Moorwald-Adlerfarnspanner",
   "pl": "Skalniak orliczak"
  },
+ "Peucetia viridans": {
+  "es": "Araña lince verde"
+ },
  "Pezotettix giornae": {
   "de": "Kleine Knarrschrecke",
   "pl": "Koniczuk udoplamek"
+ },
+ "Phalaenophana pyramusalis": {
+  "es": "Polilla de bandas oscuras"
  },
  "Phalangium opilio": {
   "de": "Hornweberknecht",
@@ -3126,6 +4625,15 @@
   "de": "Pappel-Zahnspinner",
   "pl": "brunatnica koziagłówka"
  },
+ "Phidippus audax": {
+  "es": "Saltarina negrita"
+ },
+ "Phidippus johnsoni": {
+  "es": "Araña saltarina de cola roja"
+ },
+ "Phidippus princeps": {
+  "es": "Araña saltarina grisácea"
+ },
  "Phigalia pilosaria": {
   "de": "Schneespanner",
   "pl": "boratek naśnieżek"
@@ -3143,6 +4651,10 @@
   "es": "Avispa lobo",
   "pl": "taszczyn pszczeli"
  },
+ "Philodromus cespitum": {
+  "de": "Gewöhnlicher Flachstrecker",
+  "pl": "Ślizgun trawny"
+ },
  "Philodromus dispar": {
   "de": "Zweifarbflachstrecker",
   "pl": "Ślizgun nieparek"
@@ -3155,6 +4667,12 @@
   "de": "Achateule",
   "es": "Polilla de las sombras angulares",
   "pl": "krokiewka lękliwica"
+ },
+ "Phoebis agarithe": {
+  "es": "Mariposa azufre gigante"
+ },
+ "Phoebis sennae": {
+  "es": "Mariposa Azufre Sin Nubes Común"
  },
  "Pholcus phalangioides": {
   "de": "Große Zitterspinne",
@@ -3169,6 +4687,9 @@
   "de": "Gemeine Strauchschrecke",
   "pl": "Podkrzewin szary"
  },
+ "Pholisora catullus": {
+  "es": "Saltarina Tiznada Común"
+ },
  "Phosphuga atrata": {
   "de": "Schwarzer Schneckenjäger",
   "pl": "Zaciemka czarna"
@@ -3176,6 +4697,18 @@
  "Phragmatobia fuliginosa": {
   "de": "Zimtbär",
   "pl": "sadzanka rumienica"
+ },
+ "Phyciodes graphica": {
+  "es": "Mariposa luna naranja"
+ },
+ "Phyciodes mylitta": {
+  "es": "Mariposa luna de parches negros"
+ },
+ "Phyciodes phaon": {
+  "es": "Mariposa luna Faón"
+ },
+ "Phyciodes tharos": {
+  "es": "Mariposa media luna perlada"
  },
  "Phyllobius pomaceus": {
   "de": "Nessel-Blattrüssler",
@@ -3189,6 +4722,16 @@
   "de": "Gartenlaubkäfer",
   "es": "Filoperta de las Huertas",
   "pl": "Ogrodnica niszczylistka"
+ },
+ "Phyllophaga": {
+  "es": "Mayate de Mayo"
+ },
+ "Phyllotreta": {
+  "de": "Kohlerdflöhe"
+ },
+ "Phymatocera aterrima": {
+  "de": "Salomonssiegel-Blattwespe",
+  "pl": "Owrzódka konwaliowa"
  },
  "Phymatodes testaceus": {
   "de": "Variabler Schönbock",
@@ -3225,6 +4768,10 @@
   "de": "Ginster-Baumwanze",
   "pl": "Ostrosz rączycowaty"
  },
+ "Pimpla rufipes": {
+  "de": "Schwarze Schlupfwespe",
+  "pl": "Kłowacz podżegacz"
+ },
  "Pisaura mirabilis": {
   "de": "Listspinne",
   "es": "Araña Ladrona",
@@ -3240,6 +4787,9 @@
  },
  "Planuncus tingitanus": {
   "de": "Tanger-Waldschabe"
+ },
+ "Plathemis lydia": {
+  "es": "Rayadora blanca de Lydia"
  },
  "Platycheirus albimanus": {
   "de": "Graue Breitfußschwebfliege"
@@ -3271,6 +4821,13 @@
   "es": "Esmaltada Sencilla",
   "pl": "Modraszek idas"
  },
+ "Plecia nearctica": {
+  "es": "Mosca de marzo"
+ },
+ "Plexippus paykulli": {
+  "es": "Araña saltarina pantropical",
+  "pl": "Grasantek apasz"
+ },
  "Plodia interpunctella": {
   "de": "Dörrobstmotte",
   "es": "Palomilla de alacena",
@@ -3281,10 +4838,47 @@
   "es": "Palomilla dorso de diamante",
   "pl": "tantniś krzyżowiaczek"
  },
+ "Podisus maculiventris": {
+  "es": "Chinche soldado espinosa"
+ },
+ "Poecilanthrax lucifer": {
+  "es": "Mosca abeja con bandas"
+ },
+ "Pogonomyrmex barbatus": {
+  "es": "Hormiga cosechadora roja"
+ },
+ "Pogonomyrmex rugosus": {
+  "es": "Hormiga cosechadora"
+ },
+ "Polistes annularis": {
+  "es": "Avispa papelera anillada"
+ },
+ "Polistes aurifer": {
+  "es": "Avispa papelera dorada"
+ },
+ "Polistes carolina": {
+  "es": "Avispa papelera de Carolina"
+ },
  "Polistes dominula": {
   "de": "Haus-Feldwespe",
   "es": "Avispa papelera europea",
   "pl": "Klecanka rdzaworożna"
+ },
+ "Polistes dorsalis": {
+  "es": "Avispa papelera menor"
+ },
+ "Polistes exclamans": {
+  "es": "Avispa papelera cebra"
+ },
+ "Polistes fuscatus": {
+  "es": "Avispa papelera impostora"
+ },
+ "Polistes metricus": {
+  "es": "Avispa papelera casaca roja"
+ },
+ "Polistes nimpha": {
+  "de": "Heide-Feldwespe",
+  "pl": "Klecanka polna"
  },
  "Polydrusus formosus": {
   "de": "Seidiger Glanzrüssler",
@@ -3294,6 +4888,15 @@
   "de": "C-Falter",
   "es": "Mariposa C-Blanca",
   "pl": "Rusałka ceik"
+ },
+ "Polygonia gracilis": {
+  "es": "Mariposa ninfa"
+ },
+ "Polygonia interrogationis": {
+  "es": "Mariposa alas de ángel interrogación"
+ },
+ "Polygonia satyrus": {
+  "es": "Mariposa Alas de Ángel Sátira"
  },
  "Polyommatus amandus": {
   "de": "Vogelwicken-Bläuling",
@@ -3332,9 +4935,20 @@
   "de": "Resedafalter",
   "pl": "Bielinek rukiewnik"
  },
+ "Pontia protodice": {
+  "es": "Mariposa blanca con parches negros"
+ },
+ "Popillia japonica": {
+  "de": "Japankäfer",
+  "es": "Escarabajo japonés",
+  "pl": "Popilia japońska"
+ },
  "Prionus coriarius": {
   "de": "Sägebock (Käfer)",
   "pl": "Dyląż garbarz"
+ },
+ "Promalactis suzukiella": {
+  "es": "Polilla cono de Suzuki"
  },
  "Propylea quatuordecimpunctata": {
   "de": "Vierzehnpunkt-Marienkäfer",
@@ -3343,6 +4957,9 @@
  "Protaetia cuprea": {
   "de": "Kupfer-Rosenkäfer",
   "pl": "Kwietnica różówka"
+ },
+ "Psamatodes abydata": {
+  "es": "Polilla de líneas punteadas"
  },
  "Pseudaletia unipuncta": {
   "de": "Einpunkt-Graseule",
@@ -3358,9 +4975,16 @@
   "es": "Saltamontes de los Prados",
   "pl": "Konik wąsacz"
  },
+ "Pseudococcidae": {
+  "de": "Schmierläuse",
+  "es": "Cochinillas harinosas"
+ },
  "Pseudoips prasinana": {
   "de": "Buchen-Kahneule",
   "pl": "Zielonka ukośnica"
+ },
+ "Pseudomyrmex gracilis": {
+  "es": "Hormiga ramita mexicana"
  },
  "Pseudopanthera macularia": {
   "de": "Pantherspanner",
@@ -3370,14 +4994,24 @@
   "de": "Kleiner Halsbock",
   "pl": "Zmorsznik mały"
  },
+ "Psyche casta": {
+  "de": "Kleiner Rauch-Sackträger",
+  "pl": "Koszówka czysta"
+ },
  "Psyllobora vigintiduopunctata": {
   "de": "Zweiundzwanzigpunkt-Marienkäfer",
   "es": "Mariquita de veintidós puntos",
   "pl": "Biedronka mączniakówka"
  },
+ "Psyllobora vigintimaculata": {
+  "pl": "Kroszela amerykańska"
+ },
  "Pterophorus pentadactyla": {
   "de": "Weiße Winden-Federmotte",
   "pl": "piórolotek pięciopiór"
+ },
+ "Pterostichus madidus": {
+  "de": "Rundhals-Grabläufer"
  },
  "Pterostoma palpina": {
   "de": "Palpen-Zahnspinner",
@@ -3386,6 +5020,11 @@
  "Ptilodon capucina": {
   "de": "Kamel-Zahnspinner",
   "pl": "Wiechcica wielbłądka"
+ },
+ "Pycnoscelus surinamensis": {
+  "de": "Surinam-Schabe",
+  "es": "Cucaracha de Surinam",
+  "pl": "Karaczan surinamski"
  },
  "Pyralis farinalis": {
   "de": "Mehlzünsler",
@@ -3403,6 +5042,11 @@
  "Pyrausta purpuralis": {
   "de": "Purpurroter Zünsler",
   "pl": "Płomienka purpurowa"
+ },
+ "Pyrgus armoricanus": {
+  "de": "Mehrbrütiger Würfel-Dickkopffalter",
+  "es": "Ajedrezada Armoricana",
+  "pl": "Powszelatek armorykański"
  },
  "Pyrgus malvae": {
   "de": "Kleiner Würfel-Dickkopffalter",
@@ -3434,6 +5078,13 @@
   "es": "Lobito agreste",
   "pl": "Przestrojnik titonus"
  },
+ "Pyrrhalta viburni": {
+  "de": "Schneeball-Blattkäfer",
+  "pl": "Szarynka kalinówka"
+ },
+ "Pyrrharctia isabella": {
+  "es": "Polilla Tigre Isabella"
+ },
  "Pyrrhocoris apterus": {
   "de": "Gemeine Feuerwanze",
   "es": "Chinche de la Malva Arbórea",
@@ -3444,6 +5095,9 @@
   "es": "Caballito de fuego",
   "pl": "Łunica czerwona"
  },
+ "Rabidosa rabida": {
+  "es": "Arañas lobo de tres bandas"
+ },
  "Reduvius personatus": {
   "de": "Staubwanze",
   "pl": "Zajadek domowy"
@@ -3452,6 +5106,9 @@
   "de": "Gelbköpfige Dolchwespe",
   "es": "avispa puñal"
  },
+ "Reticulitermes flavipes": {
+  "es": "Termita subterránea"
+ },
  "Rhabdomiris striatellus": {
   "de": "Eichen-Schmuckwanze",
   "pl": "Tasznik dębomir"
@@ -3459,6 +5116,10 @@
  "Rhagio scolopaceus": {
   "de": "Gemeine Schnepfenfliege",
   "pl": "Kobyliczka pniowa"
+ },
+ "Rhagio tringarius": {
+  "de": "Goldgelbe Schnepfenfliege",
+  "pl": "Kobyliczka żółta"
  },
  "Rhagium bifasciatum": {
   "de": "Gelbbindiger Zangenbock",
@@ -3486,6 +5147,9 @@
   "de": "Gemeine Schnauzenschwebfliege",
   "pl": "Toryjka łąkowa"
  },
+ "Rhionaeschna multicolor": {
+  "es": "Zurcidora de ojos azules"
+ },
  "Rhodometra sacraria": {
   "de": "Rotgestreifter Wanderspanner",
   "es": "La Vestal"
@@ -3498,6 +5162,10 @@
   "de": "Indomalaiischer Palmen-Rüssler",
   "es": "Picudo rojo de la palma",
   "pl": "Zwijacz palmowy"
+ },
+ "Rhynocoris iracundus": {
+  "de": "Rote Mordwanze",
+  "pl": "Srogoń baldaszkowiec"
  },
  "Rhyparochromus vulgaris": {
   "de": "Gemeine Bodenwanze",
@@ -3542,6 +5210,9 @@
   "es": "Araña Cebra",
   "pl": "skakun arlekinowy"
  },
+ "Sassacus vitis": {
+  "es": "Araña saltarina verde metálico"
+ },
  "Saturnia pavonia": {
   "de": "Kleines Nachtpfauenauge",
   "es": "Pequeño pavón",
@@ -3582,6 +5253,12 @@
   "de": "Orientalische Mörtelwespe",
   "pl": "Gliniarz murowy"
  },
+ "Schistocerca nitens": {
+  "es": "Langosta gris norteña"
+ },
+ "Schistocerca obscura": {
+  "es": "Langosta oscura rayada"
+ },
  "Scolia hirta": {
   "de": "Borstige Dolchwespe",
   "pl": "Smukwa kosmata"
@@ -3594,6 +5271,10 @@
   "de": "Fetthennen-Bläuling",
   "es": "Abencerraje Orión",
   "pl": "modraszek orion"
+ },
+ "Scoparia ambigualis": {
+  "de": "Eichen-Mooszünsler",
+  "pl": "Zamiotka zwodnica"
  },
  "Scopula imitaria": {
   "de": "Rötlichgelber Kleinspanner"
@@ -3614,6 +5295,9 @@
   "de": "Violettroter Kleinspanner",
   "pl": "Wątlak rdzawiak"
  },
+ "Scotophaeus blackwalli": {
+  "de": "Kleine Mausspinne"
+ },
  "Scotopteryx chenopodiata": {
   "de": "Braunbinden-Wellenstriemenspanner",
   "pl": "Paśnik komosiak"
@@ -3622,6 +5306,10 @@
   "de": "Speispinne",
   "es": "Araña escupidora",
   "pl": "Rozsnuwacz plujący"
+ },
+ "Segestria florentina": {
+  "de": "Mächtige Fischernetzspinne",
+  "es": "Araña de Tubo de Quelíceros Verdes"
  },
  "Selenia dentaria": {
   "de": "Dreistreifiger Mondfleckspanner",
@@ -3654,6 +5342,15 @@
   "de": "Hartheu-Spanner",
   "pl": "Dyblik liniaczek"
  },
+ "Siproeta stelenes": {
+  "de": "Malachitfalter",
+  "es": "Mariposa malaquita",
+  "pl": "Malachitowiec stenelos"
+ },
+ "Sitochroa palealis": {
+  "de": "Möhrenzünsler",
+  "pl": "Przezierka blada"
+ },
  "Sitochroa verticalis": {
   "de": "Ödlandzünsler",
   "pl": "Przezierka szybianka"
@@ -3666,10 +5363,23 @@
   "de": "Abendpfauenauge",
   "pl": "Nastrosz półpawik"
  },
+ "Solenopsis invicta": {
+  "es": "Hormiga roja argentina de fuego"
+ },
  "Sphaerophoria scripta": {
   "de": "Gewöhnliche Langbauchschwebfliege",
   "es": "Mosca Plumón",
   "pl": "Kuliboda"
+ },
+ "Sphecius speciosus": {
+  "es": "Matachicharras del Este"
+ },
+ "Sphecodes albilabris": {
+  "de": "Riesen-Blutbiene",
+  "pl": "Nęczyn lepiarkowiec"
+ },
+ "Sphenarium purpurascens": {
+  "es": "Chapulín de la milpa"
  },
  "Sphex funerarius": {
   "de": "Heuschreckensandwespe",
@@ -3702,6 +5412,9 @@
   "de": "Gelber Fleckleibbär",
   "pl": "Bieżnica żółtnica"
  },
+ "Spilosoma virginica": {
+  "es": "Gata peluda norteamericana"
+ },
  "Spilostethus pandurus": {
   "de": "Pandur",
   "pl": "Spodziec krasnoplamek"
@@ -3715,9 +5428,25 @@
   "es": "Gardama asiática",
   "pl": "Światłówka naziemnica"
  },
+ "Spodoptera frugiperda": {
+  "de": "Herbst-Heerwurm",
+  "es": "Gusano cogollero del maíz"
+ },
+ "Spodoptera ornithogalli": {
+  "es": "Polilla o gusano cortador del algodón"
+ },
+ "Spoladea recurvalis": {
+  "es": "Polilla del betabel"
+ },
  "Spondylis buprestoides": {
   "de": "Waldbock",
   "pl": "Kłopotek czarny"
+ },
+ "Stagmomantis carolina": {
+  "es": "Mantis oriental"
+ },
+ "Stagmomantis limbata": {
+  "es": "Mantis del noroeste"
  },
  "Stagonomus venustissimus": {
   "de": "Dunkler Dickwanst",
@@ -3745,6 +5474,11 @@
  },
  "Stegania trimaculata": {
   "de": "Dreifleck-Pappelspanner"
+ },
+ "Stegobium paniceum": {
+  "de": "Brotkäfer",
+  "es": "Gorgojo del pan",
+  "pl": "Żywiak chlebowiec"
  },
  "Stenobothrus lineatus": {
   "de": "Heidegrashüpfer",
@@ -3790,8 +5524,23 @@
   "de": "Rothalsbock",
   "pl": "Zmorsznik czerwony"
  },
+ "Stictopleurus punctatonervosus": {
+  "de": "Gewöhnliche Glasflügelwanze",
+  "pl": "Wysysek ostrogon"
+ },
  "Stomorhina lunata": {
   "de": "Augenstreifen-Schmeißfliege"
+ },
+ "Stomoxys calcitrans": {
+  "de": "Wadenstecher",
+  "es": "Mosca del establo",
+  "pl": "Bolimuszka kleparka"
+ },
+ "Strymon istapa": {
+  "es": "Mariposa Sedosa de la Malva"
+ },
+ "Strymon melinus": {
+  "es": "Mariposa Sedosa Gris"
  },
  "Subcoccinella vigintiquatuorpunctata": {
   "de": "Vierundzwanzigpunkt-Marienkäfer",
@@ -3802,6 +5551,9 @@
   "de": "Gemeine Winterlibelle",
   "es": "Caballito pardo",
   "pl": "Straszka pospolita"
+ },
+ "Sympetrum corruptum": {
+  "es": "Rayadora abigarrada"
  },
  "Sympetrum danae": {
   "de": "Schwarze Heidelibelle",
@@ -3817,6 +5569,9 @@
   "de": "Frühe Heidelibelle",
   "es": "Libélula de Fonscolombe",
   "pl": "szablak wędrowny"
+ },
+ "Sympetrum illotum": {
+  "es": "Rayadora cardenal"
  },
  "Sympetrum meridionale": {
   "de": "Südliche Heidelibelle",
@@ -3838,6 +5593,9 @@
   "es": "Libélula estriada",
   "pl": "Szablak podobny"
  },
+ "Sympetrum vicinum": {
+  "es": "Rayadora de patas amarillas"
+ },
  "Sympetrum vulgatum": {
   "de": "Gemeine Heidelibelle",
   "es": "Alguacil norteño",
@@ -3845,6 +5603,12 @@
  },
  "Synaphe punctalis": {
   "de": "Dürrwiesen-Zünsler"
+ },
+ "Synchlora aerata": {
+  "es": "Polilla esmeralda ondulada"
+ },
+ "Synchlora frondaria": {
+  "es": "Polilla esmeralda del sur"
  },
  "Synema globosum": {
   "de": "Südliche Glanz-Krabbenspinne",
@@ -3866,9 +5630,43 @@
   "de": "Große Schwebfliege",
   "pl": "Bzyg pospolity"
  },
+ "Tabanus sudeticus": {
+  "de": "Pferdebremse",
+  "pl": "Bąk brązowy"
+ },
  "Tachina fera": {
   "de": "Igelfliege",
   "pl": "Rączyca rdzawa"
+ },
+ "Tachycines asynamorus": {
+  "de": "Gewächshausschrecke",
+  "pl": "Śpieszek cieplarniany"
+ },
+ "Tarache aprica": {
+  "es": "Polilla excremento de pájaro"
+ },
+ "Tegenaria domestica": {
+  "de": "Kleine Hauswinkelspinne",
+  "es": "Araña euroasiática tejedora de embudos",
+  "pl": "Kątnik domowy"
+ },
+ "Telebasis salva": {
+  "es": "Caballito cola de sangre común"
+ },
+ "Tenodera sinensis": {
+  "de": "Große Chinesen-Mantis",
+  "es": "Mantis china",
+  "pl": "Modliszka chińska"
+ },
+ "Tetragnatha extensa": {
+  "de": "Gemeine Streckerspinne",
+  "es": "Araña de quelíceros alargados",
+  "pl": "Kwadratnik trzcinowy"
+ },
+ "Tetranychidae": {
+  "de": "Spinnmilben",
+  "es": "Arañas ácaro",
+  "pl": "Przędziorkowate"
  },
  "Tetrix subulata": {
   "de": "Säbel-Dornschrecke",
@@ -3892,6 +5690,9 @@
   "de": "Ameisenbuntkäfer",
   "pl": "przekrasek mróweczka"
  },
+ "Tharsalea helloides": {
+  "es": "Cobre punteada"
+ },
  "Thaumetopoea pityocampa": {
   "de": "Pinien-Prozessionsspinner",
   "es": "procesionaria del pino",
@@ -3900,6 +5701,10 @@
  "Thaumetopoea processionea": {
   "de": "Eichen-Prozessionsspinner",
   "pl": "korowódka dębówka"
+ },
+ "Theba pisana": {
+  "de": "Mittelmeer-Sandschnecke",
+  "es": "Caracol de las Dunas"
  },
  "Thecla betulae": {
   "de": "Nierenfleck-Zipfelfalter",
@@ -3934,6 +5739,17 @@
   "es": "Dorada Línea Larga",
   "pl": "Karłątek leśny"
  },
+ "Thyridopteryx ephemeraeformis": {
+  "es": "Gusano de canasta"
+ },
+ "Thysanoptera": {
+  "de": "Fransenflügler",
+  "es": "Trips o arañuelas",
+  "pl": "Wciornastki"
+ },
+ "Tigrosa helluo": {
+  "es": "Araña lobo gigante de humedales"
+ },
  "Timandra comae": {
   "de": "Ampferspanner",
   "pl": "Walgina rdestniak"
@@ -3941,6 +5757,16 @@
  "Timarcha tenebricosa": {
   "de": "Tatzenkäfer",
   "es": "Escarabajo de la nariz sangrante"
+ },
+ "Tineola bisselliella": {
+  "de": "Echte Kleidermotte",
+  "es": "Polilla de la ropa",
+  "pl": "Mól włosienniczek"
+ },
+ "Tipula oleracea": {
+  "de": "Kohlschnake",
+  "es": "Típula de los jardines",
+  "pl": "Koziułka warzywna"
  },
  "Tipula paludosa": {
   "de": "Wiesenschnake",
@@ -3951,14 +5777,41 @@
   "de": "Frühlingsschnake",
   "pl": "Koziułka moczarowa"
  },
+ "Tolmerus atricapillus": {
+  "de": "Gemeine Raubfliege",
+  "pl": "Rojber czarniawy"
+ },
  "Tortrix viridana": {
   "de": "Eichenwickler",
   "es": "Piral del roble y de la encina",
   "pl": "zwójka zieloneczka"
  },
+ "Toxomerus geminatus": {
+  "es": "Mosca calígrafa del oriente"
+ },
+ "Toxomerus marginatus": {
+  "es": "Mosca calígrafa"
+ },
+ "Toxomerus politus": {
+  "es": "Mosca del maíz"
+ },
  "Trachea atriplicis": {
   "de": "Meldeneule",
   "pl": "agatówka łobodnica"
+ },
+ "Tramea carolina": {
+  "es": "Libélula de alforjas"
+ },
+ "Tramea lacerata": {
+  "es": "Planeadora de alforjas negras"
+ },
+ "Tramea onusta": {
+  "es": "Planeadora de alforjas rojas"
+ },
+ "Trialeurodes vaporariorum": {
+  "de": "Gewächshausmottenschildlaus",
+  "es": "Mosca blanca de los invernaderos",
+  "pl": "Mączlik szklarniowy"
  },
  "Trichius fasciatus": {
   "de": "Gebänderter Pinselkäfer",
@@ -3977,6 +5830,27 @@
  "Trichodes apiarius": {
   "de": "Gemeiner Bienenkäfer",
   "pl": "Barciel pszczołowiec"
+ },
+ "Trichonephila clavata": {
+  "es": "Araña asiática joro"
+ },
+ "Trichonephila clavipes": {
+  "de": "Goldene Seidenspinne",
+  "es": "Araña de seda dorada"
+ },
+ "Trichoplusia ni": {
+  "de": "Ny-Silbereule",
+  "es": "Oruga de la col",
+  "pl": "Błyszczka ni"
+ },
+ "Trichopoda pennipes": {
+  "es": "Mosca veloz de patas emplumadas"
+ },
+ "Trimerotropis pallidipennis": {
+  "es": "Chapulín de alas pálidas"
+ },
+ "Trimerotropis verruculata": {
+  "es": "Chapulín chicharrón de bosque"
  },
  "Triodia sylvina": {
   "de": "Ampfer-Wurzelbohrer",
@@ -4030,13 +5904,20 @@
  },
  "Udea ferrugalis": {
   "de": "Wander-Fettzünsler",
-  "es": "Doradilla"
+  "es": "Doradilla",
+  "pl": "Udea rdzawa"
  },
  "Udea lutealis": {
   "de": "Brombeerzünsler"
  },
+ "Urbanus proteus": {
+  "es": "Saltarina azul de cola larga"
+ },
  "Uresiphita gilvata": {
   "pl": "Przezierka wielokątka"
+ },
+ "Utetheisa ornatrix": {
+  "es": "Polilla florida"
  },
  "Utetheisa pulchella": {
   "de": "Harlekinbär",
@@ -4046,6 +5927,12 @@
  "Valgus hemipterus": {
   "de": "Stolperkäfer",
   "pl": "krzywonóg półskrzydlak"
+ },
+ "Validiblatta fuliginosa": {
+  "es": "Cucaracha café ahumada"
+ },
+ "Vanessa annabella": {
+  "es": "Mariposa Vanesa occidental"
  },
  "Vanessa atalanta": {
   "de": "Admiral",
@@ -4057,6 +5944,16 @@
   "es": "Cardera",
   "pl": "rusałka osetnik"
  },
+ "Vanessa virginiensis": {
+  "de": "Amerikanischer Distelfalter",
+  "es": "Mariposa Vanesa americana"
+ },
+ "Velarifictorus micado": {
+  "es": "Grillo excavador japonés"
+ },
+ "Verrucosa arenata": {
+  "es": "Araña cabeza de flecha"
+ },
  "Vespa crabro": {
   "de": "Hornisse",
   "es": "Avispón europeo",
@@ -4067,10 +5964,22 @@
   "es": "Avispa asiática",
   "pl": "Szerszeń żółtonogi"
  },
+ "Vespula alascensis": {
+  "es": "Avispa chaqueta amarilla de Alaska"
+ },
  "Vespula germanica": {
   "de": "Deutsche Wespe",
   "es": "Avispa chaqueta amarilla germánica",
   "pl": "Osa dachowa"
+ },
+ "Vespula maculifrons": {
+  "es": "Avispa chaqueta amarilla del Este"
+ },
+ "Vespula pensylvanica": {
+  "es": "Avispa chaqueta amarilla occidental"
+ },
+ "Vespula squamosa": {
+  "es": "Avispa chaqueta amarilla sureña"
  },
  "Vespula vulgaris": {
   "de": "Gemeine Wespe",
@@ -4080,6 +5989,10 @@
  "Vibidia duodecimguttata": {
   "de": "Zwölffleckiger Pilz-Marienkäfer",
   "pl": "Biedronka dwunastokropka"
+ },
+ "Villa hottentotta": {
+  "de": "Hottentotten-Fliege",
+  "pl": "Słońcówka sówkówka"
  },
  "Volucella bombylans": {
   "de": "Hummel-Waldschwebfliege",
@@ -4122,6 +6035,10 @@
   "de": "Schwarzbraunbinden-Blattspanner",
   "pl": "Paśnik nagórek"
  },
+ "Xanthorhoe spadicearia": {
+  "de": "Heller Rostfarben-Blattspanner",
+  "pl": "Paśnik cisawiak"
+ },
  "Xestia baja": {
   "de": "Baja-Bodeneule",
   "pl": "Rolnica niklica"
@@ -4142,10 +6059,23 @@
  "Xylocampa areola": {
   "de": "Geißblatt-Eule"
  },
+ "Xylocopa sonorina": {
+  "es": "Abejorro carpintero de Sonora"
+ },
+ "Xylocopa tabaniformis": {
+  "es": "Abejorro carpintero"
+ },
  "Xylocopa violacea": {
   "de": "Große Holzbiene",
   "es": "Abejorro Carpintero Europeo",
   "pl": "zadrzechnia fioletowa"
+ },
+ "Xylocopa virginica": {
+  "es": "Abeja Carpintera de Virginia",
+  "pl": "Zadrzechnia wirginijska"
+ },
+ "Xylophanes tersa": {
+  "es": "Polilla Esfinge Tersa"
  },
  "Xylota segnis": {
   "de": "Gemeine Langbauchschwebfliege",
@@ -4155,13 +6085,26 @@
   "de": "Sumpfkrabbenspinne",
   "pl": "bokochód pospolity"
  },
+ "Yponomeuta cagnagella": {
+  "de": "Pfaffenhütchen-Gespinstmotte",
+  "pl": "Namiotnik trzmieliniaczek"
+ },
  "Yponomeuta evonymella": {
   "de": "Traubenkirschen-Gespinstmotte",
   "pl": "Namiotnik czeremszaczek"
  },
+ "Zelus longipes": {
+  "es": "Chinche asesina del algodoncillo"
+ },
  "Zelus renardii": {
   "de": "Nordamerikanische Zikaden-Raubwanze",
   "es": "Chinche asesina norteamericana"
+ },
+ "Zelus tetracanthus": {
+  "es": "Chinche asesina de cuatro espuelas"
+ },
+ "Zerene cesonia": {
+  "es": "Mariposa cara de perro sureña"
  },
  "Zerynthia polyxena": {
   "de": "Osterluzeifalter",

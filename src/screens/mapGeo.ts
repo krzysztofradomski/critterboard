@@ -13,11 +13,12 @@ export type Marker = {
 	shape?: "icon" | "orb";
 };
 
-/** Fallback map focus when the user has no location and no catches yet. */
+/** Fallback map focus when the user has no location and no catches yet: the active pack's continent. */
 const EUROPE_CENTER = { lat: 50, lng: 15 };
-// Continental framing for the Europe fallback (shows the continent + coastlines
+const NORTH_AMERICA_CENTER = { lat: 41, lng: -96 };
+// Continental framing for that fallback (shows the continent + coastlines
 // + surrounding seas, not a green inland patch).
-const EUROPE_VIEW_ALT_M = 6_000_000;
+const CONTINENT_VIEW_ALT_M = 6_000_000;
 // Framing once we know the user's actual spot: roughly a city (zoom ~11.7),
 // since an offline pack has street-level detail, not continent-scale context.
 export const LOCAL_VIEW_ALT_M = 12_000;
@@ -82,9 +83,8 @@ export function resolveInitialMapView(
 		return { lng: mapLocation.lng, lat: mapLocation.lat, altM: LOCAL_VIEW_ALT_M };
 	}
 
-	// No computed location yet — start on the predefined centre of Europe rather
-	// than the default globe view (which lands on the Americas).
-	return { lng: center.lng, lat: center.lat, altM: EUROPE_VIEW_ALT_M };
+	// No computed location yet — start on the centre of the active pack's continent.
+	return { lng: center.lng, lat: center.lat, altM: CONTINENT_VIEW_ALT_M };
 }
 
 /**
@@ -122,13 +122,14 @@ export function minZoomForBounds(
 export function resolveMapCenter(
 	mapLocation: { lat: number; lng: number } | null,
 	userCatches: CatchEvent[],
+	regionId: string | null,
 ): { lat: number; lng: number } {
 	if (mapLocation) return { lat: mapLocation.lat, lng: mapLocation.lng };
 	const newest = userCatches[0];
 	if (newest?.lat != null && newest.lng != null) {
 		return { lat: newest.lat, lng: newest.lng };
 	}
-	return { ...EUROPE_CENTER };
+	return { ...(regionId === "na" ? NORTH_AMERICA_CENTER : EUROPE_CENTER) };
 }
 
 export function buildUserPins(userCatches: CatchEvent[], bugNameFor: (id: string) => string): UserPinData[] {

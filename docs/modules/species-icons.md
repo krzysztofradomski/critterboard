@@ -42,6 +42,14 @@ flowchart LR
 - Review: 16 of 108 rejected in the first pass (shapeless blobs, a crane fly's wings, a moth on its flower), 3 of those again. Kept on purpose: aphid colonies on a stem, a gooseberry sawfly larva on its leaf, ermine-moth webs, a bagworm case and a paper-wasp nest.
 - `build_icon_atlas.py` needs `selection.csv` rows for every icon: the v1 rows were rebuilt from `packs/icons/CREDITS.md` (logins → ids via the iNaturalist `observers.csv`).
 
+### Icons v3 (`eu-ce`) and v1 (`na`), Dec 2026
+
+- 957 new icons for the species of the Northern Hemisphere model, drawn with that model: 69 for `eu-ce` and 888 for `na`. The 1,108 published ones are unchanged, and the species both packs share have the same icon in both.
+- Review: all 957 looked at by eye on contact sheets. 142 were redone with another photo, 27 a second time and 8 a third, nearly always because a leaf, flower or bark was cut out with the animal. The emerald ash borer (photos are mostly bark) and the large milkweed bug use hand-picked photos (`--override`).
+- Licences: every source photo is CC0, in both packs. Credits: `packs/icons/CREDITS.md` for Europe and `packs/icons/CREDITS-na.md` for North America.
+- `make_icons.py` now runs SAM (`facebook/sam-vit-base`, through `transformers`) and the species model on the Mac's graphics chip in half precision, and downloads the next species' photos while it draws. About 12 s per icon on an M1.
+- `build_icon_atlas.py --keep <published packs>` carries icons over from an already published atlas, so a run only needs the new ones.
+
 ## Delivery with the pack
 
 ```mermaid
@@ -49,7 +57,7 @@ sequenceDiagram
   participant App
   participant GitHub as packs/ on GitHub
   App->>GitHub: pack JSON (v5+ has an icons block)
-  App->>GitHub: icon atlas (~6 MB, all .webp back to back)
+  App->>GitHub: icon atlas (~11 MB, all .webp back to back)
   App->>App: split into icons/<pack>/<bugId>.webp, write .v<version>
   App->>App: register file URIs → BugIcon re-renders
 ```

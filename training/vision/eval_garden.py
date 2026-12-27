@@ -136,6 +136,10 @@ def main():
         "old_classes": known(q[old_y], y[old_y], no_animal, genus),
         "new_species": known(q[animal & ~old_y & ~group_y], y[animal & ~old_y & ~group_y], no_animal, genus),
     }
+    # What each Critterboard pack gets: its own species, with its own region's prior.
+    report["packs"] = {name: known(apply_prior(p, seen)[own], y[own], no_animal, genus)
+                       for name, seen in (("europe", eu), ("north_america", na))
+                       for own in [animal & (seen[y] >= 100)]}
     by = {}
     for t, hit in zip(y.tolist(), (p.argmax(1) == y).tolist()):
         by.setdefault(names[t], []).append(hit)

@@ -12,7 +12,7 @@ Top to bottom:
 - **Facts grid**: habitat, size (or family), range, diet, with "typical for its family" underneath.
 - **Your catch**: date caught, "Show on map" when it has coordinates (opens the Map on that point).
 - **How big?**: the size next to an everyday object (sesame seed … phone), two bars to scale.
-- **When to look**: records per month in Europe as 12 bars, the busiest stretch in words, and "spotted N× near you" when shared sightings are on.
+- **When to look**: records per month as 12 bars (in Europe, or in North America for species only the `na` pack has; the caption says which), the busiest stretch in words, and "spotted N× near you" when shared sightings are on.
 - **Life cycle**: stages from the order (complete / incomplete metamorphosis, spiders, ticks and mites).
 - **Check this ID**: on saved Dex entries with a photo, Google Lens / Bing Visual Search actions send the selected photo directly and open the results.
 - **Actions**: Share (photo + text on iOS, text on Android) once caught; Remove from Dex is a small link.
@@ -20,7 +20,7 @@ Top to bottom:
 ```mermaid
 flowchart LR
   GBIF[GBIF: taxonomy + record regions] --> T[taxa.json]
-  GM[GBIF: records per month, Europe] --> S[season.json]
+  GM[GBIF: records per month, per continent] --> S[season.json]
   WP[English Wikipedia text] --> W[wiki_en.json]
   WI[Wikipedia intros en/pl/de/es] --> AB[about.json]
   T --> B[build_facts.py]
@@ -28,7 +28,7 @@ flowchart LR
   W --> B
   AB --> B
   R[family/order rules] --> B
-  B --> P[packs/eu-ce.json bug.facts]
+  B --> P[packs/*.json bug.facts]
   P --> A[src/data/speciesFacts.ts]
   A --> UI[Result + SpeciesSections]
 ```
@@ -42,7 +42,7 @@ flowchart LR
 | Habitat | Rules by order/family in `build_facts.py` | **Typical for the family**, not species research |
 | Diet | Same rules | **Typical for the family**; texts say "mostly" where families differ |
 | Family | GBIF taxonomy | Good |
-| Season (`m`) | GBIF records per month in Europe, 0–9 relative to the busiest month | Good; shows when people *record* it, which follows when it's active |
+| Season (`m`) | GBIF records per month, 0–9 relative to the busiest month | Good; shows when people *record* it, which follows when it's active. Europe, except species only the `na` pack has (`na: true`) |
 | About (`ab`) | First two sentences of the Wikipedia intro per language; kept only when the intro names the binomial | Good; missing where that language has no article |
 
 Computed in the app (`src/data/speciesFacts.ts`, unit-tested), so a fix needs no pack rebuild:
@@ -102,7 +102,7 @@ python3 tools/facts/fetch_taxonomy.py   # GBIF, ~5 min (throttled)
 python3 tools/facts/fetch_wiki.py       # Wikipedia, ~3 min
 python3 tools/facts/fetch_season.py     # GBIF records per month, ~5 min
 python3 tools/facts/fetch_about.py      # Wikipedia intros in 4 languages, ~5 min
-python3 tools/facts/build_facts.py      # writes packs/eu-ce.json, bumps its version
+python3 tools/facts/build_facts.py      # writes every pack in packs/, bumps their versions
 ```
 
-Then bump `packs/manifest.json` to the new pack version. Related: [[i18n]], [[backend-adapter]].
+The fetch scripts only ask for species that are not in their file yet. Then bump `packs/manifest.json` to the new pack versions. Related: [[i18n]], [[backend-adapter]].

@@ -10,6 +10,17 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 
 > Local runbook for everything below: [[docs/handoff]].
 
+## Northern Hemisphere model and a North America pack (2026-12-27)
+
+- [x] Model `nh-2k-v1`: 1,949 species and 14 groups, trained on CC0 and CC-BY photos from both continents, with a "No animal" class ([[docs/ml-roadmap]], `training/vision/results/nh-2k-v1/MODEL_CARD.md`).
+- [x] One export per region pack: species never recorded on that continent count for less.
+- [x] New pack `na`: 1,194 species, map, icons, facts, names. The app offers the pack that fits the phone's time zone.
+- [x] `eu-ce`: 69 new species, new model, icons v3.
+- [x] Worker species table covers both packs.
+- [x] Published on Hugging Face: `radomski-dev/critterboard-northern-hemisphere`.
+- [ ] Phone check: install the North America pack, scan a few photos, compare the time per scan with 1.5.0.
+- [ ] Missed targets, for the next round: unknown animals named at 70% (6.9%, target 3%) and small animals in the frame (34% right with the automatic search).
+
 ## Expo SDK 59 and app 1.5.0 (2026-12-22)
 
 - [x] Dependencies updated to their newest versions at least 7 days old (`minimumReleaseAge: 10080` in `pnpm-workspace.yaml`): Expo SDK 57 → 59, React Native 0.86 → 0.89, React 19.3, gesture-handler 3, Reanimated 4.8, vision-camera 5.2.5, MapLibre 11.5.

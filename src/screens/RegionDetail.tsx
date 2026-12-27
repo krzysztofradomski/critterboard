@@ -29,8 +29,8 @@ export function RegionDetail() {
 	const { go, back } = useNav();
 	const t = useT();
 	const route = useCurrentRoute();
-	const regionId = (route.params as { id?: string } | undefined)?.id ?? "na-ne";
-	const r = REGION_DETAILS[regionId] ?? REGION_DETAILS["na-ne"]!;
+	const regionId = (route.params as { id?: string } | undefined)?.id ?? "eu-ce";
+	const r = REGION_DETAILS[regionId] ?? REGION_DETAILS["eu-ce"]!;
 	const maxCount = Math.max(...r.families.map((f) => f.count));
 	const installed = useAppStore((s) => s.installedRegions.includes(r.id));
 	const installedVersion = useAppStore((s) => s.installedPackVersions[r.id]);

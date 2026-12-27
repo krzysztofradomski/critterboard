@@ -3,7 +3,7 @@
 Species that already exist in the current pack keep their bug entry untouched
 (ids, names, rarity), so existing catches, quests and translations stay valid.
 New species get an id from their latin name and traits/emoji/colour from
-their taxonomy; rarity comes from how often they are observed in Europe.
+their taxonomy; rarity comes from how often they are observed in the region.
 
   python build_pack.py --data /path/to/vdata --labels runs/x/labels.csv \\
       --pack ../../packs/eu-ce.json --version 3 --model-url https://...
@@ -39,6 +39,12 @@ ORDER_STYLE = {  # emoji, colour
     "Trichoptera": ("🦋", "#8a7050"),
     "Ixodida": ("🕷️", "#5a3a2a"),
     "Sarcoptiformes": ("🐛", "#a07060"),
+    "Trombidiformes": ("🕷️", "#a05040"),
+    "Scorpiones": ("🦂", "#8a6a3a"),
+    "Stylommatophora": ("🐌", "#a08060"),
+    "Phasmida": ("🦗", "#7a8a4a"),
+    "Megaloptera": ("🪰", "#7a6a50"),
+    "Thysanoptera": ("🐛", "#c0a040"),
 }
 
 
@@ -63,7 +69,7 @@ def traits(order, family, latin):
 
 
 def rarity(obs_count):
-    """European research-grade observation count → rarity, xp, tier."""
+    """Research-grade observation count in the region → rarity, xp, tier."""
     if obs_count >= 50_000:
         return "common", 20, "★"
     if obs_count >= 20_000:
@@ -84,13 +90,20 @@ def main():
     ap.add_argument("--pack", type=Path, required=True)
     ap.add_argument("--version", type=int, required=True)
     ap.add_argument("--model-url", required=True)
+    ap.add_argument("--regions", type=Path, help="regions.csv: add a new species only when it is seen in --region")
+    ap.add_argument("--shared", type=Path, help="another pack: a species in both gets that pack's entry (id, rarity, XP), "
+                                                "so a catch counts once whichever pack is on")
+    ap.add_argument("--region", default="europe", help="column of --regions")
+    ap.add_argument("--min-seen", type=int, default=100, help="observations in the region a new species needs")
     args = ap.parse_args()
 
     old = json.loads(args.pack.read_text())
     existing = {b["latin"]: b for b in old["bugs"]}
+    shared = {b["latin"]: b for b in json.loads(args.shared.read_text())["bugs"]} if args.shared else {}
     names = {r["latin"]: r["name"] for r in csv.DictReader((HERE / "names_en.csv").open())}
     species = {r["latin"]: r for r in csv.DictReader((args.data / "species.csv").open())}
     labels = list(csv.DictReader(args.labels.open()))
+    seen = {r["taxon_id"]: int(r[args.region]) for r in csv.DictReader(args.regions.open())} if args.regions else None
 
     bugs, label_map = [], {}
     for row in labels:
@@ -100,6 +113,13 @@ def main():
             bugs.append(existing[latin])
             continue
         s = species[latin]
+        if seen is not None:
+            if seen.get(row["taxon_id"], 0) < args.min_seen:
+                continue  # in the model, not in this region's pack: the app never offers it
+            s = {**s, "obs_count": seen[row["taxon_id"]]}
+        if latin in shared:
+            bugs.append(shared[latin])
+            continue
         emoji, color = ORDER_STYLE.get(s["order"], ("🐛", "#8a7a5a"))
         if s["family"] == "Coccinellidae":
             emoji, color = "🐞", "#d72638"
@@ -116,6 +136,7 @@ def main():
     # the pack (without a label), so earlier catches keep resolving.
     in_model = {b["latin"] for b in bugs}
     bugs += [b for b in old["bugs"] if b["latin"] not in in_model]
+    held = [l for l in label_map if l not in in_model]
 
     ids = [b["id"] for b in bugs]
     assert len(set(ids)) == len(ids), "duplicate bug ids"
@@ -133,6 +154,7 @@ def main():
         "labelMap": label_map,
     }
     args.pack.write_text(json.dumps(pack, indent=2, ensure_ascii=False) + "\n")
+    print(f"{len(held)} labels without a species in the pack")
     print(f"wrote {args.pack}: {len(bugs)} bugs, {len(label_map)} labels, version {args.version}")
 
 

@@ -27,7 +27,7 @@ def query(chunk, part):
       FILTER(?l IN ("pl","de","es"))
     }""" % (vals, part)
     url = "https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(q)
-    req = urllib.request.Request(url, headers={"User-Agent": "critterboard-names/1.0 (stronginarm@gmail.com)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "species-names-script/1.0"})
     for attempt in range(4):
         try:
             return json.load(urllib.request.urlopen(req, timeout=90))["results"]["bindings"]

@@ -10,13 +10,14 @@ Run: python3 tools/facts/fetch_about.py
 import json, pathlib, re, time, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-latins = sorted({b["latin"] for b in json.load(open(ROOT / "packs/eu-ce.json"))["bugs"]})
+known = json.load(open(ROOT / "tools/facts/about.json"))  # delete the file to fetch every species again
+latins = sorted({b["latin"] for p in (ROOT / "packs").glob("*.json") if p.name != "manifest.json" for b in json.load(open(p))["bugs"]} - known.keys())
 LANGS = ("en", "pl", "de", "es")
 MAX = 300
 
 def get(lang, params):
     url = f"https://{lang}.wikipedia.org/w/api.php?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"User-Agent": "critterboard-facts/1.0 (hello@critterboard.app)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "species-facts-script/1.0"})
     for attempt in range(4):
         try:
             return json.load(urllib.request.urlopen(req, timeout=20))
@@ -95,5 +96,5 @@ for lang in LANGS:
                     out.setdefault(latin, {})[lang] = text
             print(lang, "links", i, end="\r", flush=True)
     print(lang, sum(1 for v in out.values() if lang in v), flush=True)
-json.dump(out, open(ROOT / "tools/facts/about.json", "w"), ensure_ascii=False, indent=1, sort_keys=True)
+json.dump(known | out, open(ROOT / "tools/facts/about.json", "w"), ensure_ascii=False, indent=1, sort_keys=True)
 print("species with a description", len(out), "of", len(latins))

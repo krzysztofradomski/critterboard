@@ -11,9 +11,9 @@ What to run locally to finish Critterboard, in order. Everything below assumes t
 | Area | State on `main` | Needs you |
 |---|---|---|
 | Build | Typecheck + 395 tests pass; iOS Release build runs in the Simulator (2026-10-03); dev builds tested on an iPhone | Android device run |
-| Vision | 1,000-species model `eu-1k-commercial-v1`, 256 px export (pack `eu-ce` v11, model v5) live: 80.5% top-1 / 92.2% top-3 on held-out photos; Scan classifies 3 reticle crops; licence-clean for commercial use; downloads on pack install | On-device check (load time, latency) |
-| Species icons | Photo-based sticker icon for all 1,000 pack species (one 9.1 MB file, split on the phone; emoji fallback). Checked only in a headless browser | Phone check (§3) |
-| Map | Offline MapLibre + PMTiles map of Europe (56 MB), part of the `eu-ce` pack, downloaded on demand; catch pins as a map layer | Check pins on a phone with geotagged catches |
+| Vision | One Northern Hemisphere model, `nh-2k-v1` (1,949 species and 14 groups), exported once per region pack. On held-out photos: Europe 81.2% top-1 / 91.8% top-3, North America 76.6% / 89.4%. Trained on CC0 and CC-BY photos only; downloads on pack install | On-device check (load time, latency) |
+| Species icons | Photo-based sticker icon for every pack species (one file per pack, about 11 MB, split on the phone; emoji fallback) | Phone check (§3) |
+| Map | Offline MapLibre + PMTiles maps of Europe (56 MB, `eu-ce` pack) and North America (45 MB, `na` pack), downloaded on demand; catch pins as a map layer | Check pins on a phone with geotagged catches |
 | Chat | Apple Intelligence (Apple's on-device model, iOS 26+) via our own module `modules/apple-chat`; nothing to download. Off on older iPhones, Android, web and in Polish (no scripted replies); regex guardrails (ADR 009) | Replies in EN/DE/ES on an iPhone 15 Pro+ or the simulator (§3) |
 | Backend | Live at `critterboard-api.stronginarm.workers.dev` since 2026-10-02 (§5); URL baked into every EAS profile | Custom domain (optional) |
 | Store | EAS profiles ready; `submit.production` placeholders unfilled | Apple / Play accounts |
@@ -57,10 +57,10 @@ The first build takes a while (CocoaPods + MapLibre + ExecuTorch). After that, J
 **Smoke test in the simulator:**
 
 1. **Onboarding → Home** renders.
-2. **Vision:** Settings → On-device Brains → Regional packs → install **Central Europe**. It downloads the pack JSON, the 24 MB model and the 9.1 MB icon file from GitHub. Afterwards the **Dex** shows sticker icons: caught species in colour, the rest as ink silhouettes. Then open Scan and use the **photo picker**, because the simulator has no camera. Try a photo of a peacock butterfly, a ladybird or a bumblebee; the result should name the species. If it falls back to mock or "no match", check the Metro log for ExecuTorch load errors.
+2. **Vision:** Settings → On-device Brains → Regional packs → install **Europe** or **North America**. It downloads the pack JSON, the 24 MB model, the icon file (about 11 MB) and the map from GitHub. Afterwards the **Dex** shows sticker icons: caught species in colour, the rest as ink silhouettes. Then open Scan and use the **photo picker**, because the simulator has no camera. Try a photo of a peacock butterfly, a ladybird or a bumblebee; the result should name the species. If it falls back to mock or "no match", check the Metro log for ExecuTorch load errors.
 3. **Map:** see §4.
 4. **Chat:** runs on Apple Intelligence. In the simulator it works only when Apple Intelligence is on in macOS (System Settings → Apple Intelligence & Siri) and the app is in English, German or Spanish. Otherwise Chat shows why it's off.
-5. **No pack installed:** Scan shows an "install the Central Europe pack" card instead of results.
+5. **No pack installed:** Scan shows a card that offers the pack for your part of the world instead of results.
 
 The simulator's on-device ML may be slow or unsupported. Treat vision/LLM speed as phone-only measurements.
 
@@ -81,9 +81,9 @@ The simulator's on-device ML may be slow or unsupported. Treat vision/LLM speed 
 - That a real camera shot of a common garden insect is identified.
 
 **Species icons (new in pack v5):**
-- **First install:** after the model finishes, time how long until the Dex shows icons. The app downloads one 9.1 MB file and splits it into 1,000 small files; the split is the unknown. Under ~10 s is fine. If it's much slower, tell me and I'll batch it differently.
+- **First install:** after the model finishes, time how long until the Dex shows icons. The app downloads one file of about 11 MB and splits it into 1,200 small files; the split is the unknown. Under ~10 s is fine. If it's much slower, tell me and I'll batch it differently.
 - **Update path:** if the phone already had pack v4, relaunch the app. It should fetch only the icon file, not the 88 MB model again (watch the network or the time it takes).
-- **Dex scrolling:** scroll the full 1,000-species list quickly. Note any stutter or blank cells that fill in late.
+- **Dex scrolling:** scroll the full species list quickly. Note any stutter or blank cells that fill in late.
 - **Looks:** a caught species shows a coloured sticker; an uncaught one shows a grey silhouette. Open a species from the Dex: the result card shows the big icon.
 - **Offline:** turn on flight mode and relaunch. Icons must still show, because they're stored on the phone.
 - **Uninstall:** remove the pack in Settings. The Dex falls back to emoji and nothing crashes.
@@ -172,7 +172,7 @@ Needs the Apple Developer Program, and the app record created in App Store Conne
 | 4 | Cloudflare deploy (§5) | You | Account/DNS steps can't be done from the cloud sandbox |
 | 5 | Pack & model hosting on R2 (instead of GitHub raw) | Me, after 4 | Needs an R2 bucket and an API token |
 | 6 | Translate 180 new species (pl/de/es) | Me or you | They fall back to English today; I couldn't reach a name source |
-| 7 | ~~Commercial-clean vision model~~ | Done | `eu-1k-commercial-v1`, now used by the app; see its MODEL_CARD |
+| 7 | ~~Commercial-clean vision model~~ | Done | First `eu-1k-commercial-v1`, now `nh-2k-v1`; see its MODEL_CARD |
 | 10 | ~~Dex: list all pack species~~ | Done | Virtualised grid over bundled + pack species; caught species first |
 | 11 | ~~Photo-based species icons~~ | Done | Pack `eu-ce` v5; see [[modules/species-icons]] |
 | 12 | Phone check: icon download/split time, Dex scrolling (§3) | You → me | If the split is slow, I'll batch it or ship per-species files |
@@ -197,9 +197,9 @@ training/vision/stream_photos.sh && python training/vision/download.py --data $D
 ## Known risks
 
 - **Model not yet loaded on a device.** The exporter (`executorch` 1.0.1) was chosen to match the app's ET12 runtime, and all operators are supported kernels, but only a phone run proves it.
-- **24 MB model download** on pack install (dynamic int8 since pack v17; it was 88 MB in fp32), plus the 9.1 MB icon file. An earlier static-int8 build (22.8 MB) did not load in the ExecuTorch runtime; static int8 also loses about 4 points.
-- **Icon split on the device** (1,000 small file writes) is untested on a phone; see §3.
+- **24 MB model download** on pack install (dynamic int8 since pack v17; it was 88 MB in fp32), plus an icon file of about 11 MB. An earlier static-int8 build (22.8 MB) did not load in the ExecuTorch runtime; static int8 also loses about 4 points.
+- **Icon split on the device** (1,200 small file writes) is untested on a phone; see §3.
 - **Chat** needs Apple Intelligence: iPhone 15 Pro or later, iOS 26+, turned on, app not in Polish (ADR 009). Nothing to download or license.
 - **Licence notices:** the model's Apache-2.0 notice and CC-BY photo credits are linked from Settings → Open source libraries → On-device models. Keep them there if you fork the app.
 - **Guardrails are regex-only** since the Node-only library was removed. They are fine for obvious cases, not a full moderation system.
-- **Licences:** the shipped model uses only CC0/CC-BY photos and Google's Apache-2.0 base weights. The residual risk is the base weights' ImageNet-21k pretraining; see `training/vision/results/commercial-1k-v1/MODEL_CARD.md`. The older v3 model (NonCommercial photos) is no longer referenced by the pack.
+- **Licences:** the shipped model uses only CC0/CC-BY photos and Google's Apache-2.0 base weights. The residual risk is the base weights' ImageNet-21k pretraining; see `training/vision/results/nh-2k-v1/MODEL_CARD.md`. The older v3 model (NonCommercial photos) is no longer referenced by the pack.

@@ -1,16 +1,17 @@
-# Species icon credits — `eu-ce` icons v2
+# Species icon credits — `eu-ce` icons v3
 
 Each icon is a cartoon drawn from one iNaturalist photo (cut out, colours flattened,
 outlined). Photos are CC0 unless marked CC-BY 4.0; CC-BY photos are adapted and
 credited below as the licence requires (https://creativecommons.org/licenses/by/4.0/).
 
-1108 icons: 1108 from CC0 photos, 0 from CC-BY photos.
+1177 icons: 1177 from CC0 photos, 0 from CC-BY photos.
 
 | Species | Photo | Licence | Photographer |
 |---|---|---|---|
 | *Abraxas grossulariata* | [541190274](https://www.inaturalist.org/photos/541190274) | CC0 | Sarah Adamson ([sauciepepper](https://www.inaturalist.org/people/sauciepepper)) |
 | *Abraxas sylvata* | [301569386](https://www.inaturalist.org/photos/301569386) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
 | *Abrostola tripartita* | [203701372](https://www.inaturalist.org/photos/203701372) | CC0 | relet ([llreletll](https://www.inaturalist.org/people/llreletll)) |
+| *Acanalonia conica* | [322821930](https://www.inaturalist.org/photos/322821930) | CC0 | Jonathan Sowers ([underscore1234](https://www.inaturalist.org/people/underscore1234)) |
 | *Acanthosoma haemorrhoidale* | [400971023](https://www.inaturalist.org/photos/400971023) | CC0 | Andreas Manz ([amzamz](https://www.inaturalist.org/people/amzamz)) |
 | *Aceria cephalonea* | [372928951](https://www.inaturalist.org/photos/372928951) | CC0 | Alana Wheat ([alanawheat](https://www.inaturalist.org/people/alanawheat)) |
 | *Aceria erinea* | [687960134](https://www.inaturalist.org/photos/687960134) | CC0 | Rob Acton-Campbell ([robcrewshole](https://www.inaturalist.org/people/robcrewshole)) |
@@ -26,6 +27,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Acronicta rumicis* | [160429877](https://www.inaturalist.org/photos/160429877) | CC0 | Nik Cain ([nikcain](https://www.inaturalist.org/people/nikcain)) |
 | *Acrosternum heegeri* | [438116658](https://www.inaturalist.org/photos/438116658) | CC0 | Andreas Manz ([amzamz](https://www.inaturalist.org/people/amzamz)) |
 | *Aculepeira ceropegia* | [303197440](https://www.inaturalist.org/photos/303197440) | CC0 | Felix Puff ([puffi_thebikingnaturalist](https://www.inaturalist.org/people/puffi_thebikingnaturalist)) |
+| *Aculus tetanothrix* | [295418704](https://www.inaturalist.org/photos/295418704) | CC0 | Daniel Das ([danieldas](https://www.inaturalist.org/people/danieldas)) |
 | *Adalia bipunctata* | [145473740](https://www.inaturalist.org/photos/145473740) | CC0 | Dominic Best ([arthropodics](https://www.inaturalist.org/people/arthropodics)) |
 | *Adalia decempunctata* | [455491653](https://www.inaturalist.org/photos/455491653) | CC0 | Ruebezahl ([ruebezahl](https://www.inaturalist.org/people/ruebezahl)) |
 | *Adela reaumurella* | [380055935](https://www.inaturalist.org/photos/380055935) | CC0 | mattnewnham ([mattnewnham](https://www.inaturalist.org/people/mattnewnham)) |
@@ -50,7 +52,9 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Aglais urticae* | [343733479](https://www.inaturalist.org/photos/343733479) | CC0 | Anne Taylor ([at54](https://www.inaturalist.org/people/at54)) |
 | *Aglia tau* | [490573945](https://www.inaturalist.org/photos/490573945) | CC0 | Brian Howitz ([brian_howitz](https://www.inaturalist.org/people/brian_howitz)) |
 | *Aglossa pinguinalis* | [297246381](https://www.inaturalist.org/photos/297246381) | CC0 | Stephan Kleinfelder ([stephankleinfelder](https://www.inaturalist.org/people/stephankleinfelder)) |
+| *Agrilus planipennis* | [554951047](https://www.inaturalist.org/photos/554951047) | CC0 | Camille Boucher ([cam_boucher](https://www.inaturalist.org/people/cam_boucher)) |
 | *Agriopis marginaria* | [262461180](https://www.inaturalist.org/photos/262461180) | CC0 | Liubov Ilminska ([liubov_ilminska](https://www.inaturalist.org/people/liubov_ilminska)) |
+| *Agriotes* | [279390728](https://www.inaturalist.org/photos/279390728) | CC0 | Ruebezahl ([ruebezahl](https://www.inaturalist.org/people/ruebezahl)) |
 | *Agriphila geniculea* | [312132494](https://www.inaturalist.org/photos/312132494) | CC0 | empressmoth ([empressmoth](https://www.inaturalist.org/people/empressmoth)) |
 | *Agriphila inquinatella* | [221922777](https://www.inaturalist.org/photos/221922777) | CC0 | Andreas Manz ([amzamz](https://www.inaturalist.org/people/amzamz)) |
 | *Agriphila straminella* | [541682348](https://www.inaturalist.org/photos/541682348) | CC0 | Stephen James McWilliam ([steve_mcwilliam](https://www.inaturalist.org/people/steve_mcwilliam)) |
@@ -66,6 +70,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Agrypnus murinus* | [654801350](https://www.inaturalist.org/photos/654801350) | CC0 | Istvan Sipos ([istvan1983](https://www.inaturalist.org/people/istvan1983)) |
 | *Aiolopus strepens* | [22133385](https://www.inaturalist.org/photos/22133385) | CC0 | Anna C ([anna_c56](https://www.inaturalist.org/people/anna_c56)) |
 | *Alcis repandata* | [220124391](https://www.inaturalist.org/photos/220124391) | CC0 | Federico Del Barba ([federicodelbarba](https://www.inaturalist.org/people/federicodelbarba)) |
+| *Aleyrodidae* | [238180601](https://www.inaturalist.org/photos/238180601) | CC0 | Joshua Zupan ([jzupan](https://www.inaturalist.org/people/jzupan)) |
 | *Allophyes oxyacanthae* | [164171387](https://www.inaturalist.org/photos/164171387) | CC0 | Matthew Wilkinson ([matthewwilkinson](https://www.inaturalist.org/people/matthewwilkinson)) |
 | *Alosterna tabacicolor* | [677323911](https://www.inaturalist.org/photos/677323911) | CC0 | Ellyne Geurts ([ellyne](https://www.inaturalist.org/people/ellyne)) |
 | *Alsophila aescularia* | [116754047](https://www.inaturalist.org/photos/116754047) | CC0 | Andreas Manz ([amzamz](https://www.inaturalist.org/people/amzamz)) |
@@ -105,8 +110,10 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Anthaxia nitidula* | [74456855](https://www.inaturalist.org/photos/74456855) | CC0 | Federico Del Barba ([federicodelbarba](https://www.inaturalist.org/people/federicodelbarba)) |
 | *Anthidium florentinum* | [539194105](https://www.inaturalist.org/photos/539194105) | CC0 | MadMagpie ([madmagpie](https://www.inaturalist.org/people/madmagpie)) |
 | *Anthidium manicatum* | [399760750](https://www.inaturalist.org/photos/399760750) | CC0 | Lisa Bennington ([lisabennington](https://www.inaturalist.org/people/lisabennington)) |
+| *Anthidium oblongatum* | [193082862](https://www.inaturalist.org/photos/193082862) | CC0 | Liubov Ilminska ([liubov_ilminska](https://www.inaturalist.org/people/liubov_ilminska)) |
 | *Anthocharis cardamines* | [486749060](https://www.inaturalist.org/photos/486749060) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
 | *Anthocoris nemorum* | [250844241](https://www.inaturalist.org/photos/250844241) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
+| *Anthomyiidae* | [396757681](https://www.inaturalist.org/photos/396757681) | CC0 | Steve Wells ([swells](https://www.inaturalist.org/people/swells)) |
 | *Anthophila fabriciana* | [244272196](https://www.inaturalist.org/photos/244272196) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
 | *Anthophora plumipes* | [188258147](https://www.inaturalist.org/photos/188258147) | CC0 | Ross Mounce ([rmounce](https://www.inaturalist.org/people/rmounce)) |
 | *Anthrax anthrax* | [79431136](https://www.inaturalist.org/photos/79431136) | CC0 | Peter Gabler ([peter_gabler](https://www.inaturalist.org/people/peter_gabler)) |
@@ -116,7 +123,9 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Apatura ilia* | [528879202](https://www.inaturalist.org/photos/528879202) | CC0 | MadMagpie ([madmagpie](https://www.inaturalist.org/people/madmagpie)) |
 | *Apatura iris* | [207369184](https://www.inaturalist.org/photos/207369184) | CC0 | Ruebezahl ([ruebezahl](https://www.inaturalist.org/people/ruebezahl)) |
 | *Aphantopus hyperantus* | [704174255](https://www.inaturalist.org/photos/704174255) | CC0 | Rachel Webster ([rachel467](https://www.inaturalist.org/people/rachel467)) |
+| *Aphididae* | [193577875](https://www.inaturalist.org/photos/193577875) | CC0 | Kevin ([wizz1](https://www.inaturalist.org/people/wizz1)) |
 | *Aphis fabae* | [283001844](https://www.inaturalist.org/photos/283001844) | CC0 | Morten Rosenvold Villadsen ([morten66](https://www.inaturalist.org/people/morten66)) |
+| *Aphis nerii* | [554877919](https://www.inaturalist.org/photos/554877919) | CC0 | Alex ([pbaff](https://www.inaturalist.org/people/pbaff)) |
 | *Aphomia sociella* | [213550969](https://www.inaturalist.org/photos/213550969) | CC0 | Sarah Adamson ([sauciepepper](https://www.inaturalist.org/people/sauciepepper)) |
 | *Aphrophora alni* | [437271089](https://www.inaturalist.org/photos/437271089) | CC0 | Sander ([sleeplessf0x](https://www.inaturalist.org/people/sleeplessf0x)) |
 | *Apis mellifera* | [121762064](https://www.inaturalist.org/photos/121762064) | CC0 | Jean-Paul Boerekamps ([jeanpaulboerekamps](https://www.inaturalist.org/people/jeanpaulboerekamps)) |
@@ -127,8 +136,10 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Aquarius paludum* | [540378203](https://www.inaturalist.org/photos/540378203) | CC0 | MadMagpie ([madmagpie](https://www.inaturalist.org/people/madmagpie)) |
 | *Araneus angulatus* | [105990439](https://www.inaturalist.org/photos/105990439) | CC0 | Manuel Cardeñosa ([manuelcardenosa](https://www.inaturalist.org/people/manuelcardenosa)) |
 | *Araneus diadematus* | [423755120](https://www.inaturalist.org/photos/423755120) | CC0 | Nick Blewden ([nick88](https://www.inaturalist.org/people/nick88)) |
+| *Araneus marmoreus* | [571652778](https://www.inaturalist.org/photos/571652778) | CC0 | Radhika ([ad_balloon](https://www.inaturalist.org/people/ad_balloon)) |
 | *Araneus quadratus* | [251851078](https://www.inaturalist.org/photos/251851078) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
 | *Araniella cucurbitina* | [137179013](https://www.inaturalist.org/photos/137179013) | CC0 | agosti ([agosti](https://www.inaturalist.org/people/agosti)) |
+| *Araniella displicata* | [292763497](https://www.inaturalist.org/photos/292763497) | CC0 | Erik Schiff ([erikschiff](https://www.inaturalist.org/people/erikschiff)) |
 | *Araschnia levana* | [352551271](https://www.inaturalist.org/photos/352551271) | CC0 | hhkaaks ([hhkaaks](https://www.inaturalist.org/people/hhkaaks)) |
 | *Archips podana* | [208681865](https://www.inaturalist.org/photos/208681865) | CC0 | Matthew Wilkinson ([matthewwilkinson](https://www.inaturalist.org/people/matthewwilkinson)) |
 | *Archips xylosteana* | [291946969](https://www.inaturalist.org/photos/291946969) | CC0 | Andreas Manz ([amzamz](https://www.inaturalist.org/people/amzamz)) |
@@ -137,6 +148,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Arge pagana* | [540903188](https://www.inaturalist.org/photos/540903188) | CC0 | Stephen James McWilliam ([steve_mcwilliam](https://www.inaturalist.org/people/steve_mcwilliam)) |
 | *Argiope bruennichi* | [563025213](https://www.inaturalist.org/photos/563025213) | CC0 | Margit Kildevang ([margitkildevang](https://www.inaturalist.org/people/margitkildevang)) |
 | *Argiope lobata* | [253808334](https://www.inaturalist.org/photos/253808334) | CC0 | Hubert Sztyler ([chimpers](https://www.inaturalist.org/people/chimpers)) |
+| *Argiope trifasciata* | [323209984](https://www.inaturalist.org/photos/323209984) | CC0 | Textile Ranger ([textileranger](https://www.inaturalist.org/people/textileranger)) |
 | *Argynnis adippe* | [411770077](https://www.inaturalist.org/photos/411770077) | CC0 | Petri Rintala ([petririntala1](https://www.inaturalist.org/people/petririntala1)) |
 | *Argynnis aglaja* | [207473780](https://www.inaturalist.org/photos/207473780) | CC0 | John Kenrick Gibson ([johngibson139](https://www.inaturalist.org/people/johngibson139)) |
 | *Argynnis niobe* | [671039909](https://www.inaturalist.org/photos/671039909) | CC0 | Peter Alfrey ([peteralfrey](https://www.inaturalist.org/people/peteralfrey)) |
@@ -144,8 +156,12 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Argynnis paphia* | [314933920](https://www.inaturalist.org/photos/314933920) | CC0 | Murielle Desrois ([murielle3](https://www.inaturalist.org/people/murielle3)) |
 | *Aricia agestis* | [305071218](https://www.inaturalist.org/photos/305071218) | CC0 | will allman ([willallman](https://www.inaturalist.org/people/willallman)) |
 | *Aricia cramera* | [78489242](https://www.inaturalist.org/photos/78489242) | CC0 | Joan C. Hinojosa ([joan_carles](https://www.inaturalist.org/people/joan_carles)) |
+| *Arion ater* | [203728555](https://www.inaturalist.org/photos/203728555) | CC0 | Chuck Wilson ([hllrnnr](https://www.inaturalist.org/people/hllrnnr)) |
+| *Arion subfuscus* | [525833101](https://www.inaturalist.org/photos/525833101) | CC0 | Dezene Huber ([docdez](https://www.inaturalist.org/people/docdez)) |
+| *Arion vulgaris* | [219467203](https://www.inaturalist.org/photos/219467203) | CC0 | Harukano ([harukano](https://www.inaturalist.org/people/harukano)) |
 | *Aromia moschata* | [409279554](https://www.inaturalist.org/photos/409279554) | CC0 | Christian Lauk ([chrissi76](https://www.inaturalist.org/people/chrissi76)) |
 | *Ascotis selenaria* | [92941383](https://www.inaturalist.org/photos/92941383) | CC0 | Crebassa Jason ([crebassa](https://www.inaturalist.org/people/crebassa)) |
+| *Aspila funebrana* | [651888796](https://www.inaturalist.org/photos/651888796) | CC0 | Michael Pongratz ([falcontierra](https://www.inaturalist.org/people/falcontierra)) |
 | *Aspitates ochrearia* | [192113925](https://www.inaturalist.org/photos/192113925) | CC0 | Cyril Buslaitue ([cyril10](https://www.inaturalist.org/people/cyril10)) |
 | *Atethmia centrago* | [428055392](https://www.inaturalist.org/photos/428055392) | CC0 | Margit Kildevang ([margitkildevang](https://www.inaturalist.org/people/margitkildevang)) |
 | *Athalia rosae* | [410749540](https://www.inaturalist.org/photos/410749540) | CC0 | Stuart ([sturuss](https://www.inaturalist.org/people/sturuss)) |
@@ -160,6 +176,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Biorhiza pallida* | [194343130](https://www.inaturalist.org/photos/194343130) | CC0 | John Silloth ([jsilloth](https://www.inaturalist.org/people/jsilloth)) |
 | *Biston betularia* | [403580411](https://www.inaturalist.org/photos/403580411) | CC0 | Jean-Paul Boerekamps ([jeanpaulboerekamps](https://www.inaturalist.org/people/jeanpaulboerekamps)) |
 | *Biston strataria* | [262054792](https://www.inaturalist.org/photos/262054792) | CC0 | Ruebezahl ([ruebezahl](https://www.inaturalist.org/people/ruebezahl)) |
+| *Blastobasis glandulella* | [730341710](https://www.inaturalist.org/photos/730341710) | CC0 | Samuel Paul Galick ([sgalick](https://www.inaturalist.org/people/sgalick)) |
 | *Blatta orientalis* | [569362782](https://www.inaturalist.org/photos/569362782) | CC0 | ks1v ([andrewkiselev](https://www.inaturalist.org/people/andrewkiselev)) |
 | *Blattella germanica* | [725012186](https://www.inaturalist.org/photos/725012186) | CC0 | Damien Wallace ([damienxw](https://www.inaturalist.org/people/damienxw)) |
 | *Boloria dia* | [629951512](https://www.inaturalist.org/photos/629951512) | CC0 | Liviu Chiriac ([liviu_c](https://www.inaturalist.org/people/liviu_c)) |
@@ -178,6 +195,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Bombus terrestris* | [88175891](https://www.inaturalist.org/photos/88175891) | CC0 | Neil Clark ([neil173](https://www.inaturalist.org/people/neil173)) |
 | *Bombus vestalis* | [275386294](https://www.inaturalist.org/photos/275386294) | CC0 | Mathew Robinson ([twig777](https://www.inaturalist.org/people/twig777)) |
 | *Bombylius major* | [119292511](https://www.inaturalist.org/photos/119292511) | CC0 | Ross Mounce ([rmounce](https://www.inaturalist.org/people/rmounce)) |
+| *Brachymyrmex patagonicus* | [305261522](https://www.inaturalist.org/photos/305261522) | CC0 | musicinmybrain ([musicinmybrain](https://www.inaturalist.org/people/musicinmybrain)) |
 | *Brachytron pratense* | [280258139](https://www.inaturalist.org/photos/280258139) | CC0 | empressmoth ([empressmoth](https://www.inaturalist.org/people/empressmoth)) |
 | *Brassicogethes aeneus* | [365935319](https://www.inaturalist.org/photos/365935319) | CC0 | empressmoth ([empressmoth](https://www.inaturalist.org/people/empressmoth)) |
 | *Brenthis daphne* | [688619637](https://www.inaturalist.org/photos/688619637) | CC0 | Teresa Prandi ([teresa649](https://www.inaturalist.org/people/teresa649)) |
@@ -240,6 +258,8 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Celastrina argiolus* | [284032573](https://www.inaturalist.org/photos/284032573) | CC0 | empressmoth ([empressmoth](https://www.inaturalist.org/people/empressmoth)) |
 | *Celypha striana* | [523780048](https://www.inaturalist.org/photos/523780048) | CC0 | Jean-Paul Boerekamps ([jeanpaulboerekamps](https://www.inaturalist.org/people/jeanpaulboerekamps)) |
 | *Centrotus cornutus* | [675825674](https://www.inaturalist.org/photos/675825674) | CC0 | Fernando Sessegolo ([fmiudo](https://www.inaturalist.org/people/fmiudo)) |
+| *Cepaea hortensis* | [405081829](https://www.inaturalist.org/photos/405081829) | CC0 | Martha ([inaturalistmartha](https://www.inaturalist.org/people/inaturalistmartha)) |
+| *Cepaea nemoralis* | [639137204](https://www.inaturalist.org/photos/639137204) | CC0 | Maurice Hoffmann ([maurice133](https://www.inaturalist.org/people/maurice133)) |
 | *Cerambyx cerdo* | [677500337](https://www.inaturalist.org/photos/677500337) | CC0 | Eduard Martínez ([ed_mart](https://www.inaturalist.org/people/ed_mart)) |
 | *Cerambyx scopolii* | [345218712](https://www.inaturalist.org/photos/345218712) | CC0 | Ruebezahl ([ruebezahl](https://www.inaturalist.org/people/ruebezahl)) |
 | *Cerapteryx graminis* | [153495476](https://www.inaturalist.org/photos/153495476) | CC0 | Ben Deed ([ben_deed](https://www.inaturalist.org/people/ben_deed)) |
@@ -252,9 +272,11 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Cetonia aurata* | [290492472](https://www.inaturalist.org/photos/290492472) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
 | *Chalcolestes viridis* | [255109899](https://www.inaturalist.org/photos/255109899) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
 | *Chalcophora mariana* | [215989096](https://www.inaturalist.org/photos/215989096) | CC0 | José Antonio León Mangado ([sololeon](https://www.inaturalist.org/people/sololeon)) |
+| *Chalybion californicum* | [668409523](https://www.inaturalist.org/photos/668409523) | CC0 | SquidTK ([squidtk](https://www.inaturalist.org/people/squidtk)) |
 | *Charanyca trigrammica* | [661217565](https://www.inaturalist.org/photos/661217565) | CC0 | Chris Raper ([chrisrap](https://www.inaturalist.org/people/chrisrap)) |
 | *Charaxes jasius* | [325724398](https://www.inaturalist.org/photos/325724398) | CC0 | Nicolás Tamargo ([reosarevok](https://www.inaturalist.org/people/reosarevok)) |
 | *Cheilosia illustrata* | [245365331](https://www.inaturalist.org/photos/245365331) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
+| *Cheiracanthium mildei* | [642746921](https://www.inaturalist.org/photos/642746921) | CC0 | Duke W ([ddoll02](https://www.inaturalist.org/people/ddoll02)) |
 | *Chiasmia clathrata* | [627495474](https://www.inaturalist.org/photos/627495474) | CC0 | Liviu Chiriac ([liviu_c](https://www.inaturalist.org/people/liviu_c)) |
 | *Chilocorus bipustulatus* | [379073808](https://www.inaturalist.org/photos/379073808) | CC0 | Liubov Ilminska ([liubov_ilminska](https://www.inaturalist.org/people/liubov_ilminska)) |
 | *Chilocorus renipustulatus* | [449156039](https://www.inaturalist.org/photos/449156039) | CC0 | Philip Precey ([philip_precey](https://www.inaturalist.org/people/philip_precey)) |
@@ -283,6 +305,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Cilix glaucata* | [260349967](https://www.inaturalist.org/photos/260349967) | CC0 | Morten DD Hansen ([mortenddhansen](https://www.inaturalist.org/people/mortenddhansen)) |
 | *Cimex lectularius* | [589997406](https://www.inaturalist.org/photos/589997406) | CC0 | saintaardvark ([saintaardvark](https://www.inaturalist.org/people/saintaardvark)) |
 | *Clepsis consimilana* | [317157225](https://www.inaturalist.org/photos/317157225) | CC0 | Stephen James McWilliam ([steve_mcwilliam](https://www.inaturalist.org/people/steve_mcwilliam)) |
+| *Clepsis peritana* | [550720458](https://www.inaturalist.org/photos/550720458) | CC0 | Samuel Paul Galick ([sgalick](https://www.inaturalist.org/people/sgalick)) |
 | *Cloeon dipterum* | [149362323](https://www.inaturalist.org/photos/149362323) | CC0 | Matthew Wilkinson ([matthewwilkinson](https://www.inaturalist.org/people/matthewwilkinson)) |
 | *Clogmia albipunctata* | [93354110](https://www.inaturalist.org/photos/93354110) | CC0 | Andreas Manz ([amzamz](https://www.inaturalist.org/people/amzamz)) |
 | *Closterotomus biclavatus* | [392262075](https://www.inaturalist.org/photos/392262075) | CC0 | Tero Linjama ([terolinjama](https://www.inaturalist.org/people/terolinjama)) |
@@ -290,6 +313,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Closterotomus trivialis* | [69278688](https://www.inaturalist.org/photos/69278688) | CC0 | Anna C ([anna_c56](https://www.inaturalist.org/people/anna_c56)) |
 | *Clytra laeviuscula* | [536082064](https://www.inaturalist.org/photos/536082064) | CC0 | Liubov Ilminska ([liubov_ilminska](https://www.inaturalist.org/people/liubov_ilminska)) |
 | *Clytus arietis* | [197291095](https://www.inaturalist.org/photos/197291095) | CC0 | Rosie ([fungiary](https://www.inaturalist.org/people/fungiary)) |
+| *Coccidae* | [483647779](https://www.inaturalist.org/photos/483647779) | CC0 | Curtis Eckerman ([cmeckerman](https://www.inaturalist.org/people/cmeckerman)) |
 | *Coccinella septempunctata* | [379675712](https://www.inaturalist.org/photos/379675712) | CC0 | Paul Braun ([paul_luap](https://www.inaturalist.org/people/paul_luap)) |
 | *Coccinula quatuordecimpustulata* | [366493009](https://www.inaturalist.org/photos/366493009) | CC0 | Nico ([oecophylla](https://www.inaturalist.org/people/oecophylla)) |
 | *Coenagrion hastulatum* | [81583285](https://www.inaturalist.org/photos/81583285) | CC0 | Wouter Koch ([wouterkoch](https://www.inaturalist.org/people/wouterkoch)) |
@@ -311,11 +335,14 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Cordulia aenea* | [291232409](https://www.inaturalist.org/photos/291232409) | CC0 | Felix Puff ([puffi_thebikingnaturalist](https://www.inaturalist.org/people/puffi_thebikingnaturalist)) |
 | *Coreus marginatus* | [507451117](https://www.inaturalist.org/photos/507451117) | CC0 | MadMagpie ([madmagpie](https://www.inaturalist.org/people/madmagpie)) |
 | *Corizus hyoscyami* | [135275927](https://www.inaturalist.org/photos/135275927) | CC0 | beckily_bee ([beckily_bee](https://www.inaturalist.org/people/beckily_bee)) |
+| *Cornu aspersum* | [218748230](https://www.inaturalist.org/photos/218748230) | CC0 | Sarah Adamson ([sauciepepper](https://www.inaturalist.org/people/sauciepepper)) |
+| *Corythucha* | [5079932](https://www.inaturalist.org/photos/5079932) | CC0 | Jesse Rorabaugh ([glmory](https://www.inaturalist.org/people/glmory)) |
 | *Corythucha arcuata* | [394046857](https://www.inaturalist.org/photos/394046857) | CC0 | Federico Del Barba ([federicodelbarba](https://www.inaturalist.org/people/federicodelbarba)) |
 | *Corythucha ciliata* | [269546808](https://www.inaturalist.org/photos/269546808) | CC0 | Ruebezahl ([ruebezahl](https://www.inaturalist.org/people/ruebezahl)) |
 | *Cosmia trapezina* | [542742635](https://www.inaturalist.org/photos/542742635) | CC0 | Paul Round ([paulround1985](https://www.inaturalist.org/people/paulround1985)) |
 | *Cosmorhoe ocellata* | [416640208](https://www.inaturalist.org/photos/416640208) | CC0 | Ellyne Geurts ([ellyne](https://www.inaturalist.org/people/ellyne)) |
 | *Cossus cossus* | [497999102](https://www.inaturalist.org/photos/497999102) | CC0 | Christian Lauk ([chrissi76](https://www.inaturalist.org/people/chrissi76)) |
+| *Cotesia* | [710584312](https://www.inaturalist.org/photos/710584312) | CC0 | Diane ([dianelmt](https://www.inaturalist.org/people/dianelmt)) |
 | *Crambus lathoniellus* | [285897278](https://www.inaturalist.org/photos/285897278) | CC0 | Peter Gabler ([peter_gabler](https://www.inaturalist.org/people/peter_gabler)) |
 | *Crambus pascuella* | [213303968](https://www.inaturalist.org/photos/213303968) | CC0 | Stephen James McWilliam ([steve_mcwilliam](https://www.inaturalist.org/people/steve_mcwilliam)) |
 | *Crambus perlella* | [529700841](https://www.inaturalist.org/photos/529700841) | CC0 | Matthew Wilkinson ([matthewwilkinson](https://www.inaturalist.org/people/matthewwilkinson)) |
@@ -348,6 +375,8 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Cynips longiventris* | [320497922](https://www.inaturalist.org/photos/320497922) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
 | *Cynips quercusfolii* | [265669838](https://www.inaturalist.org/photos/265669838) | CC0 | Stuart ([sturuss](https://www.inaturalist.org/people/sturuss)) |
 | *Cyrtophora citricola* | [452002138](https://www.inaturalist.org/photos/452002138) | CC0 | Quentin Groom ([qgroom](https://www.inaturalist.org/people/qgroom)) |
+| *Daktulosphaira vitifoliae* | [411763097](https://www.inaturalist.org/photos/411763097) | CC0 | Adira Riben ([adira_riben](https://www.inaturalist.org/people/adira_riben)) |
+| *Danaus plexippus* | [350094157](https://www.inaturalist.org/photos/350094157) | CC0 | mefisher ([mefisher](https://www.inaturalist.org/people/mefisher)) |
 | *Dasypoda hirtipes* | [139052995](https://www.inaturalist.org/photos/139052995) | CC0 | abumadsen ([abumadsen](https://www.inaturalist.org/people/abumadsen)) |
 | *Dasysyrphus albostriatus* | [133401703](https://www.inaturalist.org/photos/133401703) | CC0 | Jean-Paul Boerekamps ([jeanpaulboerekamps](https://www.inaturalist.org/people/jeanpaulboerekamps)) |
 | *Decticus albifrons* | [685563221](https://www.inaturalist.org/photos/685563221) | CC0 | Niklas Wahlberg ([niklasw](https://www.inaturalist.org/people/niklasw)) |
@@ -361,6 +390,9 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Deraeocoris lutescens* | [500097950](https://www.inaturalist.org/photos/500097950) | CC0 | Ellyne Geurts ([ellyne](https://www.inaturalist.org/people/ellyne)) |
 | *Deraeocoris ruber* | [681597417](https://www.inaturalist.org/photos/681597417) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
 | *Dermacentor reticulatus* | [445404821](https://www.inaturalist.org/photos/445404821) | CC0 | Dmitry Semigradsky ([dmitry_semigradsky](https://www.inaturalist.org/people/dmitry_semigradsky)) |
+| *Deroceras laeve* | [523918566](https://www.inaturalist.org/photos/523918566) | CC0 | Conway Hawn ([conhawn](https://www.inaturalist.org/people/conhawn)) |
+| *Deroceras reticulatum* | [573235813](https://www.inaturalist.org/photos/573235813) | CC0 | Guerric Haché ([quillipede](https://www.inaturalist.org/people/quillipede)) |
+| *Diabrotica virgifera* | [219391387](https://www.inaturalist.org/photos/219391387) | CC0 | monkeyjodey ([monkeyjodey](https://www.inaturalist.org/people/monkeyjodey)) |
 | *Diachrysia chrysitis* | [224156309](https://www.inaturalist.org/photos/224156309) | CC0 | empressmoth ([empressmoth](https://www.inaturalist.org/people/empressmoth)) |
 | *Diacrisia sannio* | [688917026](https://www.inaturalist.org/photos/688917026) | CC0 | Margit Kildevang ([margitkildevang](https://www.inaturalist.org/people/margitkildevang)) |
 | *Diaea dorsata* | [589777837](https://www.inaturalist.org/photos/589777837) | CC0 | Ilkka Kaita-aho ([kaitaaho](https://www.inaturalist.org/people/kaitaaho)) |
@@ -382,8 +414,10 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Dorcus parallelipipedus* | [657511424](https://www.inaturalist.org/photos/657511424) | CC0 | Ruebezahl ([ruebezahl](https://www.inaturalist.org/people/ruebezahl)) |
 | *Drepana falcataria* | [388240501](https://www.inaturalist.org/photos/388240501) | CC0 | Tero Linjama ([terolinjama](https://www.inaturalist.org/people/terolinjama)) |
 | *Drosophila melanogaster* | [26722879](https://www.inaturalist.org/photos/26722879) | CC0 | Jesse Rorabaugh ([glmory](https://www.inaturalist.org/people/glmory)) |
+| *Drosophila suzukii* | [724453543](https://www.inaturalist.org/photos/724453543) | CC0 | Dylan Smith ([angerwhale](https://www.inaturalist.org/people/angerwhale)) |
 | *Dryophilocoris flavoquadrimaculatus* | [379308362](https://www.inaturalist.org/photos/379308362) | CC0 | Stefan Adlesgruber ([stefan41626](https://www.inaturalist.org/people/stefan41626)) |
 | *Dypterygia scabriuscula* | [516720070](https://www.inaturalist.org/photos/516720070) | CC0 | Анастасия Апушкина ([racoon_4852](https://www.inaturalist.org/people/racoon_4852)) |
+| *Dysdera crocata* | [98153657](https://www.inaturalist.org/photos/98153657) | CC0 | myarobilliard ([myarobilliard](https://www.inaturalist.org/people/myarobilliard)) |
 | *Dysgonia algira* | [666978320](https://www.inaturalist.org/photos/666978320) | CC0 | Peter Alfrey ([peteralfrey](https://www.inaturalist.org/people/peteralfrey)) |
 | *Dysstroma truncata* | [206185214](https://www.inaturalist.org/photos/206185214) | CC0 | Andreas Manz ([amzamz](https://www.inaturalist.org/people/amzamz)) |
 | *Ebrechtella tricuspidata* | [651295948](https://www.inaturalist.org/photos/651295948) | CC0 | Matthieu Trotignon ([matthieu_trg](https://www.inaturalist.org/people/matthieu_trg)) |
@@ -422,6 +456,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Epirrhoe alternata* | [430629970](https://www.inaturalist.org/photos/430629970) | CC0 | Tero Linjama ([terolinjama](https://www.inaturalist.org/people/terolinjama)) |
 | *Epistrophe eligans* | [129311702](https://www.inaturalist.org/photos/129311702) | CC0 | Peter Gabler ([peter_gabler](https://www.inaturalist.org/people/peter_gabler)) |
 | *Episyrphus balteatus* | [357661776](https://www.inaturalist.org/photos/357661776) | CC0 | hhkaaks ([hhkaaks](https://www.inaturalist.org/people/hhkaaks)) |
+| *Epitrix* | [4753946](https://www.inaturalist.org/photos/4753946) | CC0 | Jesse Rorabaugh ([glmory](https://www.inaturalist.org/people/glmory)) |
 | *Erannis defoliaria* | [660809563](https://www.inaturalist.org/photos/660809563) | CC0 | Sarah Adamson ([sauciepepper](https://www.inaturalist.org/people/sauciepepper)) |
 | *Eratigena atrica* | [270728559](https://www.inaturalist.org/photos/270728559) | CC0 | Jan Herr ([janherr](https://www.inaturalist.org/people/janherr)) |
 | *Eratigena duellica* | [411308904](https://www.inaturalist.org/photos/411308904) | CC0 | potatosoup ([potatosoup](https://www.inaturalist.org/people/potatosoup)) |
@@ -442,7 +477,9 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Erythromma najas* | [255236950](https://www.inaturalist.org/photos/255236950) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
 | *Erythromma viridulum* | [306798980](https://www.inaturalist.org/photos/306798980) | CC0 | Felix Puff ([puffi_thebikingnaturalist](https://www.inaturalist.org/people/puffi_thebikingnaturalist)) |
 | *Ethmia bipunctella* | [358199829](https://www.inaturalist.org/photos/358199829) | CC0 | Andreas Manz ([amzamz](https://www.inaturalist.org/people/amzamz)) |
+| *Euborellia annulipes* | [615342204](https://www.inaturalist.org/photos/615342204) | CC0 | Ingolf Askevold ([ingolfaskevold](https://www.inaturalist.org/people/ingolfaskevold)) |
 | *Euchorthippus declivus* | [146389797](https://www.inaturalist.org/photos/146389797) | CC0 | Dimitri Brosens ([dimitribrosens](https://www.inaturalist.org/people/dimitribrosens)) |
+| *Euchromius ocellea* | [565681779](https://www.inaturalist.org/photos/565681779) | CC0 | Angelique Todd ([luvoknativeplants](https://www.inaturalist.org/people/luvoknativeplants)) |
 | *Euclidia glyphica* | [142387724](https://www.inaturalist.org/photos/142387724) | CC0 | agosti ([agosti](https://www.inaturalist.org/people/agosti)) |
 | *Eudonia angustea* | [387721223](https://www.inaturalist.org/photos/387721223) | CC0 | epsffc ([epsffc](https://www.inaturalist.org/people/epsffc)) |
 | *Eudonia lacustrata* | [291375387](https://www.inaturalist.org/photos/291375387) | CC0 | Stephen James McWilliam ([steve_mcwilliam](https://www.inaturalist.org/people/steve_mcwilliam)) |
@@ -468,6 +505,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Euthystira brachyptera* | [315326821](https://www.inaturalist.org/photos/315326821) | CC0 | MadMagpie ([madmagpie](https://www.inaturalist.org/people/madmagpie)) |
 | *Euura proxima* | [673943979](https://www.inaturalist.org/photos/673943979) | CC0 | Anne Taylor ([at54](https://www.inaturalist.org/people/at54)) |
 | *Euura ribesii* | [400574846](https://www.inaturalist.org/photos/400574846) | CC0 | fletma ([fletma](https://www.inaturalist.org/people/fletma)) |
+| *Evania appendigaster* | [380145182](https://www.inaturalist.org/photos/380145182) | CC0 | SouthernNW ([southernnw](https://www.inaturalist.org/people/southernnw)) |
 | *Evarcha arcuata* | [394375670](https://www.inaturalist.org/photos/394375670) | CC0 | Liubov Ilminska ([liubov_ilminska](https://www.inaturalist.org/people/liubov_ilminska)) |
 | *Evarcha jucunda* | [211798563](https://www.inaturalist.org/photos/211798563) | CC0 | Pietro Maiorana Montes ([pietromaiorana](https://www.inaturalist.org/people/pietromaiorana)) |
 | *Everes argiades* | [204609272](https://www.inaturalist.org/photos/204609272) | CC0 | Federico Del Barba ([federicodelbarba](https://www.inaturalist.org/people/federicodelbarba)) |
@@ -477,6 +515,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Fasta fastuosa* | [344430731](https://www.inaturalist.org/photos/344430731) | CC0 | hhkaaks ([hhkaaks](https://www.inaturalist.org/people/hhkaaks)) |
 | *Favonius quercus* | [446109442](https://www.inaturalist.org/photos/446109442) | CC0 | Philip Precey ([philip_precey](https://www.inaturalist.org/people/philip_precey)) |
 | *Forficula auricularia* | [447752306](https://www.inaturalist.org/photos/447752306) | CC0 | Stephan Kleinfelder ([stephankleinfelder](https://www.inaturalist.org/people/stephankleinfelder)) |
+| *Forficula dentata* | [401889506](https://www.inaturalist.org/photos/401889506) | CC0 | saintaardvark ([saintaardvark](https://www.inaturalist.org/people/saintaardvark)) |
 | *Formica rufa* | [188099662](https://www.inaturalist.org/photos/188099662) | CC0 | Philipp Hoenle ([myrmecophil](https://www.inaturalist.org/people/myrmecophil)) |
 | *Galeruca tanaceti* | [349634261](https://www.inaturalist.org/photos/349634261) | CC0 | Ruebezahl ([ruebezahl](https://www.inaturalist.org/people/ruebezahl)) |
 | *Gastrophysa viridula* | [202944472](https://www.inaturalist.org/photos/202944472) | CC0 | Neil Clark ([neil173](https://www.inaturalist.org/people/neil173)) |
@@ -501,6 +540,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Habrosyne pyritoides* | [693877564](https://www.inaturalist.org/photos/693877564) | CC0 | Stephen James McWilliam ([steve_mcwilliam](https://www.inaturalist.org/people/steve_mcwilliam)) |
 | *Hada plebeja* | [395657270](https://www.inaturalist.org/photos/395657270) | CC0 | Andreas Manz ([amzamz](https://www.inaturalist.org/people/amzamz)) |
 | *Haematopota pluvialis* | [543888398](https://www.inaturalist.org/photos/543888398) | CC0 | Norrland ([norrland](https://www.inaturalist.org/people/norrland)) |
+| *Halictus rubicundus* | [490204333](https://www.inaturalist.org/photos/490204333) | CC0 | Milwaukee County Parks - Natural Areas Program ([milwaukeecountyparks](https://www.inaturalist.org/people/milwaukeecountyparks)) |
 | *Halictus scabiosae* | [259311636](https://www.inaturalist.org/photos/259311636) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
 | *Halyomorpha halys* | [433042511](https://www.inaturalist.org/photos/433042511) | CC0 | Paul Braun ([paul_luap](https://www.inaturalist.org/people/paul_luap)) |
 | *Halyzia sedecimguttata* | [133778879](https://www.inaturalist.org/photos/133778879) | CC0 | Peter Gabler ([peter_gabler](https://www.inaturalist.org/people/peter_gabler)) |
@@ -515,6 +555,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Heliophanus cupreus* | [213669191](https://www.inaturalist.org/photos/213669191) | CC0 | Peter Gabler ([peter_gabler](https://www.inaturalist.org/people/peter_gabler)) |
 | *Heliotaurus ruficollis* | [74741967](https://www.inaturalist.org/photos/74741967) | CC0 | ANDRÉ SIMÕES ([andresimoes](https://www.inaturalist.org/people/andresimoes)) |
 | *Heliothis peltigera* | [521456574](https://www.inaturalist.org/photos/521456574) | CC0 | Andreas Manz ([amzamz](https://www.inaturalist.org/people/amzamz)) |
+| *Helix pomatia* | [298049264](https://www.inaturalist.org/photos/298049264) | CC0 | mattnewnham ([mattnewnham](https://www.inaturalist.org/people/mattnewnham)) |
 | *Helophilus pendulus* | [379252380](https://www.inaturalist.org/photos/379252380) | CC0 | Stuart ([sturuss](https://www.inaturalist.org/people/sturuss)) |
 | *Helophilus trivittatus* | [405282351](https://www.inaturalist.org/photos/405282351) | CC0 | Jean-Paul Boerekamps ([jeanpaulboerekamps](https://www.inaturalist.org/people/jeanpaulboerekamps)) |
 | *Hemaris fuciformis* | [285818158](https://www.inaturalist.org/photos/285818158) | CC0 | Tomas Pocius ([tomasp](https://www.inaturalist.org/people/tomasp)) |
@@ -548,8 +589,10 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Hypena obsitalis* | [477838787](https://www.inaturalist.org/photos/477838787) | CC0 | Tero Linjama ([terolinjama](https://www.inaturalist.org/people/terolinjama)) |
 | *Hypena proboscidalis* | [156611181](https://www.inaturalist.org/photos/156611181) | CC0 | Matthew Wilkinson ([matthewwilkinson](https://www.inaturalist.org/people/matthewwilkinson)) |
 | *Hypena rostralis* | [347283195](https://www.inaturalist.org/photos/347283195) | CC0 | Liviu Chiriac ([liviu_c](https://www.inaturalist.org/people/liviu_c)) |
+| *Hyphantria cunea* | [564850174](https://www.inaturalist.org/photos/564850174) | CC0 | Yann Kemper ([kemper](https://www.inaturalist.org/people/kemper)) |
 | *Hypomecis punctinalis* | [674830165](https://www.inaturalist.org/photos/674830165) | CC0 | Florent ([botaflo](https://www.inaturalist.org/people/botaflo)) |
 | *Hypsopygia costalis* | [312087883](https://www.inaturalist.org/photos/312087883) | CC0 | Andreas Manz ([amzamz](https://www.inaturalist.org/people/amzamz)) |
+| *Icerya purchasi* | [102872878](https://www.inaturalist.org/photos/102872878) | CC0 | Simon Oliver ([simon_oliver](https://www.inaturalist.org/people/simon_oliver)) |
 | *Idaea aversata* | [541190341](https://www.inaturalist.org/photos/541190341) | CC0 | Sarah Adamson ([sauciepepper](https://www.inaturalist.org/people/sauciepepper)) |
 | *Idaea biselata* | [48403819](https://www.inaturalist.org/photos/48403819) | CC0 | Andreas Manz ([amzamz](https://www.inaturalist.org/people/amzamz)) |
 | *Idaea degeneraria* | [250466039](https://www.inaturalist.org/photos/250466039) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
@@ -571,6 +614,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Issoria lathonia* | [322422491](https://www.inaturalist.org/photos/322422491) | CC0 | Teresa Prandi ([teresa649](https://www.inaturalist.org/people/teresa649)) |
 | *Issus coleoptratus* | [509240389](https://www.inaturalist.org/photos/509240389) | CC0 | Stephan Kleinfelder ([stephankleinfelder](https://www.inaturalist.org/people/stephankleinfelder)) |
 | *Ixodes ricinus* | [393944778](https://www.inaturalist.org/photos/393944778) | CC0 | Jean-Paul Boerekamps ([jeanpaulboerekamps](https://www.inaturalist.org/people/jeanpaulboerekamps)) |
+| *Jikradia olitoria* | [92171128](https://www.inaturalist.org/photos/92171128) | CC0 | Mike Mulqueen ([mmulqueen](https://www.inaturalist.org/people/mmulqueen)) |
 | *Judolia cerambyciformis* | [465567487](https://www.inaturalist.org/photos/465567487) | CC0 | Ruebezahl ([ruebezahl](https://www.inaturalist.org/people/ruebezahl)) |
 | *Kleidocerys resedae* | [60243088](https://www.inaturalist.org/photos/60243088) | CC0 | Peter Gabler ([peter_gabler](https://www.inaturalist.org/people/peter_gabler)) |
 | *Korscheltellus lupulina* | [664927589](https://www.inaturalist.org/photos/664927589) | CC0 | Max G.W. Verheij ([maxverheij](https://www.inaturalist.org/people/maxverheij)) |
@@ -616,11 +660,15 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Libythea celtis* | [655229985](https://www.inaturalist.org/photos/655229985) | CC0 | Jean-Paul Boerekamps ([jeanpaulboerekamps](https://www.inaturalist.org/people/jeanpaulboerekamps)) |
 | *Ligdia adustata* | [77014668](https://www.inaturalist.org/photos/77014668) | CC0 | Yehor Yatsiuk ([yehoryatsiuk](https://www.inaturalist.org/people/yehoryatsiuk)) |
 | *Lilioceris lilii* | [127400579](https://www.inaturalist.org/photos/127400579) | CC0 | Matthew Wilkinson ([matthewwilkinson](https://www.inaturalist.org/people/matthewwilkinson)) |
+| *Limacus maculatus* | [345877767](https://www.inaturalist.org/photos/345877767) | CC0 | Stephen James McWilliam ([steve_mcwilliam](https://www.inaturalist.org/people/steve_mcwilliam)) |
+| *Limax maximus* | [313797519](https://www.inaturalist.org/photos/313797519) | CC0 | Jason Burne ([jasonburne](https://www.inaturalist.org/people/jasonburne)) |
 | *Limenitis camilla* | [244265106](https://www.inaturalist.org/photos/244265106) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
 | *Limenitis reducta* | [662637086](https://www.inaturalist.org/photos/662637086) | CC0 | Maurice Hoffmann ([maurice133](https://www.inaturalist.org/people/maurice133)) |
+| *Linepithema humile* | [744130431](https://www.inaturalist.org/photos/744130431) | CC0 | Emily Langdon-Lassagne ([ethologist](https://www.inaturalist.org/people/ethologist)) |
 | *Linyphia triangularis* | [50160814](https://www.inaturalist.org/photos/50160814) | CC0 | tim-f ([tim-f](https://www.inaturalist.org/people/tim-f)) |
 | *Liocoris tripustulatus* | [648262882](https://www.inaturalist.org/photos/648262882) | CC0 | Aleksandra Pogorzelska ([apogeum](https://www.inaturalist.org/people/apogeum)) |
 | *Liophloeus tessulatus* | [388665058](https://www.inaturalist.org/photos/388665058) | CC0 | Sarah Adamson ([sauciepepper](https://www.inaturalist.org/people/sauciepepper)) |
+| *Liriomyza* | [79938350](https://www.inaturalist.org/photos/79938350) | CC0 | Daniel Atha ([danielatha](https://www.inaturalist.org/people/danielatha)) |
 | *Lithosia quadra* | [580105152](https://www.inaturalist.org/photos/580105152) | CC0 | Paul Round ([paulround1985](https://www.inaturalist.org/people/paulround1985)) |
 | *Lixus iridis* | [130472182](https://www.inaturalist.org/photos/130472182) | CC0 | Branislav Tej ([branislavtej](https://www.inaturalist.org/people/branislavtej)) |
 | *Lixus pulverulentus* | [397400705](https://www.inaturalist.org/photos/397400705) | CC0 | Tobias Schönberg ([tobiasschnberg](https://www.inaturalist.org/people/tobiasschnberg)) |
@@ -729,6 +777,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Nepa cinerea* | [408126505](https://www.inaturalist.org/photos/408126505) | CC0 | Harukano ([harukano](https://www.inaturalist.org/people/harukano)) |
 | *Nephrotoma appendiculata* | [279636586](https://www.inaturalist.org/photos/279636586) | CC0 | Matthew Wilkinson ([matthewwilkinson](https://www.inaturalist.org/people/matthewwilkinson)) |
 | *Neriene montana* | [376162906](https://www.inaturalist.org/photos/376162906) | CC0 | Kian Hayles-Cotton ([kh-c](https://www.inaturalist.org/people/kh-c)) |
+| *Neriene radiata* | [351862521](https://www.inaturalist.org/photos/351862521) | CC0 | David H. Cox ([dhcox57](https://www.inaturalist.org/people/dhcox57)) |
 | *Neuroterus anthracinus* | [559830763](https://www.inaturalist.org/photos/559830763) | CC0 | Sarah Adamson ([sauciepepper](https://www.inaturalist.org/people/sauciepepper)) |
 | *Neuroterus numismalis* | [330557667](https://www.inaturalist.org/photos/330557667) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
 | *Neuroterus quercusbaccarum* | [565889737](https://www.inaturalist.org/photos/565889737) | CC0 | Sarah Adamson ([sauciepepper](https://www.inaturalist.org/people/sauciepepper)) |
@@ -747,6 +796,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Nuctenea umbratica* | [169342637](https://www.inaturalist.org/photos/169342637) | CC0 | Peter Gabler ([peter_gabler](https://www.inaturalist.org/people/peter_gabler)) |
 | *Nyctophila reichii* | [128214525](https://www.inaturalist.org/photos/128214525) | CC0 | Crebassa Jason ([crebassa](https://www.inaturalist.org/people/crebassa)) |
 | *Nymphalis antiopa* | [148938883](https://www.inaturalist.org/photos/148938883) | CC0 | Stephen Matthews ([stephenmatthews](https://www.inaturalist.org/people/stephenmatthews)) |
+| *Nymphalis l-album* | [18257483](https://www.inaturalist.org/photos/18257483) | CC0 | Kent P. McFarland ([kpmcfarland](https://www.inaturalist.org/people/kpmcfarland)) |
 | *Nymphalis polychloros* | [530873436](https://www.inaturalist.org/photos/530873436) | CC0 | Ruebezahl ([ruebezahl](https://www.inaturalist.org/people/ruebezahl)) |
 | *Nymphalis xanthomelas* | [480719791](https://www.inaturalist.org/photos/480719791) | CC0 | Игорь Загребин ([igor322](https://www.inaturalist.org/people/igor322)) |
 | *Ochlodes sylvanus* | [207387688](https://www.inaturalist.org/photos/207387688) | CC0 | drtimk ([drtimk](https://www.inaturalist.org/people/drtimk)) |
@@ -781,6 +831,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Orthetrum brunneum* | [537970805](https://www.inaturalist.org/photos/537970805) | CC0 | Liubov Ilminska ([liubov_ilminska](https://www.inaturalist.org/people/liubov_ilminska)) |
 | *Orthetrum cancellatum* | [4724891](https://www.inaturalist.org/photos/4724891) | CC0 | Peter de Lange ([pjd1](https://www.inaturalist.org/people/pjd1)) |
 | *Orthetrum coerulescens* | [687918893](https://www.inaturalist.org/photos/687918893) | CC0 | Paul Braun ([paul_luap](https://www.inaturalist.org/people/paul_luap)) |
+| *Orthonama obstipata* | [420751860](https://www.inaturalist.org/photos/420751860) | CC0 | Jack Gelinas ([soo_moths](https://www.inaturalist.org/people/soo_moths)) |
 | *Orthosia cerasi* | [478040125](https://www.inaturalist.org/photos/478040125) | CC0 | Darrel Watts ([darrel_watts](https://www.inaturalist.org/people/darrel_watts)) |
 | *Orthosia cruda* | [482660701](https://www.inaturalist.org/photos/482660701) | CC0 | Matthew Wilkinson ([matthewwilkinson](https://www.inaturalist.org/people/matthewwilkinson)) |
 | *Orthosia gothica* | [474718651](https://www.inaturalist.org/photos/474718651) | CC0 | birdwoodquest ([birdwoodquest](https://www.inaturalist.org/people/birdwoodquest)) |
@@ -790,7 +841,9 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Osmia bicornis* | [642793371](https://www.inaturalist.org/photos/642793371) | CC0 | hhkaaks ([hhkaaks](https://www.inaturalist.org/people/hhkaaks)) |
 | *Osmia cornuta* | [33134059](https://www.inaturalist.org/photos/33134059) | CC0 | Andra Waagmeester ([andrawaag](https://www.inaturalist.org/people/andrawaag)) |
 | *Ostrinia nubilalis* | [687820041](https://www.inaturalist.org/photos/687820041) | CC0 | Peter Gabler ([peter_gabler](https://www.inaturalist.org/people/peter_gabler)) |
+| *Otala lactea* | [36078809](https://www.inaturalist.org/photos/36078809) | CC0 | Anne Parsons ([truthseqr](https://www.inaturalist.org/people/truthseqr)) |
 | *Otiorhynchus sulcatus* | [472920856](https://www.inaturalist.org/photos/472920856) | CC0 | Karen Stevnbak Andersen ([karenstevnbak](https://www.inaturalist.org/people/karenstevnbak)) |
+| *Oulema melanopus* | [380911650](https://www.inaturalist.org/photos/380911650) | CC0 | Marino Linić ([marinolinic](https://www.inaturalist.org/people/marinolinic)) |
 | *Ourapteryx sambucaria* | [532198045](https://www.inaturalist.org/photos/532198045) | CC0 | Sarah Adamson ([sauciepepper](https://www.inaturalist.org/people/sauciepepper)) |
 | *Oxycarenus lavaterae* | [410541653](https://www.inaturalist.org/photos/410541653) | CC0 | Victoria Zorko ([ametasoma](https://www.inaturalist.org/people/ametasoma)) |
 | *Oxythyrea funesta* | [594416753](https://www.inaturalist.org/photos/594416753) | CC0 | Ruebezahl ([ruebezahl](https://www.inaturalist.org/people/ruebezahl)) |
@@ -846,6 +899,8 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Phyllobius pomaceus* | [190412883](https://www.inaturalist.org/photos/190412883) | CC0 | Liubov Ilminska ([liubov_ilminska](https://www.inaturalist.org/people/liubov_ilminska)) |
 | *Phyllobius pyri* | [501441420](https://www.inaturalist.org/photos/501441420) | CC0 | Ruebezahl ([ruebezahl](https://www.inaturalist.org/people/ruebezahl)) |
 | *Phyllopertha horticola* | [383827006](https://www.inaturalist.org/photos/383827006) | CC0 | hhkaaks ([hhkaaks](https://www.inaturalist.org/people/hhkaaks)) |
+| *Phyllotreta* | [574995234](https://www.inaturalist.org/photos/574995234) | CC0 | Thierry Arbault ([thierrya](https://www.inaturalist.org/people/thierrya)) |
+| *Phymatocera aterrima* | [68206332](https://www.inaturalist.org/photos/68206332) | CC0 | pete_gateley ([pete_gateley](https://www.inaturalist.org/people/pete_gateley)) |
 | *Phymatodes testaceus* | [510258277](https://www.inaturalist.org/photos/510258277) | CC0 | Stephan Kleinfelder ([stephankleinfelder](https://www.inaturalist.org/people/stephankleinfelder)) |
 | *Phytomyza ilicis* | [468449330](https://www.inaturalist.org/photos/468449330) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
 | *Picromerus bidens* | [149340434](https://www.inaturalist.org/photos/149340434) | CC0 | Tero Linjama ([terolinjama](https://www.inaturalist.org/people/terolinjama)) |
@@ -866,6 +921,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Platystomos albinus* | [636586844](https://www.inaturalist.org/photos/636586844) | CC0 | Ruebezahl ([ruebezahl](https://www.inaturalist.org/people/ruebezahl)) |
 | *Plebejus argus* | [76084719](https://www.inaturalist.org/photos/76084719) | CC0 | Joan C. Hinojosa ([joan_carles](https://www.inaturalist.org/people/joan_carles)) |
 | *Plebejus idas* | [534317076](https://www.inaturalist.org/photos/534317076) | CC0 | Christian Ledergerber ([diverdin_ch](https://www.inaturalist.org/people/diverdin_ch)) |
+| *Plexippus paykulli* | [11924410](https://www.inaturalist.org/photos/11924410) | CC0 | Diana Foreman ([artemis224](https://www.inaturalist.org/people/artemis224)) |
 | *Plodia interpunctella* | [397693286](https://www.inaturalist.org/photos/397693286) | CC0 | Ellyne Geurts ([ellyne](https://www.inaturalist.org/people/ellyne)) |
 | *Plutella xylostella* | [89389394](https://www.inaturalist.org/photos/89389394) | CC0 | Andreas Manz ([amzamz](https://www.inaturalist.org/people/amzamz)) |
 | *Polistes dominula* | [558892439](https://www.inaturalist.org/photos/558892439) | CC0 | Peter Gabler ([peter_gabler](https://www.inaturalist.org/people/peter_gabler)) |
@@ -878,8 +934,10 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Polyommatus icarus* | [587044968](https://www.inaturalist.org/photos/587044968) | CC0 | Simon Tonge ([simontonge](https://www.inaturalist.org/people/simontonge)) |
 | *Polyphaenis sericata* | [532208482](https://www.inaturalist.org/photos/532208482) | CC0 | Andreas Manz ([amzamz](https://www.inaturalist.org/people/amzamz)) |
 | *Polyphylla fullo* | [398102967](https://www.inaturalist.org/photos/398102967) | CC0 | George Cook ([georgecuckoo](https://www.inaturalist.org/people/georgecuckoo)) |
+| *Ponometia candefacta* | [418351426](https://www.inaturalist.org/photos/418351426) | CC0 | Samuel Paul Galick ([sgalick](https://www.inaturalist.org/people/sgalick)) |
 | *Pontia daplidice* | [428704912](https://www.inaturalist.org/photos/428704912) | CC0 | Stephen Matthews ([stephenmatthews](https://www.inaturalist.org/people/stephenmatthews)) |
 | *Pontia edusa* | [141774561](https://www.inaturalist.org/photos/141774561) | CC0 | Patrascu Lucian-Marius ([plucian](https://www.inaturalist.org/people/plucian)) |
+| *Popillia japonica* | [137425829](https://www.inaturalist.org/photos/137425829) | CC0 | Miranda Kohout ([miranda75](https://www.inaturalist.org/people/miranda75)) |
 | *Prionus coriarius* | [415532243](https://www.inaturalist.org/photos/415532243) | CC0 | Hybodus ([weckogecko](https://www.inaturalist.org/people/weckogecko)) |
 | *Propylea quatuordecimpunctata* | [521128305](https://www.inaturalist.org/photos/521128305) | CC0 | hhkaaks ([hhkaaks](https://www.inaturalist.org/people/hhkaaks)) |
 | *Protaetia cuprea* | [142673763](https://www.inaturalist.org/photos/142673763) | CC0 | Christian Kahle ([christiansw](https://www.inaturalist.org/people/christiansw)) |
@@ -887,6 +945,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Pseudaletia unipuncta* | [457204822](https://www.inaturalist.org/photos/457204822) | CC0 | Athan ([athan40170](https://www.inaturalist.org/people/athan40170)) |
 | *Pseudeuophrys lanigera* | [117095250](https://www.inaturalist.org/photos/117095250) | CC0 | Andreas Manz ([amzamz](https://www.inaturalist.org/people/amzamz)) |
 | *Pseudochorthippus parallelus* | [256992340](https://www.inaturalist.org/photos/256992340) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
+| *Pseudococcidae* | [671267031](https://www.inaturalist.org/photos/671267031) | CC0 | Emily Langdon-Lassagne ([ethologist](https://www.inaturalist.org/people/ethologist)) |
 | *Pseudoips prasinana* | [73855108](https://www.inaturalist.org/photos/73855108) | CC0 | Andreas Manz ([amzamz](https://www.inaturalist.org/people/amzamz)) |
 | *Pseudopanthera macularia* | [41453487](https://www.inaturalist.org/photos/41453487) | CC0 | preinzi ([preinzi](https://www.inaturalist.org/people/preinzi)) |
 | *Pseudovadonia livida* | [164769999](https://www.inaturalist.org/photos/164769999) | CC0 | Ruebezahl ([ruebezahl](https://www.inaturalist.org/people/ruebezahl)) |
@@ -909,6 +968,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Pyronia bathseba* | [507821344](https://www.inaturalist.org/photos/507821344) | CC0 | Jacqueline Jeanne ([jacqueline_jeanne](https://www.inaturalist.org/people/jacqueline_jeanne)) |
 | *Pyronia cecilia* | [691025791](https://www.inaturalist.org/photos/691025791) | CC0 | MadMagpie ([madmagpie](https://www.inaturalist.org/people/madmagpie)) |
 | *Pyronia tithonus* | [538180125](https://www.inaturalist.org/photos/538180125) | CC0 | Charles Joynson ([cjoynson](https://www.inaturalist.org/people/cjoynson)) |
+| *Pyrrhalta viburni* | [218432006](https://www.inaturalist.org/photos/218432006) | CC0 | John Kenrick Gibson ([johngibson139](https://www.inaturalist.org/people/johngibson139)) |
 | *Pyrrhocoris apterus* | [93582902](https://www.inaturalist.org/photos/93582902) | CC0 | Peter Gabler ([peter_gabler](https://www.inaturalist.org/people/peter_gabler)) |
 | *Pyrrhosoma nymphula* | [656604999](https://www.inaturalist.org/photos/656604999) | CC0 | Aleksandra Pogorzelska ([apogeum](https://www.inaturalist.org/people/apogeum)) |
 | *Reduvius personatus* | [700174762](https://www.inaturalist.org/photos/700174762) | CC0 | Ina Siebert ([aimnair](https://www.inaturalist.org/people/aimnair)) |
@@ -967,6 +1027,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Silpha obscura* | [497644425](https://www.inaturalist.org/photos/497644425) | CC0 | Brighton Lee ([meaningful_name](https://www.inaturalist.org/people/meaningful_name)) |
 | *Silpha tristis* | [73951716](https://www.inaturalist.org/photos/73951716) | CC0 | Stephen James McWilliam ([steve_mcwilliam](https://www.inaturalist.org/people/steve_mcwilliam)) |
 | *Siona lineata* | [286488899](https://www.inaturalist.org/photos/286488899) | CC0 | abumadsen ([abumadsen](https://www.inaturalist.org/people/abumadsen)) |
+| *Sitochroa palealis* | [678956555](https://www.inaturalist.org/photos/678956555) | CC0 | Conway Hawn ([conhawn](https://www.inaturalist.org/people/conhawn)) |
 | *Sitochroa verticalis* | [400997654](https://www.inaturalist.org/photos/400997654) | CC0 | Matthew Wilkinson ([matthewwilkinson](https://www.inaturalist.org/people/matthewwilkinson)) |
 | *Sitona lineatus* | [241050250](https://www.inaturalist.org/photos/241050250) | CC0 | Ruebezahl ([ruebezahl](https://www.inaturalist.org/people/ruebezahl)) |
 | *Smerinthus ocellata* | [673471369](https://www.inaturalist.org/photos/673471369) | CC0 | popcappi ([popcappi](https://www.inaturalist.org/people/popcappi)) |
@@ -982,6 +1043,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Spilostethus pandurus* | [455654224](https://www.inaturalist.org/photos/455654224) | CC0 | Sofie Meeus ([sofiemeeus](https://www.inaturalist.org/people/sofiemeeus)) |
 | *Spilostethus saxatilis* | [316391429](https://www.inaturalist.org/photos/316391429) | CC0 | Alexis_lsu ([alexis_loiseau](https://www.inaturalist.org/people/alexis_loiseau)) |
 | *Spodoptera exigua* | [581574364](https://www.inaturalist.org/photos/581574364) | CC0 | Peter Alfrey ([peteralfrey](https://www.inaturalist.org/people/peteralfrey)) |
+| *Spoladea recurvalis* | [26318761](https://www.inaturalist.org/photos/26318761) | CC0 | Samuel Paul Galick ([sgalick](https://www.inaturalist.org/people/sgalick)) |
 | *Spondylis buprestoides* | [152489595](https://www.inaturalist.org/photos/152489595) | CC0 | Ruebezahl ([ruebezahl](https://www.inaturalist.org/people/ruebezahl)) |
 | *Stagonomus venustissimus* | [558103664](https://www.inaturalist.org/photos/558103664) | CC0 | Johncas ([johncas](https://www.inaturalist.org/people/johncas)) |
 | *Stauropus fagi* | [678792909](https://www.inaturalist.org/photos/678792909) | CC0 | Jan Puzio ([janpuzio](https://www.inaturalist.org/people/janpuzio)) |
@@ -1024,9 +1086,11 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Syrphus ribesii* | [129320717](https://www.inaturalist.org/photos/129320717) | CC0 | Jean-Paul Boerekamps ([jeanpaulboerekamps](https://www.inaturalist.org/people/jeanpaulboerekamps)) |
 | *Tabanus sudeticus* | [406158729](https://www.inaturalist.org/photos/406158729) | CC0 | Tero Linjama ([terolinjama](https://www.inaturalist.org/people/terolinjama)) |
 | *Tachina fera* | [311042165](https://www.inaturalist.org/photos/311042165) | CC0 | Colin Wilson ([colinwilson1](https://www.inaturalist.org/people/colinwilson1)) |
+| *Tachycines asynamorus* | [766917245](https://www.inaturalist.org/photos/766917245) | CC0 | Andy Wilson ([andywilson](https://www.inaturalist.org/people/andywilson)) |
 | *Tachystola acroxantha* | [505141705](https://www.inaturalist.org/photos/505141705) | CC0 | Stephen James McWilliam ([steve_mcwilliam](https://www.inaturalist.org/people/steve_mcwilliam)) |
 | *Tegenaria domestica* | [352193199](https://www.inaturalist.org/photos/352193199) | CC0 | saintaardvark ([saintaardvark](https://www.inaturalist.org/people/saintaardvark)) |
 | *Tetragnatha extensa* | [656107749](https://www.inaturalist.org/photos/656107749) | CC0 | Charles Joynson ([cjoynson](https://www.inaturalist.org/people/cjoynson)) |
+| *Tetranychidae* | [59160757](https://www.inaturalist.org/photos/59160757) | CC0 | 余世文 ([naturalist8102](https://www.inaturalist.org/people/naturalist8102)) |
 | *Tetrix subulata* | [280717162](https://www.inaturalist.org/photos/280717162) | CC0 | Christian Kahle ([christiansw](https://www.inaturalist.org/people/christiansw)) |
 | *Tettigonia cantans* | [46835252](https://www.inaturalist.org/photos/46835252) | CC0 | relet ([llreletll](https://www.inaturalist.org/people/llreletll)) |
 | *Tettigonia viridissima* | [306721996](https://www.inaturalist.org/photos/306721996) | CC0 | Matthias Tautz ([matthias_tautz](https://www.inaturalist.org/people/matthias_tautz)) |
@@ -1034,6 +1098,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Thanasimus formicarius* | [275538155](https://www.inaturalist.org/photos/275538155) | CC0 | Ruebezahl ([ruebezahl](https://www.inaturalist.org/people/ruebezahl)) |
 | *Thaumetopoea pityocampa* | [608399022](https://www.inaturalist.org/photos/608399022) | CC0 | Eduard Martínez ([ed_mart](https://www.inaturalist.org/people/ed_mart)) |
 | *Thaumetopoea processionea* | [246255772](https://www.inaturalist.org/photos/246255772) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
+| *Theba pisana* | [711558116](https://www.inaturalist.org/photos/711558116) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
 | *Thecla betulae* | [310298888](https://www.inaturalist.org/photos/310298888) | CC0 | Brian Howitz ([brian_howitz](https://www.inaturalist.org/people/brian_howitz)) |
 | *Tholera decimalis* | [262583027](https://www.inaturalist.org/photos/262583027) | CC0 | Morten DD Hansen ([mortenddhansen](https://www.inaturalist.org/people/mortenddhansen)) |
 | *Thomisus onustus* | [377797700](https://www.inaturalist.org/photos/377797700) | CC0 | Nico ([oecophylla](https://www.inaturalist.org/people/oecophylla)) |
@@ -1041,6 +1106,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Thymelicus acteon* | [251300852](https://www.inaturalist.org/photos/251300852) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
 | *Thymelicus lineola* | [696601285](https://www.inaturalist.org/photos/696601285) | CC0 | linum_voluntamagnum ([linum_voluntamagnum](https://www.inaturalist.org/people/linum_voluntamagnum)) |
 | *Thymelicus sylvestris* | [82326821](https://www.inaturalist.org/photos/82326821) | CC0 | slow_walker ([slow_walker](https://www.inaturalist.org/people/slow_walker)) |
+| *Thysanoptera* | [651182723](https://www.inaturalist.org/photos/651182723) | CC0 | Duke W ([ddoll02](https://www.inaturalist.org/people/ddoll02)) |
 | *Timandra comae* | [223434588](https://www.inaturalist.org/photos/223434588) | CC0 | Darrel Watts ([darrel_watts](https://www.inaturalist.org/people/darrel_watts)) |
 | *Timarcha tenebricosa* | [293959352](https://www.inaturalist.org/photos/293959352) | CC0 | L.Montfort ([dragonfly_sunflower](https://www.inaturalist.org/people/dragonfly_sunflower)) |
 | *Tineola bisselliella* | [398177545](https://www.inaturalist.org/photos/398177545) | CC0 | Stephan Kleinfelder ([stephankleinfelder](https://www.inaturalist.org/people/stephankleinfelder)) |
@@ -1055,6 +1121,7 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Trichius gallicus* | [203313856](https://www.inaturalist.org/photos/203313856) | CC0 | Ina Siebert ([aimnair](https://www.inaturalist.org/people/aimnair)) |
 | *Trichodes alvearius* | [202204396](https://www.inaturalist.org/photos/202204396) | CC0 | Andreas Manz ([amzamz](https://www.inaturalist.org/people/amzamz)) |
 | *Trichodes apiarius* | [400242529](https://www.inaturalist.org/photos/400242529) | CC0 | Daniel Chapman ([dan_chapman](https://www.inaturalist.org/people/dan_chapman)) |
+| *Trichoplusia ni* | [434691465](https://www.inaturalist.org/photos/434691465) | CC0 | Andreas Manz ([amzamz](https://www.inaturalist.org/people/amzamz)) |
 | *Triodia sylvina* | [557790341](https://www.inaturalist.org/photos/557790341) | CC0 | martin--birder ([martin--birder](https://www.inaturalist.org/people/martin--birder)) |
 | *Trithemis annulata* | [435557516](https://www.inaturalist.org/photos/435557516) | CC0 | MadMagpie ([madmagpie](https://www.inaturalist.org/people/madmagpie)) |
 | *Tritomegas bicolor* | [241773866](https://www.inaturalist.org/photos/241773866) | CC0 | Patrick Le Mao ([patricklm35](https://www.inaturalist.org/people/patricklm35)) |
@@ -1074,6 +1141,8 @@ credited below as the licence requires (https://creativecommons.org/licenses/by/
 | *Valgus hemipterus* | [281654483](https://www.inaturalist.org/photos/281654483) | CC0 | Nico ([oecophylla](https://www.inaturalist.org/people/oecophylla)) |
 | *Vanessa atalanta* | [552143033](https://www.inaturalist.org/photos/552143033) | CC0 | Tobias Dietrich ([tyrson232](https://www.inaturalist.org/people/tyrson232)) |
 | *Vanessa cardui* | [48152976](https://www.inaturalist.org/photos/48152976) | CC0 | Jan Herr ([janherr](https://www.inaturalist.org/people/janherr)) |
+| *Vanessa virginiensis* | [311098663](https://www.inaturalist.org/photos/311098663) | CC0 | Dan Fitzgerald (Fitz) ([hasfitz5](https://www.inaturalist.org/people/hasfitz5)) |
+| *Vasates quadripedes* | [129466426](https://www.inaturalist.org/photos/129466426) | CC0 | Yann Kemper ([kemper](https://www.inaturalist.org/people/kemper)) |
 | *Vespa crabro* | [547953971](https://www.inaturalist.org/photos/547953971) | CC0 | Mike Concannon ([mike-concannon](https://www.inaturalist.org/people/mike-concannon)) |
 | *Vespa velutina* | [566727033](https://www.inaturalist.org/photos/566727033) | CC0 | Nico ([oecophylla](https://www.inaturalist.org/people/oecophylla)) |
 | *Vespula germanica* | [188306958](https://www.inaturalist.org/photos/188306958) | CC0 | Paul Braun ([paul_luap](https://www.inaturalist.org/people/paul_luap)) |

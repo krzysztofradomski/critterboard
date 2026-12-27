@@ -77,7 +77,7 @@
       "takePhoto": "Take photo",
       "matching": "matching…",
       "needPackTitle": "Get the species pack",
-      "needPackBody": "Bug ID runs on your phone. Install the Central Europe pack (1,000+ species and the offline map, ~80 MB) once to start scanning.",
+      "needPackBody": "Bug ID runs on your phone. Install a region pack once, Europe or North America (1,000+ species and the offline map, up to 95 MB), to start scanning.",
       "needPackCta": "Open species packs",
       "modelNotReady": "The species model is still loading. Try again in a moment.",
       "modelFetching": "Fetching model… {pct}%",
@@ -116,6 +116,7 @@
       "seasonPeak": "Most seen {from}–{to}",
       "seasonPeakOne": "Most seen in {month}",
       "seasonNote": "Records in Europe per month (GBIF)",
+      "seasonNoteNa": "Records in North America per month (GBIF)",
       "lifeTitle": "LIFE CYCLE",
       "safetyTitle": "SAFETY",
       "nearby": "👀 Spotted {n}× near you in the last year",
@@ -198,7 +199,12 @@
         "Psocodea": "Barklice & lice",
         "Ephemeroptera": "Mayflies",
         "Zygentoma": "Silverfish",
-        "Siphonaptera": "Fleas"
+        "Siphonaptera": "Fleas",
+        "Stylommatophora": "Slugs & snails",
+        "Thysanoptera": "Thrips",
+        "Scorpiones": "Scorpions",
+        "Megaloptera": "Dobsonflies & fishflies",
+        "Phasmida": "Stick insects"
       },
       "badge": {
         "pollinator": "🌼 Pollinator",
@@ -211,6 +217,7 @@
         "pest": "⚠️ Can be a pest"
       },
       "safety": {
+        "danger": "Dangerous venom. Never touch. If it bites or stings, get medical help.",
         "sting": "Can sting. Look, don’t touch.",
         "bite": "Can bite.",
         "tick": "Bites and can carry disease. Check your skin after walks.",
@@ -877,13 +884,9 @@
           "name": "Central Europe",
           "sub": "1,000+ species · most-seen in Europe"
         },
-        "na-ne": {
-          "name": "Northeast NA",
-          "sub": "2,140 species · trees, ponds, wetlands"
-        },
-        "na-sw": {
-          "name": "Southwest NA",
-          "sub": "1,880 species · desert & chaparral"
+        "na": {
+          "name": "North America",
+          "sub": "1,190+ species · most-seen in the US and Canada"
         },
         "eu-uk": {
           "name": "UK & Ireland",
@@ -943,51 +946,28 @@
             "Works fully offline once downloaded: model, species list, icons and map."
           ]
         },
-        "na-ne": {
-          "tagline": "Hardwood forests, beaver ponds, salt marsh.",
+        "na": {
+          "tagline": "Backyards, prairies, forest edges.",
           "fam": {
             "lep": "Lepidoptera (moths & butterflies)",
+            "hym": "Hymenoptera (bees & wasps)",
             "col": "Coleoptera (beetles)",
-            "hym": "Hymenoptera (wasps & bees)",
-            "dip": "Diptera (flies)",
-            "odo": "Odonata (dragonflies)",
-            "oth": "Other"
-          },
-          "why": {
-            "peac": "garden visitor",
-            "swal": "open meadow species",
-            "stag": "old woodland indicator",
-            "lady": "widespread",
-            "hcat": "common pollinator",
-            "bdam": "freshwater margin"
-          },
-          "notes": [
-            "Salt-marsh species weighted higher than inland average.",
-            "Spring–summer phenology baked into the prior; off-season IDs may drop ~6%.",
-            "Climate-shift adjustments applied for 2025 ranges."
-          ]
-        },
-        "na-sw": {
-          "tagline": "Desert, chaparral, montane sky islands.",
-          "fam": {
-            "hym": "Hymenoptera (native bees + ants)",
-            "col": "Coleoptera (darkling beetles)",
-            "lep": "Lepidoptera",
             "hem": "Hemiptera (true bugs)",
-            "ort": "Orthoptera",
+            "odo": "Odonata (dragonflies & damselflies)",
             "oth": "Other"
           },
           "why": {
-            "buff": "widespread bumblebee",
-            "rchf": "iridescent flower visitor",
-            "lady": "widespread",
-            "tort": "nettles & garden species",
-            "brim": "early spring flier",
-            "harl": "invasive but distinctive"
+            "monarch": "the long-distance migrant",
+            "tiger": "big yellow swallowtail of the east",
+            "luna": "pale green night flier",
+            "bumble": "most-seen bumble bee in the east",
+            "garden": "zigzag web in the garden",
+            "lantern": "invasive: report it where it is new"
           },
           "notes": [
-            "Native-bee fauna oversampled vs. honey bees.",
-            "Desert ant taxonomy still in flux — confidence capped at 92%."
+            "1,190+ species from backyards, prairies and woodland across the US and Canada.",
+            "BugNet: a vision model fine-tuned on iNaturalist photos (CC BY / CC0).",
+            "Works fully offline once downloaded: model, species list, icons and map."
           ]
         },
         "update": "⬇ Update model ({mb} MB)",

@@ -1,0 +1,88 @@
+{
+ "arch": "vit_small_patch16_224",
+ "classes": 1964,
+ "size": 256,
+ "train_images": 409967,
+ "val_images": 29838,
+ "test_images": 50601,
+ "test_top1": 0.7648070196241181,
+ "test_top3": 0.8901405110570937,
+ "best_val_top1": 0.7599034787854414,
+ "worst_classes": [
+  {
+   "latin": "Aphididae",
+   "top1": 0.0,
+   "n": 20
+  },
+  {
+   "latin": "Everes amyntula",
+   "top1": 0.12,
+   "n": 25
+  },
+  {
+   "latin": "Ischnura verticalis",
+   "top1": 0.15625,
+   "n": 32
+  },
+  {
+   "latin": "Forficula dentata",
+   "top1": 0.17647058823529413,
+   "n": 17
+  },
+  {
+   "latin": "Helicoverpa armigera",
+   "top1": 0.17647058823529413,
+   "n": 17
+  },
+  {
+   "latin": "Prenolepis imparis",
+   "top1": 0.18181818181818182,
+   "n": 44
+  },
+  {
+   "latin": "Bombus rufocinctus",
+   "top1": 0.2,
+   "n": 25
+  },
+  {
+   "latin": "Sympetrum striolatum",
+   "top1": 0.20512820512820512,
+   "n": 39
+  },
+  {
+   "latin": "Coccidae",
+   "top1": 0.21428571428571427,
+   "n": 14
+  },
+  {
+   "latin": "Stagmomantis limbata",
+   "top1": 0.2222222222222222,
+   "n": 27
+  },
+  {
+   "latin": "Ischnura graellsii",
+   "top1": 0.25,
+   "n": 16
+  },
+  {
+   "latin": "Camponotus pennsylvanicus",
+   "top1": 0.25,
+   "n": 24
+  },
+  {
+   "latin": "Bombus pensylvanicus",
+   "top1": 0.25925925925925924,
+   "n": 27
+  },
+  {
+   "latin": "Hyles lineata",
+   "top1": 0.2631578947368421,
+   "n": 38
+  },
+  {
+   "latin": "Ischnura elegans",
+   "top1": 0.26666666666666666,
+   "n": 30
+  }
+ ]
+}

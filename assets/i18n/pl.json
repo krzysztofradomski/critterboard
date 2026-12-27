@@ -77,7 +77,7 @@
       "takePhoto": "Zrób zdjęcie",
       "matching": "dopasowuję…",
       "needPackTitle": "Pobierz paczkę gatunków",
-      "needPackBody": "Rozpoznawanie działa na Twoim telefonie. Zainstaluj raz paczkę Europa Środkowa (1000+ gatunków i mapa offline, ok. 80 MB), aby zacząć skanować.",
+      "needPackBody": "Rozpoznawanie działa na Twoim telefonie. Zainstaluj raz paczkę regionu: Europa albo Ameryka Północna (ponad 1000 gatunków i mapa offline, do 95 MB), aby zacząć skanować.",
       "needPackCta": "Otwórz paczki gatunków",
       "modelNotReady": "Model gatunków wciąż się wczytuje. Spróbuj za chwilę.",
       "modelFetching": "Pobieranie modelu… {pct}%",
@@ -116,6 +116,7 @@
       "seasonPeak": "Najczęściej {from}–{to}",
       "seasonPeakOne": "Najczęściej: {month}",
       "seasonNote": "Obserwacje w Europie wg miesięcy (GBIF)",
+      "seasonNoteNa": "Obserwacje w Ameryce Północnej wg miesięcy (GBIF)",
       "lifeTitle": "CYKL ŻYCIA",
       "safetyTitle": "BEZPIECZEŃSTWO",
       "nearby": "👀 Widziany {n}× w pobliżu w ostatnim roku",
@@ -198,7 +199,12 @@
         "Psocodea": "Psotniki i wszy",
         "Ephemeroptera": "Jętki",
         "Zygentoma": "Rybiki",
-        "Siphonaptera": "Pchły"
+        "Siphonaptera": "Pchły",
+        "Stylommatophora": "Ślimaki",
+        "Thysanoptera": "Wciornastki",
+        "Scorpiones": "Skorpiony",
+        "Megaloptera": "Wielkoskrzydłe",
+        "Phasmida": "Patyczaki"
       },
       "badge": {
         "pollinator": "🌼 Zapylacz",
@@ -211,6 +217,7 @@
         "pest": "⚠️ Bywa szkodnikiem"
       },
       "safety": {
+        "danger": "Niebezpieczny jad. Nigdy nie dotykaj. Po ukąszeniu lub użądleniu szukaj pomocy medycznej.",
         "sting": "Może użądlić. Patrz, nie dotykaj.",
         "bite": "Może ugryźć.",
         "tick": "Gryzie i może przenosić choroby. Po spacerze obejrzyj skórę.",
@@ -877,13 +884,9 @@
           "name": "Europa Środkowa",
           "sub": "1000+ gatunków · najczęściej obserwowane w Europie"
         },
-        "na-ne": {
-          "name": "Płn.-wsch. Am. Płn.",
-          "sub": "2 140 gatunków · drzewa, stawy, mokradła"
-        },
-        "na-sw": {
-          "name": "Płd.-zach. Am. Płn.",
-          "sub": "1 880 gatunków · pustynia i chaparral"
+        "na": {
+          "name": "Ameryka Północna",
+          "sub": "1190+ gatunków · najczęstsze w USA i Kanadzie"
         },
         "eu-uk": {
           "name": "Wlk. Bryt. i Irlandia",
@@ -919,51 +922,28 @@
         "modelNotes": "NOTATKI MODELU",
         "foot": "Ostatnia aktualizacja {date} · suma kontrolna OK",
         "remove": "🗑 Usuń pakiet ({mb} MB)",
-        "na-ne": {
-          "tagline": "Lasy liściaste, stawy bobrowe, słone moczary.",
+        "na": {
+          "tagline": "Ogrody, prerie i skraje lasów.",
           "fam": {
-            "lep": "Lepidoptera (ćmy i motyle)",
-            "col": "Coleoptera (chrząszcze)",
-            "hym": "Hymenoptera (osy i pszczoły)",
-            "dip": "Diptera (muchówki)",
-            "odo": "Odonata (ważki)",
+            "lep": "Motyle (Lepidoptera)",
+            "hym": "Błonkówki (pszczoły i osy)",
+            "col": "Chrząszcze (Coleoptera)",
+            "hem": "Pluskwiaki (Hemiptera)",
+            "odo": "Ważki (Odonata)",
             "oth": "Inne"
           },
           "why": {
-            "lady": "powszechny",
-            "peac": "gość ogrodów",
-            "swal": "gatunek otwartych łąk",
-            "stag": "wskaźnik starego lasu",
-            "hcat": "pospolity zapylacz",
-            "bdam": "brzeg wód słodkich"
+            "monarch": "wędruje przez cały kontynent",
+            "tiger": "duży żółty paź ze wschodu",
+            "luna": "bladozielona nocna ćma",
+            "bumble": "najczęściej widywany trzmiel wschodu",
+            "garden": "sieć z zygzakiem w ogrodzie",
+            "lantern": "gatunek inwazyjny: zgłoś, jeśli jest nowy w okolicy"
           },
           "notes": [
-            "Gatunki słonych moczarów ważone wyżej niż średnio w głębi lądu.",
-            "Fenologia wiosna–lato wbudowana w prior; ID poza sezonem mogą spaść o ~6%.",
-            "Zastosowano korekty zmian klimatu dla zasięgów 2025."
-          ]
-        },
-        "na-sw": {
-          "tagline": "Pustynia, chaparral, wyspy górskie.",
-          "fam": {
-            "hym": "Hymenoptera (rodzime pszczoły + mrówki)",
-            "col": "Coleoptera (czarnuchowate)",
-            "lep": "Lepidoptera",
-            "hem": "Hemiptera (pluskwiaki)",
-            "ort": "Orthoptera",
-            "oth": "Inne"
-          },
-          "why": {
-            "lady": "powszechna",
-            "buff": "szeroko rozpowszechniony trzmiel",
-            "rchf": "opalizujący gość kwiatów",
-            "tort": "pokrzywy i gatunek ogrodowy",
-            "brim": "wczesny motyl wiosenny",
-            "harl": "inwazyjna, ale charakterystyczna"
-          },
-          "notes": [
-            "Fauna rodzimych pszczół nadpróbkowana w porównaniu do miodnych.",
-            "Taksonomia pustynnych mrówek wciąż się zmienia — pewność ograniczona do 92%."
+            "1190+ gatunków z ogrodów, prerii i lasów USA i Kanady.",
+            "BugNet: model wizyjny wytrenowany na zdjęciach z iNaturalist (CC BY / CC0).",
+            "Po pobraniu działa w pełni offline: model, lista gatunków, ikony i mapa."
           ]
         },
         "eu-ce": {

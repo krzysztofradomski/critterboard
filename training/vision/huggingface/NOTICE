@@ -1,8 +1,8 @@
-Critterboard species model (eu-1k-field-v7)
+Critterboard species model (nh-2k-v1)
 Copyright 2026 Krzysztof Radomski. Licensed under the Apache License 2.0 (see LICENSE).
 
 This is a modified version of Google's ViT-S/16 AugReg checkpoint
-(Copyright Google, Apache License 2.0), fine-tuned to classify insects and arachnids.
+(Copyright Google, Apache License 2.0), fine-tuned to classify insects, arachnids, slugs and snails.
 
 Anyone who uses or redistributes the weights, or a model derived from them, must keep
 this notice and show the following in their app's credits or documentation:
@@ -11,5 +11,5 @@ this notice and show the following in their app's credits or documentation:
   (https://github.com/krzysztofradomski/critterboard), a fine-tune of Google's Vision
   Transformer (AugReg, Apache 2.0), trained on iNaturalist photos under CC0 and CC-BY 4.0.
 
-Training photos: 248,378 iNaturalist photos by 7,101 photographers, CC0 or CC-BY 4.0.
+Photos: 487,220 iNaturalist photos by 12,001 photographers, CC0 or CC-BY 4.0, plus CC0 plant photos.
 Credits: ATTRIBUTION.md (people) and credits.csv.gz (every photo). Keep both with the weights.

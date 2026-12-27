@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import pack from "../../../../packs/eu-ce.json";
+import europe from "../../../../packs/eu-ce.json";
+import northAmerica from "../../../../packs/na.json";
 import { SPECIES_XP } from "../../../../worker/src/speciesXp";
 
 // The worker scores leaderboard XP (and validates training uploads) from its own copy of the
@@ -8,8 +9,9 @@ import { SPECIES_XP } from "../../../../worker/src/speciesXp";
 // `python3 tools/worker/gen_species_xp.py` whenever a pack adds species.
 describe("worker/src/speciesXp.ts", () => {
 	it("has every region-pack species, with the same XP", () => {
-		const missing = pack.bugs.filter((b) => SPECIES_XP[b.id] === undefined).map((b) => b.id);
+		const bugs = [...europe.bugs, ...northAmerica.bugs];
+		const missing = bugs.filter((b) => SPECIES_XP[b.id] === undefined).map((b) => b.id);
 		expect(missing).toEqual([]);
-		for (const b of pack.bugs) expect(SPECIES_XP[b.id]).toBe(b.xp);
+		for (const b of bugs) expect(SPECIES_XP[b.id]).toBe(b.xp);
 	});
 });

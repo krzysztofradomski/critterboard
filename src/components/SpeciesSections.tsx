@@ -24,12 +24,20 @@ type Props = { bug: Bug; lang: LangId };
 
 const SAFETY_BG: Record<Safety, string> = {
 	harmless: PB.green,
+	danger: PB.red,
 	bite: PB.yellow,
 	sting: PB.red,
 	tick: PB.red,
 	irritant: PB.red,
 };
-const SAFETY_ICON: Record<Safety, string> = { harmless: "🙂", bite: "🦷", sting: "⚠️", tick: "⚠️", irritant: "🖐️" };
+const SAFETY_ICON: Record<Safety, string> = {
+	harmless: "🙂",
+	danger: "☠️",
+	bite: "🦷",
+	sting: "⚠️",
+	tick: "⚠️",
+	irritant: "🖐️",
+};
 
 /** Garden role, what it does, and whether it is safe to handle: right under the hero. */
 export function SpeciesBadges({ bug }: { bug: Bug }) {
@@ -116,6 +124,7 @@ export function SpeciesSeason({ bug, lang, nearby }: Props & { nearby: number })
 	const month = (i: number, style: "narrow" | "short") =>
 		new Intl.DateTimeFormat(lang, { month: style }).format(new Date(2026, i, 15));
 	const peak = levels ? peakMonths(levels) : null;
+	const seasonNote = t(bug.facts?.na ? "result.seasonNoteNa" : "result.seasonNote");
 	return (
 		<Section title={t("result.seasonTitle")} color={PB.green}>
 			{peak && (
@@ -127,7 +136,7 @@ export function SpeciesSeason({ bug, lang, nearby }: Props & { nearby: number })
 			)}
 			{levels && (
 				<>
-					<View style={styles.months} accessible accessibilityLabel={t("result.seasonNote")}>
+					<View style={styles.months} accessible accessibilityLabel={seasonNote}>
 						{levels.map((v, i) => (
 							<View key={i} style={styles.monthCol}>
 								<View style={styles.monthTrack}>
@@ -139,7 +148,7 @@ export function SpeciesSeason({ bug, lang, nearby }: Props & { nearby: number })
 							</View>
 						))}
 					</View>
-					<Text style={styles.note}>{t("result.seasonNote")}</Text>
+					<Text style={styles.note}>{seasonNote}</Text>
 				</>
 			)}
 			{nearby > 0 && <Text style={[styles.body, { marginTop: 8 }]}>{t("result.nearby", { n: nearby })}</Text>}

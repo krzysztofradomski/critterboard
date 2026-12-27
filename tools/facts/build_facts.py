@@ -1,12 +1,12 @@
 """Merge taxonomy (taxa.json), sizes (wiki_en.json), seasons (season.json), descriptions
-(about.json) and rule-based habitat/diet into packs/eu-ce.json.
+(about.json) and rule-based habitat/diet into every region pack.
 
 Each pack species gets `facts`: {o: order, fa: family, h: habitat key, d: diet key,
 sz: [lo_mm, hi_mm], k: 'l'|'w' (length|wingspan), r: [GBIF regions], m: 12 digits 0-9 (records
-per month in Europe, Jan..Dec, relative to the busiest), ab: {lang: short Wikipedia description}}.
+per month in Europe, or North America with na: true, Jan..Dec, relative to the busiest), ab: {lang: short Wikipedia description}}.
 Habitat and diet are *typical for the family/order* (rules below), not species-specific research;
 size comes from the English Wikipedia text and range and season from GBIF record counts.
-The pack version is bumped.
+The pack versions are bumped.
 Run after fetch_taxonomy.py, fetch_wiki.py, fetch_season.py and fetch_about.py:
 python3 tools/facts/build_facts.py
 """
@@ -17,7 +17,7 @@ taxa = json.load(open(ROOT / "tools/facts/taxa.json"))
 wiki = json.load(open(ROOT / "tools/facts/wiki_en.json"))
 season = json.load(open(ROOT / "tools/facts/season.json"))
 about = json.load(open(ROOT / "tools/facts/about.json"))
-pack = json.load(open(ROOT / "packs/eu-ce.json"))
+european = {b["latin"] for b in json.load(open(ROOT / "packs/eu-ce.json"))["bugs"]}
 
 AQUATIC_HEMIPTERA = {"Notonectidae", "Corixidae", "Nepidae", "Gerridae", "Naucoridae", "Pleidae", "Veliidae", "Hydrometridae"}
 PRED_HEMIPTERA = {"Reduviidae", "Nabidae", "Anthocoridae", "Notonectidae", "Nepidae", "Gerridae", "Naucoridae"}
@@ -30,11 +30,13 @@ def diet(order, fam):
     if order == "Orthoptera": return "grass" if fam == "Acrididae" else "plants_insects"
     if order == "Araneae": return "spiders"
     if order == "Opiliones": return "harvestman"
-    if order == "Mantodea": return "predator"
+    if order in ("Mantodea", "Scorpiones"): return "predator"
+    if order == "Phasmida": return "leaves"
     if order in ("Blattodea", "Dermaptera", "Psocodea", "Zygentoma"): return "detritus"
     if order == "Neuroptera": return "predator"
     if order == "Mecoptera": return "scavenge"
-    if order == "Trombidiformes": return "sap"
+    if order in ("Trombidiformes", "Thysanoptera"): return "sap"
+    if order == "Stylommatophora": return "leaves"
     if order in ("Trichoptera", "Ephemeroptera"): return "nonfeeding"
     if order == "Ixodida": return "blood"
     if order == "Coleoptera":
@@ -66,12 +68,15 @@ def habitat(order, fam):
     if order == "Odonata" or order in ("Trichoptera", "Ephemeroptera"): return "water"
     if order == "Orthoptera": return "grassland"
     if order == "Araneae": return "vegetation"
-    if order in ("Opiliones", "Blattodea"): return "leaflitter"
+    if order in ("Opiliones", "Blattodea", "Stylommatophora"): return "leaflitter"
+    if order in ("Trombidiformes", "Thysanoptera"): return "plants"
     if order == "Mantodea": return "dry_sunny"
     if order in ("Dermaptera", "Psocodea", "Zygentoma"): return "crevices"
     if order == "Neuroptera": return "vegetation"
     if order == "Mecoptera": return "damp_woods"
-    if order == "Ixodida": return "ground"
+    if order in ("Ixodida", "Scorpiones"): return "ground"
+    if order == "Megaloptera": return "water"
+    if order == "Phasmida": return "plants"
     if order == "Coleoptera":
         if fam in ("Cerambycidae", "Lucanidae", "Buprestidae"): return "deadwood"
         if fam in ("Carabidae", "Staphylinidae", "Tenebrionidae", "Geotrupidae", "Scarabaeidae"): return "ground"
@@ -80,31 +85,35 @@ def habitat(order, fam):
     if order == "Hymenoptera": return "ground" if fam == "Formicidae" else "flowery"
     return "flowery"
 
-n = 0
-for b in pack["bugs"]:
-    t = taxa.get(b["latin"]) or {}
-    w = wiki.get(b["latin"]) or {}
-    order, fam = t.get("order"), t.get("family")
-    f = {}
-    if order: f["o"] = order
-    if fam: f["fa"] = fam
-    if order:
-        f["h"], f["d"] = habitat(order, fam), diet(order, fam)
-    sz = w.get("size_mm")
-    if sz and sz[0] >= 1.5:  # drops eggs/larvae mis-read as the adult
-        f["sz"], f["k"] = sz, "w" if w.get("kind") == "wingspan" else "l"
-    if t.get("continents"): f["r"] = t["continents"]
-    months = season.get(b["latin"])
-    if months and sum(months) >= 50:  # a handful of records makes no season
-        top = max(months)
-        f["m"] = "".join(str(round(9 * c / top)) for c in months)
-    if about.get(b["latin"]): f["ab"] = about[b["latin"]]
-    if f:
-        b["facts"] = f
-        n += 1
-    else:
-        b.pop("facts", None)
-pack["version"] += 1
-json.dump(pack, open(ROOT / "packs/eu-ce.json", "w"), ensure_ascii=False, indent=2)
-count = lambda k: sum(1 for b in pack["bugs"] if k in b.get("facts", {}))
-print("species with facts", n, "size", count("sz"), "season", count("m"), "about", count("ab"), "version", pack["version"])
+for path in sorted((ROOT / "packs").glob("*.json")):
+    if path.name == "manifest.json": continue
+    pack = json.load(open(path))
+    n = 0
+    for b in pack["bugs"]:
+        t = taxa.get(b["latin"]) or {}
+        w = wiki.get(b["latin"]) or {}
+        order, fam = t.get("order"), t.get("family")
+        f = {}
+        if order: f["o"] = order
+        if fam: f["fa"] = fam
+        if order:
+            f["h"], f["d"] = habitat(order, fam), diet(order, fam)
+        sz = w.get("size_mm")
+        if sz and sz[0] >= 1.5:  # drops eggs/larvae mis-read as the adult
+            f["sz"], f["k"] = sz, "w" if w.get("kind") == "wingspan" else "l"
+        if t.get("continents"): f["r"] = t["continents"]
+        months = season.get(b["latin"])
+        if months and sum(months) >= 50:  # a handful of records makes no season
+            top = max(months)
+            f["m"] = "".join(str(round(9 * c / top)) for c in months)
+            if b["latin"] not in european: f["na"] = True  # counted in North America
+        if about.get(b["latin"]): f["ab"] = about[b["latin"]]
+        if f:
+            b["facts"] = f
+            n += 1
+        else:
+            b.pop("facts", None)
+    pack["version"] += 1
+    json.dump(pack, open(path, "w"), ensure_ascii=False, indent=2)
+    count = lambda k: sum(1 for b in pack["bugs"] if k in b.get("facts", {}))
+    print(pack["id"], "species with facts", n, "size", count("sz"), "season", count("m"), "about", count("ab"), "version", pack["version"])

@@ -132,6 +132,10 @@ Clean iNaturalist test photos: 81.7% top-1 on the 17,626 that no earlier model t
 
 Since pack v17 the app downloads v7 as dynamic int8: 23.8 MB instead of 88.5 MB, same scores (see the [model card](../training/vision/results/field-v7/MODEL_CARD.md#int8-build)).
 
+#### Two continents: `nh-2k-v1` *(Dec 2026)*
+
+One model for Europe and North America: v7's 1,004 species plus 959 classes and "No animal". Each region pack (`eu-ce`, `na`) gets its own export with the region's prior built in, because the model alone is 3 points worse than v7 on European species and level with it once it knows the continent. Numbers, misses and method: [`training/vision/results/nh-2k-v1/MODEL_CARD.md`](../training/vision/results/nh-2k-v1/MODEL_CARD.md).
+
 - **Confidence:** v7 needs no temperature. Fitted on fake val shots through the crop search, it comes out at T = 1.0. Fitting on clean photos instead (`calibrate.py` without `--field-pte`) would sharpen v3 (T = 0.75) and make small tapped bugs snap wrongly half the time.
 - **Auto search stays unsure** (45% mean confidence on big bugs that are right 78% of the time). The cause is `combineScores` averaging four groups, of which the wide crops often disagree. Fixed in app 1.5.0: the groups are now weighted by their top score (see *Combining* above).
 - **Real photos:** `field_eval.py photos --dir <folder> --pte <v3.pte> <v7.pte> --labels labels.csv` runs iPhone photos (HEIC fine) through the app's gallery path and prints both models side by side. Name a file `Genus species 1.heic` to have it scored.

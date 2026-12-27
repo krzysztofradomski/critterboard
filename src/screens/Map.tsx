@@ -59,7 +59,10 @@ export function MapScreen() {
 			? [mapLocation.city, mapLocation.region].filter(Boolean).join(", ")
 			: t("map.locName");
 
-	const center = useMemo(() => resolveMapCenter(mapLocation, userCatches), [mapLocation, userCatches]);
+	const center = useMemo(
+		() => resolveMapCenter(mapLocation, userCatches, activeRegion),
+		[mapLocation, userCatches, activeRegion],
+	);
 
 	const userPins = useMemo(() => buildUserPins(userCatches, (id) => bugName(language, id)), [userCatches, language]);
 

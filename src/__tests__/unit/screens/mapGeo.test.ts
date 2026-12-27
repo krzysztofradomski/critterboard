@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 
 import type { CatchEvent } from "@/lib/streak";
-import { altitudeToZoom, buildGlobeMarkers, buildUserPins, minZoomForBounds, pinsNear } from "@/screens/mapGeo";
+import {
+	altitudeToZoom,
+	buildGlobeMarkers,
+	buildUserPins,
+	minZoomForBounds,
+	pinsNear,
+	resolveMapCenter,
+} from "@/screens/mapGeo";
 
 describe("buildGlobeMarkers", () => {
 	it("starts empty: no invented sightings, only the user's own pins", () => {
@@ -15,6 +22,15 @@ describe("buildGlobeMarkers", () => {
 		const { markers, meta } = buildGlobeMarkers(pins, { lat: 51, lng: 16 });
 		expect(markers.map((m) => m.id)).toEqual([pins[0]!.id, "you"]);
 		expect(meta.get(pins[0]!.id)).toEqual({ kind: "user", pin: pins[0] });
+	});
+});
+
+describe("resolveMapCenter", () => {
+	it("without a location or catches, opens on the continent of the active pack", () => {
+		expect(resolveMapCenter(null, [], "na").lng).toBeLessThan(-80);
+		expect(resolveMapCenter(null, [], "eu-ce").lng).toBeGreaterThan(0);
+		expect(resolveMapCenter(null, [], null).lng).toBeGreaterThan(0);
+		expect(resolveMapCenter({ lat: 1, lng: 2 }, [], "na")).toEqual({ lat: 1, lng: 2 });
 	});
 });
 

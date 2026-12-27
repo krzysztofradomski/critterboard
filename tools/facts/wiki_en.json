@@ -20,6 +20,40 @@
   "size_mm": null,
   "title": "Abrostola tripartita"
  },
+ "Acalymma vittatum": {
+  "kind": "length",
+  "size_mm": [
+   5.2,
+   5.2
+  ],
+  "title": "Acalymma vittatum"
+ },
+ "Acanalonia bivittata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Acanalonia bivittata"
+ },
+ "Acanalonia conica": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Acanalonia conica"
+ },
+ "Acanthocephala declivis": {
+  "kind": "length",
+  "size_mm": [
+   28.0,
+   34.0
+  ],
+  "title": "Acanthocephala declivis"
+ },
+ "Acanthocephala terminalis": {
+  "kind": "length",
+  "size_mm": [
+   18.0,
+   25.0
+  ],
+  "title": "Acanthocephala terminalis"
+ },
  "Acanthosoma haemorrhoidale": {
   "kind": "length",
   "size_mm": [
@@ -33,6 +67,16 @@
   "size_mm": null,
   "title": "Aceria erinea"
  },
+ "Acericecis ocellaris": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Acericecis ocellaris"
+ },
+ "Acharia stimulea": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Saddleback caterpillar"
+ },
  "Acherontia atropos": {
   "kind": "wingspan",
   "size_mm": [
@@ -40,6 +84,14 @@
    120.0
   ],
   "title": "Acherontia atropos"
+ },
+ "Achyra rantalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   17.0,
+   23.0
+  ],
+  "title": "Achyra rantalis"
  },
  "Acleris variegana": {
   "kind": "wingspan",
@@ -70,6 +122,22 @@
   ],
   "title": "Acrobasis advenella"
  },
+ "Acrolophus plumifrontella": {
+  "kind": "wingspan",
+  "size_mm": [
+   28.0,
+   28.0
+  ],
+  "title": "Acrolophus plumifrontella"
+ },
+ "Acrolophus popeanella": {
+  "kind": "wingspan",
+  "size_mm": [
+   24.0,
+   33.0
+  ],
+  "title": "Acrolophus popeanella"
+ },
  "Acronicta aceris": {
   "kind": "wingspan",
   "size_mm": [
@@ -77,6 +145,30 @@
    45.0
   ],
   "title": "Sycamore (moth)"
+ },
+ "Acronicta americana": {
+  "kind": "wingspan",
+  "size_mm": [
+   50.0,
+   65.0
+  ],
+  "title": "Acronicta americana"
+ },
+ "Acronicta insita": {
+  "kind": "wingspan",
+  "size_mm": [
+   45.0,
+   55.0
+  ],
+  "title": "Acronicta insita"
+ },
+ "Acronicta insularis": {
+  "kind": "wingspan",
+  "size_mm": [
+   35.0,
+   40.0
+  ],
+  "title": "Acronicta insularis"
  },
  "Acronicta leporina": {
   "kind": "wingspan",
@@ -94,6 +186,14 @@
   ],
   "title": "Poplar grey"
  },
+ "Acronicta oblinita": {
+  "kind": "wingspan",
+  "size_mm": [
+   36.0,
+   54.0
+  ],
+  "title": "Acronicta oblinita"
+ },
  "Acronicta psi": {
   "kind": "wingspan",
   "size_mm": [
@@ -110,6 +210,14 @@
   ],
   "title": "Acronicta rumicis"
  },
+ "Actias luna": {
+  "kind": "wingspan",
+  "size_mm": [
+   114.0,
+   114.0
+  ],
+  "title": "Luna moth"
+ },
  "Aculepeira ceropegia": {
   "kind": "length",
   "size_mm": [
@@ -117,6 +225,16 @@
    8.0
   ],
   "title": "Aculepeira ceropegia"
+ },
+ "Aculops rhois": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Aculops rhois"
+ },
+ "Aculus tetanothrix": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Aculus tetanothrix"
  },
  "Adalia bipunctata": {
   "kind": null,
@@ -138,6 +256,16 @@
    18.0
   ],
   "title": "Green longhorn"
+ },
+ "Adelges tsugae": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Hemlock woolly adelgid"
+ },
+ "Adelpha californica": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Adelpha californica"
  },
  "Adelphocoris lineolatus": {
   "kind": "length",
@@ -192,6 +320,11 @@
   "size_mm": null,
   "title": "Aeshna affinis"
  },
+ "Aeshna canadensis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Aeshna canadensis"
+ },
  "Aeshna cyanea": {
   "kind": "wingspan",
   "size_mm": [
@@ -220,6 +353,14 @@
   "kind": null,
   "size_mm": null,
   "title": "Migrant hawker"
+ },
+ "Aeshna umbrosa": {
+  "kind": "length",
+  "size_mm": [
+   68.0,
+   78.0
+  ],
+  "title": "Shadow darner"
  },
  "Agalenatea redii": {
   "kind": "length",
@@ -253,6 +394,21 @@
   ],
   "title": "Agapeta zoegana"
  },
+ "Agapostemon splendens": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Agapostemon splendens"
+ },
+ "Agapostemon subtilior": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Agapostemon subtilior"
+ },
+ "Agapostemon virescens": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Agapostemon virescens"
+ },
  "Agelastica alni": {
   "kind": null,
   "size_mm": null,
@@ -274,6 +430,11 @@
   ],
   "title": "Aglais io"
  },
+ "Aglais milberti": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Aglais milberti"
+ },
  "Aglais urticae": {
   "kind": "wingspan",
   "size_mm": [
@@ -290,6 +451,14 @@
   ],
   "title": "Aglossa pinguinalis"
  },
+ "Agrilus planipennis": {
+  "kind": "length",
+  "size_mm": [
+   8.5,
+   8.5
+  ],
+  "title": "Emerald ash borer"
+ },
  "Agriopis marginaria": {
   "kind": "wingspan",
   "size_mm": [
@@ -297,6 +466,14 @@
    42.0
   ],
   "title": "Dotted border"
+ },
+ "Agriotes": {
+  "kind": "length",
+  "size_mm": [
+   13.0,
+   13.0
+  ],
+  "title": "Agriotes"
  },
  "Agriphila geniculea": {
   "kind": "wingspan",
@@ -314,6 +491,14 @@
   ],
   "title": "Agriphila inquinatella"
  },
+ "Agriphila ruricolellus": {
+  "kind": "wingspan",
+  "size_mm": [
+   18.0,
+   20.0
+  ],
+  "title": "Agriphila ruricolella"
+ },
  "Agriphila straminella": {
   "kind": "wingspan",
   "size_mm": [
@@ -329,6 +514,14 @@
    30.0
   ],
   "title": "Agriphila tristella"
+ },
+ "Agriphila vulgivagellus": {
+  "kind": "wingspan",
+  "size_mm": [
+   20.0,
+   39.0
+  ],
+  "title": "Agriphila vulgivagellus"
  },
  "Agrius convolvuli": {
   "kind": "wingspan",
@@ -402,6 +595,11 @@
   ],
   "title": "Agrypnus murinus"
  },
+ "Aidemona azteca": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Aidemona azteca"
+ },
  "Aiolopus strepens": {
   "kind": "length",
   "size_mm": [
@@ -409,6 +607,11 @@
    24.0
   ],
   "title": "Aiolopus strepens"
+ },
+ "Alaus oculatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Alaus oculatus"
  },
  "Alcis repandata": {
   "kind": "wingspan",
@@ -418,6 +621,19 @@
   ],
   "title": "Mottled beauty"
  },
+ "Aleyrodidae": {
+  "kind": "wingspan",
+  "size_mm": [
+   3.0,
+   3.0
+  ],
+  "title": "Whitefly"
+ },
+ "Allograpta obliqua": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Allograpta obliqua"
+ },
  "Allophyes oxyacanthae": {
   "kind": "wingspan",
   "size_mm": [
@@ -425,6 +641,11 @@
    45.0
   ],
   "title": "Allophyes oxyacanthae"
+ },
+ "Alopecosa kochi": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Alopecosa kochi"
  },
  "Alosterna tabacicolor": {
   "kind": "length",
@@ -442,6 +663,14 @@
   ],
   "title": "Alsophila aescularia"
  },
+ "Alsophila pometaria": {
+  "kind": "length",
+  "size_mm": [
+   25.0,
+   25.0
+  ],
+  "title": "Alsophila pometaria"
+ },
  "Alucita hexadactyla": {
   "kind": "wingspan",
   "size_mm": [
@@ -449,6 +678,14 @@
    16.0
   ],
   "title": "Alucita hexadactyla"
+ },
+ "Alypia octomaculata": {
+  "kind": "wingspan",
+  "size_mm": [
+   30.0,
+   37.0
+  ],
+  "title": "Alypia octomaculata"
  },
  "Amara aenea": {
   "kind": null,
@@ -470,6 +707,16 @@
    16.0
   ],
   "title": "Amaurobius ferox"
+ },
+ "Amblycorypha oblongifolia": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Amblycorypha oblongifolia"
+ },
+ "Amblyomma americanum": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Amblyomma americanum"
  },
  "Amblyptilia acanthadactyla": {
   "kind": "wingspan",
@@ -495,6 +742,11 @@
   ],
   "title": "Ameles spallanzania"
  },
+ "Ammophila procera": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Ammophila procera"
+ },
  "Ammophila sabulosa": {
   "kind": "length",
   "size_mm": [
@@ -502,6 +754,24 @@
    25.0
   ],
   "title": "Ammophila sabulosa"
+ },
+ "Amorpha juglandis": {
+  "kind": "wingspan",
+  "size_mm": [
+   45.0,
+   75.0
+  ],
+  "title": "Amorpha juglandis"
+ },
+ "Amphibolips confluenta": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Amphibolips confluenta"
+ },
+ "Amphibolips quercusinanis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Amphibolips quercusinanis"
  },
  "Amphimallon solstitiale": {
   "kind": "length",
@@ -511,6 +781,14 @@
   ],
   "title": "Amphimallon solstitiale"
  },
+ "Amphion floridensis": {
+  "kind": "wingspan",
+  "size_mm": [
+   37.0,
+   55.0
+  ],
+  "title": "Amphion floridensis"
+ },
  "Amphipyra pyramidea": {
   "kind": "wingspan",
   "size_mm": [
@@ -518,6 +796,14 @@
    54.0
   ],
   "title": "Copper underwing"
+ },
+ "Amphipyra pyramidoides": {
+  "kind": "wingspan",
+  "size_mm": [
+   38.0,
+   52.0
+  ],
+  "title": "Amphipyra pyramidoides"
  },
  "Amphipyra tragopoginis": {
   "kind": "wingspan",
@@ -535,6 +821,27 @@
   ],
   "title": "Anacridium aegyptium"
  },
+ "Anaea andria": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Anaea andria"
+ },
+ "Anageshna primordialis": {
+  "kind": "wingspan",
+  "size_mm": [
+   11.0,
+   11.0
+  ],
+  "title": "Anageshna"
+ },
+ "Anagrapha falcifera": {
+  "kind": "wingspan",
+  "size_mm": [
+   35.0,
+   40.0
+  ],
+  "title": "Anagrapha falcifera"
+ },
  "Anania hortulata": {
   "kind": "wingspan",
   "size_mm": [
@@ -551,6 +858,29 @@
   ],
   "title": "Nutmeg (moth)"
  },
+ "Anartia fatima": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Anartia fatima"
+ },
+ "Anartia jatrophae": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Anartia jatrophae"
+ },
+ "Anasa tristis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Anasa tristis"
+ },
+ "Anasaitis canosus": {
+  "kind": "length",
+  "size_mm": [
+   5.0,
+   6.0
+  ],
+  "title": "Anasaitis canosus"
+ },
  "Anastrangalia sanguinolenta": {
   "kind": null,
   "size_mm": null,
@@ -561,6 +891,19 @@
   "size_mm": null,
   "title": "Anatis ocellata"
  },
+ "Anatrytone logan": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Anatrytone logan"
+ },
+ "Anavitrinella pampinaria": {
+  "kind": "wingspan",
+  "size_mm": [
+   23.0,
+   34.0
+  ],
+  "title": "Anavitrinella pampinaria"
+ },
  "Anax imperator": {
   "kind": "length",
   "size_mm": [
@@ -569,10 +912,31 @@
   ],
   "title": "Emperor dragonfly"
  },
+ "Anax junius": {
+  "kind": "wingspan",
+  "size_mm": [
+   80.0,
+   80.0
+  ],
+  "title": "Green darner"
+ },
  "Anax parthenope": {
   "kind": null,
   "size_mm": null,
   "title": "Anax parthenope"
+ },
+ "Ancistrocerus adiabatus": {
+  "kind": "length",
+  "size_mm": [
+   11.0,
+   11.0
+  ],
+  "title": "Ancistrocerus adiabatus"
+ },
+ "Ancyloxypha numitor": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Ancyloxypha numitor"
  },
  "Andrena cineraria": {
   "kind": null,
@@ -637,6 +1001,14 @@
   "size_mm": null,
   "title": "Andricus quercuscalicis"
  },
+ "Andricus quercuscalifornicus": {
+  "kind": "length",
+  "size_mm": [
+   5.0,
+   5.0
+  ],
+  "title": "Andricus quercuscalifornicus"
+ },
  "Andricus quercustozae": {
   "kind": null,
   "size_mm": null,
@@ -650,6 +1022,30 @@
   ],
   "title": "Angerona prunaria"
  },
+ "Anicla infecta": {
+  "kind": "wingspan",
+  "size_mm": [
+   30.0,
+   35.0
+  ],
+  "title": "Anicla infecta"
+ },
+ "Anisomorpha buprestoides": {
+  "kind": "length",
+  "size_mm": [
+   67.7,
+   67.7
+  ],
+  "title": "Anisomorpha buprestoides"
+ },
+ "Anisota virginiensis": {
+  "kind": "wingspan",
+  "size_mm": [
+   42.0,
+   66.0
+  ],
+  "title": "Anisota virginiensis"
+ },
  "Anoplotrupes stercorosus": {
   "kind": "length",
   "size_mm": [
@@ -658,6 +1054,14 @@
   ],
   "title": "Anoplotrupes stercorosus"
  },
+ "Anthanassa texana": {
+  "kind": "wingspan",
+  "size_mm": [
+   32.0,
+   48.0
+  ],
+  "title": "Anthanassa texana"
+ },
  "Anthaxia nitidula": {
   "kind": "length",
   "size_mm": [
@@ -665,6 +1069,14 @@
    7.0
   ],
   "title": "Anthaxia nitidula"
+ },
+ "Antheraea polyphemus": {
+  "kind": "wingspan",
+  "size_mm": [
+   150.0,
+   150.0
+  ],
+  "title": "Antheraea polyphemus"
  },
  "Anthidium florentinum": {
   "kind": null,
@@ -679,6 +1091,11 @@
   ],
   "title": "Anthidium manicatum"
  },
+ "Anthidium oblongatum": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Anthidium oblongatum"
+ },
  "Anthocharis cardamines": {
   "kind": null,
   "size_mm": null,
@@ -691,6 +1108,11 @@
    4.0
   ],
   "title": "Common flowerbug"
+ },
+ "Anthomyiidae": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Anthomyiidae"
  },
  "Anthophila fabriciana": {
   "kind": "wingspan",
@@ -724,6 +1146,11 @@
   ],
   "title": "Varied carpet beetle"
  },
+ "Anticarsia gemmatalis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Anticarsia gemmatalis"
+ },
  "Anyphaena accentuata": {
   "kind": "length",
   "size_mm": [
@@ -739,6 +1166,22 @@
    54.0
   ],
   "title": "Apamea monoglypha"
+ },
+ "Apantesis phalerata": {
+  "kind": "wingspan",
+  "size_mm": [
+   30.0,
+   42.0
+  ],
+  "title": "Apantesis phalerata"
+ },
+ "Apatelodes torrefacta": {
+  "kind": "wingspan",
+  "size_mm": [
+   32.0,
+   42.0
+  ],
+  "title": "Apatelodes torrefacta"
  },
  "Apatura ilia": {
   "kind": "wingspan",
@@ -764,10 +1207,20 @@
   ],
   "title": "Ringlet"
  },
+ "Aphididae": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Aphididae"
+ },
  "Aphis fabae": {
   "kind": null,
   "size_mm": null,
   "title": "Black bean aphid"
+ },
+ "Aphis nerii": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Aphis nerii"
  },
  "Aphomia sociella": {
   "kind": "wingspan",
@@ -776,6 +1229,11 @@
    40.0
   ],
   "title": "Aphomia sociella"
+ },
+ "Aphonopelma hentzi": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Texas brown tarantula"
  },
  "Aphrophora alni": {
   "kind": "length",
@@ -797,6 +1255,11 @@
    28.0
   ],
   "title": "Apoda limacodes"
+ },
+ "Apodemia virgulti": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Apodemia virgulti"
  },
  "Apoderus coryli": {
   "kind": "length",
@@ -827,6 +1290,11 @@
   "size_mm": null,
   "title": "Aquarius paludum"
  },
+ "Aquarius remigis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Aquarius remigis"
+ },
  "Araneus angulatus": {
   "kind": null,
   "size_mm": null,
@@ -839,6 +1307,16 @@
    20.0
   ],
   "title": "Araneus diadematus"
+ },
+ "Araneus gemmoides": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Araneus gemmoides"
+ },
+ "Araneus marmoreus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Araneus marmoreus"
  },
  "Araneus quadratus": {
   "kind": "length",
@@ -853,10 +1331,28 @@
   "size_mm": null,
   "title": "Araniella cucurbitina"
  },
+ "Araniella displicata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Araniella displicata"
+ },
  "Araschnia levana": {
   "kind": null,
   "size_mm": null,
   "title": "Map (butterfly)"
+ },
+ "Archilestes grandis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Great spreadwing"
+ },
+ "Archips argyrospila": {
+  "kind": "length",
+  "size_mm": [
+   6.0,
+   10.2
+  ],
+  "title": "Archips argyrospila"
  },
  "Archips podana": {
   "kind": "wingspan",
@@ -873,6 +1369,11 @@
    23.0
   ],
   "title": "Archips xylosteana"
+ },
+ "Archytas apicifer": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Archytas apicifer"
  },
  "Arctia caja": {
   "kind": "wingspan",
@@ -898,6 +1399,59 @@
   ],
   "title": "Arge pagana"
  },
+ "Argia apicalis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Blue-fronted dancer"
+ },
+ "Argia fumipennis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Variable dancer"
+ },
+ "Argia immunda": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Argia immunda"
+ },
+ "Argia moesta": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Powdered dancer"
+ },
+ "Argia sedula": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Argia sedula"
+ },
+ "Argia tibialis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Argia tibialis"
+ },
+ "Argia translata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Dusky dancer"
+ },
+ "Argia vivida": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Argia vivida"
+ },
+ "Argiope argentata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Argiope argentata"
+ },
+ "Argiope aurantia": {
+  "kind": "length",
+  "size_mm": [
+   5.0,
+   9.0
+  ],
+  "title": "Argiope aurantia"
+ },
  "Argiope bruennichi": {
   "kind": "length",
   "size_mm": [
@@ -914,6 +1468,11 @@
   ],
   "title": "Argiope lobata"
  },
+ "Argiope trifasciata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Argiope trifasciata"
+ },
  "Argynnis adippe": {
   "kind": "wingspan",
   "size_mm": [
@@ -926,6 +1485,14 @@
   "kind": null,
   "size_mm": null,
   "title": "Dark green fritillary"
+ },
+ "Argynnis cybele": {
+  "kind": "wingspan",
+  "size_mm": [
+   62.0,
+   88.0
+  ],
+  "title": "Great spangled fritillary"
  },
  "Argynnis niobe": {
   "kind": "wingspan",
@@ -951,6 +1518,22 @@
   ],
   "title": "Silver-washed fritillary"
  },
+ "Argyrotaenia quercifoliana": {
+  "kind": "wingspan",
+  "size_mm": [
+   16.0,
+   24.0
+  ],
+  "title": "Argyrotaenia quercifoliana"
+ },
+ "Argyrotaenia velutinana": {
+  "kind": "wingspan",
+  "size_mm": [
+   13.0,
+   20.0
+  ],
+  "title": "Argyrotaenia velutinana"
+ },
  "Aricia agestis": {
   "kind": null,
   "size_mm": null,
@@ -964,10 +1547,54 @@
   ],
   "title": "Aricia cramera"
  },
+ "Arilus cristatus": {
+  "kind": "length",
+  "size_mm": [
+   38.0,
+   38.0
+  ],
+  "title": "Arilus cristatus"
+ },
+ "Ariolimax columbianus": {
+  "kind": "length",
+  "size_mm": [
+   260.0,
+   260.0
+  ],
+  "title": "Ariolimax columbianus"
+ },
+ "Arion ater": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Arion ater"
+ },
+ "Arion subfuscus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Arion subfuscus"
+ },
+ "Arion vulgaris": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Spanish slug"
+ },
  "Aromia moschata": {
   "kind": null,
   "size_mm": null,
   "title": "Musk beetle"
+ },
+ "Ascalapha odorata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Ascalapha odorata"
+ },
+ "Ascia monuste": {
+  "kind": "wingspan",
+  "size_mm": [
+   63.0,
+   86.0
+  ],
+  "title": "Ascia"
  },
  "Ascotis selenaria": {
   "kind": "wingspan",
@@ -977,6 +1604,14 @@
   ],
   "title": "Ascotis selenaria"
  },
+ "Asphondylia auripila": {
+  "kind": "length",
+  "size_mm": [
+   4.0,
+   4.0
+  ],
+  "title": "Asphondylia auripila"
+ },
  "Aspitates ochrearia": {
   "kind": "wingspan",
   "size_mm": [
@@ -984,6 +1619,42 @@
    34.0
   ],
   "title": "Aspitates ochrearia"
+ },
+ "Asterocampa celtis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Asterocampa celtis"
+ },
+ "Asterocampa clyton": {
+  "kind": "wingspan",
+  "size_mm": [
+   51.0,
+   66.0
+  ],
+  "title": "Asterocampa clyton"
+ },
+ "Asterocampa leilia": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Asterocampa leilia"
+ },
+ "Asteromyia carbonifera": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Asteromyia carbonifera"
+ },
+ "Atalantycha bilineata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Atalantycha bilineata"
+ },
+ "Atalopedes huron": {
+  "kind": "wingspan",
+  "size_mm": [
+   25.0,
+   38.0
+  ],
+  "title": "Atalopedes huron"
  },
  "Atethmia centrago": {
   "kind": "wingspan",
@@ -1009,6 +1680,14 @@
   ],
   "title": "Athetis hospes"
  },
+ "Athetis tarda": {
+  "kind": "wingspan",
+  "size_mm": [
+   23.0,
+   35.0
+  ],
+  "title": "Athetis tarda"
+ },
  "Athous haemorrhoidalis": {
   "kind": "length",
   "size_mm": [
@@ -1016,6 +1695,11 @@
    15.0
   ],
   "title": "Athous haemorrhoidalis"
+ },
+ "Atlides halesus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Great purple hairstreak"
  },
  "Atolmis rubricollis": {
   "kind": "wingspan",
@@ -1025,6 +1709,40 @@
   ],
   "title": "Atolmis rubricollis"
  },
+ "Atta mexicana": {
+  "kind": "length",
+  "size_mm": [
+   30.0,
+   30.0
+  ],
+  "title": "Atta mexicana"
+ },
+ "Atteva aurea": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Ailanthus webworm"
+ },
+ "Attulus fasciger": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Attulus fasciger"
+ },
+ "Augochlora pura": {
+  "kind": "length",
+  "size_mm": [
+   8.0,
+   8.0
+  ],
+  "title": "Augochlora pura"
+ },
+ "Autographa californica": {
+  "kind": "wingspan",
+  "size_mm": [
+   36.0,
+   42.0
+  ],
+  "title": "Autographa californica"
+ },
  "Autographa gamma": {
   "kind": "wingspan",
   "size_mm": [
@@ -1032,6 +1750,22 @@
    45.0
   ],
   "title": "Silver Y"
+ },
+ "Autographa precationis": {
+  "kind": "wingspan",
+  "size_mm": [
+   30.0,
+   38.0
+  ],
+  "title": "Autographa precationis"
+ },
+ "Automeris io": {
+  "kind": "wingspan",
+  "size_mm": [
+   63.0,
+   88.0
+  ],
+  "title": "Automeris io"
  },
  "Axylia putris": {
   "kind": "wingspan",
@@ -1041,15 +1775,46 @@
   ],
   "title": "Axylia putris"
  },
+ "Banasa dimidiata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Banasa dimidiata"
+ },
+ "Banasa euchlora": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Banasa euchlora"
+ },
  "Barbitistes serricauda": {
   "kind": null,
   "size_mm": null,
   "title": "Barbitistes serricauda"
  },
+ "Battus philenor": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Battus philenor"
+ },
+ "Bembix americana": {
+  "kind": "length",
+  "size_mm": [
+   16.0,
+   20.0
+  ],
+  "title": "Bembix americana"
+ },
  "Beosus maritimus": {
   "kind": null,
   "size_mm": null,
   "title": "Beosus maritimus"
+ },
+ "Besma quercivoraria": {
+  "kind": "wingspan",
+  "size_mm": [
+   27.0,
+   41.0
+  ],
+  "title": "Besma quercivoraria"
  },
  "Bibio marci": {
   "kind": "length",
@@ -1058,6 +1823,11 @@
    14.0
   ],
   "title": "Bibio marci"
+ },
+ "Bicyrtes quadrifasciatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Bicyrtes quadrifasciatus"
  },
  "Biorhiza pallida": {
   "kind": "length",
@@ -1083,6 +1853,14 @@
   ],
   "title": "Biston strataria"
  },
+ "Blastobasis glandulella": {
+  "kind": "wingspan",
+  "size_mm": [
+   15.0,
+   25.0
+  ],
+  "title": "Blastobasis glandulella"
+ },
  "Blatta orientalis": {
   "kind": "length",
   "size_mm": [
@@ -1098,6 +1876,37 @@
    16.0
   ],
   "title": "German cockroach"
+ },
+ "Blepharomastix ranalis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Blepharomastix ranalis"
+ },
+ "Bleptina caradrinalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   22.0,
+   32.0
+  ],
+  "title": "Bleptina caradrinalis"
+ },
+ "Boisea rubrolineata": {
+  "kind": "length",
+  "size_mm": [
+   9.0,
+   13.0
+  ],
+  "title": "Boisea rubrolineata"
+ },
+ "Boisea trivittata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Boisea trivittata"
+ },
+ "Boloria bellona": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Boloria bellona"
  },
  "Boloria dia": {
   "kind": "length",
@@ -1123,6 +1932,35 @@
   ],
   "title": "Small pearl-bordered fritillary"
  },
+ "Bombus auricomus": {
+  "kind": "length",
+  "size_mm": [
+   17.0,
+   20.0
+  ],
+  "title": "Bombus auricomus"
+ },
+ "Bombus bimaculatus": {
+  "kind": "length",
+  "size_mm": [
+   10.5,
+   12.2
+  ],
+  "title": "Two-spotted bumble bee"
+ },
+ "Bombus borealis": {
+  "kind": "length",
+  "size_mm": [
+   18.0,
+   22.0
+  ],
+  "title": "Bombus borealis"
+ },
+ "Bombus californicus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Bombus californicus"
+ },
  "Bombus campestris": {
   "kind": "length",
   "size_mm": [
@@ -1130,6 +1968,26 @@
    18.0
   ],
   "title": "Bombus campestris"
+ },
+ "Bombus citrinus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Bombus citrinus"
+ },
+ "Bombus fervidus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Bombus fervidus"
+ },
+ "Bombus flavifrons": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Bombus flavifrons"
+ },
+ "Bombus griseocollis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Bombus griseocollis"
  },
  "Bombus hortorum": {
   "kind": "length",
@@ -1147,10 +2005,23 @@
   ],
   "title": "Brown-banded carder bee"
  },
+ "Bombus huntii": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Bombus huntii"
+ },
  "Bombus hypnorum": {
   "kind": null,
   "size_mm": null,
   "title": "Bombus hypnorum"
+ },
+ "Bombus impatiens": {
+  "kind": "length",
+  "size_mm": [
+   17.0,
+   23.0
+  ],
+  "title": "Bombus impatiens"
  },
  "Bombus lapidarius": {
   "kind": null,
@@ -1165,6 +2036,24 @@
   ],
   "title": "Bombus lucorum"
  },
+ "Bombus melanopygus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Bombus melanopygus"
+ },
+ "Bombus mixtus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Bombus mixtus"
+ },
+ "Bombus nevadensis": {
+  "kind": "length",
+  "size_mm": [
+   20.0,
+   20.0
+  ],
+  "title": "Bombus nevadensis"
+ },
  "Bombus pascuorum": {
   "kind": "length",
   "size_mm": [
@@ -1172,6 +2061,19 @@
    18.0
   ],
   "title": "Bombus pascuorum"
+ },
+ "Bombus pensylvanicus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Bombus pensylvanicus"
+ },
+ "Bombus perplexus": {
+  "kind": "length",
+  "size_mm": [
+   17.0,
+   21.0
+  ],
+  "title": "Bombus perplexus"
  },
  "Bombus pratorum": {
   "kind": "length",
@@ -1181,6 +2083,14 @@
   ],
   "title": "Early bumblebee"
  },
+ "Bombus rufocinctus": {
+  "kind": "length",
+  "size_mm": [
+   16.0,
+   18.0
+  ],
+  "title": "Bombus rufocinctus"
+ },
  "Bombus rupestris": {
   "kind": "length",
   "size_mm": [
@@ -1188,6 +2098,11 @@
    25.0
   ],
   "title": "Bombus rupestris"
+ },
+ "Bombus sonorus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Bombus sonorus"
  },
  "Bombus sylvarum": {
   "kind": "length",
@@ -1197,6 +2112,14 @@
   ],
   "title": "Bombus sylvarum"
  },
+ "Bombus ternarius": {
+  "kind": "length",
+  "size_mm": [
+   17.0,
+   19.0
+  ],
+  "title": "Bombus ternarius"
+ },
  "Bombus terrestris": {
   "kind": "length",
   "size_mm": [
@@ -1204,6 +2127,24 @@
    16.0
   ],
   "title": "Bombus terrestris"
+ },
+ "Bombus terricola": {
+  "kind": "length",
+  "size_mm": [
+   18.0,
+   18.0
+  ],
+  "title": "Bombus terricola"
+ },
+ "Bombus vagans": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Bombus vagans"
+ },
+ "Bombus vancouverensis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Bombus vancouverensis"
  },
  "Bombus vestalis": {
   "kind": "wingspan",
@@ -1213,6 +2154,11 @@
   ],
   "title": "Bombus vestalis"
  },
+ "Bombus vosnesenskii": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Bombus vosnesenskii"
+ },
  "Bombylius major": {
   "kind": "length",
   "size_mm": [
@@ -1220,6 +2166,19 @@
    12.0
   ],
   "title": "Bombylius major"
+ },
+ "Brachymesia gravida": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Brachymesia gravida"
+ },
+ "Brachymyrmex patagonicus": {
+  "kind": "length",
+  "size_mm": [
+   2.5,
+   2.5
+  ],
+  "title": "Brachymyrmex patagonicus"
  },
  "Brachytron pratense": {
   "kind": "length",
@@ -1247,6 +2206,11 @@
   "size_mm": null,
   "title": "Brenthis ino"
  },
+ "Brephidium exilis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Western pygmy blue"
+ },
  "Brevicoryne brassicae": {
   "kind": null,
   "size_mm": null,
@@ -1267,6 +2231,27 @@
    30.0
   ],
   "title": "Marbled beauty"
+ },
+ "Burnsius albezens": {
+  "kind": "wingspan",
+  "size_mm": [
+   25.0,
+   38.0
+  ],
+  "title": "Burnsius albezens"
+ },
+ "Burnsius communis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Burnsius communis"
+ },
+ "Burnsius oileus": {
+  "kind": "wingspan",
+  "size_mm": [
+   32.0,
+   38.0
+  ],
+  "title": "Burnsius oileus"
  },
  "Byturus ochraceus": {
   "kind": "length",
@@ -1300,6 +2285,46 @@
   ],
   "title": "Geranium bronze"
  },
+ "Caenurgia chloropha": {
+  "kind": "wingspan",
+  "size_mm": [
+   27.0,
+   36.0
+  ],
+  "title": "Caenurgia chloropha"
+ },
+ "Caenurgina crassiuscula": {
+  "kind": "wingspan",
+  "size_mm": [
+   30.0,
+   40.0
+  ],
+  "title": "Caenurgina crassiuscula"
+ },
+ "Caenurgina erechtea": {
+  "kind": "wingspan",
+  "size_mm": [
+   30.0,
+   42.0
+  ],
+  "title": "Caenurgina erechtea"
+ },
+ "Calephelis nemesis": {
+  "kind": "wingspan",
+  "size_mm": [
+   20.0,
+   25.0
+  ],
+  "title": "Calephelis nemesis"
+ },
+ "Callima argenticinctella": {
+  "kind": "wingspan",
+  "size_mm": [
+   10.0,
+   13.0
+  ],
+  "title": "Epicallima argenticinctella"
+ },
  "Callimorpha dominula": {
   "kind": "wingspan",
   "size_mm": [
@@ -1329,6 +2354,11 @@
   ],
   "title": "Calliptamus italicus"
  },
+ "Callirhytis seminator": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Callirhytis seminator"
+ },
  "Callistege mi": {
   "kind": "wingspan",
   "size_mm": [
@@ -1345,6 +2375,16 @@
   ],
   "title": "Calliteara pudibunda"
  },
+ "Callophrys augustinus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Callophrys augustinus"
+ },
+ "Callophrys gryneus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Callophrys gryneus"
+ },
  "Callophrys rubi": {
   "kind": "wingspan",
   "size_mm": [
@@ -1353,6 +2393,29 @@
   ],
   "title": "Green hairstreak"
  },
+ "Callosamia angulifera": {
+  "kind": "wingspan",
+  "size_mm": [
+   80.0,
+   110.0
+  ],
+  "title": "Callosamia angulifera"
+ },
+ "Callosamia promethea": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Callosamia promethea"
+ },
+ "Calopteron reticulatum": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Calopteron reticulatum"
+ },
+ "Calopteron terminale": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Calopteron terminale"
+ },
  "Calopteryx haemorrhoidalis": {
   "kind": "length",
   "size_mm": [
@@ -1360,6 +2423,11 @@
    48.0
   ],
   "title": "Calopteryx haemorrhoidalis"
+ },
+ "Calopteryx maculata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Ebony jewelwing"
  },
  "Calopteryx splendens": {
   "kind": "length",
@@ -1377,6 +2445,14 @@
   ],
   "title": "Beautiful demoiselle"
  },
+ "Calosoma scrutator": {
+  "kind": "length",
+  "size_mm": [
+   35.0,
+   35.0
+  ],
+  "title": "Calosoma scrutator"
+ },
  "Calvia quatuordecimguttata": {
   "kind": "length",
   "size_mm": [
@@ -1384,6 +2460,11 @@
    5.0
   ],
   "title": "Calvia quatuordecimguttata"
+ },
+ "Calycopis cecrops": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Red-banded hairstreak"
  },
  "Cameraria ohridella": {
   "kind": "length",
@@ -1401,6 +2482,32 @@
   ],
   "title": "Campaea margaritata"
  },
+ "Campaea perlata": {
+  "kind": "wingspan",
+  "size_mm": [
+   28.0,
+   51.0
+  ],
+  "title": "Campaea perlata"
+ },
+ "Camponotus castaneus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Camponotus castaneus"
+ },
+ "Camponotus chromaiodes": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Camponotus chromaiodes"
+ },
+ "Camponotus floridanus": {
+  "kind": "length",
+  "size_mm": [
+   14.0,
+   16.0
+  ],
+  "title": "Camponotus floridanus"
+ },
  "Camponotus lateralis": {
   "kind": null,
   "size_mm": null,
@@ -1410,6 +2517,19 @@
   "kind": null,
   "size_mm": null,
   "title": "Camponotus ligniperda"
+ },
+ "Camponotus modoc": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Camponotus modoc"
+ },
+ "Camponotus pennsylvanicus": {
+  "kind": "length",
+  "size_mm": [
+   19.0,
+   21.0
+  ],
+  "title": "Black carpenter ant"
  },
  "Camponotus vagus": {
   "kind": "length",
@@ -1604,6 +2724,14 @@
   ],
   "title": "Cataclysta lemnata"
  },
+ "Catocala ilia": {
+  "kind": "wingspan",
+  "size_mm": [
+   65.0,
+   82.0
+  ],
+  "title": "Catocala ilia"
+ },
  "Catocala nupta": {
   "kind": "wingspan",
   "size_mm": [
@@ -1628,6 +2756,14 @@
   ],
   "title": "Catoptria pinella"
  },
+ "Cecropterus dorantes": {
+  "kind": "wingspan",
+  "size_mm": [
+   37.0,
+   51.0
+  ],
+  "title": "Cecropterus dorantes"
+ },
  "Celastrina argiolus": {
   "kind": "wingspan",
   "size_mm": [
@@ -1635,6 +2771,48 @@
    34.0
   ],
   "title": "Holly blue"
+ },
+ "Celastrina echo": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Celastrina echo"
+ },
+ "Celastrina lucia": {
+  "kind": "wingspan",
+  "size_mm": [
+   35.0,
+   35.0
+  ],
+  "title": "Celastrina lucia"
+ },
+ "Celastrina neglecta": {
+  "kind": "wingspan",
+  "size_mm": [
+   23.0,
+   29.0
+  ],
+  "title": "Celastrina neglecta"
+ },
+ "Celithemis elisa": {
+  "kind": "length",
+  "size_mm": [
+   24.0,
+   34.0
+  ],
+  "title": "Celithemis elisa"
+ },
+ "Celithemis eponina": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Halloween pennant"
+ },
+ "Celithemis fasciata": {
+  "kind": "length",
+  "size_mm": [
+   33.0,
+   33.0
+  ],
+  "title": "Celithemis fasciata"
  },
  "Celypha striana": {
   "kind": "wingspan",
@@ -1644,6 +2822,22 @@
   ],
   "title": "Celypha striana"
  },
+ "Cenopis pettitana": {
+  "kind": "wingspan",
+  "size_mm": [
+   20.0,
+   20.0
+  ],
+  "title": "Sparganothis pettitana"
+ },
+ "Cenopis reticulatana": {
+  "kind": "wingspan",
+  "size_mm": [
+   15.0,
+   17.0
+  ],
+  "title": "Sparganothis reticulatana"
+ },
  "Centrotus cornutus": {
   "kind": "length",
   "size_mm": [
@@ -1651,6 +2845,21 @@
    10.0
   ],
   "title": "Centrotus cornutus"
+ },
+ "Centruroides vittatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Striped bark scorpion"
+ },
+ "Cepaea hortensis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "White-lipped snail"
+ },
+ "Cepaea nemoralis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Cepaea nemoralis"
  },
  "Cerambyx cerdo": {
   "kind": "length",
@@ -1673,6 +2882,16 @@
   ],
   "title": "Cerapteryx graminis"
  },
+ "Ceratomia catalpae": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Ceratomia catalpae"
+ },
+ "Ceratomia undulosa": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Ceratomia undulosa"
+ },
  "Cerceris rybyensis": {
   "kind": "length",
   "size_mm": [
@@ -1689,6 +2908,11 @@
   ],
   "title": "Cercopis vulnerata"
  },
+ "Cercyonis pegala": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Common wood-nymph"
+ },
  "Ceriagrion tenellum": {
   "kind": "length",
   "size_mm": [
@@ -1696,6 +2920,11 @@
    35.0
   ],
   "title": "Small red damselfly"
+ },
+ "Cerotoma trifurcata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Bean leaf beetle"
  },
  "Cerura vinula": {
   "kind": "wingspan",
@@ -1718,6 +2947,16 @@
   "size_mm": null,
   "title": "Chalcolestes viridis"
  },
+ "Chalybion californicum": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Chalybion californicum"
+ },
+ "Chaoborus punctipennis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Chaoborus punctipennis"
+ },
  "Charanyca trigrammica": {
   "kind": "wingspan",
   "size_mm": [
@@ -1734,6 +2973,31 @@
   ],
   "title": "Charaxes jasius"
  },
+ "Charidotella sexpunctata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Charidotella sexpunctata"
+ },
+ "Chauliodes pectinicornis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Chauliodes pectinicornis"
+ },
+ "Chauliodes rastricornis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Chauliodes rastricornis"
+ },
+ "Chauliognathus marginatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Chauliognathus marginatus"
+ },
+ "Chauliognathus pensylvanicus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Goldenrod soldier beetle"
+ },
  "Cheilosia illustrata": {
   "kind": "length",
   "size_mm": [
@@ -1741,6 +3005,19 @@
    11.0
   ],
   "title": "Cheilosia illustrata"
+ },
+ "Cheiracanthium mildei": {
+  "kind": "length",
+  "size_mm": [
+   7.0,
+   10.0
+  ],
+  "title": "Cheiracanthium mildei"
+ },
+ "Chelinidea vittiger": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Chelinidea vittiger"
  },
  "Chiasmia clathrata": {
   "kind": "wingspan",
@@ -1757,6 +3034,42 @@
    5.0
   ],
   "title": "Chilocorus bipustulatus"
+ },
+ "Chilocorus stigma": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Chilocorus stigma"
+ },
+ "Chinavia hilaris": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Green stink bug"
+ },
+ "Chioides albofasciatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Chioides albofasciatus"
+ },
+ "Chloridea virescens": {
+  "kind": "wingspan",
+  "size_mm": [
+   35.0,
+   35.0
+  ],
+  "title": "Chloridea virescens"
+ },
+ "Chlorochlamys chloroleucaria": {
+  "kind": "wingspan",
+  "size_mm": [
+   14.0,
+   23.0
+  ],
+  "title": "Chlorochlamys chloroleucaria"
+ },
+ "Chlorochroa ligata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Chlorochroa ligata"
  },
  "Chloroclysta siterata": {
   "kind": "wingspan",
@@ -1787,6 +3100,43 @@
   ],
   "title": "Chlorophorus varius"
  },
+ "Chlosyne lacinia": {
+  "kind": "wingspan",
+  "size_mm": [
+   32.0,
+   48.0
+  ],
+  "title": "Chlosyne lacinia"
+ },
+ "Chlosyne nycteis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Chlosyne nycteis"
+ },
+ "Chlosyne palla": {
+  "kind": "wingspan",
+  "size_mm": [
+   30.0,
+   48.0
+  ],
+  "title": "Chlosyne palla"
+ },
+ "Choristoneura fumiferana": {
+  "kind": "length",
+  "size_mm": [
+   30.0,
+   30.0
+  ],
+  "title": "Choristoneura fumiferana"
+ },
+ "Choristoneura rosaceana": {
+  "kind": "wingspan",
+  "size_mm": [
+   25.0,
+   25.0
+  ],
+  "title": "Choristoneura rosaceana"
+ },
  "Chorthippus albomarginatus": {
   "kind": null,
   "size_mm": null,
@@ -1807,10 +3157,31 @@
   "size_mm": null,
   "title": "Chorthippus dorsatus"
  },
+ "Chortophaga viridifasciata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Chortophaga viridifasciata"
+ },
  "Chrysochraon dispar": {
   "kind": null,
   "size_mm": null,
   "title": "Chrysochraon dispar"
+ },
+ "Chrysochus auratus": {
+  "kind": "length",
+  "size_mm": [
+   8.0,
+   11.0
+  ],
+  "title": "Chrysochus auratus"
+ },
+ "Chrysodeixis includens": {
+  "kind": "wingspan",
+  "size_mm": [
+   28.0,
+   39.0
+  ],
+  "title": "Chrysodeixis includens"
  },
  "Chrysolina americana": {
   "kind": "length",
@@ -1849,6 +3220,11 @@
   ],
   "title": "Chrysomela populi"
  },
+ "Chrysopa oculata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Chrysopa oculata"
+ },
  "Chrysopa perla": {
   "kind": "wingspan",
   "size_mm": [
@@ -1862,6 +3238,16 @@
   "size_mm": null,
   "title": "Chrysoperla carnea"
  },
+ "Chrysoperla rufilabris": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Chrysoperla rufilabris"
+ },
+ "Chrysopilus thoracicus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Chrysopilus thoracicus"
+ },
  "Chrysoteuchia culmella": {
   "kind": "wingspan",
   "size_mm": [
@@ -1870,6 +3256,14 @@
   ],
   "title": "Chrysoteuchia culmella"
  },
+ "Chrysoteuchia topiarius": {
+  "kind": "wingspan",
+  "size_mm": [
+   17.0,
+   20.0
+  ],
+  "title": "Chrysoteuchia topiarius"
+ },
  "Chrysotoxum bicinctum": {
   "kind": "length",
   "size_mm": [
@@ -1877,6 +3271,22 @@
    13.0
   ],
   "title": "Chrysotoxum bicinctum"
+ },
+ "Chytolita morbidalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   29.0,
+   35.0
+  ],
+  "title": "Chytolita"
+ },
+ "Chytonix palliatricula": {
+  "kind": "wingspan",
+  "size_mm": [
+   28.0,
+   33.0
+  ],
+  "title": "Chytonix palliatricula"
  },
  "Cicada orni": {
   "kind": "wingspan",
@@ -1907,6 +3317,27 @@
   "size_mm": null,
   "title": "Cicindela hybrida"
  },
+ "Cicindela repanda": {
+  "kind": "length",
+  "size_mm": [
+   10.0,
+   13.0
+  ],
+  "title": "Cicindela repanda"
+ },
+ "Cicindela scutellaris": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Cicindela scutellaris"
+ },
+ "Cicindela sexguttata": {
+  "kind": "length",
+  "size_mm": [
+   12.0,
+   14.0
+  ],
+  "title": "Cicindela sexguttata"
+ },
  "Cilix glaucata": {
   "kind": "wingspan",
   "size_mm": [
@@ -1915,10 +3346,42 @@
   ],
   "title": "Cilix glaucata"
  },
+ "Cimbex americanus": {
+  "kind": "length",
+  "size_mm": [
+   30.0,
+   30.0
+  ],
+  "title": "Cimbex americanus"
+ },
  "Cimex lectularius": {
   "kind": null,
   "size_mm": null,
   "title": "Cimex lectularius"
+ },
+ "Cisseps fulvicollis": {
+  "kind": "wingspan",
+  "size_mm": [
+   38.0,
+   38.0
+  ],
+  "title": "Cisseps fulvicollis"
+ },
+ "Cladara limitaria": {
+  "kind": "wingspan",
+  "size_mm": [
+   21.0,
+   21.0
+  ],
+  "title": "Cladara limitaria"
+ },
+ "Clemensia albata": {
+  "kind": "length",
+  "size_mm": [
+   10.0,
+   11.0
+  ],
+  "title": "Clemensia albata"
  },
  "Clepsis consimilana": {
   "kind": "wingspan",
@@ -1927,6 +3390,14 @@
    19.0
   ],
   "title": "Clepsis consimilana"
+ },
+ "Clepsis peritana": {
+  "kind": "wingspan",
+  "size_mm": [
+   10.0,
+   15.0
+  ],
+  "title": "Clepsis peritana"
  },
  "Cloeon dipterum": {
   "kind": null,
@@ -1940,6 +3411,14 @@
    2.2
   ],
   "title": "Clogmia albipunctata"
+ },
+ "Clostera albosigma": {
+  "kind": "wingspan",
+  "size_mm": [
+   28.0,
+   38.0
+  ],
+  "title": "Clostera albosigma"
  },
  "Closterotomus biclavatus": {
   "kind": "length",
@@ -1978,6 +3457,11 @@
   ],
   "title": "Clytus arietis"
  },
+ "Coccidae": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Coccidae"
+ },
  "Coccinella septempunctata": {
   "kind": "length",
   "size_mm": [
@@ -1985,6 +3469,14 @@
    7.8
   ],
   "title": "Coccinella septempunctata"
+ },
+ "Coelodasys unicornis": {
+  "kind": "wingspan",
+  "size_mm": [
+   24.0,
+   35.0
+  ],
+  "title": "Coelodasys unicornis"
  },
  "Coenagrion hastulatum": {
   "kind": "length",
@@ -2017,6 +3509,11 @@
   "size_mm": null,
   "title": "Coenonympha arcania"
  },
+ "Coenonympha california": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Coenonympha california"
+ },
  "Coenonympha glycerion": {
   "kind": null,
   "size_mm": null,
@@ -2030,6 +3527,14 @@
   ],
   "title": "Small heath (butterfly)"
  },
+ "Coleomegilla maculata": {
+  "kind": "length",
+  "size_mm": [
+   6.0,
+   6.0
+  ],
+  "title": "Coleomegilla maculata"
+ },
  "Colias crocea": {
   "kind": "wingspan",
   "size_mm": [
@@ -2037,6 +3542,19 @@
    54.0
   ],
   "title": "Colias croceus"
+ },
+ "Colias eurytheme": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Colias eurytheme"
+ },
+ "Colias philodice": {
+  "kind": "wingspan",
+  "size_mm": [
+   32.0,
+   54.0
+  ],
+  "title": "Colias philodice"
  },
  "Colletes cunicularius": {
   "kind": null,
@@ -2051,6 +3569,11 @@
   ],
   "title": "Colletes hederae"
  },
+ "Colletes inaequalis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Colletes inaequalis"
+ },
  "Colocasia coryli": {
   "kind": "wingspan",
   "size_mm": [
@@ -2058,6 +3581,16 @@
    35.0
   ],
   "title": "Colocasia coryli"
+ },
+ "Colonus hesperus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Colonus hesperus"
+ },
+ "Colonus sylvanus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Colonus sylvanus"
  },
  "Colostygia pectinataria": {
   "kind": "wingspan",
@@ -2075,6 +3608,16 @@
   ],
   "title": "Feathered thorn"
  },
+ "Condylostylus longicornis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Condylostylus longicornis"
+ },
+ "Condylostylus patibulatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Condylostylus patibulatus"
+ },
  "Conistra vaccinii": {
   "kind": "wingspan",
   "size_mm": [
@@ -2083,6 +3626,16 @@
   ],
   "title": "Conistra vaccinii"
  },
+ "Conocephalus brevipennis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Conocephalus brevipennis"
+ },
+ "Conocephalus fasciatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Conocephalus fasciatus"
+ },
  "Conocephalus fuscus": {
   "kind": "length",
   "size_mm": [
@@ -2090,6 +3643,14 @@
    17.0
   ],
   "title": "Conocephalus fuscus"
+ },
+ "Conotrachelus nenuphar": {
+  "kind": "length",
+  "size_mm": [
+   6.0,
+   9.0
+  ],
+  "title": "Plum curculio"
  },
  "Cordulegaster boltonii": {
   "kind": "wingspan",
@@ -2123,6 +3684,21 @@
   ],
   "title": "Corizus hyoscyami"
  },
+ "Cornu aspersum": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Cornu aspersum"
+ },
+ "Corydalus cornutus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Corydalus cornutus"
+ },
+ "Corythucha": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Corythucha"
+ },
  "Corythucha arcuata": {
   "kind": null,
   "size_mm": null,
@@ -2144,6 +3720,11 @@
   ],
   "title": "Dun-bar"
  },
+ "Cosmopepla lintneriana": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Cosmopepla lintneriana"
+ },
  "Cosmorhoe ocellata": {
   "kind": "wingspan",
   "size_mm": [
@@ -2159,6 +3740,42 @@
    96.0
   ],
   "title": "Cossus cossus"
+ },
+ "Costaconvexa centrostrigaria": {
+  "kind": "wingspan",
+  "size_mm": [
+   17.0,
+   23.0
+  ],
+  "title": "Costaconvexa centrostrigaria"
+ },
+ "Cotesia": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Cotesia"
+ },
+ "Cotinis mutabilis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Figeater beetle"
+ },
+ "Cotinis nitida": {
+  "kind": "length",
+  "size_mm": [
+   15.0,
+   22.0
+  ],
+  "title": "Cotinis nitida"
+ },
+ "Crambidia pallida": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Crambidia pallida"
+ },
+ "Crambus agitatellus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Crambus agitatellus"
  },
  "Crambus lathoniellus": {
   "kind": "wingspan",
@@ -2183,6 +3800,14 @@
    28.0
   ],
   "title": "Crambus perlella"
+ },
+ "Crambus praefectellus": {
+  "kind": "wingspan",
+  "size_mm": [
+   18.0,
+   25.0
+  ],
+  "title": "Crambus praefectellus"
  },
  "Craniophora ligustri": {
   "kind": "wingspan",
@@ -2269,6 +3894,19 @@
   "size_mm": null,
   "title": "Ctenolepisma longicaudatum"
  },
+ "Ctenucha virginica": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Ctenucha virginica"
+ },
+ "Cucullia convexipennis": {
+  "kind": "wingspan",
+  "size_mm": [
+   40.0,
+   50.0
+  ],
+  "title": "Cucullia convexipennis"
+ },
  "Cucullia verbasci": {
   "kind": "length",
   "size_mm": [
@@ -2311,6 +3949,32 @@
   ],
   "title": "Cyaniris semiargus"
  },
+ "Cyclocephala lurida": {
+  "kind": "length",
+  "size_mm": [
+   10.0,
+   14.0
+  ],
+  "title": "Cyclocephala lurida"
+ },
+ "Cycloneda munda": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Cycloneda munda"
+ },
+ "Cycloneda polita": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Cycloneda polita"
+ },
+ "Cycloneda sanguinea": {
+  "kind": "length",
+  "size_mm": [
+   4.0,
+   6.5
+  ],
+  "title": "Cycloneda sanguinea"
+ },
  "Cyclophora annularia": {
   "kind": "wingspan",
   "size_mm": [
@@ -2326,6 +3990,14 @@
    33.0
   ],
   "title": "Cyclophora linearia"
+ },
+ "Cyclophora pendulinaria": {
+  "kind": "wingspan",
+  "size_mm": [
+   17.0,
+   26.0
+  ],
+  "title": "Cyclophora pendulinaria"
  },
  "Cyclophora punctaria": {
   "kind": "wingspan",
@@ -2343,6 +4015,14 @@
   ],
   "title": "Cyclophora puppillaria"
  },
+ "Cycnia tenera": {
+  "kind": "wingspan",
+  "size_mm": [
+   30.0,
+   40.0
+  ],
+  "title": "Cycnia tenera"
+ },
  "Cydalima perspectalis": {
   "kind": "length",
   "size_mm": [
@@ -2350,6 +4030,14 @@
    2.0
   ],
   "title": "Cydalima perspectalis"
+ },
+ "Cydia latiferreana": {
+  "kind": "wingspan",
+  "size_mm": [
+   18.0,
+   18.0
+  ],
+  "title": "Cydia latiferreana"
  },
  "Cydia pomonella": {
   "kind": "wingspan",
@@ -2390,6 +4078,11 @@
   "size_mm": null,
   "title": "Cynips quercusfolii"
  },
+ "Cyrtepistomus castaneus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Cyrtepistomus castaneus"
+ },
  "Cyrtophora citricola": {
   "kind": "length",
   "size_mm": [
@@ -2397,6 +4090,40 @@
    10.0
   ],
   "title": "Cyrtophora citricola"
+ },
+ "Daktulosphaira vitifoliae": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Phylloxera"
+ },
+ "Danaus gilippus": {
+  "kind": "wingspan",
+  "size_mm": [
+   80.0,
+   85.0
+  ],
+  "title": "Queen (butterfly)"
+ },
+ "Danaus plexippus": {
+  "kind": "wingspan",
+  "size_mm": [
+   89.0,
+   102.0
+  ],
+  "title": "Monarch butterfly"
+ },
+ "Darapsa myron": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Darapsa myron"
+ },
+ "Dasymutilla occidentalis": {
+  "kind": "length",
+  "size_mm": [
+   19.0,
+   19.0
+  ],
+  "title": "Dasymutilla occidentalis"
  },
  "Dasypoda hirtipes": {
   "kind": null,
@@ -2410,6 +4137,22 @@
    5.0
   ],
   "title": "Dasysyrphus albostriatus"
+ },
+ "Datana integerrima": {
+  "kind": "wingspan",
+  "size_mm": [
+   35.0,
+   50.0
+  ],
+  "title": "Datana integerrima"
+ },
+ "Datana ministra": {
+  "kind": "wingspan",
+  "size_mm": [
+   42.0,
+   42.0
+  ],
+  "title": "Datana ministra"
  },
  "Decticus albifrons": {
   "kind": null,
@@ -2439,6 +4182,14 @@
    51.0
   ],
   "title": "Deilephila porcellus"
+ },
+ "Delphinia picta": {
+  "kind": "length",
+  "size_mm": [
+   7.0,
+   7.0
+  ],
+  "title": "Delphinia picta"
  },
  "Deltote bankiana": {
   "kind": "wingspan",
@@ -2488,6 +4239,39 @@
   ],
   "title": "Dermacentor reticulatus"
  },
+ "Dermacentor variabilis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Dermacentor variabilis"
+ },
+ "Deroceras laeve": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Deroceras laeve"
+ },
+ "Deroceras reticulatum": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Deroceras reticulatum"
+ },
+ "Diabrotica balteata": {
+  "kind": "length",
+  "size_mm": [
+   5.0,
+   6.0
+  ],
+  "title": "Diabrotica balteata"
+ },
+ "Diabrotica undecimpunctata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Diabrotica undecimpunctata"
+ },
+ "Diabrotica virgifera": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Diabrotica virgifera"
+ },
  "Diachrysia chrysitis": {
   "kind": "wingspan",
   "size_mm": [
@@ -2509,6 +4293,14 @@
   "size_mm": null,
   "title": "Diaea dorsata"
  },
+ "Diapheromera femorata": {
+  "kind": "length",
+  "size_mm": [
+   75.0,
+   75.0
+  ],
+  "title": "Common walkingstick"
+ },
  "Diaphora mendica": {
   "kind": "wingspan",
   "size_mm": [
@@ -2525,6 +4317,19 @@
   ],
   "title": "Small square-spot"
  },
+ "Diastictis fracturalis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Diastictis fracturalis"
+ },
+ "Dichromorpha viridis": {
+  "kind": "length",
+  "size_mm": [
+   14.0,
+   22.0
+  ],
+  "title": "Dichromorpha viridis"
+ },
  "Dicranopalpus ramosus": {
   "kind": "length",
   "size_mm": [
@@ -2532,6 +4337,24 @@
    4.0
   ],
   "title": "Dicranopalpus ramosus"
+ },
+ "Dicymolomia julianalis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Dicymolomia julianalis"
+ },
+ "Dielis plumipes": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Dielis plumipes"
+ },
+ "Digrammia ocellinata": {
+  "kind": "wingspan",
+  "size_mm": [
+   21.0,
+   27.0
+  ],
+  "title": "Digrammia ocellinata"
  },
  "Dilophus febrilis": {
   "kind": null,
@@ -2551,6 +4374,24 @@
   "size_mm": null,
   "title": "Dioctria hyalipennis"
  },
+ "Dione moneta": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Dione moneta"
+ },
+ "Dione vanillae": {
+  "kind": "wingspan",
+  "size_mm": [
+   65.0,
+   95.0
+  ],
+  "title": "Gulf fritillary"
+ },
+ "Dioprosopa clavata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Dioprosopa"
+ },
  "Dioryctria abietella": {
   "kind": "wingspan",
   "size_mm": [
@@ -2566,6 +4407,29 @@
    4.0
   ],
   "title": "Diplolepis rosae"
+ },
+ "Disclisioprocta stellata": {
+  "kind": "wingspan",
+  "size_mm": [
+   25.0,
+   33.0
+  ],
+  "title": "Disclisioprocta stellata"
+ },
+ "Disholcaspis quercusglobulus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Disholcaspis quercusglobulus"
+ },
+ "Disholcaspis quercusmamma": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Disholcaspis quercusmamma"
+ },
+ "Dissosteira carolina": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Dissosteira carolina"
  },
  "Distoleon tetragrammicus": {
   "kind": "wingspan",
@@ -2588,6 +4452,16 @@
   "size_mm": null,
   "title": "Dolichoderus quadripunctatus"
  },
+ "Dolichovespula arenaria": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Dolichovespula arenaria"
+ },
+ "Dolichovespula maculata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Dolichovespula maculata"
+ },
  "Dolichovespula media": {
   "kind": "length",
   "size_mm": [
@@ -2603,6 +4477,29 @@
    19.0
   ],
   "title": "Dolichovespula saxonica"
+ },
+ "Dolomedes albineus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Dolomedes albineus"
+ },
+ "Dolomedes scriptus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Dolomedes scriptus"
+ },
+ "Dolomedes tenebrosus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Dolomedes tenebrosus"
+ },
+ "Dolomedes triton": {
+  "kind": "length",
+  "size_mm": [
+   15.0,
+   20.0
+  ],
+  "title": "Six-spotted fishing spider"
  },
  "Dolycoris baccarum": {
   "kind": "length",
@@ -2620,6 +4517,14 @@
   ],
   "title": "Dorcus parallelipipedus"
  },
+ "Drepana arcuata": {
+  "kind": "wingspan",
+  "size_mm": [
+   24.0,
+   40.0
+  ],
+  "title": "Drepana arcuata"
+ },
  "Drepana falcataria": {
   "kind": "wingspan",
   "size_mm": [
@@ -2627,6 +4532,11 @@
    35.0
   ],
   "title": "Drepana falcataria"
+ },
+ "Dromogomphus spinosus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Dromogomphus spinosus"
  },
  "Drosophila melanogaster": {
   "kind": "length",
@@ -2636,6 +4546,35 @@
   ],
   "title": "Drosophila melanogaster"
  },
+ "Drosophila suzukii": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Drosophila suzukii"
+ },
+ "Dryas iulia": {
+  "kind": "wingspan",
+  "size_mm": [
+   82.0,
+   92.0
+  ],
+  "title": "Dryas iulia"
+ },
+ "Dryocampa rubicunda": {
+  "kind": "wingspan",
+  "size_mm": [
+   32.0,
+   44.0
+  ],
+  "title": "Dryocampa rubicunda"
+ },
+ "Dynastes tityus": {
+  "kind": "length",
+  "size_mm": [
+   60.0,
+   60.0
+  ],
+  "title": "Dynastes tityus"
+ },
  "Dypterygia scabriuscula": {
   "kind": "wingspan",
   "size_mm": [
@@ -2643,6 +4582,14 @@
    37.0
   ],
   "title": "Dypterygia scabriuscula"
+ },
+ "Dysdera crocata": {
+  "kind": "length",
+  "size_mm": [
+   11.0,
+   15.0
+  ],
+  "title": "Woodlouse spider"
  },
  "Dysgonia algira": {
   "kind": "wingspan",
@@ -2652,6 +4599,11 @@
   ],
   "title": "Dysgonia algira"
  },
+ "Dyspteris abortivaria": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Dyspteris"
+ },
  "Dysstroma truncata": {
   "kind": "wingspan",
   "size_mm": [
@@ -2660,6 +4612,19 @@
   ],
   "title": "Common marbled carpet"
  },
+ "Dythemis velox": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Dythemis velox"
+ },
+ "Eacles imperialis": {
+  "kind": "wingspan",
+  "size_mm": [
+   175.0,
+   175.0
+  ],
+  "title": "Eacles imperialis"
+ },
  "Ebrechtella tricuspidata": {
   "kind": "length",
   "size_mm": [
@@ -2667,6 +4632,14 @@
    6.0
   ],
   "title": "Ebrechtella tricuspidata"
+ },
+ "Echinargus isola": {
+  "kind": "wingspan",
+  "size_mm": [
+   16.0,
+   23.0
+  ],
+  "title": "Echinargus"
  },
  "Ecliptopera silaceata": {
   "kind": "wingspan",
@@ -2709,6 +4682,14 @@
    45.0
   ],
   "title": "Engrailed (moth)"
+ },
+ "Efferia aestuans": {
+  "kind": "length",
+  "size_mm": [
+   14.0,
+   28.0
+  ],
+  "title": "Efferia aestuans"
  },
  "Eilema caniola": {
   "kind": "wingspan",
@@ -2758,6 +4739,22 @@
   ],
   "title": "Wittia sororcula"
  },
+ "Elaphria chalcedonia": {
+  "kind": "wingspan",
+  "size_mm": [
+   24.0,
+   28.0
+  ],
+  "title": "Elaphria chalcedonia"
+ },
+ "Elaphria grata": {
+  "kind": "wingspan",
+  "size_mm": [
+   20.0,
+   26.0
+  ],
+  "title": "Elaphria grata"
+ },
  "Elaphria venustula": {
   "kind": "wingspan",
   "size_mm": [
@@ -2765,6 +4762,14 @@
    22.0
   ],
   "title": "Elaphria venustula"
+ },
+ "Elaphria versicolor": {
+  "kind": "wingspan",
+  "size_mm": [
+   22.0,
+   22.0
+  ],
+  "title": "Elaphria versicolor"
  },
  "Elasmostethus interstinctus": {
   "kind": "length",
@@ -2782,6 +4787,22 @@
   ],
   "title": "Parent bug"
  },
+ "Elophila gyralis": {
+  "kind": "wingspan",
+  "size_mm": [
+   16.0,
+   30.0
+  ],
+  "title": "Elophila gyralis"
+ },
+ "Elophila icciusalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   16.0,
+   26.0
+  ],
+  "title": "Elophila icciusalis"
+ },
  "Elophila nymphaeata": {
   "kind": "wingspan",
   "size_mm": [
@@ -2789,6 +4810,14 @@
    20.0
   ],
   "title": "Elophila nymphaeata"
+ },
+ "Elophila obliteralis": {
+  "kind": "wingspan",
+  "size_mm": [
+   10.0,
+   22.0
+  ],
+  "title": "Elophila obliteralis"
  },
  "Ematurga atomaria": {
   "kind": "wingspan",
@@ -2835,6 +4864,29 @@
   ],
   "title": "Empusa pennata"
  },
+ "Enallagma aspersum": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Enallagma aspersum"
+ },
+ "Enallagma basidens": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Double-striped bluet"
+ },
+ "Enallagma carunculatum": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Tule bluet"
+ },
+ "Enallagma civile": {
+  "kind": "length",
+  "size_mm": [
+   30.0,
+   39.0
+  ],
+  "title": "Familiar bluet"
+ },
  "Enallagma cyathigerum": {
   "kind": "length",
   "size_mm": [
@@ -2842,6 +4894,24 @@
    36.0
   ],
   "title": "Enallagma cyathigerum"
+ },
+ "Enallagma exsulans": {
+  "kind": "length",
+  "size_mm": [
+   29.0,
+   37.0
+  ],
+  "title": "Stream bluet"
+ },
+ "Enallagma geminatum": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Enallagma geminatum"
+ },
+ "Enallagma signatum": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Orange bluet"
  },
  "Endomychus coccineus": {
   "kind": "length",
@@ -2880,6 +4950,14 @@
   ],
   "title": "Ennomos fuscantaria"
  },
+ "Ennomos magnaria": {
+  "kind": "wingspan",
+  "size_mm": [
+   43.0,
+   60.0
+  ],
+  "title": "Ennomos magnaria"
+ },
  "Enoplognatha ovata": {
   "kind": "length",
   "size_mm": [
@@ -2888,6 +4966,24 @@
   ],
   "title": "Enoplognatha ovata"
  },
+ "Entylia carinata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Entylia carinata"
+ },
+ "Enyo lugubris": {
+  "kind": "wingspan",
+  "size_mm": [
+   50.0,
+   60.0
+  ],
+  "title": "Enyo lugubris"
+ },
+ "Epargyreus clarus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Epargyreus clarus"
+ },
  "Ephemera danica": {
   "kind": "length",
   "size_mm": [
@@ -2895,6 +4991,29 @@
    30.0
   ],
   "title": "Ephemera danica"
+ },
+ "Ephestiodes gilvescentella": {
+  "kind": "wingspan",
+  "size_mm": [
+   12.0,
+   16.0
+  ],
+  "title": "Ephestiodes gilvescentella"
+ },
+ "Epiaeschna heros": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Epiaeschna heros"
+ },
+ "Epicauta pensylvanica": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Epicauta pensylvanica"
+ },
+ "Epimecis hortaria": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Epimecis hortaria"
  },
  "Epiphyas postvittana": {
   "kind": "length",
@@ -2924,6 +5043,21 @@
   "kind": null,
   "size_mm": null,
   "title": "Episyrphus balteatus"
+ },
+ "Epitheca cynosura": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Common baskettail"
+ },
+ "Epitheca princeps": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Epitheca princeps"
+ },
+ "Epitrix": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Epitrix"
  },
  "Erannis defoliaria": {
   "kind": "wingspan",
@@ -2978,6 +5112,24 @@
   ],
   "title": "Erebia medusa"
  },
+ "Eremnophila aureonotata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Eremnophila aureonotata"
+ },
+ "Eriophora ravilla": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Eriophora ravilla"
+ },
+ "Eriophyes cerasicrumena": {
+  "kind": "length",
+  "size_mm": [
+   4.0,
+   8.0
+  ],
+  "title": "Eriophyes cerasicrumena"
+ },
  "Eriophyes tiliae": {
   "kind": "length",
   "size_mm": [
@@ -2994,6 +5146,14 @@
   ],
   "title": "Eriothrix rufomaculata"
  },
+ "Eris militaris": {
+  "kind": "length",
+  "size_mm": [
+   4.7,
+   6.7
+  ],
+  "title": "Eris militaris"
+ },
  "Eristalis arbustorum": {
   "kind": "length",
   "size_mm": [
@@ -3001,6 +5161,11 @@
    10.0
   ],
   "title": "Eristalis arbustorum"
+ },
+ "Eristalis dimidiata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Eristalis dimidiata"
  },
  "Eristalis intricaria": {
   "kind": null,
@@ -3028,6 +5193,11 @@
   "size_mm": null,
   "title": "Eristalis similis"
  },
+ "Eristalis stipator": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Eristalis stipator"
+ },
  "Eristalis tenax": {
   "kind": "wingspan",
   "size_mm": [
@@ -3036,10 +5206,80 @@
   ],
   "title": "Eristalis tenax"
  },
+ "Eristalis transversa": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Eristalis transversa"
+ },
+ "Erynnis baptisiae": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Erynnis baptisiae"
+ },
+ "Erynnis funeralis": {
+  "kind": "wingspan",
+  "size_mm": [
+   34.0,
+   45.0
+  ],
+  "title": "Erynnis funeralis"
+ },
+ "Erynnis horatius": {
+  "kind": "wingspan",
+  "size_mm": [
+   36.0,
+   49.0
+  ],
+  "title": "Erynnis horatius"
+ },
+ "Erynnis juvenalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   30.0,
+   37.0
+  ],
+  "title": "Gesta juvenalis"
+ },
  "Erynnis tages": {
   "kind": null,
   "size_mm": null,
   "title": "Dingy skipper"
+ },
+ "Erynnis tristis": {
+  "kind": "wingspan",
+  "size_mm": [
+   33.0,
+   38.0
+  ],
+  "title": "Erynnis tristis"
+ },
+ "Erythemis collocata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Erythemis collocata"
+ },
+ "Erythemis simplicicollis": {
+  "kind": "length",
+  "size_mm": [
+   36.0,
+   48.0
+  ],
+  "title": "Erythemis simplicicollis"
+ },
+ "Erythrodiplax berenice": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Erythrodiplax berenice"
+ },
+ "Erythrodiplax minuscula": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Erythrodiplax minuscula"
+ },
+ "Erythrodiplax umbrata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Erythrodiplax umbrata"
  },
  "Erythromma lindenii": {
   "kind": null,
@@ -3062,6 +5302,11 @@
   ],
   "title": "Small red-eyed damselfly"
  },
+ "Estigmene acrea": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Estigmene acrea"
+ },
  "Ethmia bipunctella": {
   "kind": "wingspan",
   "size_mm": [
@@ -3069,6 +5314,19 @@
    28.0
   ],
   "title": "Ethmia bipunctella"
+ },
+ "Euborellia annulipes": {
+  "kind": "length",
+  "size_mm": [
+   10.0,
+   10.0
+  ],
+  "title": "Ringlegged earwig"
+ },
+ "Euchaetes egle": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Euchaetes egle"
  },
  "Euchorthippus declivus": {
   "kind": "length",
@@ -3078,10 +5336,28 @@
   ],
   "title": "Euchorthippus declivus"
  },
+ "Euchromius ocellea": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Euchromius ocellea"
+ },
+ "Euclea delphinii": {
+  "kind": "length",
+  "size_mm": [
+   20.0,
+   20.0
+  ],
+  "title": "Spiny oak slug"
+ },
  "Euclidia glyphica": {
   "kind": null,
   "size_mm": null,
   "title": "Burnet companion"
+ },
+ "Eucosma parmatana": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Eucosma parmatana"
  },
  "Eudonia angustea": {
   "kind": "wingspan",
@@ -3090,6 +5366,14 @@
    22.0
   ],
   "title": "Eudonia angustea"
+ },
+ "Eudonia heterosalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   13.0,
+   13.0
+  ],
+  "title": "Eudonia heterosalis"
  },
  "Eudonia lacustrata": {
   "kind": "wingspan",
@@ -3107,10 +5391,43 @@
   ],
   "title": "Eudonia mercurella"
  },
+ "Eudryas grata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Eudryas grata"
+ },
+ "Eudryas unio": {
+  "kind": "wingspan",
+  "size_mm": [
+   26.0,
+   35.0
+  ],
+  "title": "Eudryas unio"
+ },
+ "Eumaeus atala": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Eumaeus atala"
+ },
+ "Eumenes fraternus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Eumenes fraternus"
+ },
  "Eumodicogryllus bordigalensis": {
   "kind": null,
   "size_mm": null,
   "title": "Eumodicogryllus bordigalensis"
+ },
+ "Eumorpha pandorus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Eumorpha pandorus"
+ },
+ "Euodynerus hidalgo": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Euodynerus hidalgo"
  },
  "Eupeodes corollae": {
   "kind": "length",
@@ -3120,6 +5437,11 @@
   ],
   "title": "Eupeodes corollae"
  },
+ "Eupeodes fumipennis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Eupeodes fumipennis"
+ },
  "Eupeodes luniger": {
   "kind": "length",
   "size_mm": [
@@ -3128,6 +5450,29 @@
   ],
   "title": "Eupeodes luniger"
  },
+ "Eupeodes volucris": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Eupeodes volucris"
+ },
+ "Euphoria kernii": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Euphoria kernii"
+ },
+ "Euphoria sepulcralis": {
+  "kind": "length",
+  "size_mm": [
+   9.0,
+   11.0
+  ],
+  "title": "Euphoria sepulcralis"
+ },
+ "Euphydryas anicia": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Euphydryas anicia"
+ },
  "Euphydryas aurinia": {
   "kind": "wingspan",
   "size_mm": [
@@ -3135,6 +5480,35 @@
    42.0
   ],
   "title": "Marsh fritillary"
+ },
+ "Euphydryas chalcedona": {
+  "kind": "wingspan",
+  "size_mm": [
+   32.0,
+   57.0
+  ],
+  "title": "Variable checkerspot"
+ },
+ "Euphydryas phaeton": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Baltimore checkerspot"
+ },
+ "Euphyes vestris": {
+  "kind": "wingspan",
+  "size_mm": [
+   25.0,
+   35.0
+  ],
+  "title": "Euphyes vestris"
+ },
+ "Euphyia intermediata": {
+  "kind": "wingspan",
+  "size_mm": [
+   21.0,
+   27.0
+  ],
+  "title": "Euphyia intermediata"
  },
  "Eupithecia abbreviata": {
   "kind": "wingspan",
@@ -3159,6 +5533,14 @@
    24.0
   ],
   "title": "Tawny speckled pug"
+ },
+ "Eupithecia miserulata": {
+  "kind": "wingspan",
+  "size_mm": [
+   12.0,
+   20.0
+  ],
+  "title": "Eupithecia miserulata"
  },
  "Eupithecia vulgata": {
   "kind": "wingspan",
@@ -3200,6 +5582,48 @@
   ],
   "title": "Satellite (moth)"
  },
+ "Euptoieta claudia": {
+  "kind": "wingspan",
+  "size_mm": [
+   44.0,
+   57.0
+  ],
+  "title": "Euptoieta claudia"
+ },
+ "Euptoieta hegesia": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Euptoieta hegesia"
+ },
+ "Eurema daira": {
+  "kind": "wingspan",
+  "size_mm": [
+   32.0,
+   41.0
+  ],
+  "title": "Eurema daira"
+ },
+ "Eurema lisa": {
+  "kind": "wingspan",
+  "size_mm": [
+   44.0,
+   44.0
+  ],
+  "title": "Eurema lisa"
+ },
+ "Eurema nicippe": {
+  "kind": "wingspan",
+  "size_mm": [
+   35.0,
+   50.0
+  ],
+  "title": "Eurema nicippe"
+ },
+ "Eurosta solidaginis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Goldenrod gall fly"
+ },
  "Eurydema oleracea": {
   "kind": "length",
   "size_mm": [
@@ -3237,6 +5661,31 @@
   "size_mm": null,
   "title": "Eurygaster testudinaria"
  },
+ "Eurytides marcellus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Eurytides marcellus"
+ },
+ "Eusarca confusaria": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Eusarca confusaria"
+ },
+ "Euschistus servus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Euschistus servus"
+ },
+ "Euschistus tristigmus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Euschistus tristigmus"
+ },
+ "Euthochtha galeator": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Euthochtha"
+ },
  "Euthrix potatoria": {
   "kind": "wingspan",
   "size_mm": [
@@ -3253,10 +5702,28 @@
   ],
   "title": "Euthystira brachyptera"
  },
+ "Eutrapela clemataria": {
+  "kind": "wingspan",
+  "size_mm": [
+   38.0,
+   56.0
+  ],
+  "title": "Eutrapela"
+ },
+ "Euura californica": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Euura californica"
+ },
  "Euura proxima": {
   "kind": null,
   "size_mm": null,
   "title": "Euura proxima"
+ },
+ "Evania appendigaster": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Evania appendigaster"
  },
  "Evarcha arcuata": {
   "kind": "length",
@@ -3271,10 +5738,34 @@
   "size_mm": null,
   "title": "Evarcha jucunda"
  },
+ "Everes amyntula": {
+  "kind": "wingspan",
+  "size_mm": [
+   22.0,
+   29.0
+  ],
+  "title": "Western tailed-blue"
+ },
  "Everes argiades": {
   "kind": null,
   "size_mm": null,
   "title": "Short-tailed blue"
+ },
+ "Everes comyntas": {
+  "kind": "length",
+  "size_mm": [
+   21.0,
+   29.0
+  ],
+  "title": "Eastern tailed-blue"
+ },
+ "Evergestis rimosalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   25.0,
+   25.0
+  ],
+  "title": "Evergestis rimosalis"
  },
  "Exochomus quadripustulatus": {
   "kind": "length",
@@ -3283,6 +5774,14 @@
    6.0
   ],
   "title": "Exochomus quadripustulatus"
+ },
+ "Exomala orientalis": {
+  "kind": "length",
+  "size_mm": [
+   7.0,
+   11.0
+  ],
+  "title": "Anomala orientalis"
  },
  "Exosoma lusitanicum": {
   "kind": "length",
@@ -3313,6 +5812,53 @@
   "size_mm": null,
   "title": "Purple hairstreak"
  },
+ "Feltia herilis": {
+  "kind": "wingspan",
+  "size_mm": [
+   34.0,
+   44.0
+  ],
+  "title": "Feltia herilis"
+ },
+ "Feltia jaculifera": {
+  "kind": "wingspan",
+  "size_mm": [
+   30.0,
+   40.0
+  ],
+  "title": "Feltia jaculifera"
+ },
+ "Feltia subterranea": {
+  "kind": "wingspan",
+  "size_mm": [
+   38.0,
+   44.0
+  ],
+  "title": "Feltia subterranea"
+ },
+ "Feron kingi": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Feron kingi"
+ },
+ "Fissicrambus haytiellus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Fissicrambus haytiellus"
+ },
+ "Fissicrambus mutabilis": {
+  "kind": "wingspan",
+  "size_mm": [
+   17.0,
+   17.0
+  ],
+  "title": "Fissicrambus mutabilis"
+ },
+ "Flatormenis proxima": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Flatormenis proxima"
+ },
  "Forficula auricularia": {
   "kind": "length",
   "size_mm": [
@@ -3320,6 +5866,11 @@
    15.0
   ],
   "title": "Forficula auricularia"
+ },
+ "Forficula dentata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Forficula dentata"
  },
  "Formica rufa": {
   "kind": "length",
@@ -3329,6 +5880,27 @@
   ],
   "title": "Formica rufa"
  },
+ "Formica subsericea": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Formica subsericea"
+ },
+ "Frontinella pyramitela": {
+  "kind": "length",
+  "size_mm": [
+   4.0,
+   4.0
+  ],
+  "title": "Bowl and doily spider"
+ },
+ "Galasa nigrinodis": {
+  "kind": "wingspan",
+  "size_mm": [
+   13.0,
+   20.0
+  ],
+  "title": "Galasa nigrinodis"
+ },
  "Galeruca tanaceti": {
   "kind": "length",
   "size_mm": [
@@ -3336,6 +5908,22 @@
    11.0
   ],
   "title": "Galeruca tanaceti"
+ },
+ "Galgula partita": {
+  "kind": "wingspan",
+  "size_mm": [
+   20.0,
+   26.0
+  ],
+  "title": "Galgula partita"
+ },
+ "Gasteracantha cancriformis": {
+  "kind": "length",
+  "size_mm": [
+   5.0,
+   9.0
+  ],
+  "title": "Gasteracantha cancriformis"
  },
  "Gastrophysa viridula": {
   "kind": "length",
@@ -3360,6 +5948,11 @@
    65.0
   ],
   "title": "Large emerald"
+ },
+ "Glaphyria sesquistrialis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Glaphyria sesquistrialis"
  },
  "Glaucopsyche alexis": {
   "kind": null,
@@ -3489,6 +6082,14 @@
   ],
   "title": "Common horse fly"
  },
+ "Halictus rubicundus": {
+  "kind": "length",
+  "size_mm": [
+   10.0,
+   10.0
+  ],
+  "title": "Halictus rubicundus"
+ },
  "Halictus scabiosae": {
   "kind": null,
   "size_mm": null,
@@ -3591,6 +6192,11 @@
    40.0
   ],
   "title": "Heliothis peltigera"
+ },
+ "Helix pomatia": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Helix pomatia"
  },
  "Helophilus pendulus": {
   "kind": "length",
@@ -3719,6 +6325,11 @@
   ],
   "title": "Hofmannophila"
  },
+ "Hogna antelucana": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Hogna antelucana"
+ },
  "Hogna radiata": {
   "kind": null,
   "size_mm": null,
@@ -3728,6 +6339,19 @@
   "kind": null,
   "size_mm": null,
   "title": "Holocnemus pluchei"
+ },
+ "Homalodisca vitripennis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Glassy-winged sharpshooter"
+ },
+ "Homoeosoma electella": {
+  "kind": "wingspan",
+  "size_mm": [
+   18.0,
+   20.0
+  ],
+  "title": "Homoeosoma electellum"
  },
  "Homoeosoma sinuella": {
   "kind": "wingspan",
@@ -3761,6 +6385,32 @@
   ],
   "title": "Hoplodrina octogenaria"
  },
+ "Horisme intestinata": {
+  "kind": "wingspan",
+  "size_mm": [
+   21.0,
+   32.0
+  ],
+  "title": "Horisme intestinata"
+ },
+ "Hormaphis hamamelidis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Witch-hazel cone gall aphid"
+ },
+ "Hyalophora cecropia": {
+  "kind": "wingspan",
+  "size_mm": [
+   130.0,
+   180.0
+  ],
+  "title": "Hyalophora cecropia"
+ },
+ "Hyalymenus tarsatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Hyalymenus tarsatus"
+ },
  "Hydraecia micacea": {
   "kind": "wingspan",
   "size_mm": [
@@ -3782,6 +6432,14 @@
   "size_mm": null,
   "title": "Hydrometra stagnorum"
  },
+ "Hylephila phyleus": {
+  "kind": "length",
+  "size_mm": [
+   25.0,
+   25.0
+  ],
+  "title": "Fiery skipper"
+ },
  "Hyles euphorbiae": {
   "kind": null,
   "size_mm": null,
@@ -3794,6 +6452,11 @@
    80.0
   ],
   "title": "Hyles gallii"
+ },
+ "Hyles lineata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Hyles lineata"
  },
  "Hyles livornica": {
   "kind": "wingspan",
@@ -3810,6 +6473,35 @@
    13.0
   ],
   "title": "Hylobius abietis"
+ },
+ "Hymenia perspectalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   16.0,
+   22.0
+  ],
+  "title": "Hymenia perspectalis"
+ },
+ "Hypagyrtis unipunctata": {
+  "kind": "wingspan",
+  "size_mm": [
+   20.0,
+   47.0
+  ],
+  "title": "Hypagyrtis unipunctata"
+ },
+ "Hypena baltimoralis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Hypena baltimoralis"
+ },
+ "Hypena madefactalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   25.0,
+   32.0
+  ],
+  "title": "Hypena madefactalis"
  },
  "Hypena obsitalis": {
   "kind": "wingspan",
@@ -3835,6 +6527,27 @@
   ],
   "title": "Hypena rostralis"
  },
+ "Hypena scabra": {
+  "kind": "wingspan",
+  "size_mm": [
+   25.0,
+   35.0
+  ],
+  "title": "Hypena scabra"
+ },
+ "Hypercompe scribonia": {
+  "kind": "wingspan",
+  "size_mm": [
+   76.0,
+   76.0
+  ],
+  "title": "Giant leopard moth"
+ },
+ "Hyphantria cunea": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Fall webworm"
+ },
  "Hypomecis punctinalis": {
   "kind": "wingspan",
   "size_mm": [
@@ -3843,6 +6556,14 @@
   ],
   "title": "Hypomecis punctinalis"
  },
+ "Hypoprepia fucosa": {
+  "kind": "wingspan",
+  "size_mm": [
+   25.0,
+   35.0
+  ],
+  "title": "Hypoprepia fucosa"
+ },
  "Hypsopygia costalis": {
   "kind": "wingspan",
   "size_mm": [
@@ -3850,6 +6571,46 @@
    23.0
   ],
   "title": "Hypsopygia costalis"
+ },
+ "Hypsopygia olinalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   16.0,
+   24.0
+  ],
+  "title": "Hypsopygia olinalis"
+ },
+ "Icaricia acmon": {
+  "kind": "wingspan",
+  "size_mm": [
+   17.0,
+   30.0
+  ],
+  "title": "Acmon blue"
+ },
+ "Icaricia icarioides": {
+  "kind": "wingspan",
+  "size_mm": [
+   21.0,
+   32.0
+  ],
+  "title": "Icaricia icarioides"
+ },
+ "Icaricia saepiolus": {
+  "kind": "wingspan",
+  "size_mm": [
+   21.0,
+   28.0
+  ],
+  "title": "Icaricia saepiolus"
+ },
+ "Icerya purchasi": {
+  "kind": "length",
+  "size_mm": [
+   5.0,
+   5.0
+  ],
+  "title": "Icerya purchasi"
  },
  "Idaea aversata": {
   "kind": "wingspan",
@@ -3874,6 +6635,11 @@
    31.0
   ],
   "title": "Idaea degeneraria"
+ },
+ "Idaea demissaria": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Idaea demissaria"
  },
  "Idaea dimidiata": {
   "kind": "wingspan",
@@ -3931,6 +6697,38 @@
   ],
   "title": "Idaea subsericeata"
  },
+ "Idia aemula": {
+  "kind": "wingspan",
+  "size_mm": [
+   20.0,
+   30.0
+  ],
+  "title": "Idia aemula"
+ },
+ "Idia americalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   20.0,
+   30.0
+  ],
+  "title": "Idia americalis"
+ },
+ "Idia lubricalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   24.0,
+   36.0
+  ],
+  "title": "Idia lubricalis"
+ },
+ "Idia rotundalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   20.0,
+   20.0
+  ],
+  "title": "Idia rotundalis"
+ },
  "Iphiclides feisthamelii": {
   "kind": null,
   "size_mm": null,
@@ -3944,6 +6742,19 @@
   ],
   "title": "Scarce swallowtail"
  },
+ "Iridopsis defectaria": {
+  "kind": "wingspan",
+  "size_mm": [
+   30.0,
+   30.0
+  ],
+  "title": "Anacamptodes defectaria"
+ },
+ "Iridopsis larvaria": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Iridopsis larvaria"
+ },
  "Iris oratoria": {
   "kind": "length",
   "size_mm": [
@@ -3951,6 +6762,16 @@
    65.0
   ],
   "title": "Iris oratoria"
+ },
+ "Isa textula": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Isa textula"
+ },
+ "Ischnura cervula": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Ischnura cervula"
  },
  "Ischnura elegans": {
   "kind": "wingspan",
@@ -3960,10 +6781,39 @@
   ],
   "title": "Blue-tailed damselfly"
  },
+ "Ischnura hastata": {
+  "kind": "length",
+  "size_mm": [
+   20.0,
+   27.0
+  ],
+  "title": "Citrine forktail"
+ },
+ "Ischnura posita": {
+  "kind": "length",
+  "size_mm": [
+   21.0,
+   29.0
+  ],
+  "title": "Ischnura posita"
+ },
  "Ischnura pumilio": {
   "kind": null,
   "size_mm": null,
   "title": "Scarce blue-tailed damselfly"
+ },
+ "Ischnura ramburii": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Rambur's forktail"
+ },
+ "Ischnura verticalis": {
+  "kind": "length",
+  "size_mm": [
+   22.0,
+   30.0
+  ],
+  "title": "Eastern forktail"
  },
  "Isodontia mexicana": {
   "kind": "length",
@@ -3997,6 +6847,21 @@
   ],
   "title": "Ixodes ricinus"
  },
+ "Ixodes scapularis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Ixodes scapularis"
+ },
+ "Jadera haematoloma": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Jadera haematoloma"
+ },
+ "Jikradia olitoria": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Jikradia olitoria"
+ },
  "Judolia cerambyciformis": {
   "kind": "length",
   "size_mm": [
@@ -4004,6 +6869,19 @@
    12.0
   ],
   "title": "Pachytodes cerambyciformis"
+ },
+ "Junonia coenia": {
+  "kind": "length",
+  "size_mm": [
+   40.0,
+   40.0
+  ],
+  "title": "Junonia coenia"
+ },
+ "Junonia grisea": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Junonia grisea"
  },
  "Kleidocerys resedae": {
   "kind": null,
@@ -4017,6 +6895,22 @@
    30.0
   ],
   "title": "Common swift moth"
+ },
+ "Kricogonia lyside": {
+  "kind": "wingspan",
+  "size_mm": [
+   38.0,
+   60.0
+  ],
+  "title": "Kricogonia lyside"
+ },
+ "Labidomera clivicollis": {
+  "kind": "length",
+  "size_mm": [
+   8.0,
+   11.0
+  ],
+  "title": "Milkweed leaf beetle"
  },
  "Lacanobia oleracea": {
   "kind": "wingspan",
@@ -4034,6 +6928,24 @@
   ],
   "title": "Lacanobia w-latinum"
  },
+ "Lacinipolia renigera": {
+  "kind": "wingspan",
+  "size_mm": [
+   21.0,
+   30.0
+  ],
+  "title": "Lacinipolia renigera"
+ },
+ "Ladona deplanata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Blue corporal"
+ },
+ "Ladona julia": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Chalk-fronted corporal"
+ },
  "Lagria hirta": {
   "kind": "length",
   "size_mm": [
@@ -4041,6 +6953,14 @@
    8.0
   ],
   "title": "Lagria hirta"
+ },
+ "Lambdina fiscellaria": {
+  "kind": "wingspan",
+  "size_mm": [
+   35.0,
+   35.0
+  ],
+  "title": "Lambdina fiscellaria"
  },
  "Lamia textor": {
   "kind": "length",
@@ -4082,6 +7002,19 @@
   ],
   "title": "Poplar hawkmoth"
  },
+ "Largus californicus": {
+  "kind": "length",
+  "size_mm": [
+   25.0,
+   25.0
+  ],
+  "title": "Largus californicus"
+ },
+ "Largus succinctus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Largus succinctus"
+ },
  "Larinioides cornutus": {
   "kind": "length",
   "size_mm": [
@@ -4105,6 +7038,14 @@
    9.0
   ],
   "title": "Larinus turbinatus"
+ },
+ "Lascoria ambigualis": {
+  "kind": "wingspan",
+  "size_mm": [
+   21.0,
+   25.0
+  ],
+  "title": "Lascoria ambigualis"
  },
  "Lasiocampa quercus": {
   "kind": "wingspan",
@@ -4169,10 +7110,38 @@
   ],
   "title": "Laspeyria flexula"
  },
+ "Latrodectus geometricus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Latrodectus geometricus"
+ },
+ "Latrodectus hesperus": {
+  "kind": "length",
+  "size_mm": [
+   14.0,
+   16.0
+  ],
+  "title": "Latrodectus hesperus"
+ },
+ "Latrodectus mactans": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Latrodectus mactans"
+ },
  "Leiobunum rotundum": {
   "kind": null,
   "size_mm": null,
   "title": "Leiobunum rotundum"
+ },
+ "Leiobunum vittatum": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Leiobunum vittatum"
+ },
+ "Lema daturaphila": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Lema daturaphila"
  },
  "Lepisma saccharinum": {
   "kind": "length",
@@ -4198,6 +7167,19 @@
   ],
   "title": "Colorado potato beetle"
  },
+ "Leptinotarsa juncta": {
+  "kind": null,
+  "size_mm": null,
+  "title": "False potato beetle"
+ },
+ "Leptoglossus clypealis": {
+  "kind": "length",
+  "size_mm": [
+   18.0,
+   19.0
+  ],
+  "title": "Leptoglossus clypealis"
+ },
  "Leptoglossus occidentalis": {
   "kind": "length",
   "size_mm": [
@@ -4205,6 +7187,21 @@
    20.0
   ],
   "title": "Western conifer seed bug"
+ },
+ "Leptoglossus oppositus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Leptoglossus oppositus"
+ },
+ "Leptoglossus phyllopus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Leptoglossus phyllopus"
+ },
+ "Leptoglossus zonatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Leptoglossus zonatus"
  },
  "Leptophyes albovittata": {
   "kind": null,
@@ -4224,6 +7221,24 @@
   "size_mm": null,
   "title": "Leptopterna dolabrata"
  },
+ "Leptostales pannaria": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Leptostales pannaria"
+ },
+ "Leptotes cassius": {
+  "kind": "wingspan",
+  "size_mm": [
+   20.0,
+   35.0
+  ],
+  "title": "Leptotes cassius"
+ },
+ "Leptotes marina": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Leptotes marina"
+ },
  "Leptotes pirithous": {
   "kind": "wingspan",
   "size_mm": [
@@ -4240,10 +7255,39 @@
   ],
   "title": "Leptura quadrifasciata"
  },
+ "Lepyronia quadrangularis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Lepyronia quadrangularis"
+ },
+ "Lerema accius": {
+  "kind": "wingspan",
+  "size_mm": [
+   32.0,
+   45.0
+  ],
+  "title": "Lerema accius"
+ },
+ "Lerodea eufala": {
+  "kind": "wingspan",
+  "size_mm": [
+   25.0,
+   32.0
+  ],
+  "title": "Lerodea eufala"
+ },
  "Lestes barbarus": {
   "kind": null,
   "size_mm": null,
   "title": "Lestes barbarus"
+ },
+ "Lestes congener": {
+  "kind": "length",
+  "size_mm": [
+   35.0,
+   42.0
+  ],
+  "title": "Lestes congener"
  },
  "Lestes dryas": {
   "kind": "length",
@@ -4252,6 +7296,11 @@
    42.0
   ],
   "title": "Lestes dryas"
+ },
+ "Lestes rectangularis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Lestes rectangularis"
  },
  "Lestes sponsa": {
   "kind": "length",
@@ -4266,6 +7315,58 @@
   "size_mm": null,
   "title": "Lestes virens"
  },
+ "Lethe anthedon": {
+  "kind": "wingspan",
+  "size_mm": [
+   43.0,
+   67.0
+  ],
+  "title": "Lethe anthedon"
+ },
+ "Lethe appalachia": {
+  "kind": "wingspan",
+  "size_mm": [
+   39.0,
+   51.0
+  ],
+  "title": "Lethe appalachia"
+ },
+ "Lethocerus americanus": {
+  "kind": "length",
+  "size_mm": [
+   50.0,
+   60.0
+  ],
+  "title": "Lethocerus americanus"
+ },
+ "Leucauge argyra": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Leucauge argyra"
+ },
+ "Leucauge argyrobapta": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Leucauge argyrobapta"
+ },
+ "Leucauge venusta": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Leucauge venusta"
+ },
+ "Leucochrysa pavida": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Leucochrysa pavida"
+ },
+ "Leuconycta diphteroides": {
+  "kind": "wingspan",
+  "size_mm": [
+   27.0,
+   32.0
+  ],
+  "title": "Leuconycta diphteroides"
+ },
  "Leucorrhinia dubia": {
   "kind": "length",
   "size_mm": [
@@ -4273,6 +7374,14 @@
    37.0
   ],
   "title": "White-faced darter"
+ },
+ "Leucorrhinia intacta": {
+  "kind": "length",
+  "size_mm": [
+   14.0,
+   19.0
+  ],
+  "title": "Dot-tailed whiteface"
  },
  "Libelloides coccajus": {
   "kind": "wingspan",
@@ -4282,6 +7391,16 @@
   ],
   "title": "Libelloides coccajus"
  },
+ "Libellula croceipennis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Neon skimmer"
+ },
+ "Libellula cyanea": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Libellula cyanea"
+ },
  "Libellula depressa": {
   "kind": "length",
   "size_mm": [
@@ -4289,6 +7408,11 @@
    48.0
   ],
   "title": "Libellula depressa"
+ },
+ "Libellula forensis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Eight-spotted skimmer"
  },
  "Libellula fulva": {
   "kind": "wingspan",
@@ -4298,15 +7422,59 @@
   ],
   "title": "Scarce chaser"
  },
+ "Libellula incesta": {
+  "kind": "length",
+  "size_mm": [
+   52.8,
+   52.8
+  ],
+  "title": "Libellula incesta"
+ },
+ "Libellula luctuosa": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Widow skimmer"
+ },
+ "Libellula needhami": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Libellula needhami"
+ },
+ "Libellula pulchella": {
+  "kind": "length",
+  "size_mm": [
+   50.0,
+   50.0
+  ],
+  "title": "Twelve-spotted skimmer"
+ },
  "Libellula quadrimaculata": {
   "kind": null,
   "size_mm": null,
   "title": "Four-spotted chaser"
  },
+ "Libellula saturata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Flame skimmer"
+ },
+ "Libellula vibrans": {
+  "kind": "length",
+  "size_mm": [
+   50.0,
+   63.0
+  ],
+  "title": "Great blue skimmer"
+ },
  "Libythea celtis": {
   "kind": null,
   "size_mm": null,
   "title": "Libythea celtis"
+ },
+ "Libytheana carinenta": {
+  "kind": null,
+  "size_mm": null,
+  "title": "American snout"
  },
  "Ligdia adustata": {
   "kind": "wingspan",
@@ -4324,6 +7492,32 @@
   ],
   "title": "Scarlet lily beetle"
  },
+ "Limacus maculatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Limacus maculatus"
+ },
+ "Limax maximus": {
+  "kind": "length",
+  "size_mm": [
+   100.0,
+   200.0
+  ],
+  "title": "Limax maximus"
+ },
+ "Limenitis archippus": {
+  "kind": "wingspan",
+  "size_mm": [
+   81.0,
+   81.0
+  ],
+  "title": "Viceroy (butterfly)"
+ },
+ "Limenitis arthemis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Limenitis arthemis"
+ },
  "Limenitis camilla": {
   "kind": "wingspan",
   "size_mm": [
@@ -4332,6 +7526,14 @@
   ],
   "title": "Limenitis camilla"
  },
+ "Limenitis lorquini": {
+  "kind": "wingspan",
+  "size_mm": [
+   47.0,
+   71.0
+  ],
+  "title": "Lorquin's admiral"
+ },
  "Limenitis reducta": {
   "kind": "wingspan",
   "size_mm": [
@@ -4339,6 +7541,16 @@
    54.0
   ],
   "title": "Limenitis reducta"
+ },
+ "Limochores mystic": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Limochores mystic"
+ },
+ "Linepithema humile": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Argentine ant"
  },
  "Linyphia triangularis": {
   "kind": "length",
@@ -4364,6 +7576,16 @@
   ],
   "title": "Liophloeus tessulatus"
  },
+ "Liriomyza": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Liriomyza"
+ },
+ "Lithacodes fasciola": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Lithacodes fasciola"
+ },
  "Lithosia quadra": {
   "kind": "wingspan",
   "size_mm": [
@@ -4388,6 +7610,30 @@
   ],
   "title": "Lixus pulverulentus"
  },
+ "Lobocleta ossularia": {
+  "kind": "wingspan",
+  "size_mm": [
+   13.0,
+   19.0
+  ],
+  "title": "Lobocleta ossularia"
+ },
+ "Lochmaeus bilineata": {
+  "kind": "wingspan",
+  "size_mm": [
+   32.0,
+   40.0
+  ],
+  "title": "Lochmaeus bilineata"
+ },
+ "Lochmaeus manteo": {
+  "kind": "wingspan",
+  "size_mm": [
+   37.0,
+   50.0
+  ],
+  "title": "Lochmaeus manteo"
+ },
  "Locusta migratoria": {
   "kind": null,
   "size_mm": null,
@@ -4409,6 +7655,52 @@
   ],
   "title": "Lomographa temerata"
  },
+ "Lomographa vestaliata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Lomographa vestaliata"
+ },
+ "Lon hobomok": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Hobomok skipper"
+ },
+ "Lon melane": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Lon melane"
+ },
+ "Lon zabulon": {
+  "kind": "wingspan",
+  "size_mm": [
+   35.0,
+   41.0
+  ],
+  "title": "Zabulon skipper"
+ },
+ "Lophocampa argentata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Lophocampa argentata"
+ },
+ "Lophocampa caryae": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Lophocampa caryae"
+ },
+ "Lophocampa maculata": {
+  "kind": "wingspan",
+  "size_mm": [
+   35.0,
+   45.0
+  ],
+  "title": "Lophocampa maculata"
+ },
+ "Loxosceles reclusa": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Brown recluse spider"
+ },
  "Loxostege sticticalis": {
   "kind": "wingspan",
   "size_mm": [
@@ -4417,6 +7709,14 @@
   ],
   "title": "Loxostege sticticalis"
  },
+ "Lucanus capreolus": {
+  "kind": "length",
+  "size_mm": [
+   22.0,
+   35.0
+  ],
+  "title": "Lucanus capreolus"
+ },
  "Lucanus cervus": {
   "kind": "length",
   "size_mm": [
@@ -4424,6 +7724,14 @@
    75.0
   ],
   "title": "Lucanus cervus"
+ },
+ "Lucidota atra": {
+  "kind": "length",
+  "size_mm": [
+   9.0,
+   12.0
+  ],
+  "title": "Lucidota atra"
  },
  "Lucilia sericata": {
   "kind": "length",
@@ -4488,6 +7796,11 @@
   ],
   "title": "Brindled beauty"
  },
+ "Lycorma delicatula": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Spotted lanternfly"
+ },
  "Lygaeus equestris": {
   "kind": "length",
   "size_mm": [
@@ -4496,6 +7809,19 @@
   ],
   "title": "Lygaeus equestris"
  },
+ "Lygaeus kalmii": {
+  "kind": "length",
+  "size_mm": [
+   10.0,
+   12.0
+  ],
+  "title": "Lygaeus kalmii"
+ },
+ "Lygaeus turcicus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Lygaeus turcicus"
+ },
  "Lygistopterus sanguineus": {
   "kind": "length",
   "size_mm": [
@@ -4503,6 +7829,14 @@
    12.0
   ],
   "title": "Lygistopterus sanguineus"
+ },
+ "Lygus lineolaris": {
+  "kind": "length",
+  "size_mm": [
+   6.5,
+   6.5
+  ],
+  "title": "Tarnished plant bug"
  },
  "Lygus pratensis": {
   "kind": "length",
@@ -4538,10 +7872,23 @@
   "size_mm": null,
   "title": "Lyristes plebejus"
  },
+ "Lyssomanes viridis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Lyssomanes viridis"
+ },
  "Lythria purpuraria": {
   "kind": null,
   "size_mm": null,
   "title": "Lythria purpuraria"
+ },
+ "Macaria aemulataria": {
+  "kind": "wingspan",
+  "size_mm": [
+   20.0,
+   22.0
+  ],
+  "title": "Macaria aemulataria"
  },
  "Macaria alternata": {
   "kind": "wingspan",
@@ -4551,6 +7898,14 @@
   ],
   "title": "Macaria alternata"
  },
+ "Macaria bisignata": {
+  "kind": "wingspan",
+  "size_mm": [
+   25.0,
+   25.0
+  ],
+  "title": "Macaria bisignata"
+ },
  "Macaria liturata": {
   "kind": "wingspan",
   "size_mm": [
@@ -4559,6 +7914,11 @@
   ],
   "title": "Macaria liturata"
  },
+ "Macaria pustularia": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Speranza pustularia"
+ },
  "Macdunnoughia confusa": {
   "kind": "wingspan",
   "size_mm": [
@@ -4566,6 +7926,19 @@
    38.0
   ],
   "title": "Macdunnoughia confusa"
+ },
+ "Machimia tentoriferella": {
+  "kind": "wingspan",
+  "size_mm": [
+   20.0,
+   26.0
+  ],
+  "title": "Machimia tentoriferella"
+ },
+ "Macrodactylus subspinosus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Macrodactylus subspinosus"
  },
  "Macroglossum stellatarum": {
   "kind": "wingspan",
@@ -4599,6 +7972,26 @@
   ],
   "title": "Macrothylacia rubi"
  },
+ "Macrurocampa marthesia": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Macrurocampa marthesia"
+ },
+ "Maevia inclemens": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Maevia inclemens"
+ },
+ "Magicicada cassinii": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Magicicada cassini"
+ },
+ "Magicicada septendecim": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Magicicada septendecim"
+ },
  "Malachius bipustulatus": {
   "kind": "length",
   "size_mm": [
@@ -4606,6 +7999,16 @@
    7.0
   ],
   "title": "Malachius bipustulatus"
+ },
+ "Malacosoma americana": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Eastern tent caterpillar"
+ },
+ "Malacosoma californica": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Malacosoma californicum"
  },
  "Malacosoma castrensis": {
   "kind": "length",
@@ -4615,10 +8018,25 @@
   ],
   "title": "Malacosoma castrense"
  },
+ "Malacosoma disstria": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Forest tent caterpillar moth"
+ },
  "Malacosoma neustria": {
   "kind": null,
   "size_mm": null,
   "title": "Lackey moth"
+ },
+ "Maladera formosae": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Maladera formosae"
+ },
+ "Maliattha synochitis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Maliattha synochitis"
  },
  "Mamestra brassicae": {
   "kind": "length",
@@ -4627,6 +8045,24 @@
    50.0
   ],
   "title": "Cabbage moth"
+ },
+ "Manduca quinquemaculatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Manduca quinquemaculata"
+ },
+ "Manduca rustica": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Manduca rustica"
+ },
+ "Manduca sexta": {
+  "kind": "length",
+  "size_mm": [
+   100.0,
+   100.0
+  ],
+  "title": "Manduca sexta"
  },
  "Mangora acalypha": {
   "kind": null,
@@ -4643,6 +8079,14 @@
   "size_mm": null,
   "title": "European mantis"
  },
+ "Marimatha nigrofimbria": {
+  "kind": "wingspan",
+  "size_mm": [
+   18.0,
+   22.0
+  ],
+  "title": "Marimatha nigrofimbria"
+ },
  "Marpissa muscosa": {
   "kind": "length",
   "size_mm": [
@@ -4650,6 +8094,11 @@
    14.0
   ],
   "title": "Marpissa muscosa"
+ },
+ "Mecaphesa asperata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Mecaphesa asperata"
  },
  "Meconema meridionale": {
   "kind": "length",
@@ -4671,6 +8120,47 @@
   "kind": null,
   "size_mm": null,
   "title": "Mecostethus parapleurus"
+ },
+ "Megachile mendica": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Megachile mendica"
+ },
+ "Megachile xylocopoides": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Megachile xylocopoides"
+ },
+ "Megacopta cribraria": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Megacopta cribraria"
+ },
+ "Megacyllene robiniae": {
+  "kind": "length",
+  "size_mm": [
+   11.0,
+   28.0
+  ],
+  "title": "Megacyllene robiniae"
+ },
+ "Megalopyge opercularis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Megalopyge opercularis"
+ },
+ "Megatibicen resh": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Megatibicen resh"
+ },
+ "Megisto cymela": {
+  "kind": "wingspan",
+  "size_mm": [
+   29.0,
+   48.0
+  ],
+  "title": "Megisto cymela"
  },
  "Melanargia galathea": {
   "kind": "wingspan",
@@ -4704,6 +8194,47 @@
   ],
   "title": "Melanocoryphus albomaculatus"
  },
+ "Melanolophia canadaria": {
+  "kind": "wingspan",
+  "size_mm": [
+   30.0,
+   36.0
+  ],
+  "title": "Melanolophia canadaria"
+ },
+ "Melanolophia signataria": {
+  "kind": "wingspan",
+  "size_mm": [
+   30.0,
+   35.0
+  ],
+  "title": "Melanolophia signataria"
+ },
+ "Melanoplus bivittatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Melanoplus bivittatus"
+ },
+ "Melanoplus differentialis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Differential grasshopper"
+ },
+ "Melanoplus femurrubrum": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Melanoplus femurrubrum"
+ },
+ "Melanoplus punctulatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Melanoplus punctulatus"
+ },
+ "Melanoplus sanguinipes": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Melanoplus sanguinipes"
+ },
  "Melanostoma mellinum": {
   "kind": "wingspan",
   "size_mm": [
@@ -4720,6 +8251,14 @@
   ],
   "title": "Melanostoma scalare"
  },
+ "Melipotis indomita": {
+  "kind": "wingspan",
+  "size_mm": [
+   40.0,
+   55.0
+  ],
+  "title": "Melipotis indomita"
+ },
  "Meliscaeva auricollis": {
   "kind": "length",
   "size_mm": [
@@ -4727,6 +8266,11 @@
    5.0
   ],
   "title": "Meliscaeva auricollis"
+ },
+ "Melissodes bimaculatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Melissodes bimaculatus"
  },
  "Melitaea athalia": {
   "kind": "wingspan",
@@ -4776,6 +8320,14 @@
   ],
   "title": "Melitaea phoebe"
  },
+ "Mellilla xanthometata": {
+  "kind": "wingspan",
+  "size_mm": [
+   16.0,
+   21.0
+  ],
+  "title": "Mellilla"
+ },
  "Mellinus arvensis": {
   "kind": null,
   "size_mm": null,
@@ -4801,6 +8353,16 @@
    30.0
   ],
   "title": "Cockchafer"
+ },
+ "Menecles insertus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Menecles insertus"
+ },
+ "Menemerus bivittatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Menemerus bivittatus"
  },
  "Menemerus semilimbatus": {
   "kind": "length",
@@ -4852,6 +8414,27 @@
   "size_mm": null,
   "title": "Messor barbarus"
  },
+ "Mestra amymone": {
+  "kind": "wingspan",
+  "size_mm": [
+   35.0,
+   50.0
+  ],
+  "title": "Mestra dorcas"
+ },
+ "Metacyrba taeniola": {
+  "kind": "length",
+  "size_mm": [
+   4.4,
+   6.0
+  ],
+  "title": "Metacyrba taeniola"
+ },
+ "Metaltella simoni": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Metaltella simoni"
+ },
  "Metcalfa pruinosa": {
   "kind": "length",
   "size_mm": [
@@ -4873,6 +8456,43 @@
   ],
   "title": "Metellina segmentata"
  },
+ "Micrathena gracilis": {
+  "kind": "length",
+  "size_mm": [
+   200.0,
+   200.0
+  ],
+  "title": "Spined micrathena"
+ },
+ "Micrathena sagittata": {
+  "kind": "length",
+  "size_mm": [
+   9.0,
+   9.0
+  ],
+  "title": "Micrathena sagittata"
+ },
+ "Microcentrum retinerve": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Microcentrum retinerve"
+ },
+ "Microcentrum rhombifolium": {
+  "kind": "length",
+  "size_mm": [
+   50.0,
+   65.0
+  ],
+  "title": "Microcentrum rhombifolium"
+ },
+ "Microcrambus elegans": {
+  "kind": "wingspan",
+  "size_mm": [
+   12.0,
+   15.0
+  ],
+  "title": "Microcrambus elegans"
+ },
  "Micrommata ligurina": {
   "kind": "length",
   "size_mm": [
@@ -4889,10 +8509,23 @@
   ],
   "title": "Micrommata virescens"
  },
+ "Micromus posticus": {
+  "kind": "length",
+  "size_mm": [
+   9.5,
+   9.5
+  ],
+  "title": "Micromus posticus"
+ },
  "Mikiola fagi": {
   "kind": null,
   "size_mm": null,
   "title": "Mikiola fagi"
+ },
+ "Milesia virginiensis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Milesia virginiensis"
  },
  "Miltochrista miniata": {
   "kind": "wingspan",
@@ -4939,6 +8572,19 @@
   ],
   "title": "Misumena vatia"
  },
+ "Misumenoides formosipes": {
+  "kind": "length",
+  "size_mm": [
+   5.0,
+   11.3
+  ],
+  "title": "Misumenoides formosipes"
+ },
+ "Misumessus oblongus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Misumessus oblongus"
+ },
  "Mitopus morio": {
   "kind": "length",
   "size_mm": [
@@ -4955,10 +8601,23 @@
   ],
   "title": "Moma alpium"
  },
+ "Monobia quadridens": {
+  "kind": "wingspan",
+  "size_mm": [
+   18.0,
+   18.0
+  ],
+  "title": "Monobia quadridens"
+ },
  "Monochamus galloprovincialis": {
   "kind": null,
   "size_mm": null,
   "title": "Monochamus galloprovincialis"
+ },
+ "Monochamus scutellatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Monochamus scutellatus"
  },
  "Monomorium pharaonis": {
   "kind": "length",
@@ -4984,6 +8643,11 @@
   ],
   "title": "Mormo maura"
  },
+ "Murgantia histrionica": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Harlequin cabbage bug"
+ },
  "Musca domestica": {
   "kind": "length",
   "size_mm": [
@@ -5000,6 +8664,14 @@
   ],
   "title": "Myathropa florea"
  },
+ "Mydas clavatus": {
+  "kind": "wingspan",
+  "size_mm": [
+   25.0,
+   30.0
+  ],
+  "title": "Mydas clavatus"
+ },
  "Mylabris variabilis": {
   "kind": "length",
   "size_mm": [
@@ -5007,6 +8679,11 @@
    20.0
   ],
   "title": "Mylabris variabilis"
+ },
+ "Myodocha serripes": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Myodocha serripes"
  },
  "Myrmeleotettix maculatus": {
   "kind": null,
@@ -5069,6 +8746,14 @@
   ],
   "title": "Myzus persicae"
  },
+ "Nadata gibbosa": {
+  "kind": "wingspan",
+  "size_mm": [
+   50.0,
+   50.0
+  ],
+  "title": "Rough prominent"
+ },
  "Nagusta goedelii": {
   "kind": "length",
   "size_mm": [
@@ -5077,6 +8762,19 @@
   ],
   "title": "Nagusta goedelii"
  },
+ "Naphrys pulex": {
+  "kind": "length",
+  "size_mm": [
+   4.0,
+   4.0
+  ],
+  "title": "Naphrys pulex"
+ },
+ "Nathalis iole": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Nathalis iole"
+ },
  "Nebria brevicollis": {
   "kind": "length",
   "size_mm": [
@@ -5084,6 +8782,27 @@
    4.0
   ],
   "title": "Nebria brevicollis"
+ },
+ "Necrophila americana": {
+  "kind": null,
+  "size_mm": null,
+  "title": "American carrion beetle"
+ },
+ "Nehalennia irene": {
+  "kind": "length",
+  "size_mm": [
+   25.0,
+   38.0
+  ],
+  "title": "Sedge sprite"
+ },
+ "Nematocampa resistaria": {
+  "kind": "wingspan",
+  "size_mm": [
+   19.0,
+   25.0
+  ],
+  "title": "Nematocampa resistaria"
  },
  "Nemobius sylvestris": {
   "kind": null,
@@ -5106,6 +8825,27 @@
   ],
   "title": "Nemophora metallica"
  },
+ "Nemoria bistriaria": {
+  "kind": "wingspan",
+  "size_mm": [
+   22.0,
+   22.0
+  ],
+  "title": "Nemoria bistriaria"
+ },
+ "Neoalcis californiaria": {
+  "kind": "wingspan",
+  "size_mm": [
+   34.0,
+   34.0
+  ],
+  "title": "Neoalcis"
+ },
+ "Neoconocephalus triops": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Neoconocephalus triops"
+ },
  "Neoscona adianta": {
   "kind": "length",
   "size_mm": [
@@ -5114,10 +8854,77 @@
   ],
   "title": "Neoscona adianta"
  },
+ "Neoscona arabesca": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Neoscona arabesca"
+ },
+ "Neoscona crucifera": {
+  "kind": "length",
+  "size_mm": [
+   9.5,
+   19.0
+  ],
+  "title": "Neoscona crucifera"
+ },
+ "Neoscona domiciliorum": {
+  "kind": "length",
+  "size_mm": [
+   7.0,
+   16.0
+  ],
+  "title": "Neoscona domiciliorum"
+ },
+ "Neoscona oaxacensis": {
+  "kind": "length",
+  "size_mm": [
+   9.0,
+   18.0
+  ],
+  "title": "Neoscona oaxacensis"
+ },
+ "Neotibicen canicularis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Dog-day cicada"
+ },
+ "Neotibicen lyricen": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Neotibicen lyricen"
+ },
+ "Neotibicen pruinosus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Neotibicen pruinosus"
+ },
+ "Neotibicen superbus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Neotibicen superbus"
+ },
+ "Neotibicen tibicen": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Neotibicen tibicen"
+ },
+ "Neoxabea bipunctata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Neoxabea bipunctata"
+ },
  "Nepa cinerea": {
   "kind": null,
   "size_mm": null,
   "title": "Nepa cinerea"
+ },
+ "Nephelodes minians": {
+  "kind": "wingspan",
+  "size_mm": [
+   40.0,
+   40.0
+  ],
+  "title": "Nephelodes minians"
  },
  "Nephrotoma appendiculata": {
   "kind": "wingspan",
@@ -5127,6 +8934,19 @@
   ],
   "title": "Nephrotoma appendiculata"
  },
+ "Nephrotoma ferruginea": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Nephrotoma ferruginea"
+ },
+ "Nepytia canosaria": {
+  "kind": "wingspan",
+  "size_mm": [
+   30.0,
+   30.0
+  ],
+  "title": "Nepytia canosaria"
+ },
  "Neriene montana": {
   "kind": "length",
   "size_mm": [
@@ -5134,6 +8954,16 @@
    7.0
   ],
   "title": "Neriene montana"
+ },
+ "Neriene radiata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Filmy dome spider"
+ },
+ "Neurocolpus nubilus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Neurocolpus nubilus"
  },
  "Neuroterus anthracinus": {
   "kind": null,
@@ -5160,6 +8990,11 @@
    12.1
   ],
   "title": "Nezara viridula"
+ },
+ "Nicrophorus orbicollis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Nicrophorus orbicollis"
  },
  "Nicrophorus vespillo": {
   "kind": "length",
@@ -5214,6 +9049,14 @@
   ],
   "title": "Large yellow underwing"
  },
+ "Nomophila nearctica": {
+  "kind": "wingspan",
+  "size_mm": [
+   24.0,
+   35.0
+  ],
+  "title": "Nomophila nearctica"
+ },
  "Nomophila noctuella": {
   "kind": "wingspan",
   "size_mm": [
@@ -5264,6 +9107,16 @@
   ],
   "title": "Nymphalis antiopa"
  },
+ "Nymphalis californica": {
+  "kind": null,
+  "size_mm": null,
+  "title": "California tortoiseshell"
+ },
+ "Nymphalis l-album": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Nymphalis vaualbum"
+ },
  "Nymphalis polychloros": {
   "kind": "wingspan",
   "size_mm": [
@@ -5280,6 +9133,11 @@
   ],
   "title": "Nymphalis xanthomelas"
  },
+ "Ochlodes sylvanoides": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Ochlodes sylvanoides"
+ },
  "Ochlodes sylvanus": {
   "kind": "wingspan",
   "size_mm": [
@@ -5287,6 +9145,14 @@
    32.0
   ],
   "title": "Large skipper"
+ },
+ "Ochropleura implecta": {
+  "kind": "wingspan",
+  "size_mm": [
+   25.0,
+   32.0
+  ],
+  "title": "Ochropleura implecta"
  },
  "Ochropleura plecta": {
   "kind": "wingspan",
@@ -5311,6 +9177,14 @@
    27.0
   ],
   "title": "Odezia"
+ },
+ "Odontotaenius disjunctus": {
+  "kind": "length",
+  "size_mm": [
+   30.0,
+   30.0
+  ],
+  "title": "Odontotaenius disjunctus"
  },
  "Oecanthus pellucens": {
   "kind": "length",
@@ -5491,6 +9365,11 @@
   "size_mm": null,
   "title": "Keeled skimmer"
  },
+ "Orthonama obstipata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Orthonama obstipata"
+ },
  "Orthosia cerasi": {
   "kind": null,
   "size_mm": null,
@@ -5551,6 +9430,11 @@
   ],
   "title": "European corn borer"
  },
+ "Otala lactea": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Otala lactea"
+ },
  "Otiorhynchus sulcatus": {
   "kind": "length",
   "size_mm": [
@@ -5558,6 +9442,11 @@
    10.0
   ],
   "title": "Vine weevil"
+ },
+ "Oulema melanopus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Cereal leaf beetle"
  },
  "Ourapteryx sambucaria": {
   "kind": "wingspan",
@@ -5575,6 +9464,11 @@
   ],
   "title": "Oxycarenus lavaterae"
  },
+ "Oxyopes scalaris": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Oxyopes scalaris"
+ },
  "Oxythyrea funesta": {
   "kind": "length",
   "size_mm": [
@@ -5583,10 +9477,41 @@
   ],
   "title": "Oxythyrea funesta"
  },
+ "Pachydiplax longipennis": {
+  "kind": "length",
+  "size_mm": [
+   25.0,
+   43.0
+  ],
+  "title": "Blue dasher"
+ },
+ "Pachypsylla celtidismamma": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Pachypsylla celtidismamma"
+ },
+ "Pachysphinx modesta": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Pachysphinx modesta"
+ },
  "Palomena prasina": {
   "kind": null,
   "size_mm": null,
   "title": "Green shield bug"
+ },
+ "Palpada vinetorum": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Palpada vinetorum"
+ },
+ "Palpita magniferalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   23.0,
+   27.0
+  ],
+  "title": "Palpita magniferalis"
  },
  "Palpita vitrealis": {
   "kind": "wingspan",
@@ -5596,6 +9521,22 @@
   ],
   "title": "Palpita vitrealis"
  },
+ "Palthis angulalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   20.0,
+   26.0
+  ],
+  "title": "Palthis angulalis"
+ },
+ "Palthis asopialis": {
+  "kind": "wingspan",
+  "size_mm": [
+   19.0,
+   23.0
+  ],
+  "title": "Palthis asopialis"
+ },
  "Pandemis heparana": {
   "kind": "wingspan",
   "size_mm": [
@@ -5603,6 +9544,32 @@
    24.0
   ],
   "title": "Pandemis heparana"
+ },
+ "Pangaeus bilineatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Pangaeus bilineatus"
+ },
+ "Panopoda carneicosta": {
+  "kind": "wingspan",
+  "size_mm": [
+   38.0,
+   46.0
+  ],
+  "title": "Panopoda carneicosta"
+ },
+ "Panopoda rufimargo": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Panopoda rufimargo"
+ },
+ "Panoquina ocola": {
+  "kind": "wingspan",
+  "size_mm": [
+   35.0,
+   43.0
+  ],
+  "title": "Panoquina ocola"
  },
  "Panorpa communis": {
   "kind": "length",
@@ -5622,6 +9589,67 @@
   "size_mm": null,
   "title": "Panorpa vulgaris"
  },
+ "Pantala flavescens": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Pantala flavescens"
+ },
+ "Pantala hymenaea": {
+  "kind": "wingspan",
+  "size_mm": [
+   50.0,
+   50.0
+  ],
+  "title": "Pantala hymenaea"
+ },
+ "Panthea furcilla": {
+  "kind": "wingspan",
+  "size_mm": [
+   33.0,
+   50.0
+  ],
+  "title": "Panthea furcilla"
+ },
+ "Paonias excaecata": {
+  "kind": "wingspan",
+  "size_mm": [
+   60.0,
+   85.0
+  ],
+  "title": "Paonias excaecatus"
+ },
+ "Paonias myops": {
+  "kind": "wingspan",
+  "size_mm": [
+   52.0,
+   69.0
+  ],
+  "title": "Paonias myops"
+ },
+ "Papilio canadensis": {
+  "kind": "wingspan",
+  "size_mm": [
+   67.0,
+   80.0
+  ],
+  "title": "Papilio canadensis"
+ },
+ "Papilio eurymedon": {
+  "kind": "wingspan",
+  "size_mm": [
+   89.0,
+   114.0
+  ],
+  "title": "Papilio eurymedon"
+ },
+ "Papilio glaucus": {
+  "kind": "wingspan",
+  "size_mm": [
+   79.0,
+   140.0
+  ],
+  "title": "Papilio glaucus"
+ },
  "Papilio machaon": {
   "kind": "wingspan",
   "size_mm": [
@@ -5629,6 +9657,54 @@
    86.0
   ],
   "title": "Papilio machaon"
+ },
+ "Papilio multicaudata": {
+  "kind": "wingspan",
+  "size_mm": [
+   76.0,
+   165.0
+  ],
+  "title": "Papilio multicaudata"
+ },
+ "Papilio palamedes": {
+  "kind": "wingspan",
+  "size_mm": [
+   110.0,
+   130.0
+  ],
+  "title": "Papilio palamedes"
+ },
+ "Papilio polyxenes": {
+  "kind": "wingspan",
+  "size_mm": [
+   69.0,
+   84.0
+  ],
+  "title": "Papilio polyxenes"
+ },
+ "Papilio rutulus": {
+  "kind": "wingspan",
+  "size_mm": [
+   70.0,
+   100.0
+  ],
+  "title": "Papilio rutulus"
+ },
+ "Papilio troilus": {
+  "kind": "wingspan",
+  "size_mm": [
+   76.0,
+   102.0
+  ],
+  "title": "Papilio troilus"
+ },
+ "Papilio zelicaon": {
+  "kind": "wingspan",
+  "size_mm": [
+   52.0,
+   80.0
+  ],
+  "title": "Papilio zelicaon"
  },
  "Paracolax tristalis": {
   "kind": "wingspan",
@@ -5645,6 +9721,32 @@
    10.0
   ],
   "title": "Paracorymbia maculicornis"
+ },
+ "Parallelia bistriaris": {
+  "kind": "wingspan",
+  "size_mm": [
+   33.0,
+   43.0
+  ],
+  "title": "Parallelia bistriaris"
+ },
+ "Parapediasia teterrellus": {
+  "kind": "wingspan",
+  "size_mm": [
+   21.0,
+   21.0
+  ],
+  "title": "Parapediasia teterrellus"
+ },
+ "Paraphidippus aurantius": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Paraphidippus aurantius"
+ },
+ "Parapoynx allionealis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Parapoynx allionealis"
  },
  "Parapoynx stratiotata": {
   "kind": "wingspan",
@@ -5670,6 +9772,11 @@
   ],
   "title": "Parasteatoda tepidariorum"
  },
+ "Paraulacizes irrorata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Paraulacizes irrorata"
+ },
  "Pardosa amentata": {
   "kind": "length",
   "size_mm": [
@@ -5691,10 +9798,23 @@
   "size_mm": null,
   "title": "Clouded Apollo"
  },
+ "Paropsis atomaria": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Paropsis atomaria"
+ },
  "Pasiphila rectangulata": {
   "kind": null,
   "size_mm": null,
   "title": "Green pug"
+ },
+ "Patalene olyzonaria": {
+  "kind": "wingspan",
+  "size_mm": [
+   21.0,
+   25.0
+  ],
+  "title": "Patalene olyzonaria"
  },
  "Patania ruralis": {
   "kind": "wingspan",
@@ -5711,6 +9831,32 @@
    19.0
   ],
   "title": "Pediasia contaminella"
+ },
+ "Pediasia trisecta": {
+  "kind": "wingspan",
+  "size_mm": [
+   23.0,
+   33.0
+  ],
+  "title": "Pediasia trisecta"
+ },
+ "Pelecinus polyturator": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Pelecinus polyturator"
+ },
+ "Pelegrina galathea": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Pelegrina galathea"
+ },
+ "Pelidnota punctata": {
+  "kind": "length",
+  "size_mm": [
+   25.0,
+   25.0
+  ],
+  "title": "Pelidnota punctata"
  },
  "Pentatoma rufipes": {
   "kind": "length",
@@ -5744,6 +9890,14 @@
   ],
   "title": "Peridea anceps"
  },
+ "Peridea angulosa": {
+  "kind": "wingspan",
+  "size_mm": [
+   35.0,
+   45.0
+  ],
+  "title": "Peridea angulosa"
+ },
  "Peridroma saucia": {
   "kind": "length",
   "size_mm": [
@@ -5760,6 +9914,14 @@
   ],
   "title": "American cockroach"
  },
+ "Perithemis tenera": {
+  "kind": "length",
+  "size_mm": [
+   25.0,
+   25.0
+  ],
+  "title": "Eastern amberwing"
+ },
  "Perizoma alchemillata": {
   "kind": null,
   "size_mm": null,
@@ -5773,6 +9935,11 @@
   ],
   "title": "Petrophora chlorosata"
  },
+ "Peucetia viridans": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Peucetia viridans"
+ },
  "Pezotettix giornae": {
   "kind": "length",
   "size_mm": [
@@ -5780,6 +9947,22 @@
    14.0
   ],
   "title": "Pezotettix giornae"
+ },
+ "Phalaenophana pyramusalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   21.0,
+   25.0
+  ],
+  "title": "Phalaenophana pyramusalis"
+ },
+ "Phalaenostola larentioides": {
+  "kind": "wingspan",
+  "size_mm": [
+   17.0,
+   24.0
+  ],
+  "title": "Phalaenostola larentioides"
  },
  "Phalangium opilio": {
   "kind": "length",
@@ -5813,6 +9996,14 @@
   ],
   "title": "Phaneroptera nana"
  },
+ "Phanogomphus exilis": {
+  "kind": "length",
+  "size_mm": [
+   43.0,
+   43.0
+  ],
+  "title": "Phanogomphus exilis"
+ },
  "Phasia hemiptera": {
   "kind": "length",
   "size_mm": [
@@ -5842,6 +10033,31 @@
   ],
   "title": "Pheosia tremula"
  },
+ "Phidippus audax": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Phidippus audax"
+ },
+ "Phidippus clarus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Phidippus clarus"
+ },
+ "Phidippus johnsoni": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Phidippus johnsoni"
+ },
+ "Phidippus princeps": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Phidippus princeps"
+ },
+ "Phidippus putnami": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Phidippus putnami"
+ },
  "Phigalia pilosaria": {
   "kind": "wingspan",
   "size_mm": [
@@ -5849,6 +10065,22 @@
    40.0
   ],
   "title": "Phigalia pilosaria"
+ },
+ "Phigalia strigataria": {
+  "kind": "length",
+  "size_mm": [
+   14.0,
+   18.0
+  ],
+  "title": "Apocheima strigataria"
+ },
+ "Phigalia titea": {
+  "kind": "wingspan",
+  "size_mm": [
+   34.0,
+   34.0
+  ],
+  "title": "Phigalia titea"
  },
  "Philaenus spumarius": {
   "kind": "length",
@@ -5865,6 +10097,11 @@
    12.0
   ],
   "title": "Philaeus chrysops"
+ },
+ "Philanthus gibbosus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Philanthus gibbosus"
  },
  "Philanthus triangulum": {
   "kind": null,
@@ -5900,6 +10137,30 @@
   ],
   "title": "Angle shades"
  },
+ "Phoberia atomaris": {
+  "kind": "wingspan",
+  "size_mm": [
+   38.0,
+   38.0
+  ],
+  "title": "Phoberia atomaris"
+ },
+ "Phoebis agarithe": {
+  "kind": "wingspan",
+  "size_mm": [
+   57.0,
+   86.0
+  ],
+  "title": "Phoebis agarithe"
+ },
+ "Phoebis sennae": {
+  "kind": "length",
+  "size_mm": [
+   45.0,
+   45.0
+  ],
+  "title": "Phoebis sennae"
+ },
  "Pholcus phalangioides": {
   "kind": "length",
   "size_mm": [
@@ -5921,6 +10182,14 @@
   ],
   "title": "Pholidoptera griseoaptera"
  },
+ "Pholisora catullus": {
+  "kind": "wingspan",
+  "size_mm": [
+   25.0,
+   33.0
+  ],
+  "title": "Pholisora catullus"
+ },
  "Phosphuga atrata": {
   "kind": "length",
   "size_mm": [
@@ -5929,6 +10198,22 @@
   ],
   "title": "Phosphuga"
  },
+ "Photinus corruscus": {
+  "kind": "length",
+  "size_mm": [
+   9.0,
+   18.0
+  ],
+  "title": "Ellychnia corrusca"
+ },
+ "Photinus pyralis": {
+  "kind": "length",
+  "size_mm": [
+   9.0,
+   19.0
+  ],
+  "title": "Photinus pyralis"
+ },
  "Phragmatobia fuliginosa": {
   "kind": "wingspan",
   "size_mm": [
@@ -5936,6 +10221,48 @@
    45.0
   ],
   "title": "Phragmatobia fuliginosa"
+ },
+ "Phyciodes cocyta": {
+  "kind": "wingspan",
+  "size_mm": [
+   32.0,
+   38.0
+  ],
+  "title": "Phyciodes cocyta"
+ },
+ "Phyciodes graphica": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Phyciodes graphica"
+ },
+ "Phyciodes mylitta": {
+  "kind": "wingspan",
+  "size_mm": [
+   26.0,
+   37.0
+  ],
+  "title": "Phyciodes mylitta"
+ },
+ "Phyciodes phaon": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Phyciodes phaon"
+ },
+ "Phyciodes pulchella": {
+  "kind": "wingspan",
+  "size_mm": [
+   24.0,
+   36.0
+  ],
+  "title": "Phyciodes pulchella"
+ },
+ "Phyciodes tharos": {
+  "kind": "wingspan",
+  "size_mm": [
+   21.0,
+   34.0
+  ],
+  "title": "Pearl crescent"
  },
  "Phyllobius pomaceus": {
   "kind": "length",
@@ -5953,6 +10280,27 @@
   ],
   "title": "Phyllobius pyri"
  },
+ "Phyllocnistis populiella": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Phyllocnistis populiella"
+ },
+ "Phyllodesma americana": {
+  "kind": "wingspan",
+  "size_mm": [
+   29.0,
+   49.0
+  ],
+  "title": "Phyllodesma americana"
+ },
+ "Phyllopalpus pulchellus": {
+  "kind": "length",
+  "size_mm": [
+   7.0,
+   9.0
+  ],
+  "title": "Phyllopalpus pulchellus"
+ },
  "Phyllopertha horticola": {
   "kind": "length",
   "size_mm": [
@@ -5961,6 +10309,29 @@
   ],
   "title": "Phyllopertha horticola"
  },
+ "Phyllophaga": {
+  "kind": "length",
+  "size_mm": [
+   8.0,
+   8.0
+  ],
+  "title": "Phyllophaga"
+ },
+ "Phyllotreta": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Phyllotreta"
+ },
+ "Phymata americana": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Phymata americana"
+ },
+ "Phymata pennsylvanica": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Phymata pennsylvanica"
+ },
  "Phymatodes testaceus": {
   "kind": "length",
   "size_mm": [
@@ -5968,6 +10339,11 @@
    16.0
   ],
   "title": "Phymatodes testaceus"
+ },
+ "Physocephala tibialis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Physocephala tibialis"
  },
  "Phytomyza ilicis": {
   "kind": "length",
@@ -6000,6 +10376,11 @@
    25.0
   ],
   "title": "Pieris mannii"
+ },
+ "Pieris marginalis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Pieris marginalis"
  },
  "Pieris napi": {
   "kind": null,
@@ -6035,6 +10416,11 @@
   "size_mm": null,
   "title": "Pisaura mirabilis"
  },
+ "Pisaurina mira": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Pisaurina mira"
+ },
  "Plagiognathus arbustorum": {
   "kind": "length",
   "size_mm": [
@@ -6056,6 +10442,14 @@
   "size_mm": null,
   "title": "Planuncus tingitanus s.l."
  },
+ "Plathemis lydia": {
+  "kind": "length",
+  "size_mm": [
+   50.0,
+   50.0
+  ],
+  "title": "Common whitetail"
+ },
  "Platycheirus albimanus": {
   "kind": null,
   "size_mm": null,
@@ -6073,6 +10467,24 @@
    32.0
   ],
   "title": "White-legged damselfly"
+ },
+ "Platycryptus californicus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Platycryptus californicus"
+ },
+ "Platycryptus undatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Platycryptus undatus"
+ },
+ "Platynota idaeusalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   12.0,
+   25.0
+  ],
+  "title": "Platynota idaeusalis"
  },
  "Platystomos albinus": {
   "kind": null,
@@ -6095,6 +10507,32 @@
   ],
   "title": "Plebejus idas"
  },
+ "Plebejus melissa": {
+  "kind": "wingspan",
+  "size_mm": [
+   22.0,
+   35.0
+  ],
+  "title": "Melissa blue"
+ },
+ "Plecia nearctica": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Lovebug"
+ },
+ "Pleuroprucha insulsaria": {
+  "kind": "wingspan",
+  "size_mm": [
+   14.0,
+   21.0
+  ],
+  "title": "Pleuroprucha insulsaria"
+ },
+ "Plexippus paykulli": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Plexippus paykulli"
+ },
  "Plodia interpunctella": {
   "kind": "wingspan",
   "size_mm": [
@@ -6102,6 +10540,14 @@
    10.0
   ],
   "title": "Indianmeal moth"
+ },
+ "Plusiodonta compressipalpis": {
+  "kind": "wingspan",
+  "size_mm": [
+   25.0,
+   33.0
+  ],
+  "title": "Plusiodonta compressipalpis"
  },
  "Plutella xylostella": {
   "kind": "wingspan",
@@ -6111,15 +10557,113 @@
   ],
   "title": "Diamondback moth"
  },
+ "Poanes viator": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Poanes viator"
+ },
+ "Pococera asperatella": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Pococera asperatella"
+ },
+ "Podisus maculiventris": {
+  "kind": "length",
+  "size_mm": [
+   11.0,
+   11.0
+  ],
+  "title": "Spined soldier bug"
+ },
+ "Poecilanthrax lucifer": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Poecilanthrax lucifer"
+ },
+ "Poecilocapsus lineatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Poecilocapsus lineatus"
+ },
+ "Pogonomyrmex barbatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Red harvester ant"
+ },
+ "Pogonomyrmex rugosus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Pogonomyrmex rugosus"
+ },
+ "Polistes annularis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Polistes annularis"
+ },
+ "Polistes aurifer": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Polistes aurifer"
+ },
+ "Polistes carolina": {
+  "kind": "length",
+  "size_mm": [
+   25.0,
+   32.0
+  ],
+  "title": "Polistes carolina"
+ },
  "Polistes dominula": {
   "kind": null,
   "size_mm": null,
   "title": "European paper wasp"
  },
+ "Polistes dorsalis": {
+  "kind": "length",
+  "size_mm": [
+   11.0,
+   17.0
+  ],
+  "title": "Polistes dorsalis"
+ },
+ "Polistes exclamans": {
+  "kind": "length",
+  "size_mm": [
+   13.0,
+   16.5
+  ],
+  "title": "Polistes exclamans"
+ },
+ "Polistes fuscatus": {
+  "kind": "length",
+  "size_mm": [
+   17.0,
+   17.0
+  ],
+  "title": "Polistes fuscatus"
+ },
+ "Polistes metricus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Polistes metricus"
+ },
  "Polistes nimpha": {
   "kind": null,
   "size_mm": null,
   "title": "Polistes nimpha"
+ },
+ "Polites peckius": {
+  "kind": "wingspan",
+  "size_mm": [
+   19.0,
+   27.0
+  ],
+  "title": "Polites peckius"
+ },
+ "Polites themistocles": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Polites themistocles"
  },
  "Polydrusus formosus": {
   "kind": "length",
@@ -6136,6 +10680,42 @@
    24.0
   ],
   "title": "Polygonia c-album"
+ },
+ "Polygonia comma": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Polygonia comma"
+ },
+ "Polygonia faunus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Polygonia faunus"
+ },
+ "Polygonia gracilis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Hoary comma"
+ },
+ "Polygonia interrogationis": {
+  "kind": "wingspan",
+  "size_mm": [
+   45.0,
+   76.0
+  ],
+  "title": "Polygonia interrogationis"
+ },
+ "Polygonia satyrus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Polygonia satyrus"
+ },
+ "Polygrammate hebraeicum": {
+  "kind": "wingspan",
+  "size_mm": [
+   23.0,
+   39.0
+  ],
+  "title": "Polygrammate"
  },
  "Polyommatus amandus": {
   "kind": "wingspan",
@@ -6177,6 +10757,11 @@
   ],
   "title": "Polyphaenis sericata"
  },
+ "Polyphylla decemlineata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Ten-lined June beetle"
+ },
  "Polyphylla fullo": {
   "kind": "length",
   "size_mm": [
@@ -6184,6 +10769,19 @@
    38.0
   ],
   "title": "Polyphylla fullo"
+ },
+ "Polystepha pilulae": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Polystepha pilulae"
+ },
+ "Ponometia candefacta": {
+  "kind": "wingspan",
+  "size_mm": [
+   18.0,
+   22.0
+  ],
+  "title": "Ponometia candefacta"
  },
  "Pontia daplidice": {
   "kind": "wingspan",
@@ -6201,6 +10799,37 @@
   ],
   "title": "Pontia edusa"
  },
+ "Pontia occidentalis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Pontia occidentalis"
+ },
+ "Pontia protodice": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Pontia protodice"
+ },
+ "Popillia japonica": {
+  "kind": "length",
+  "size_mm": [
+   15.0,
+   15.0
+  ],
+  "title": "Japanese beetle"
+ },
+ "Prenolepis imparis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Prenolepis imparis"
+ },
+ "Prionoxystus robiniae": {
+  "kind": "wingspan",
+  "size_mm": [
+   43.0,
+   85.0
+  ],
+  "title": "Prionoxystus robiniae"
+ },
  "Prionus coriarius": {
   "kind": "length",
   "size_mm": [
@@ -6208,6 +10837,53 @@
    45.0
   ],
   "title": "Prionus coriarius"
+ },
+ "Prionus laticollis": {
+  "kind": "length",
+  "size_mm": [
+   20.0,
+   50.0
+  ],
+  "title": "Prionus laticollis"
+ },
+ "Prochoerodes lineola": {
+  "kind": "wingspan",
+  "size_mm": [
+   35.0,
+   50.0
+  ],
+  "title": "Prochoerodes lineola"
+ },
+ "Prociphilus tessellatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Prociphilus tessellatus"
+ },
+ "Prolimacodes badia": {
+  "kind": "wingspan",
+  "size_mm": [
+   24.0,
+   35.0
+  ],
+  "title": "Prolimacodes badia"
+ },
+ "Promachus hinei": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Promachus hinei"
+ },
+ "Promachus rufipes": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Promachus rufipes"
+ },
+ "Promalactis suzukiella": {
+  "kind": "length",
+  "size_mm": [
+   4.5,
+   7.0
+  ],
+  "title": "Promalactis suzukiella"
  },
  "Propylea quatuordecimpunctata": {
   "kind": "length",
@@ -6217,6 +10893,14 @@
   ],
   "title": "Propylea quatuordecimpunctata"
  },
+ "Prosapia bicincta": {
+  "kind": "length",
+  "size_mm": [
+   8.0,
+   10.0
+  ],
+  "title": "Prosapia bicincta"
+ },
  "Protaetia cuprea": {
   "kind": "length",
   "size_mm": [
@@ -6224,6 +10908,35 @@
    20.8
   ],
   "title": "Protaetia cuprea"
+ },
+ "Protoboarmia porcelaria": {
+  "kind": "wingspan",
+  "size_mm": [
+   27.0,
+   30.0
+  ],
+  "title": "Protoboarmia porcelaria"
+ },
+ "Protodeltote albidula": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Protodeltote albidula"
+ },
+ "Protodeltote muscosula": {
+  "kind": "wingspan",
+  "size_mm": [
+   19.0,
+   23.0
+  ],
+  "title": "Protodeltote muscosula"
+ },
+ "Psamatodes abydata": {
+  "kind": "wingspan",
+  "size_mm": [
+   22.0,
+   27.0
+  ],
+  "title": "Macaria abydata"
  },
  "Pseudaletia unipuncta": {
   "kind": "length",
@@ -6238,10 +10951,23 @@
   "size_mm": null,
   "title": "Pseudeuophrys lanigera"
  },
+ "Pseudeustrotia carneola": {
+  "kind": "wingspan",
+  "size_mm": [
+   20.0,
+   24.0
+  ],
+  "title": "Pseudeustrotia carneola"
+ },
  "Pseudochorthippus parallelus": {
   "kind": null,
   "size_mm": null,
   "title": "Pseudochorthippus parallelus"
+ },
+ "Pseudococcidae": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Mealybug"
  },
  "Pseudoips prasinana": {
   "kind": "wingspan",
@@ -6250,6 +10976,14 @@
    35.0
   ],
   "title": "Pseudoips prasinana"
+ },
+ "Pseudomyrmex gracilis": {
+  "kind": "length",
+  "size_mm": [
+   8.0,
+   10.0
+  ],
+  "title": "Pseudomyrmex gracilis"
  },
  "Pseudopanthera macularia": {
   "kind": "wingspan",
@@ -6288,6 +11022,19 @@
   ],
   "title": "Psyllobora vigintiduopunctata"
  },
+ "Psyllobora vigintimaculata": {
+  "kind": "length",
+  "size_mm": [
+   1.8,
+   3.0
+  ],
+  "title": "Psyllobora vigintimaculata"
+ },
+ "Ptecticus trivittatus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Ptecticus trivittatus"
+ },
  "Pterophorus pentadactyla": {
   "kind": "wingspan",
   "size_mm": [
@@ -6295,6 +11042,14 @@
    34.0
   ],
   "title": "Pterophorus pentadactyla"
+ },
+ "Pterophylla camellifolia": {
+  "kind": "length",
+  "size_mm": [
+   50.0,
+   50.0
+  ],
+  "title": "Pterophylla camellifolia"
  },
  "Pterostichus madidus": {
   "kind": "length",
@@ -6317,6 +11072,14 @@
   "size_mm": null,
   "title": "Coxcomb prominent"
  },
+ "Pycnoscelus surinamensis": {
+  "kind": "length",
+  "size_mm": [
+   18.0,
+   25.0
+  ],
+  "title": "Surinam cockroach"
+ },
  "Pyralis farinalis": {
   "kind": "wingspan",
   "size_mm": [
@@ -6324,6 +11087,14 @@
    30.0
   ],
   "title": "Pyralis farinalis"
+ },
+ "Pyrausta acrionalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   14.0,
+   18.0
+  ],
+  "title": "Pyrausta acrionalis"
  },
  "Pyrausta aurata": {
   "kind": "wingspan",
@@ -6401,6 +11172,16 @@
   "size_mm": null,
   "title": "Gatekeeper (butterfly)"
  },
+ "Pyrrhalta viburni": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Viburnum leaf beetle"
+ },
+ "Pyrrharctia isabella": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Pyrrharctia isabella"
+ },
  "Pyrrhocoris apterus": {
   "kind": null,
   "size_mm": null,
@@ -6413,6 +11194,29 @@
    36.0
   ],
   "title": "Large red damselfly"
+ },
+ "Rabdophaga strobiloides": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Rabdophaga strobiloides"
+ },
+ "Rabidosa rabida": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Rabidosa rabida"
+ },
+ "Rainieria antennaepes": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Rainieria antennaepes"
+ },
+ "Raphia frater": {
+  "kind": "wingspan",
+  "size_mm": [
+   38.0,
+   44.0
+  ],
+  "title": "Raphia frater"
  },
  "Reduvius personatus": {
   "kind": "length",
@@ -6430,6 +11234,27 @@
   ],
   "title": "Regiscolia maculata"
  },
+ "Renia adspergillus": {
+  "kind": "wingspan",
+  "size_mm": [
+   25.0,
+   25.0
+  ],
+  "title": "Renia adspergillus"
+ },
+ "Renia discoloralis": {
+  "kind": "wingspan",
+  "size_mm": [
+   35.0,
+   45.0
+  ],
+  "title": "Renia discoloralis"
+ },
+ "Reticulitermes flavipes": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Reticulitermes flavipes"
+ },
  "Rhabdomiris striatellus": {
   "kind": "length",
   "size_mm": [
@@ -6437,6 +11262,11 @@
    9.0
   ],
   "title": "Rhabdomiris striatellus"
+ },
+ "Rhagio mystaceus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Rhagio mystaceus"
  },
  "Rhagio scolopaceus": {
   "kind": "length",
@@ -6494,6 +11324,14 @@
   ],
   "title": "Rhaphigaster nebulosa"
  },
+ "Rheumaptera meadii": {
+  "kind": "wingspan",
+  "size_mm": [
+   30.0,
+   36.0
+  ],
+  "title": "Coryphista"
+ },
  "Rhingia campestris": {
   "kind": "wingspan",
   "size_mm": [
@@ -6502,6 +11340,14 @@
   ],
   "title": "Rhingia campestris"
  },
+ "Rhionaeschna multicolor": {
+  "kind": "length",
+  "size_mm": [
+   65.0,
+   70.0
+  ],
+  "title": "Blue-eyed darner"
+ },
  "Rhodometra sacraria": {
   "kind": "wingspan",
   "size_mm": [
@@ -6509,6 +11355,16 @@
    28.0
   ],
   "title": "Rhodometra sacraria"
+ },
+ "Rhopalomyia californica": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Rhopalomyia californica"
+ },
+ "Rhopalomyia solidaginis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Rhopalomyia solidaginis"
  },
  "Rhopalus subrufus": {
   "kind": null,
@@ -6538,6 +11394,14 @@
   "size_mm": null,
   "title": "Rilaena triangularis"
  },
+ "Rivula propinqualis": {
+  "kind": "wingspan",
+  "size_mm": [
+   15.0,
+   19.0
+  ],
+  "title": "Rivula propinqualis"
+ },
  "Rivula sericealis": {
   "kind": "wingspan",
   "size_mm": [
@@ -6553,6 +11417,14 @@
    26.0
   ],
   "title": "Roesel's bush-cricket"
+ },
+ "Romalea microptera": {
+  "kind": "length",
+  "size_mm": [
+   43.0,
+   55.0
+  ],
+  "title": "Romalea"
  },
  "Rosalia alpina": {
   "kind": "length",
@@ -6588,6 +11460,11 @@
   "size_mm": null,
   "title": "Rutpela maculata"
  },
+ "Sabulodes aegrotata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Sabulodes aegrotata"
+ },
  "Saitis barbipes": {
   "kind": "length",
   "size_mm": [
@@ -6603,6 +11480,16 @@
    9.0
   ],
   "title": "Zebra spider"
+ },
+ "Samea castellalis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Samea ecclesialis"
+ },
+ "Sassacus vitis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Sassacus vitis"
  },
  "Saturnia pavonia": {
   "kind": "wingspan",
@@ -6620,6 +11507,11 @@
   ],
   "title": "Saturnia pyri"
  },
+ "Satyrium calanus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Satyrium calanus"
+ },
  "Satyrium esculi": {
   "kind": null,
   "size_mm": null,
@@ -6635,6 +11527,11 @@
   "size_mm": null,
   "title": "White-letter hairstreak"
  },
+ "Scaeva affinis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Scaeva affinis"
+ },
  "Scaeva pyrastri": {
   "kind": "length",
   "size_mm": [
@@ -6642,6 +11539,11 @@
    15.0
   ],
   "title": "Scaeva pyrastri"
+ },
+ "Scarites subterraneus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Scarites subterraneus"
  },
  "Scathophaga stercoraria": {
   "kind": "length",
@@ -6667,6 +11569,50 @@
   ],
   "title": "Sceliphron curvatum"
  },
+ "Schinia arcigera": {
+  "kind": "wingspan",
+  "size_mm": [
+   22.0,
+   25.0
+  ],
+  "title": "Schinia arcigera"
+ },
+ "Schistocerca americana": {
+  "kind": "length",
+  "size_mm": [
+   45.0,
+   45.0
+  ],
+  "title": "Schistocerca americana"
+ },
+ "Schistocerca nitens": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Schistocerca nitens"
+ },
+ "Schistocerca obscura": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Schistocerca obscura"
+ },
+ "Schizura ipomaeae": {
+  "kind": "wingspan",
+  "size_mm": [
+   36.0,
+   47.0
+  ],
+  "title": "Schizura ipomoeae"
+ },
+ "Scolia bicincta": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Scolia bicincta"
+ },
+ "Scolia dubia": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Scolia dubia"
+ },
  "Scolia hirta": {
   "kind": "length",
   "size_mm": [
@@ -6674,6 +11620,11 @@
    25.0
   ],
   "title": "Scolia hirta"
+ },
+ "Scolia nobilitata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Scolia nobilitata"
  },
  "Scoliopteryx libatrix": {
   "kind": "wingspan",
@@ -6696,6 +11647,14 @@
   ],
   "title": "Scoparia ambigualis"
  },
+ "Scoparia biplagialis": {
+  "kind": "length",
+  "size_mm": [
+   6.0,
+   8.0
+  ],
+  "title": "Scoparia biplagialis"
+ },
  "Scopula imitaria": {
   "kind": "wingspan",
   "size_mm": [
@@ -6711,6 +11670,14 @@
    27.0
   ],
   "title": "Scopula immorata"
+ },
+ "Scopula limboundata": {
+  "kind": "wingspan",
+  "size_mm": [
+   25.0,
+   30.0
+  ],
+  "title": "Scopula limboundata"
  },
  "Scopula marginepunctata": {
   "kind": "wingspan",
@@ -6752,6 +11719,11 @@
   ],
   "title": "Scotopteryx chenopodiata"
  },
+ "Scudderia furcata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Scudderia furcata"
+ },
  "Scytodes thoracica": {
   "kind": null,
   "size_mm": null,
@@ -6764,6 +11736,11 @@
    22.0
   ],
   "title": "Segestria florentina"
+ },
+ "Sehirus cinctus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Sehirus cinctus"
  },
  "Selenia dentaria": {
   "kind": "wingspan",
@@ -6818,6 +11795,19 @@
   ],
   "title": "Siona lineata"
  },
+ "Siproeta stelenes": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Siproeta stelenes"
+ },
+ "Sitochroa palealis": {
+  "kind": "wingspan",
+  "size_mm": [
+   26.0,
+   34.0
+  ],
+  "title": "Sitochroa palealis"
+ },
  "Sitochroa verticalis": {
   "kind": "wingspan",
   "size_mm": [
@@ -6834,6 +11824,11 @@
   ],
   "title": "Sitona lineatus"
  },
+ "Smerinthus jamaicensis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Smerinthus jamaicensis"
+ },
  "Smerinthus ocellata": {
   "kind": "wingspan",
   "size_mm": [
@@ -6841,6 +11836,22 @@
    80.0
   ],
   "title": "Smerinthus ocellatus"
+ },
+ "Solenopsis invicta": {
+  "kind": "length",
+  "size_mm": [
+   1.0,
+   1.0
+  ],
+  "title": "Red imported fire ant"
+ },
+ "Sparganothis sulfureana": {
+  "kind": "wingspan",
+  "size_mm": [
+   10.0,
+   20.0
+  ],
+  "title": "Sparganothis sulfureana"
  },
  "Sphaerophoria scripta": {
   "kind": "wingspan",
@@ -6850,6 +11861,11 @@
   ],
   "title": "Sphaerophoria scripta"
  },
+ "Sphecius speciosus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Sphecius speciosus"
+ },
  "Sphecodes albilabris": {
   "kind": "length",
   "size_mm": [
@@ -6858,6 +11874,11 @@
   ],
   "title": "Sphecodes albilabris"
  },
+ "Sphenarium purpurascens": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Sphenarium purpurascens"
+ },
  "Sphex funerarius": {
   "kind": "length",
   "size_mm": [
@@ -6865,6 +11886,19 @@
    23.0
   ],
   "title": "Sphex funerarius"
+ },
+ "Sphex ichneumoneus": {
+  "kind": "length",
+  "size_mm": [
+   30.0,
+   30.0
+  ],
+  "title": "Sphex ichneumoneus"
+ },
+ "Sphex pensylvanicus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Sphex pensylvanicus"
  },
  "Sphinx ligustri": {
   "kind": "wingspan",
@@ -6898,6 +11932,11 @@
   ],
   "title": "Spialia sertorius"
  },
+ "Spilosoma congrua": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Agreeable tiger moth"
+ },
  "Spilosoma lubricipeda": {
   "kind": "wingspan",
   "size_mm": [
@@ -6913,6 +11952,11 @@
    42.0
   ],
   "title": "Buff ermine"
+ },
+ "Spilosoma virginica": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Spilosoma virginica"
  },
  "Spilostethus pandurus": {
   "kind": "length",
@@ -6938,10 +11982,41 @@
   ],
   "title": "Beet armyworm"
  },
+ "Spodoptera frugiperda": {
+  "kind": "length",
+  "size_mm": [
+   38.0,
+   51.0
+  ],
+  "title": "Fall armyworm"
+ },
+ "Spodoptera ornithogalli": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Spodoptera ornithogalli"
+ },
+ "Spoladea recurvalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   22.0,
+   24.0
+  ],
+  "title": "Spoladea recurvalis"
+ },
  "Spondylis buprestoides": {
   "kind": null,
   "size_mm": null,
   "title": "Spondylis buprestoides"
+ },
+ "Stagmomantis carolina": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Carolina mantis"
+ },
+ "Stagmomantis limbata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Stagmomantis limbata"
  },
  "Stagonomus venustissimus": {
   "kind": "length",
@@ -6966,6 +12041,11 @@
    7.0
   ],
   "title": "Steatoda bipunctata"
+ },
+ "Steatoda borealis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Steatoda borealis"
  },
  "Steatoda grossa": {
   "kind": "length",
@@ -7110,6 +12190,16 @@
   ],
   "title": "Stable fly"
  },
+ "Strymon istapa": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Strymon istapa"
+ },
+ "Strymon melinus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Gray hairstreak"
+ },
  "Subcoccinella vigintiquatuorpunctata": {
   "kind": "length",
   "size_mm": [
@@ -7118,6 +12208,14 @@
   ],
   "title": "Subcoccinella vigintiquatuorpunctata"
  },
+ "Sunira bicolorago": {
+  "kind": "wingspan",
+  "size_mm": [
+   28.0,
+   38.0
+  ],
+  "title": "Agrochola bicolorago"
+ },
  "Sympecma fusca": {
   "kind": "length",
   "size_mm": [
@@ -7125,6 +12223,19 @@
    38.0
   ],
   "title": "Sympecma fusca"
+ },
+ "Sympetrum ambiguum": {
+  "kind": "length",
+  "size_mm": [
+   38.0,
+   38.0
+  ],
+  "title": "Sympetrum ambiguum"
+ },
+ "Sympetrum corruptum": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Variegated meadowhawk"
  },
  "Sympetrum danae": {
   "kind": "length",
@@ -7147,6 +12258,11 @@
   ],
   "title": "Red-veined darter"
  },
+ "Sympetrum illotum": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Sympetrum illotum"
+ },
  "Sympetrum meridionale": {
   "kind": "length",
   "size_mm": [
@@ -7154,6 +12270,16 @@
    40.0
   ],
   "title": "Sympetrum meridionale"
+ },
+ "Sympetrum obtrusum": {
+  "kind": null,
+  "size_mm": null,
+  "title": "White-faced meadowhawk"
+ },
+ "Sympetrum pallipes": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Sympetrum pallipes"
  },
  "Sympetrum pedemontanum": {
   "kind": null,
@@ -7168,10 +12294,23 @@
   ],
   "title": "Ruddy darter"
  },
+ "Sympetrum semicinctum": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Band-winged meadowhawk"
+ },
  "Sympetrum striolatum": {
   "kind": null,
   "size_mm": null,
   "title": "Common darter"
+ },
+ "Sympetrum vicinum": {
+  "kind": "length",
+  "size_mm": [
+   26.0,
+   35.0
+  ],
+  "title": "Sympetrum vicinum"
  },
  "Sympetrum vulgatum": {
   "kind": null,
@@ -7186,6 +12325,19 @@
   ],
   "title": "Synaphe punctalis"
  },
+ "Synchlora aerata": {
+  "kind": "wingspan",
+  "size_mm": [
+   17.0,
+   17.0
+  ],
+  "title": "Synchlora aerata"
+ },
+ "Synchlora frondaria": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Synchlora frondaria"
+ },
  "Synema globosum": {
   "kind": "length",
   "size_mm": [
@@ -7193,6 +12345,11 @@
    4.0
   ],
   "title": "Synema globosum"
+ },
+ "Syrbula admirabilis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Syrbula admirabilis"
  },
  "Syricoris lacunana": {
   "kind": "wingspan",
@@ -7215,10 +12372,25 @@
   "size_mm": null,
   "title": "Syromastus rhombeus"
  },
+ "Syrphus opinator": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Syrphus opinator"
+ },
  "Syrphus ribesii": {
   "kind": null,
   "size_mm": null,
   "title": "Syrphus ribesii"
+ },
+ "Tabanus atratus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Tabanus"
+ },
+ "Tabanus lineola": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Tabanus lineola"
  },
  "Tabanus sudeticus": {
   "kind": "length",
@@ -7235,6 +12407,11 @@
    14.0
   ],
   "title": "Tachina fera"
+ },
+ "Tachycines asynamorus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Tachycines asynamorus"
  },
  "Tachystola acroxantha": {
   "kind": "wingspan",
@@ -7259,6 +12436,11 @@
    11.0
   ],
   "title": "Tetragnatha extensa"
+ },
+ "Tetranychidae": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Spider mite"
  },
  "Tetrix subulata": {
   "kind": "length",
@@ -7313,6 +12495,11 @@
   ],
   "title": "Oak processionary"
  },
+ "Theba pisana": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Theba pisana"
+ },
  "Thecla betulae": {
   "kind": null,
   "size_mm": null,
@@ -7365,6 +12552,14 @@
    30.0
   ],
   "title": "Small skipper"
+ },
+ "Thysanoptera": {
+  "kind": "length",
+  "size_mm": [
+   1.0,
+   1.0
+  ],
+  "title": "Thrips"
  },
  "Timandra comae": {
   "kind": "wingspan",
@@ -7465,6 +12660,11 @@
   "kind": null,
   "size_mm": null,
   "title": "Trichodes apiarius"
+ },
+ "Trichoplusia ni": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Cabbage looper"
  },
  "Triodia sylvina": {
   "kind": "wingspan",
@@ -7595,6 +12795,34 @@
   "size_mm": null,
   "title": "Vanessa cardui"
  },
+ "Vanessa virginiensis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "American lady"
+ },
+ "Vasates quadripedes": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Vasates quadripedes"
+ },
+ "Velarifictorus micado": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Velarifictorus micado"
+ },
+ "Vernia verna": {
+  "kind": "wingspan",
+  "size_mm": [
+   27.0,
+   39.0
+  ],
+  "title": "Vernia verna"
+ },
+ "Verrucosa arenata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Verrucosa arenata"
+ },
  "Vespa crabro": {
   "kind": "length",
   "size_mm": [
@@ -7611,6 +12839,11 @@
   ],
   "title": "Asian hornet"
  },
+ "Vespula alascensis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Vespula alascensis"
+ },
  "Vespula germanica": {
   "kind": "length",
   "size_mm": [
@@ -7618,6 +12851,24 @@
    13.0
   ],
   "title": "Vespula germanica"
+ },
+ "Vespula maculifrons": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Eastern yellowjacket"
+ },
+ "Vespula pensylvanica": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Vespula pensylvanica"
+ },
+ "Vespula squamosa": {
+  "kind": "length",
+  "size_mm": [
+   13.0,
+   13.0
+  ],
+  "title": "Vespula squamosa"
  },
  "Vespula vulgaris": {
   "kind": null,
@@ -7628,6 +12879,19 @@
   "kind": null,
   "size_mm": null,
   "title": "Vibidia duodecimguttata"
+ },
+ "Villa lateralis": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Villa lateralis"
+ },
+ "Virbia aurantiaca": {
+  "kind": "length",
+  "size_mm": [
+   10.0,
+   10.0
+  ],
+  "title": "Virbia aurantiaca"
  },
  "Volucella bombylans": {
   "kind": null,
@@ -7691,6 +12955,11 @@
   ],
   "title": "Garden carpet"
  },
+ "Xanthorhoe lacustrata": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Xanthorhoe lacustrata"
+ },
  "Xanthorhoe montanata": {
   "kind": "wingspan",
   "size_mm": [
@@ -7703,6 +12972,14 @@
   "kind": null,
   "size_mm": null,
   "title": "Xanthorhoe spadicearia"
+ },
+ "Xenox tigrinus": {
+  "kind": "length",
+  "size_mm": [
+   12.0,
+   19.0
+  ],
+  "title": "Tiger bee fly"
  },
  "Xestia baja": {
   "kind": "wingspan",
@@ -7719,6 +12996,11 @@
    45.0
   ],
   "title": "Setaceous Hebrew character"
+ },
+ "Xestia smithii": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Xestia smithii"
  },
  "Xestia triangulum": {
   "kind": "wingspan",
@@ -7744,10 +13026,44 @@
   ],
   "title": "Xylocampa areola"
  },
+ "Xylocopa micans": {
+  "kind": "length",
+  "size_mm": [
+   19.0,
+   19.0
+  ],
+  "title": "Xylocopa micans"
+ },
+ "Xylocopa sonorina": {
+  "kind": "length",
+  "size_mm": [
+   25.0,
+   25.0
+  ],
+  "title": "Xylocopa sonorina"
+ },
+ "Xylocopa tabaniformis": {
+  "kind": "length",
+  "size_mm": [
+   12.0,
+   18.0
+  ],
+  "title": "Xylocopa tabaniformis"
+ },
  "Xylocopa violacea": {
   "kind": null,
   "size_mm": null,
   "title": "Xylocopa violacea"
+ },
+ "Xylocopa virginica": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Eastern carpenter bee"
+ },
+ "Xylophanes tersa": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Xylophanes tersa"
  },
  "Xylota segnis": {
   "kind": "length",
@@ -7781,6 +13097,40 @@
   ],
   "title": "Bird-cherry ermine"
  },
+ "Zale lunata": {
+  "kind": "wingspan",
+  "size_mm": [
+   40.0,
+   55.0
+  ],
+  "title": "Zale lunata"
+ },
+ "Zanclognatha jacchusalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   28.0,
+   31.0
+  ],
+  "title": "Zanclognatha jacchusalis"
+ },
+ "Zanclognatha pedipilalis": {
+  "kind": "wingspan",
+  "size_mm": [
+   24.0,
+   30.0
+  ],
+  "title": "Zanclognatha pedipilalis"
+ },
+ "Zelus longipes": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Zelus longipes"
+ },
+ "Zelus luridus": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Zelus luridus"
+ },
  "Zelus renardii": {
   "kind": "length",
   "size_mm": [
@@ -7788,6 +13138,19 @@
    14.2
   ],
   "title": "Zelus renardii"
+ },
+ "Zelus tetracanthus": {
+  "kind": "length",
+  "size_mm": [
+   10.0,
+   16.0
+  ],
+  "title": "Zelus tetracanthus"
+ },
+ "Zerene cesonia": {
+  "kind": null,
+  "size_mm": null,
+  "title": "Zerene cesonia"
  },
  "Zerynthia polyxena": {
   "kind": "wingspan",

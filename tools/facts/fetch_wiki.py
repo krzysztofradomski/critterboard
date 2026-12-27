@@ -8,12 +8,13 @@ Run: python3 tools/facts/fetch_wiki.py
 import json, pathlib, re, time, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-latins = sorted({b["latin"] for b in json.load(open(ROOT / "packs/eu-ce.json"))["bugs"]})
+known = json.load(open(ROOT / "tools/facts/wiki_en.json"))  # delete the file to fetch every species again
+latins = sorted({b["latin"] for p in (ROOT / "packs").glob("*.json") if p.name != "manifest.json" for b in json.load(open(p))["bugs"]} - known.keys())
 API = "https://en.wikipedia.org/w/api.php"
 
 def get(params):
     url = API + "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"User-Agent": "critterboard-facts/1.0 (hello@critterboard.app)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "species-facts-script/1.0"})
     for attempt in range(4):
         try:
             return json.load(urllib.request.urlopen(req, timeout=60))
@@ -78,5 +79,5 @@ with ThreadPoolExecutor(6) as ex:
     for latin, (size, kind) in ex.map(full_text_size, todo):
         if size:
             out[latin]["size_mm"], out[latin]["kind"] = size, kind
-json.dump(out, open(ROOT / "tools/facts/wiki_en.json", "w"), ensure_ascii=False, indent=1, sort_keys=True)
+json.dump(known | out, open(ROOT / "tools/facts/wiki_en.json", "w"), ensure_ascii=False, indent=1, sort_keys=True)
 print("pages", len(out), "with size", sum(1 for v in out.values() if v["size_mm"]))

@@ -36,6 +36,24 @@ training/vision/stream_photos.sh
     --pack packs/eu-ce.json --version 3 --model-url <url>
 ```
 
+## Results — nh-2k-v1 (Dec 2026)
+
+In the app since pack `eu-ce` v26 and `na` v6 (model v8): [`results/nh-2k-v1/MODEL_CARD.md`](results/nh-2k-v1/MODEL_CARD.md). v7 fine-tuned for 2 epochs with 959 more classes, mostly North American, and a "No animal" class.
+
+- With the region's prior: 81.2% top-1 on Europe's species, 76.6% on North America's.
+- Without it, 78.5% on v7's species (v7: 81.7%).
+
+```bash
+OLD=results/field-v7/species.csv DATA=$DATA ./stream_garden.sh                 # observations in Europe and North America
+python select_garden.py --data $DATA --old results/field-v7/species.csv        # the new classes
+# then stream_commercial_photos.sh, select_commercial.py, download.py, fetch_backgrounds.py, merge_garden.py
+python train.py --data $DATA/merged --init runs/v7/best.pth --init-labels runs/v7/labels.csv \
+    --backgrounds $DATA/merged/images/train/0 --field-p 0.5 --epochs 2 --start-size 256 --size 256 --lr 1e-4 --device mps ...
+python eval_garden.py --data $DATA/merged --ckpt runs/nh-2k-v1/best.pth ...    # every number in the model card
+python export.py ... --size 256 --int8-dynamic --pack-region europe --regions $DATA/regions.csv   # one file per region pack
+python backup_r2.py upload <bucket> <archive> <folder> <paths>                 # photos and checkpoints to private storage
+```
+
 ## Results — eu-1k-field-v7 (Oct 2026)
 
 In the app since pack `eu-ce` v14 (model v7), as dynamic int8 (23.8 MB) since v17: [`results/field-v7/MODEL_CARD.md`](results/field-v7/MODEL_CARD.md). It is household-v3 fine-tuned for 2 epochs on its own photos, half of them turned into **field shots** (`field_aug.py`: pasted small onto CC0 plant backgrounds, degraded like the app's phone crops).
@@ -134,4 +152,4 @@ That is why mobile-style depthwise convnets are the slow option to *train* here.
 
 ## Publishing on Hugging Face
 
-`huggingface/build.py` turns the field-v7 checkpoint into an upload folder (`huggingface/out/`, git-ignored): `timm` weights and config, the shipped `.pte`, labels, licence and photo credits. It then checks that the `timm` weights and the `.pte` give the same scores. It uploads nothing. Published as [radomski-dev/critterboard-european-insects](https://huggingface.co/radomski-dev/critterboard-european-insects); after changing anything, rebuild and run `hf upload radomski-dev/critterboard-european-insects training/vision/huggingface/out .`. The model page's text is `huggingface/README.md`. The app still downloads its model from this repository.
+`huggingface/build.py` turns the nh-2k-v1 checkpoint into an upload folder (`huggingface/out/`, git-ignored): `timm` weights and config, the shipped `.pte`, labels, licence and photo credits. It then checks that the `timm` weights and the `.pte` give the same scores. It uploads nothing. Published as [radomski-dev/critterboard-northern-hemisphere](https://huggingface.co/radomski-dev/critterboard-northern-hemisphere); after changing anything, rebuild and run `hf upload radomski-dev/critterboard-northern-hemisphere training/vision/huggingface/out .`. The Europe-only v7 stays at [radomski-dev/critterboard-european-insects](https://huggingface.co/radomski-dev/critterboard-european-insects). The model page's text is `huggingface/README.md`. The app still downloads its model from this repository.

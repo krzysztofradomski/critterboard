@@ -1,0 +1,8 @@
+{
+ "pte": "model_int8dyn.pte",
+ "mb": 24.2,
+ "test_top1": 0.752,
+ "test_top3": 0.8826666666666667,
+ "host_ms_per_image": 67.1,
+ "temperature": 1.0
+}
