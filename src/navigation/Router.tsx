@@ -1,6 +1,6 @@
 import type React from "react";
 import { memo, useEffect, useState } from "react";
-import { Keyboard, StyleSheet, View } from "react-native";
+import { BackHandler, Keyboard, StyleSheet, View } from "react-native";
 
 import { Screen } from "@/components/Screen";
 import type { RouteName } from "@/navigation/routes";
@@ -22,7 +22,7 @@ import { Result } from "@/screens/Result";
 import { Scan } from "@/screens/Scan";
 import { Settings } from "@/screens/Settings";
 import { Streak } from "@/screens/Streak";
-import { RouteContext, type StackEntry, useAppStore } from "@/store/useAppStore";
+import { handleSystemBack, RouteContext, type StackEntry, useAppStore } from "@/store/useAppStore";
 
 const REGISTRY: Record<RouteName, React.ComponentType> = {
 	onboarding: Onboarding,
@@ -89,6 +89,11 @@ export const Router = memo(function Router() {
 	// A hidden screen keeps its focused input, and with it the keyboard.
 	// biome-ignore lint/correctness/useExhaustiveDependencies: dismisses the keyboard whenever the top screen changes.
 	useEffect(() => Keyboard.dismiss(), [top.name]);
+
+	useEffect(() => {
+		const sub = BackHandler.addEventListener("hardwareBackPress", handleSystemBack);
+		return () => sub.remove();
+	}, []);
 
 	if (loadFailed) return <LoadFailed />;
 	if (!hydrated) return null;

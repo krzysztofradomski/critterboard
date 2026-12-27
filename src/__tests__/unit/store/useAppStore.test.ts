@@ -7,7 +7,7 @@ vi.mock("zustand/middleware", async (importOriginal) => {
 });
 
 import type { QuestClaim } from "@/lib/quests";
-import { createCoalescedWriter, pruneActivity, useAppStore } from "@/store/useAppStore";
+import { createCoalescedWriter, handleSystemBack, pruneActivity, useAppStore } from "@/store/useAppStore";
 
 const BASE_STATE = {
 	stack: [{ name: "home" as const, params: undefined }],
@@ -52,6 +52,13 @@ describe("go / back (U-ST-01 – U-ST-03)", () => {
 		const stack = useAppStore.getState().stack;
 		expect(stack.length).toBe(2);
 		expect(stack[stack.length - 1]!.name).toBe("result");
+	});
+
+	it("the phone's back button goes back in the app, and leaves it from the first screen", () => {
+		useAppStore.getState().go("result", { id: "hcat" });
+		expect(handleSystemBack()).toBe(true);
+		expect(useAppStore.getState().stack.map((e) => e.name)).toEqual(["home"]);
+		expect(handleSystemBack()).toBe(false); // not handled: Android closes the app
 	});
 
 	it("going to a main tab resets stack to [home, tab]", () => {

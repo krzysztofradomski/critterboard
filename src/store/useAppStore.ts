@@ -1163,6 +1163,14 @@ export function storeLoaded(): Promise<void> {
  */
 export const RouteContext = createContext<StackEntry | null>(null);
 
+/** Android's back button: one screen back. False on the first screen, where the system leaves the app. */
+export function handleSystemBack(): boolean {
+	const { stack, back } = useAppStore.getState();
+	if (stack.length < 2) return false;
+	back();
+	return true;
+}
+
 /** Is the player still on the screen this entry was opened for? Asked before a delayed navigation. */
 export function isOnTop(entry: StackEntry | undefined): boolean {
 	const { stack } = useAppStore.getState();
