@@ -24,6 +24,7 @@ import { BUGS, findBug } from "@/data/bugs";
 import { factTiles, orderKey } from "@/data/speciesFacts";
 import { useBugName, useT } from "@/i18n/helpers";
 import { haptics } from "@/lib/haptics";
+import { photoFileUri } from "@/lib/photos";
 import { resultAction } from "@/lib/resultAction";
 import { latestPhotoFor } from "@/lib/streak";
 import { useAddCatch } from "@/lib/useAddCatch";
@@ -85,9 +86,9 @@ export function Result() {
 	const share = () => {
 		const message = t("result.shareText", { name: localizedName, latin: bug.latin, emoji: bug.emoji });
 		// iOS shares the photo with the text; Android's share sheet takes text only.
-		void Share.share(Platform.OS === "ios" && shownPhoto ? { message, url: shownPhoto } : { message }).catch(
-			() => undefined,
-		);
+		void Share.share(
+			Platform.OS === "ios" && shownPhoto ? { message, url: photoFileUri(shownPhoto) } : { message },
+		).catch(() => undefined);
 	};
 
 	const snarkLine = bug.rarity === "legendary" ? P.lines.legendary(localizedName) : P.lines.common(localizedName);
