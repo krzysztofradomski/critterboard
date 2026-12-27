@@ -485,9 +485,6 @@ async function handleSyncProfile(userId: string, request: Request, env: Env): Pr
 	// hiding has to work whatever the name.
 	const name = typeof snap.displayName === "string" ? snap.displayName.trim() : "";
 	const nameOk = name.length > 0 && name.length <= NAME_MAX && !isOffensiveName(name);
-	const before = await env.DB.prepare("SELECT leaderboard_visible FROM users WHERE id = ?")
-		.bind(userId)
-		.first<Pick<UserRow, "leaderboard_visible">>();
 	await env.DB.prepare(
 		`UPDATE users
      SET display_name = COALESCE(?, display_name), avatar_emoji = ?, country = ?, leaderboard_visible = ?
@@ -497,10 +494,6 @@ async function handleSyncProfile(userId: string, request: Request, env: Env): Pr
 		.run();
 	// Name, visibility and country are all in the cached boards: a user who hides must drop off now, not in 5 min.
 	await invalidateLeaderboards(env);
-	// Only on the change: the profile syncs often. The hide itself is already saved, so a failure here doesn't undo it.
-	if (before?.leaderboard_visible === 1 && !snap.leaderboardVisible) {
-		await purgeFromFeeds(userId, env).catch(() => console.warn("[feeds] purge failed"));
-	}
 	return nameOk ? noContent() : json({ error: "display_name_not_allowed" }, 422);
 }
 
@@ -631,11 +624,11 @@ async function handleNearbySightings(userId: string, url: URL, env: Env): Promis
 	});
 }
 
-/**
- * Feed events naming this user sit in their followers' inboxes (catches) and in the inboxes of
- * the people they followed ("followed you"): scrub both.
- */
-async function purgeFromFeeds(userId: string, env: Env): Promise<void> {
+async function handleDeleteAccount(userId: string, env: Env): Promise<Response> {
+	// Shared training photos go too (R2 objects and their rows).
+	await deleteUserContributions(userId, env);
+	// Feed events naming this user sit in their followers' inboxes (catches) and in the inboxes of
+	// the people they followed ("followed you"): scrub both first, while we still know who they are.
 	const linked = await env.DB.prepare(
 		"SELECT follower_id AS id FROM follows WHERE followee_id = ? UNION SELECT followee_id FROM follows WHERE follower_id = ?",
 	)
@@ -650,12 +643,6 @@ async function purgeFromFeeds(userId: string, env: Env): Promise<void> {
 			}),
 		),
 	);
-}
-
-async function handleDeleteAccount(userId: string, env: Env): Promise<Response> {
-	// Shared training photos go too (R2 objects and their rows).
-	await deleteUserContributions(userId, env);
-	await purgeFromFeeds(userId, env); // while we still know who they are
 	await env.FEED_INBOX.get(env.FEED_INBOX.idFromName(userId)).fetch("https://inbox/clear", { method: "POST" });
 
 	await env.DB.batch([
@@ -858,7 +845,23 @@ async function handleFeed(userId: string, url: URL, env: Env): Promise<Response>
 	if (limitStr) params.set("limit", limitStr);
 
 	const stub = env.FEED_INBOX.get(env.FEED_INBOX.idFromName(userId));
-	return stub.fetch(`https://inbox/read?${params}`);
+	const res = await stub.fetch(`https://inbox/read?${params}`);
+	if (!res.ok) return res;
+	const page = (await res.json()) as FeedPage;
+
+	// Catches of players who have hidden or deleted themselves since stay out. The cursor counts
+	// inbox entries, so a page may be shorter than asked. A failed lookup throws: no unfiltered page.
+	const actors = [...new Set(page.events.filter((e) => e.kind === "catch").map((e) => e.actor.userId))];
+	if (actors.length > 0) {
+		const rows = await env.DB.prepare(
+			`SELECT id FROM users WHERE leaderboard_visible = 1 AND id IN (${actors.map(() => "?").join(", ")})`,
+		)
+			.bind(...actors)
+			.all<Pick<UserRow, "id">>();
+		const visible = new Set(rows.results.map((r) => r.id));
+		page.events = page.events.filter((e) => e.kind !== "catch" || visible.has(e.actor.userId));
+	}
+	return json(page);
 }
 
 async function handleFollow(callerId: string, targetId: string, env: Env): Promise<Response> {

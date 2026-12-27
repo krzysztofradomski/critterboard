@@ -171,7 +171,7 @@ What the Worker enforces, whatever a client sends. `worker/smoke.mjs` (`cd worke
 
 - **Hidden by default.** A first login creates the user with `leaderboard_visible = 0`; only the app's profile sync (the user's own switch) makes them visible.
 - **Shared boards hold visible users only.** Global and weekly are one KV snapshot each (`board:global`, `board:weekly`) served to every caller, so a hidden caller is never written into them. The cron rebuilds them every 5 minutes; a catch, a profile change or a deletion drops them so the next read rebuilds. Hidden users see themselves only on the per-caller friends board.
-- **Feeds**: a catch reaches followers only while the player is visible. Hiding also takes their earlier events out of other players' feeds.
+- **Feeds**: a catch reaches followers only while the player is visible. Their earlier catches are left out whenever a feed is read while they are hidden, so a page can be shorter than its `limit`.
 - **Suggestions** list visible users only, with no `reason` (popularity isn't one the app can name).
 - **Profile fields are bounded** (name 32, emoji 16, region 64 characters; visibility must be a boolean). A rejected name (empty, too long, blocked word) keeps the old one and answers `422`, but visibility and region still apply, so hiding always works.
 - **Catches**: well-formed species id, a time between 2020 and a day ahead, coordinates only as a valid pair. Same check for single and batch uploads.
