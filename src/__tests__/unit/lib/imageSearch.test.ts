@@ -24,8 +24,9 @@ describe("image search results handoff", () => {
 });
 
 describe("Google upload route", () => {
-	it("uses the results-producing upload route for native iOS requests as well as browsers", () => {
-		expect(imageSearchUploadUrl("google", "pl")).toBe("https://lens.google.com/upload?hl=pl");
+	// Browsers can lose the POST to a cookie redirect on /v3/upload (docs/modules/species-facts.md).
+	it("uses /v3/upload from the app and /upload from a browser form", () => {
+		expect(imageSearchUploadUrl("google", "pl")).toBe("https://lens.google.com/v3/upload?hl=pl");
 		expect(imageSearchUploadUrl("google", "en", "browser")).toBe("https://lens.google.com/upload?hl=en");
 	});
 });
