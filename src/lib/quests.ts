@@ -69,12 +69,18 @@ export function claimsFromMaps(completedAt: Record<string, number>, claimedAt: R
 	return Object.entries({ ...completedAt, ...claimedAt }).map(([id, at]) => ({ id, at }));
 }
 
-/** Union of two claim lists: `a` wins when both claimed the same quest in the same period. */
+/** `a` plus the claims in `b` for quests and periods not claimed yet, each counted once. */
 export function mergeClaims(a: ReadonlyArray<QuestClaim>, b: ReadonlyArray<QuestClaim>): QuestClaim[] {
 	const period = (c: QuestClaim) => {
 		const kind = QUESTS.find((q) => q.id === c.id)?.kind ?? "daily";
 		return `${c.id}:${periodStart(kind, c.at)}`;
 	};
 	const seen = new Set(a.map(period));
-	return [...a, ...b.filter((c) => !seen.has(period(c)))];
+	const added = b.filter((c) => {
+		const p = period(c);
+		if (seen.has(p)) return false;
+		seen.add(p);
+		return true;
+	});
+	return [...a, ...added];
 }

@@ -130,5 +130,6 @@ describe("quest claims", () => {
 		const evening = { id: "q2", at: at("2026-07-15T20:00") };
 		const nextDay = { id: "q2", at: at("2026-07-16T08:00") };
 		expect(mergeClaims([morning], [evening, nextDay])).toEqual([morning, nextDay]);
+		expect(mergeClaims([], [morning, evening, nextDay])).toEqual([morning, nextDay]);
 	});
 });
