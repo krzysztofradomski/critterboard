@@ -27,6 +27,7 @@ import timm
 import torch
 import torch.nn as nn
 from PIL import Image
+from timm.layers import resample_abs_pos_embed
 from torch.utils.data import DataLoader, Dataset
 from torchvision import transforms as T
 
@@ -80,11 +81,30 @@ def copy_head_rows(new_w, new_b, old_w, old_b, pairs):
         new_b[new_i] = old_b[old_i]
 
 
+def fit_positions(state, model):
+    """A ViT checkpoint knows one photo size. Resample its position grid to the model's, the same maths timm's
+    dynamic_img_size uses at run time."""
+    if "pos_embed" in state and state["pos_embed"].shape != model.pos_embed.shape:
+        state["pos_embed"] = resample_abs_pos_embed(state["pos_embed"], new_size=model.patch_embed.grid_size,
+                                                    num_prefix_tokens=model.num_prefix_tokens)
+    return state
+
+
+def save_classes(out: Path, species):
+    """species.csv next to the checkpoint: its class order. A run can't go on with another one."""
+    if (out / "species.csv").exists() and [r["taxon_id"] for r in load_species(out)] != [r["taxon_id"] for r in species]:
+        raise SystemExit(f"{out} was trained on other classes, or in another order: use a new --out")
+    with (out / "species.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(species[0]))
+        w.writeheader()
+        w.writerows(species)
+
+
 def warm_start(model, ckpt: Path, labels_csv: Path, new_latin):
     """Load every weight from a previous checkpoint except the classifier, then copy
     the old classifier rows into the new one by Latin name. New species keep their
     fresh initialisation. Returns (carried-over count, new-species count)."""
-    state = torch.load(ckpt, map_location="cpu", weights_only=True)
+    state = fit_positions(torch.load(ckpt, map_location="cpu", weights_only=True), model)
     cls = model.pretrained_cfg.get("classifier", "head")
     old_w, old_b = state.pop(f"{cls}.weight"), state.pop(f"{cls}.bias")
     missing, unexpected = model.load_state_dict(state, strict=False)
@@ -96,6 +116,27 @@ def warm_start(model, ckpt: Path, labels_csv: Path, new_latin):
     head = model.get_classifier()
     copy_head_rows(head.weight, head.bias, old_w, old_b, pairs)
     return len(pairs), len(new_latin) - len(pairs)
+
+
+def teacher_items(data: Path, species):
+    """Photos of species without a class, by group (images/teach/family-Carabidae): [(path, n + group)], and
+    each group's target, shared equally among its classes. See select_others.py."""
+    names = {"genus": [s["latin"].split()[0] for s in species], "family": [s["family"] for s in species],
+             "order": [s["order"] for s in species]}
+    items, shares = [], []
+    root = data / "images" / "teach"
+    for d in sorted(root.iterdir()) if root.exists() else ():
+        level, name = d.name.split("-", 1)
+        member = torch.tensor([n == name for n in names[level]]).float()
+        assert member.sum() >= 3, f"{d.name} has too few classes to teach a group"
+        items += [(p, len(species) + len(shares)) for p in sorted(d.glob("*.jpg"))]
+        shares.append(member / member.sum())
+    return items, torch.stack(shares) if shares else torch.zeros(0, len(species))
+
+
+def soft_targets(shares):
+    """Row y is the target for label y: one class, or a teacher group's share of several."""
+    return torch.cat([torch.eye(shares.shape[1]), shares])
 
 
 class Photos(Dataset):
@@ -168,7 +209,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("--arch", required=True)
-    ap.add_argument("--weights", type=Path, required=True)
+    ap.add_argument("--weights", type=Path, help="ImageNet weights to start from; not needed with --init")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--epochs", type=int, default=12)
     ap.add_argument("--size", type=int, default=224)
@@ -185,6 +226,9 @@ def main():
     ap.add_argument("--backgrounds", type=Path,
                     help="folder of background .jpg for field shots (fetch_backgrounds.py: backgrounds/train)")
     ap.add_argument("--field-p", type=float, default=0.0, help="share of training photos made into field shots")
+    ap.add_argument("--label-smoothing", type=float, default=0.1)
+    ap.add_argument("--teachers", action="store_true",
+                    help="also train on species without a class, as members of their group (select_others.py)")
     ap.add_argument("--ckpt-every", type=int, default=400,
                     help="save a resumable checkpoint (out/last.pth) every N steps")
     ap.add_argument("--init", type=Path,
@@ -195,6 +239,8 @@ def main():
     args = ap.parse_args()
     if bool(args.init) != bool(args.init_labels):
         ap.error("--init and --init-labels go together")
+    if not (args.weights or args.init):
+        ap.error("give --weights or --init to start from")
 
     torch.set_num_threads(args.threads)
     torch.manual_seed(0)
@@ -203,15 +249,16 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
 
     species = load_species(args.data)
+    save_classes(args.out, species)
     n_cls = len(species)
 
     # timm's loader handles .pth and ViT .npz files and replaces the classifier.
-    extra = {"dynamic_img_size": True} if args.arch.startswith("vit_") else {}
+    extra = {"img_size": args.size, "dynamic_img_size": True} if args.arch.startswith("vit_") else {}
     model = timm.create_model(
-        args.arch, pretrained=True, num_classes=n_cls,
-        pretrained_cfg_overlay=dict(file=str(args.weights)), drop_path_rate=args.drop_path, **extra,
+        args.arch, pretrained=bool(args.weights), num_classes=n_cls,
+        pretrained_cfg_overlay=dict(file=str(args.weights)) if args.weights else None, drop_path_rate=args.drop_path, **extra,
     )
-    # --weights still builds the model (and is the fallback base). Don't pass a previous
+    # --init replaces everything but the classifier, whatever --weights was. Don't pass a previous
     # 1,000-class run as --weights: with the same class count timm keeps its head as is,
     # and the rows would point at the wrong species. Use --init for that.
     if args.init and not (args.out / "last.pth").exists():
@@ -231,9 +278,12 @@ def main():
     ]
     opt = torch.optim.AdamW(params, weight_decay=args.wd)
     base_lrs = [g["lr"] for g in opt.param_groups]
-    loss_fn = nn.CrossEntropyLoss(label_smoothing=0.1)
+    loss_fn = nn.CrossEntropyLoss(label_smoothing=args.label_smoothing)
+    teachers, shares = teacher_items(args.data, species) if args.teachers else ([], None)
+    targets = soft_targets(shares).to(device) if teachers else None
 
-    n_train = len(Photos(args.data, "train", species, None, args.max_per_class))
+    n_train = len(Photos(args.data, "train", species, None, args.max_per_class)) + len(teachers)
+    print(f"{n_train} training photos, {len(teachers)} of them teachers", flush=True)
     steps_per_epoch = n_train // args.batch
     total_steps = args.epochs * steps_per_epoch
     warmup = steps_per_epoch // 2
@@ -264,12 +314,13 @@ def main():
         frac = min(1.0, epoch / max(1, math.ceil(args.epochs * 2 / 3) - 1))
         size = int(round((args.start_size + frac * (args.size - args.start_size)) / 32) * 32)
         train = Photos(args.data, "train", species, train_tf(size, bgs, args.field_p), args.max_per_class)
+        train.items += teachers
         # Deterministic per-epoch order so a resumed epoch skips exactly the
         # batches it already trained on.
         order = torch.randperm(len(train), generator=torch.Generator().manual_seed(1000 + epoch))
         skip = start_step if epoch == start_epoch else 0
         loader = DataLoader(train, batch_size=args.batch, sampler=order[skip * args.batch:].tolist(),
-                            drop_last=True, num_workers=args.workers)
+                            drop_last=True, num_workers=args.workers, pin_memory=device.type == "cuda")
 
         model.train()
         t0, seen, loss_sum = time.time(), 0, 0.0
@@ -285,7 +336,7 @@ def main():
 
             x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)
             with autocast(device):
-                loss = loss_fn(model(x.contiguous(memory_format=torch.channels_last)), y)
+                loss = loss_fn(model(x.contiguous(memory_format=torch.channels_last)), y if targets is None else targets[y])
             opt.zero_grad(set_to_none=True)
             loss.backward()
             opt.step()

@@ -58,6 +58,13 @@ def tile_rects(img, area):
             for i in range(n) for j in range(n)]
 
 
+def second_look_rects(rect):
+    """Being tested, not in the app: the corners and the middle of a tile, at half its size."""
+    x, y, w, h = rect
+    s, far = jsround(w / 2), w - jsround(w / 2)
+    return [(x, y, s, s), (x + far, y, s, s), (x, y + far, s, s), (x + far, y + far, s, s), (x + far // 2, y + far // 2, s, s)]
+
+
 def combine_scores(groups):
     """As scanCrops.ts combineScores: each group's most confident crop, averaged weighted by its top score."""
     best = [max(g, key=lambda p: p.max()) for g in groups if len(g)]

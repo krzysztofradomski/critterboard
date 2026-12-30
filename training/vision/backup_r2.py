@@ -6,8 +6,11 @@
 Links are followed, so the archive holds real photos. It is one tar stream cut into parts (wrangler takes at most
 300 MiB per object). Every part is read back and its hash compared. An interrupted upload goes on where it stopped,
 as long as the files have not changed. `<archive>/parts.json` is written last: without it the backup is incomplete.
+
+With REMOTE="ssh -p PORT root@HOST" the folder is on that machine. The photos stream through this one, 250 MB at a
+time, so the Cloudflare login never leaves it.
 """
-import hashlib, json, os, pathlib, subprocess, sys, tempfile
+import hashlib, json, os, pathlib, shlex, subprocess, sys, tempfile
 
 PART = 250 * 1024 * 1024
 WRANGLER = os.environ.get("WRANGLER", "npx wrangler").split()
@@ -52,17 +55,36 @@ def tar_names(folder, paths):
             yield from (os.path.relpath(os.path.join(d, f), folder) for f in sorted(files) if f != ".DS_Store")
 
 
+def remote_tar(remote, folder, paths, gz):
+    """As tar_names and tar, but over there. The list goes first: sent along with the tar it could block both ends."""
+    def run(command, **kw):
+        return subprocess.run([*remote, command], stdout=subprocess.PIPE, check=True, text=True, **kw).stdout
+
+    here = f"cd {shlex.quote(str(folder))}"
+    # Sorted here: a pipe over there would hide that find failed.
+    names = sorted(run(f"{here} && find -L {shlex.join(paths)} -type f ! -name .DS_Store").splitlines())
+    broken = run(f"{here} && find -L {shlex.join(paths)} -type l")
+    assert not broken, f"links to missing files: {broken[:500]}"
+    lst = run("mktemp").strip()
+    run(f"cat > {lst}", input="\n".join(names))
+    return names, subprocess.Popen([*remote, f"{here} && tar -c -h {'-z ' if gz else ''}-f - -T {lst}"], stdout=subprocess.PIPE)
+
+
 def upload(bucket, archive, folder, paths, state=None, put=put, get=get, size=PART):
     """`state` remembers the parts that are already up and checked."""
     state = state or pathlib.Path.home() / f".backup-{bucket}-{archive.replace('/', '-')}.json"
     done = json.loads(state.read_text()) if state.exists() else []
-    names = list(tar_names(folder, paths))
+    remote = shlex.split(os.environ.get("REMOTE", ""))
+    names = [] if remote else list(tar_names(folder, paths))
     with tempfile.NamedTemporaryFile("w") as lst:
         lst.write("\n".join(names))
         lst.flush()
         gz = ["-z", "--options", "gzip:!timestamp"] if archive.endswith("gz") else []
-        tar = subprocess.Popen(["tar", "-c", "-h", *gz, "-f", "-", "-C", str(folder), "-T", lst.name], stdout=subprocess.PIPE,
-                               env={**os.environ, "COPYFILE_DISABLE": "1"})
+        if remote:
+            names, tar = remote_tar(remote, folder, paths, bool(gz))
+        else:
+            tar = subprocess.Popen(["tar", "-c", "-h", *gz, "-f", "-", "-C", str(folder), "-T", lst.name], stdout=subprocess.PIPE,
+                                   env={**os.environ, "COPYFILE_DISABLE": "1"})
         for i, chunk in enumerate(parts(tar.stdout, size)):
             sha = hashlib.sha256(chunk).hexdigest()
             if i < len(done):
@@ -95,6 +117,6 @@ def restore(bucket, archive, folder, get=get):
 
 if __name__ == "__main__":
     cmd, bucket, archive, folder, *paths = sys.argv[1:]
-    folder = pathlib.Path(folder).expanduser()
+    folder = pathlib.Path(folder) if os.environ.get("REMOTE") else pathlib.Path(folder).expanduser()
     paths = [line for p in paths for line in (pathlib.Path(p[1:]).read_text().split("\n") if p[0] == "@" else [p]) if line]
     upload(bucket, archive, folder, paths) if cmd == "upload" else restore(bucket, archive, folder)

@@ -20,7 +20,7 @@ import torch
 from torch.utils.data import DataLoader
 
 from overlap_eval import trained_ids
-from train import Photos, eval_tf, load_species, pick_device
+from train import Photos, eval_tf, fit_positions, load_species, pick_device
 
 THRESHOLDS = (0.33, 0.5, 0.7, 0.9)
 
@@ -95,7 +95,7 @@ def main():
 
     device = pick_device()
     model = timm.create_model(args.arch, num_classes=len(species), dynamic_img_size=True)
-    model.load_state_dict(torch.load(args.ckpt, map_location="cpu", weights_only=True))
+    model.load_state_dict(fit_positions(torch.load(args.ckpt, map_location="cpu", weights_only=True), model))
     model.eval().to(device)
 
     earlier = trained_ids(args.credits)

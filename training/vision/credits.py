@@ -1,6 +1,7 @@
 """Photographer credits for a commercially licensed training set.
 
-CC-BY requires attribution. Writes credits.csv (one row per training photo
+CC-BY requires attribution. With --old, extra photos of the model's old classes are named too; photos of
+species without a class are listed as "teacher" or "unknown" (select_others.py). Writes credits.csv (one row per training photo
 actually downloaded) and prints a per-licence summary.
 
   python credits.py --data $DATA --out results/<run>/credits.csv
@@ -16,6 +17,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", type=Path, required=True, help="dir with observers.tsv and commercial/")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--old", type=Path, help="species.csv of the model being extended")
     args = ap.parse_args()
     com = args.data / "commercial"
 
@@ -31,7 +33,7 @@ def main():
         photo_id, _lic, observer, _taxon = line.rstrip("\n").split("\t")
         observer_of[photo_id] = observer
 
-    latin = {r["taxon_id"]: r["latin"] for r in csv.DictReader((com / "species.csv").open())}
+    latin = {r["taxon_id"]: r["latin"] for p in (args.old, com / "species.csv") if p for r in csv.DictReader(p.open())}
     licences, people = Counter(), set()
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with (com / "images" / "manifest.csv").open() as f, args.out.open("w", newline="") as g:
@@ -45,6 +47,16 @@ def main():
                         f"https://www.inaturalist.org/photos/{r['photo_id']}"])
             licences[r["license"]] += 1
             people.add(login)
+        for name, split in (("teachers.csv", "teacher"), ("unknown.csv", "unknown")):
+            for r in csv.DictReader((com / name).open()) if (com / name).exists() else ():
+                folder = f"teach/{r['group']}" if split == "teacher" else "test/unknown"
+                if not (com / "images" / folder / f"{r['photo_id']}.jpg").exists():
+                    continue
+                login, person = observers.get(r["observer"], ("", ""))
+                w.writerow([r["photo_id"], r["license"], person or login, login, r["latin"], split,
+                            f"https://www.inaturalist.org/photos/{r['photo_id']}"])
+                licences[r["license"]] += 1
+                people.add(login)
     print(f"{sum(licences.values()):,} photos by {len(people):,} photographers: {dict(licences)}")
 
 

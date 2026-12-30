@@ -5,10 +5,11 @@
 
 import csv
 
+import pytest
 import timm
 import torch
 
-from train import copy_head_rows, head_row_map, warm_start
+from train import copy_head_rows, head_row_map, load_species, save_classes, warm_start
 
 
 def test_row_map_matches_by_latin_name_regardless_of_order():
@@ -49,3 +50,26 @@ def test_warm_start_loads_body_and_maps_head(tmp_path):
     assert torch.equal(new.head.weight[2], old.head.weight[0])
     assert torch.equal(new.head.bias[2], old.head.bias[0])
     assert torch.equal(new.head.weight[1], fresh_row)
+
+
+def test_warm_start_from_a_checkpoint_for_another_photo_size(tmp_path):
+    arch = "vit_tiny_patch16_224"
+    old = timm.create_model(arch, num_classes=1, img_size=256).eval()
+    torch.save(old.state_dict(), tmp_path / "best.pth")
+    (tmp_path / "labels.csv").write_text("index,taxon_id,latin\n0,1,Apis mellifera\n")
+    new = timm.create_model(arch, num_classes=1, img_size=256, dynamic_img_size=True).eval()
+    warm_start(new, tmp_path / "best.pth", tmp_path / "labels.csv", ["Apis mellifera"])
+    x = torch.randn(1, 3, 256, 256)
+    assert torch.allclose(new(x), old(x), atol=1e-5)
+    small = timm.create_model(arch, num_classes=1, dynamic_img_size=True).eval()
+    warm_start(small, tmp_path / "best.pth", tmp_path / "labels.csv", ["Apis mellifera"])
+    assert small.pos_embed.shape[1] == 197
+
+
+def test_a_run_never_goes_on_with_another_class_order(tmp_path):
+    a, b = [{"taxon_id": "1", "latin": "a"}, {"taxon_id": "2", "latin": "b"}], [{"taxon_id": "2", "latin": "b"}, {"taxon_id": "1", "latin": "a"}]
+    save_classes(tmp_path, a)
+    save_classes(tmp_path, a)  # going on is fine
+    with pytest.raises(SystemExit):
+        save_classes(tmp_path, b)
+    assert [r["taxon_id"] for r in load_species(tmp_path)] == ["1", "2"]

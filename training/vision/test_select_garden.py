@@ -2,32 +2,39 @@
 
 import random
 
-from select_garden import choose_classes, class_of, sample, unknowns
-from splits import split_of_observer
+from select_garden import candidates, class_of, sample, taxon_of
 
 #          id: (ancestry, rank, name)
 TAXA = {
-    "1": ("48460", "class", "Insecta"),
-    "10": ("48460/1", "family", "Aphididae"),
-    "11": ("48460/1/10", "species", "Aphis fabae"),
-    "12": ("48460/1/10", "species", "Aphis nerii"),
-    "13": ("48460/1/10", "species", "Aphis rara"),
-    "20": ("48460/1", "species", "Danaus plexippus"),
-    "21": ("48460/1", "species", "Apis mellifera"),
-    "30": ("48460", "species", "Limax maximus"),
-    "31": ("48460", "species", "Littorina littorea"),
+    "47158": ("48460", "class", "Insecta"),
+    "2": ("48460", "class", "Gastropoda"),
+    "3": ("48460/2", "order", "Stylommatophora"),
+    "10": ("48460/47158", "family", "Aphididae"),
+    "12": ("48460/47158/10", "species", "Aphis nerii"),
+    "13": ("48460/47158/10", "species", "Aphis rara"),
+    "20": ("48460/47158", "species", "Danaus plexippus"),
+    "21": ("48460/47158", "species", "Apis mellifera"),
+    "22": ("48460/47158", "species", "Aglais io"),
+    "23": ("48460/47158", "genus", "Aglais"),
+    "30": ("48460/2/3", "species", "Limax maximus"),
+    "31": ("48460/2", "species", "Littorina littorea"),
 }
-NA = {"21": 900, "20": 800, "31": 700, "12": 600, "13": 5}
+EU = {"31": 900, "21": 800, "13": 700, "23": 600, "22": 500, "20": 5, "30": 4}
+NA = {"21": 900, "20": 800, "12": 700, "31": 600, "22": 5, "30": 1}
 
 
-def test_new_classes_are_top_north_american_arthropods_forced_species_and_groups():
-    new = choose_classes(NA, old={"11", "21"}, forced=["30"], groups=["10"], rankable=lambda t: t not in {"30", "31"}, top=3)
-    # 21 is old but still uses up a rank; the marine snail never ranks; nothing appears twice.
-    assert new == ["30", "10", "20", "12"]
+def test_candidates_are_the_most_seen_species_the_model_lacks_on_each_continent():
+    got = candidates(EU, NA, old={"21", "10"}, by_id=TAXA, groups={"10"}, n_eu=1, n_na=1, n_snails=5)
+    # Bees are known, aphids belong to a group, "Aglais" is no species, periwinkles live in the sea.
+    assert got == ["22", "20", "30"]
+
+
+def test_candidates_seen_on_both_continents_appear_once():
+    assert candidates(EU, NA, old={"21", "10"}, by_id=TAXA, groups={"10"}, n_eu=5, n_na=5, n_snails=0) == ["22", "20"]
 
 
 def test_observation_goes_to_its_species_class_before_its_group():
-    classes, groups = {"11", "12", "10", "20"}, {"10"}
+    classes, groups = {"12", "10", "20"}, {"10"}
     assert class_of("12", TAXA, classes, groups) == "12"  # own class
     assert class_of("13", TAXA, classes, groups) == "10"  # rolled up
     assert class_of("10", TAXA, classes, groups) == "10"  # identified to family only
@@ -35,26 +42,27 @@ def test_observation_goes_to_its_species_class_before_its_group():
 
 
 def test_nested_groups_use_the_nearest_one():
-    taxa = {**TAXA, "14": ("48460/1/10", "genus", "Aphis"), "15": ("48460/1/10/14", "species", "Aphis x")}
+    taxa = {**TAXA, "14": ("48460/47158/10", "genus", "Aphis"), "15": ("48460/47158/10/14", "species", "Aphis x")}
     assert class_of("15", taxa, {"10", "14"}, {"10", "14"}) == "14"
 
 
+def test_species_without_a_class_keep_their_own_name():
+    assert taxon_of("22", TAXA, {"20"}, set()) == "22"
+    assert taxon_of("23", TAXA, {"20"}, set()) is None  # only a genus: it can't be a test or a teacher
+
+
+def row(uuid, taxon, region="N"):
+    return (uuid, "o", taxon, "research", region, "52.2", "21.0", "7")
+
+
 def test_sample_keeps_small_classes_whole_and_thins_large_ones():
-    rows = [(f"s{i}", "o", "20", "research", "N") for i in range(50)] + \
-           [(f"b{i}", "o", "12", "research", "N") for i in range(5000)]
-    kept = list(sample(rows, {"20": "20", "12": "12"}, {"20": 50, "12": 5000}, 500, set(), random.Random(0)))
+    rows = [row(f"s{i}", "20") for i in range(50)] + [row(f"b{i}", "12") for i in range(5000)]
+    kept = list(sample(rows, {"20": "20", "12": "12"}, {"20": 50, "12": 5000}, lambda c: 500, set(), random.Random(0)))
     assert sum(r[2] == "20" for r in kept) == 50
     assert 400 < sum(r[2] == "12" for r in kept) < 600
 
 
-def test_observations_outside_both_regions_count_for_groups_only():
-    rows = [("a", "o", "13", "research", "O"), ("b", "o", "20", "research", "O")]
-    kept = list(sample(rows, {"13": "10", "20": "20"}, {"10": 1, "20": 1}, 9, {"10"}, random.Random(0)))
-    assert [r[0] for r in kept] == ["a"]
-
-
-def test_unknowns_are_confirmed_photos_of_unlisted_species_by_test_photographers():
-    who = {split_of_observer(str(i), 0, 0.10, 0.065): str(i) for i in range(200)}
-    rows = [("a", who["test"], "13", "research", "N"), ("b", who["train"], "13", "research", "N"),
-            ("c", who["test"], "13", "needs_id", "N"), ("d", who["test"], "20", "research", "N")]
-    assert list(unknowns(rows, {"20": "20"}, 1.0, random.Random(0))) == [("a", who["test"], "unknown", "research")]
+def test_observations_outside_both_continents_count_for_groups_only():
+    rows = [row("a", "13", "O"), row("b", "20", "O")]
+    kept = list(sample(rows, {"13": "10", "20": "20"}, {"10": 1, "20": 1}, lambda c: 9, {"10"}, random.Random(0)))
+    assert kept == [("a", "o", "10", "research")]

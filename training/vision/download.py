@@ -3,19 +3,23 @@
 Reads sampled.tsv + photos.tsv (or a run's credits.csv.gz with --credits), fetches `photos/<id>/medium.<ext>` (≤500 px),
 resizes so the short side is 256 px and writes
   images/<split>/<taxon_id>/<photo_id>.jpg
-plus images/manifest.csv (photo_id, taxon_id, split, license) for attribution. "unknown" test photos
-go to images/test/unknown and stay out of the manifest: nothing trains on them.
+plus images/manifest.csv (photo_id, taxon_id, split, license) for attribution. Photos of species without
+a class (select_others.py) go to images/test/unknown and images/teach/<group> and stay out of the manifest.
+Run it again to fetch what failed: photos already there are skipped.
 
 Usage:
   python download.py --data /path/to/vdata --threads 48
   python download.py --data /path/to/vdata --credits results/household-v3/credits.csv.gz --short-side 224
     (rebuilds that run's exact photo list and split; needs the run's species.csv in --data)
+  python download.py --data $DATA --list $DATA/eval.csv --version large --out $DATA/eval --short-side 768
+    (any csv with a photo_id column, all into one folder, or one per split if it has that column)
 """
 
 import argparse
 import csv
 import gzip
 import io
+import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -44,11 +48,11 @@ def fetch(url: str) -> bytes:
     return r.data
 
 
-def fetch_photo(photo_id: str, exts=("jpg", "jpeg", "png")):
-    """medium.<ext> for a photo whose extension isn't known (credits.csv.gz has none)."""
+def fetch_photo(photo_id: str, exts=("jpg", "jpeg", "png"), version="medium"):
+    """<version>.<ext> for a photo whose extension isn't known (credits.csv.gz has none)."""
     for ext in exts:
         try:
-            return fetch(f"{BUCKET}/{photo_id}/medium.{ext}")
+            return fetch(f"{BUCKET}/{photo_id}/{version}.{ext}")
         except NotFound:
             continue
     return None
@@ -63,22 +67,22 @@ def rows_from_credits(credits_gz: Path, species_csv: Path):
                 for r in csv.DictReader(f) if r["species"] in taxon]
 
 
-def unknown_rows(cand: Path):
-    """Test photos of animals without a class (select_garden.py --unknown); see eval_garden.py."""
-    if not cand.exists():
-        return []
-    rows = (line.rstrip("\n").split("\t") for line in cand.open())
-    return [(pid, ext, lic, "unknown", "test") for pid, ext, lic, _u, _o, taxon, _g in rows
-            if taxon == "unknown" and lic in ("CC0", "CC-BY")]
+def other_rows(data: Path):
+    """Photos of species without a class: the unknown-animal test and the teachers (select_others.py)."""
+    def read(name):
+        return list(csv.DictReader((data / name).open())) if (data / name).exists() else []
+
+    return [(r["photo_id"], r["ext"], r["license"], "unknown", "test") for r in read("unknown.csv")] + \
+           [(r["photo_id"], r["ext"], r["license"], r["group"], "teach") for r in read("teachers.csv")]
 
 
-def process(row, out_root: Path, short_side: int):
+def process(row, out_root: Path, short_side: int, quality: int = 90, version: str = "medium"):
     photo_id, ext, _lic, taxon_id, split = row
     dest = out_root / split / taxon_id / f"{photo_id}.jpg"
     if dest.exists():
         return True
     try:
-        data = fetch_photo(photo_id) if ext is None else fetch(f"{BUCKET}/{photo_id}/medium.{ext}")
+        data = fetch_photo(photo_id, version=version) if ext is None else fetch(f"{BUCKET}/{photo_id}/{version}.{ext}")
         if data is None:
             return False
         img = Image.open(io.BytesIO(data)).convert("RGB")
@@ -87,7 +91,9 @@ def process(row, out_root: Path, short_side: int):
         if s < 1:
             img = img.resize((round(w * s), round(h * s)), Image.BICUBIC)
         dest.parent.mkdir(parents=True, exist_ok=True)
-        img.save(dest, "JPEG", quality=90)
+        part = dest.with_suffix(".part")
+        img.save(part, "JPEG", quality=quality)
+        os.replace(part, dest)  # an interrupted run never leaves half a photo
         return True
     except Exception:
         return False
@@ -98,11 +104,19 @@ def main():
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("--threads", type=int, default=48)
     ap.add_argument("--short-side", type=int, default=256, help="resize so the short side is this many px")
+    ap.add_argument("--quality", type=int, default=90, help="JPEG quality")
     ap.add_argument("--credits", type=Path, help="a run's credits.csv.gz instead of sampled.tsv + photos.tsv")
+    ap.add_argument("--splits", nargs="+", default=["train", "val", "test"], help="only these parts of --credits")
+    ap.add_argument("--list", type=Path, help="csv with a photo_id column: fetch just these into --out")
+    ap.add_argument("--out", type=Path, help="folder for --list")
+    ap.add_argument("--version", default="medium", choices=("medium", "large", "original"), help="up to 500, 1024 or 2048 px")
     args = ap.parse_args()
 
-    if args.credits:
-        rows = rows_from_credits(args.credits, args.data / "species.csv")
+    if args.list:
+        # Photos from elsewhere (gbif-...) are already on disk.
+        rows = [(r["photo_id"], None, "", "", r.get("split", "")) for r in csv.DictReader(args.list.open()) if r["photo_id"].isdigit()]
+    elif args.credits:
+        rows = [r for r in rows_from_credits(args.credits, args.data / "species.csv") if r[4] in args.splits]
     else:
         sampled = {}
         with (args.data / "sampled.tsv").open() as f:
@@ -117,10 +131,11 @@ def main():
                 taxon_id, split = sampled[uuid]
                 rows.append((photo_id, ext, lic, taxon_id, split))
 
-    out_root = args.data / "images"
+    out_root = args.out if args.list else args.data / "images"
+    others = [] if args.list else other_rows(args.data)
     ok = failed = 0
     with ThreadPoolExecutor(args.threads) as pool:
-        futures = {pool.submit(process, r, out_root, args.short_side): r for r in [*rows, *unknown_rows(args.data / "cand.tsv")]}
+        futures = {pool.submit(process, r, out_root, args.short_side, args.quality, args.version): r for r in [*rows, *others]}
         for i, fut in enumerate(as_completed(futures), 1):
             if fut.result():
                 ok += 1
@@ -129,13 +144,15 @@ def main():
             if i % 2000 == 0:
                 print(f"{i}/{len(futures)}  ok={ok} failed={failed}", flush=True)
 
+    print(f"done: ok={ok} failed={failed}")
+    if args.list:
+        return
     with (out_root / "manifest.csv").open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["photo_id", "taxon_id", "split", "license"])
         for photo_id, _ext, lic, taxon_id, split in rows:
             if (out_root / split / taxon_id / f"{photo_id}.jpg").exists():
                 w.writerow([photo_id, taxon_id, split, lic])
-    print(f"done: ok={ok} failed={failed}")
 
 
 if __name__ == "__main__":

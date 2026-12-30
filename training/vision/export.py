@@ -17,10 +17,10 @@ from pathlib import Path
 
 import timm
 import torch
-from timm.layers import resample_abs_pos_embed, set_fused_attn
+from timm.layers import set_fused_attn
 from torch.utils.data import DataLoader
 
-from train import Photos, eval_tf, load_species
+from train import Photos, eval_tf, fit_positions, load_species
 
 
 def build(arch, ckpt, n_cls, size=224):
@@ -31,13 +31,7 @@ def build(arch, ckpt, n_cls, size=224):
     is_vit = arch.startswith("vit")
     model = timm.create_model(arch, num_classes=n_cls, **({"img_size": size} if is_vit else {}))
     state = torch.load(ckpt, map_location="cpu", weights_only=True)
-    if is_vit and state["pos_embed"].shape != model.pos_embed.shape:
-        # Exporting at a size other than the trained one: resample the position grid once,
-        # the same maths timm's dynamic_img_size uses at run time.
-        state["pos_embed"] = resample_abs_pos_embed(
-            state["pos_embed"], new_size=model.patch_embed.grid_size,
-            num_prefix_tokens=model.num_prefix_tokens)
-    model.load_state_dict(state)
+    model.load_state_dict(fit_positions(state, model))  # exporting at a size other than the trained one
     return model.eval()
 
 

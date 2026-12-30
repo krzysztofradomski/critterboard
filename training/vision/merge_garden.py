@@ -1,10 +1,11 @@
-"""Join v7's photos, the new garden classes and a "no animal" class into one training folder.
+"""Join the photos of the model being extended, the new classes and a "no animal" class into one training folder.
 
-Only symlinks, no copies. The no-animal class (taxon id 0) is the plant photos of
+Only symlinks, no copies. A new photo of an old class joins the ones already there; --more folders (the Danish
+photos) add photos to known classes only. images/teach holds teacher photos by group (select_others.py). The no-animal class (taxon id 0) is the plant photos of
 fetch_backgrounds.py; its train part is also the background folder for field shots.
 
-  python merge_garden.py --old ~/vdata-v7 --new $DATA/commercial \
-      --backgrounds ~/vdata-v7/backgrounds $DATA/backgrounds --out $DATA/merged
+  python merge_garden.py --old $DATA/old --new $DATA/commercial --more $DATA/arter \
+      --backgrounds $DATA/backgrounds --out $DATA/merged
 """
 
 import argparse
@@ -20,7 +21,7 @@ def link(dest, src):
     dest.symlink_to(src.resolve())
 
 
-def merge(old, new, backgrounds, out):
+def merge(old, new, backgrounds, out, more=()):
     rows = []
     for root in (old, new):
         with (root / "species.csv").open() as f:
@@ -32,16 +33,17 @@ def merge(old, new, backgrounds, out):
             raise ValueError(f"classes present twice: {twice}")
 
     known = {r["taxon_id"] for r in rows}
-    for root in (old, new):
+    for root in (old, new, *more):
         for d in (root / "images").glob("*/*"):
-            if d.is_dir() and d.name in known:
-                link(out / "images" / d.parent.name / d.name, d)
+            if d.name in known or d.parent.name == "teach":
+                for p in d.glob("*.jpg"):
+                    link(out / "images" / d.parent.name / d.name / p.name, p)
     for root in backgrounds:
         for p in root.glob("*/*.jpg"):
             link(out / "images" / p.parent.name / "0" / p.name, p)
 
     with (out / "species.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(NO_ANIMAL))
+        w = csv.DictWriter(f, fieldnames=list(NO_ANIMAL), extrasaction="ignore")  # new species also say where they are common
         w.writeheader()
         w.writerows(rows)
     return rows
@@ -52,10 +54,13 @@ def main():
     ap.add_argument("--old", type=Path, required=True)
     ap.add_argument("--new", type=Path, required=True)
     ap.add_argument("--backgrounds", type=Path, nargs="*", default=[])
+    ap.add_argument("--more", type=Path, nargs="*", default=[], help="folders with more photos of known classes")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
-    rows = merge(args.old, args.new, args.backgrounds, args.out)
-    for split in ("train", "val", "test"):
+    rows = merge(args.old, args.new, args.backgrounds, args.out, args.more)
+    for split in ("train", "val", "test", "teach"):
+        if not (args.out / "images" / split).exists():
+            continue
         dirs = [d for d in (args.out / "images" / split).iterdir()]
         print(split, len(dirs), "classes,", sum(len(list(d.glob("*.jpg"))) for d in dirs), "photos")
     print(len(rows), "classes")

@@ -1,19 +1,19 @@
-"""Choose the classes a Northern Hemisphere model adds to eu-1k-field-v7.
+"""Choose candidates for new classes: the most-seen insects, arachnids and land snails the model lacks.
 
-New classes = North America's most-observed insects and arachnids + garden_species.txt +
-garden_groups.txt, minus the species v7 already has. v7's own photos are reused as they are
-(merge_garden.py), so only the new classes go through the photo steps.
+It extends a Northern Hemisphere model (--old, its species.csv). Photos of the old classes are fetched
+again from that run's credits.csv.gz, so only the rest goes through the photo steps here. More candidates
+than needed are kept, because some turn out to have too few free photos (select_commercial.py --quota).
 
 Input  (stream_garden.sh)
-  taxa.tsv, region_counts.tsv   taxon_id, europe, north_america   (all taxa, v7's too)
-  garden_obs.tsv                obs_uuid, observer_id, taxon_id, quality_grade, region (E/N/O)
-Output (the layout stream_commercial_photos.sh and select_commercial.py read)
-  species.csv                   the new classes, forced ones first
-  eu_obs.tsv                    their observations, thinned to --max-obs per class, plus ~--unknown
-                                of species without a class, as taxon "unknown": test photographers
-                                only, to measure how often the model names what it can't know
+  taxa.tsv, region_counts.tsv   taxon_id, europe, north_america
+  garden_obs.tsv                obs_uuid, observer_id, taxon_id, quality_grade, region (E/N/O), lat, lon, month
+Output
+  species.csv                   candidates, with how often each is seen on either continent
+  eu_obs.tsv                    observations to look for free photos of: candidates, --more classes and every
+                                other species (for the unknown-animal test and teachers, select_others.py)
+  to_class.tsv, regions.csv     which class a taxon counts as; where each class is seen
 
-  python select_garden.py --data $DATA --old results/field-v7/species.csv --top 1000
+  python select_garden.py --data $DATA --old results/nh-2k-v1/species.csv --more $DATA/more.txt
 """
 
 import argparse
@@ -23,21 +23,15 @@ from collections import Counter
 from pathlib import Path
 
 from select_species import load_taxa, lineage
-from splits import split_of_observer
 
 HERE = Path(__file__).parent
 ARTHROPODS = {"47158", "47119"}  # Insecta, Arachnida
+LAND_SNAILS = "Stylommatophora"  # the order of nearly all land snails and slugs; the rest live in water
 
 
 def read_list(path):
     lines = (line.split(",")[0].strip() for line in path.read_text().splitlines())
     return [n for n in lines if n and not n.startswith("#")]
-
-
-def choose_classes(na_counts, old, forced, groups, rankable, top):
-    """Forced species, then groups, then the North American top N; v7's species use up a rank."""
-    ranked = sorted((t for t in na_counts if rankable(t)), key=lambda t: -na_counts[t])[:top]
-    return [t for t in dict.fromkeys([*forced, *groups, *ranked]) if t not in old]
 
 
 def class_of(taxon, by_id, classes, groups):
@@ -47,34 +41,64 @@ def class_of(taxon, by_id, classes, groups):
     return next((a for a in reversed(by_id[taxon][0].split("/")) if a in groups), None)
 
 
-def sample(rows, to_class, totals, max_obs, groups, rng):
-    """Rows of the chosen classes, randomly thinned to about max_obs per class."""
-    for uuid, observer, taxon, grade, region in rows:
+def taxon_of(taxon, by_id, classes, groups):
+    """As class_of, but a species without a class stands for itself."""
+    return class_of(taxon, by_id, classes, groups) or (taxon if by_id[taxon][1] == "species" else None)
+
+
+def candidates(eu, na, old, by_id, groups, n_eu, n_na, n_snails):
+    """Most-seen missing species of Europe, then of North America, then land snails. Species inside a
+    group (aphids, thrips) stay in it: they are there because a photo can't tell them apart."""
+    snails = {t for t, (_a, rank, name) in by_id.items() if rank == "order" and name == LAND_SNAILS}
+    missing = [t for t in eu.keys() | na.keys()
+               if by_id[t][1] == "species" and t not in old and class_of(t, by_id, old, groups) is None]
+    bugs = [t for t in missing if ARTHROPODS & set(by_id[t][0].split("/"))]
+    land = [t for t in missing if snails & set(by_id[t][0].split("/"))]
+
+    def top(taxa, seen, n):
+        return sorted((t for t in taxa if seen(t)), key=lambda t: (-seen(t), int(t)))[:n]
+
+    return list(dict.fromkeys([*top(bugs, lambda t: eu.get(t, 0), n_eu), *top(bugs, lambda t: na.get(t, 0), n_na),
+                               *top(land, lambda t: eu.get(t, 0) + na.get(t, 0), n_snails)]))
+
+
+def sample(rows, to_class, totals, limit, groups, rng):
+    """Rows of the wanted classes, randomly thinned to about limit(class) each."""
+    for uuid, observer, taxon, grade, region, *_ in rows:
         c = to_class.get(taxon)
         if c is None or (region == "O" and c not in groups):
             continue
-        if rng.random() * totals[c] < max_obs:
+        if rng.random() * totals[c] < limit(c):
             yield uuid, observer, c, grade
 
 
-def unknowns(rows, to_class, chance, rng):
-    """Research-grade observations of species without a class, by test photographers only."""
-    for uuid, observer, taxon, grade, region in rows:
-        if taxon not in to_class and grade == "research" and region != "O" \
-                and split_of_observer(observer, 0, 0.10, 0.065) == "test" and rng.random() < chance:
-            yield uuid, observer, "unknown", grade
+def group_ids(taxa_tsv: Path, names):
+    # Family and order names are unique among the taxa streamed; genera can also exist as subgenera.
+    ids = {}
+    with taxa_tsv.open() as f:
+        for line in f:
+            t, anc, _lvl, rank, name, active = line.rstrip("\n").split("\t")
+            if name in names and active == "true" and rank in ("order", "family", "genus") and ARTHROPODS & set(anc.split("/")):
+                assert name not in ids, name
+                ids[name] = t
+    if missing := names - set(ids):
+        raise SystemExit(f"groups not in taxa.tsv: {missing}")
+    return set(ids.values())
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("--old", type=Path, required=True, help="species.csv of the model being extended")
-    ap.add_argument("--top", type=int, default=1000)
-    ap.add_argument("--max-obs", type=int, default=12000)
-    ap.add_argument("--unknown", type=int, default=8000)
+    ap.add_argument("--europe", type=int, default=1800, help="candidates, not classes: see select_commercial.py --quota")
+    ap.add_argument("--north-america", type=int, default=1000)
+    ap.add_argument("--snails", type=int, default=400)
+    ap.add_argument("--more", type=Path, help="taxon ids of old classes that get extra photos, one per line")
+    ap.add_argument("--max-obs", type=int, default=12000, help="observations per candidate")
+    ap.add_argument("--other-obs", type=int, default=2000, help="observations per species without a class")
     args = ap.parse_args()
 
-    by_id, by_name = load_taxa(args.data / "taxa.tsv")
+    by_id, _ = load_taxa(args.data / "taxa.tsv")
     with args.old.open() as f:
         old = {r["taxon_id"] for r in csv.DictReader(f)}
     eu, na = {}, {}
@@ -82,78 +106,51 @@ def main():
         for line in f:
             t, e, n = line.split()
             eu[t], na[t] = int(e), int(n)
+    groups = group_ids(args.data / "taxa.tsv", set(read_list(HERE / "garden_groups.txt")))
+    assert groups <= old, "the model being extended has every group as a class"
+    more = set(args.more.read_text().split()) if args.more else set()
 
-    species_names, group_names = read_list(HERE / "garden_species.txt"), set(read_list(HERE / "garden_groups.txt"))
-    missing = [n for n in species_names if n not in by_name]
-    # Family and order names are unique among the taxa streamed; genera can also exist as subgenera.
-    group_ids = {}
-    with (args.data / "taxa.tsv").open() as f:
-        for line in f:
-            t, anc, _lvl, rank, name, active = line.rstrip("\n").split("\t")
-            if name in group_names and active == "true" and rank in ("order", "family", "genus") \
-                    and ARTHROPODS & set(anc.split("/")):
-                assert name not in group_ids, name
-                group_ids[name] = t
-    missing += group_names - set(group_ids)
-    if missing:
-        raise SystemExit(f"names not in taxa.tsv: {missing}")
-    groups = set(group_ids.values())
-
-    def rankable(t):
-        return by_id[t][1] == "species" and bool(ARTHROPODS & set(by_id[t][0].split("/")))
-
-    forced = [by_name[n] for n in species_names]
-    new = choose_classes(na, old, forced, list(group_ids.values()), rankable, args.top)
-    # v7's species keep their own class: without this their photos would also train their group.
+    new = candidates(eu, na, old, by_id, groups, args.europe, args.north_america, args.snails)
     own = set(new) | old
-    to_class = {t: c for t in na if (c := class_of(t, by_id, own, groups)) and c not in old}
+    to_class = {t: c for t in eu if (c := class_of(t, by_id, own, groups))}
+    with (args.data / "to_class.tsv").open("w") as f:
+        f.writelines(f"{t}\t{c}\n" for t, c in to_class.items())
+    wanted = {t: c for t in eu if (c := taxon_of(t, by_id, own, groups)) and (c not in old or c in more)}
 
     def rows():
         with (args.data / "garden_obs.tsv").open() as f:
             for line in f:
                 yield line.rstrip("\n").split("\t")
 
-    totals, spare = Counter(), 0
-    for _u, _o, t, _g, region in rows():
-        c = to_class.get(t)
-        if c and (region != "O" or c in groups):
+    totals = Counter()
+    for _u, _o, t, _g, region, *_ in rows():
+        if (c := wanted.get(t)) and (region != "O" or c in groups):
             totals[c] += 1
-        spare += c is None
 
-    head = set(forced) | groups
+    e_sum, n_sum = Counter(), Counter()
+    for t, c in to_class.items():
+        e_sum[c] += eu[t]
+        n_sum[c] += na[t]
     with (args.data / "species.csv").open("w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["taxon_id", "latin", "class", "order", "family", "obs_count", "forced"])
+        w.writerow(["taxon_id", "latin", "class", "order", "family", "obs_count", "forced", "europe", "north_america", "snail"])
         for t in new:
-            lin = lineage(t, by_id) | {by_id[t][1]: by_id[t][2]}
-            w.writerow([t, by_id[t][2], lin.get("class", ""), lin.get("order", ""), lin.get("family", ""),
-                        totals[t], int(t in head)])
-
-    kept = Counter()
-    with (args.data / "eu_obs.tsv").open("w") as out:
-        for r in sample(rows(), to_class, totals, args.max_obs, groups, random.Random(0)):
-            out.write("\t".join(r) + "\n")
-            kept[r[2]] += 1
-        # A tenth of the photographers are test ones, hence the 10.
-        for r in unknowns(rows(), to_class, min(1.0, 10 * args.unknown / max(1, spare)), random.Random(1)):
-            out.write("\t".join(r) + "\n")
-
+            lin = lineage(t, by_id)
+            w.writerow([t, by_id[t][2], lin.get("class", ""), lin.get("order", ""), lin.get("family", ""), totals[t], 0,
+                        e_sum[t], n_sum[t], int(lin.get("order") == LAND_SNAILS)])
     # Where each class lives, for the app's location prior.
-    e_sum, n_sum = Counter(), Counter()
-    for t in na:
-        c = class_of(t, by_id, own, groups)
-        if c:
-            e_sum[c] += eu[t]
-            n_sum[c] += na[t]
     with (args.data / "regions.csv").open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["taxon_id", "europe", "north_america"])
         w.writerows([c, e_sum[c], n_sum[c]] for c in [*sorted(old, key=int), *new])
 
-    ranked = [t for t in new if t not in head]
-    print(f"{len(new)} new classes: {len(ranked)} North American, {len(new) - len(ranked) - len(groups)} forced, {len(groups)} groups")
-    print(f"{sum(kept.values()):,} observations kept; fewest: "
-          + ", ".join(f"{by_id[t][2]} ({totals[t]})" for t in sorted(new, key=totals.__getitem__)[:12]))
+    classes, kept = own, Counter()
+    with (args.data / "eu_obs.tsv").open("w") as out:
+        for r in sample(rows(), wanted, totals, lambda c: args.max_obs if c in classes else args.other_obs, groups, random.Random(0)):
+            out.write("\t".join(r) + "\n")
+            kept[r[2] in classes] += 1
+    print(f"{len(new)} candidates, {len(totals.keys() - own)} species without a class; observations kept: "
+          f"{kept[True]:,} and {kept[False]:,}")
 
 
 if __name__ == "__main__":

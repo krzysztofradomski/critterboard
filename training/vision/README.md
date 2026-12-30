@@ -36,12 +36,28 @@ training/vision/stream_photos.sh
     --pack packs/eu-ce.json --version 3 --model-url <url>
 ```
 
+## Next round — nh-3k-v1 (in preparation)
+
+About 1,500 more species, photos at 320 px instead of 224, Danish photos from Arter.dk, and rare species that teach the model their family. [`run_nh3k.sh`](run_nh3k.sh) has every step in order, for a rented GPU. New scripts:
+
+| Script | What it does |
+|---|---|
+| `place_counts.py` | Where and when each class is seen: counts per 2.5° square and per month, from training photographers only |
+| `select_others.py` | Of the species without a class, 30% are set aside to test with; the rest teach their genus, family or order |
+| `gbif_photos.py` | Free photos from Arter.dk through GBIF, with the licence checked per photo |
+| `trials.py` | Short trainings on 300 often confused species, to choose what goes into the full one |
+| `app_eval.py` | Scores a checkpoint the way the app uses it: crops, a closer second look, place and month, cutoffs |
+
+Tests: `python -m pytest training/vision`. `test_pipeline.py` runs the whole chain on tiny made-up data and needs `mawk`.
+
 ## Results — nh-2k-v1 (Dec 2026)
 
 In the app since pack `eu-ce` v26 and `na` v6 (model v8): [`results/nh-2k-v1/MODEL_CARD.md`](results/nh-2k-v1/MODEL_CARD.md). v7 fine-tuned for 2 epochs with 959 more classes, mostly North American, and a "No animal" class.
 
 - With the region's prior: 81.2% top-1 on Europe's species, 76.6% on North America's.
 - Without it, 78.5% on v7's species (v7: 81.7%).
+
+The scripts have changed since, for nh-3k-v1. To rebuild this model, check out commit `50c3f68` first.
 
 ```bash
 OLD=results/field-v7/species.csv DATA=$DATA ./stream_garden.sh                 # observations in Europe and North America
