@@ -1,0 +1,92 @@
+{
+ "t0": {
+  "photos": 4373,
+  "unknown": 1975,
+  "first": 0.6981,
+  "first_old": 0.6354,
+  "first_new": 0.7639,
+  "named@1%": 0.161,
+  "named@3%": 0.3115,
+  "named@5%": 0.3865
+ },
+ "t1": {
+  "photos": 4373,
+  "unknown": 1975,
+  "first": 0.7043,
+  "first_old": 0.6439,
+  "first_new": 0.7677,
+  "named@1%": 0.1361,
+  "named@3%": 0.3149,
+  "named@5%": 0.3807
+ },
+ "t2": {
+  "photos": 4373,
+  "unknown": 1975,
+  "first": 0.7036,
+  "first_old": 0.6381,
+  "first_new": 0.7724,
+  "named@1%": 0.1457,
+  "named@3%": 0.2685,
+  "named@5%": 0.3394
+ },
+ "t3": {
+  "photos": 4373,
+  "unknown": 1975,
+  "first": 0.7034,
+  "first_old": 0.6537,
+  "first_new": 0.7555,
+  "named@1%": 0.1989,
+  "named@3%": 0.3771,
+  "named@5%": 0.4516
+ },
+ "t4": {
+  "photos": 4373,
+  "unknown": 1975,
+  "first": 0.705,
+  "first_old": 0.6443,
+  "first_new": 0.7686,
+  "named@1%": 0.2367,
+  "named@3%": 0.3823,
+  "named@5%": 0.4606
+ },
+ "t5": {
+  "photos": 4373,
+  "unknown": 1975,
+  "first": 0.7295,
+  "first_old": 0.6653,
+  "first_new": 0.7967,
+  "named@1%": 0.217,
+  "named@3%": 0.3444,
+  "named@5%": 0.4231
+ },
+ "t6": {
+  "photos": 4373,
+  "unknown": 1975,
+  "first": 0.6961,
+  "first_old": 0.6327,
+  "first_new": 0.7625,
+  "named@1%": 0.2239,
+  "named@3%": 0.3366,
+  "named@5%": 0.4048
+ },
+ "t7": {
+  "photos": 4373,
+  "unknown": 1975,
+  "first": 0.74,
+  "first_old": 0.6792,
+  "first_new": 0.8037,
+  "named@1%": 0.2991,
+  "named@3%": 0.488,
+  "named@5%": 0.5433
+ },
+ "t8": {
+  "photos": 4373,
+  "unknown": 1975,
+  "first": 0.7546,
+  "first_old": 0.6979,
+  "first_new": 0.8141,
+  "named@1%": 0.351,
+  "named@3%": 0.5067,
+  "named@5%": 0.5705
+ }
+}

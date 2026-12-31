@@ -111,7 +111,7 @@ def main():
     ap.add_argument("--skip", type=Path, nargs="*", default=[], help="photos of earlier runs and tests")
     ap.add_argument("--aside", type=Path, help="csv of an earlier test (species, kind): its unknown animals are always set aside")
     ap.add_argument("--per-species", type=int, default=30)
-    ap.add_argument("--teachers", type=int, default=60000)
+    ap.add_argument("--teachers", type=int, default=200000)
     ap.add_argument("--unknown", type=int, default=4000)
     args = ap.parse_args()
     com = args.data / "commercial"

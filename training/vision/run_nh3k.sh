@@ -97,7 +97,7 @@ trial-scores)
   ;;
 train)  # extra arguments: what the trials chose
   shift
-  fine_tune nh-3k-v1 "$DATA/merged" --epochs 3 "$@"
+  fine_tune nh-3k-v1 "$DATA/merged" --teachers --epochs 12 "$@"  # what the trials chose
   ;;
 *) sed -n 's/^\([a-z-]*\))\(.*\)$/\1 \2/p' "$0"; exit 1 ;;
 esac

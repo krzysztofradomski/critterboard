@@ -1,0 +1,88 @@
+{
+ "arch": "vit_small_patch16_224",
+ "classes": 3478,
+ "size": 256,
+ "train_images": 922901,
+ "val_images": 51874,
+ "test_images": 84198,
+ "test_top1": 0.8158151024964964,
+ "test_top3": 0.9206869521841374,
+ "best_val_top1": 0.8125072290550179,
+ "worst_classes": [
+  {
+   "latin": "Liriomyza",
+   "top1": 0.0,
+   "n": 27
+  },
+  {
+   "latin": "Aphididae",
+   "top1": 0.0,
+   "n": 20
+  },
+  {
+   "latin": "Pyrgus malvoides",
+   "top1": 0.1111111111111111,
+   "n": 9
+  },
+  {
+   "latin": "Camponotus fallax",
+   "top1": 0.13333333333333333,
+   "n": 15
+  },
+  {
+   "latin": "Calopteryx xanthostoma",
+   "top1": 0.15,
+   "n": 20
+  },
+  {
+   "latin": "Vespula maculifrons",
+   "top1": 0.20833333333333334,
+   "n": 24
+  },
+  {
+   "latin": "Plebejus argyrognomon",
+   "top1": 0.21428571428571427,
+   "n": 14
+  },
+  {
+   "latin": "Chrysoperla comanche",
+   "top1": 0.21428571428571427,
+   "n": 28
+  },
+  {
+   "latin": "Lasius brunneus",
+   "top1": 0.2222222222222222,
+   "n": 18
+  },
+  {
+   "latin": "Leiobunum blackwalli",
+   "top1": 0.25,
+   "n": 16
+  },
+  {
+   "latin": "Formica rufa",
+   "top1": 0.26666666666666666,
+   "n": 30
+  },
+  {
+   "latin": "Argynnis zerene",
+   "top1": 0.2727272727272727,
+   "n": 11
+  },
+  {
+   "latin": "Tetragnatha montana",
+   "top1": 0.2857142857142857,
+   "n": 14
+  },
+  {
+   "latin": "Linepithema humile",
+   "top1": 0.2857142857142857,
+   "n": 21
+  },
+  {
+   "latin": "Philomycus togatus",
+   "top1": 0.29411764705882354,
+   "n": 17
+  }
+ ]
+}

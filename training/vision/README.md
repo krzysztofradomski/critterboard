@@ -36,9 +36,27 @@ training/vision/stream_photos.sh
     --pack packs/eu-ce.json --version 3 --model-url <url>
 ```
 
-## Next round — nh-3k-v1 (in preparation)
+## Trained, not in the app yet — nh-3k-v1 (31 Dec 2026)
 
-About 1,500 more species, photos at 320 px instead of 224, Danish photos from Arter.dk, and rare species that teach the model their family. [`run_nh3k.sh`](run_nh3k.sh) has every step in order, for a rented GPU. New scripts:
+1,514 more species (3,477 and "No animal"), photos at 320 px instead of 224, Danish photos from Arter.dk, and 200,000 photos of rare species that teach the model their genus, family or order. 12 passes on a rented L40S, 2 h 44 min. Files: [`results/nh-3k-v1`](results/nh-3k-v1).
+
+Scored the way the app looks at a photo (`app_eval.py`), on people whose photos were never trained on:
+
+| | nh-2k-v1, as in the app | nh-3k-v1 |
+|---|---|---|
+| Known species, first guess, Europe / North America | 87.9 / 81.9% | 89.4 / 87.4% |
+| ... with the place by 2.5° square and a closer second look | 89.7 / 85.5% | **91.5 / 90.7%** |
+| New species, first guess, with both | – | 88.7 / 90.1% |
+| Small bugs in mock phone shots, camera / after a tap, with both | 34.8 / 51.6% (without) | **58.8 / 74.0%** |
+| Danish photos, first guess | 58.6% | 93.2% |
+| Unknown animals given a name at 80%, camera / after a tap | 3.0 / 3.8% | 2.0 / 2.9% |
+
+- All 84,198 test photos, whole photo only, no place: 81.6% / 92.1%.
+- Trials on 300 often confused species ([`trials.json`](results/nh-3k-v1/trials.json)): more passes and enough teachers helped most. 60,000 teachers in the full set would have been too few (T6). Larger photos helped only together with teachers. Without label smoothing, fewer species could be named safely.
+- Place rule: A3 0.1 0.25 (`place_counts.py`), chosen on validation photos.
+- Not measured: real phone photos, and the time for a scan on a phone.
+
+[`run_nh3k.sh`](run_nh3k.sh) has every step in order, for a rented GPU. New scripts:
 
 | Script | What it does |
 |---|---|
