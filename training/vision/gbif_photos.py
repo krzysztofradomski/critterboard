@@ -86,6 +86,18 @@ def species_key(latin):
     return m.get("speciesKey") if m.get("matchType") == "EXACT" and m.get("rank") == "SPECIES" else None
 
 
+def species_with_photos():
+    """GBIF gives 1,000 species an answer at most, plants and fungi included."""
+    have = set()
+    for start in range(0, 100_000, 1000):
+        found = json.loads(get(f"{API}/occurrence/search?datasetKey={ARTER}&mediaType=StillImage&limit=0&facet=speciesKey"
+                               f"&facetLimit=1000&facetOffset={start}"))["facets"][0]["counts"]
+        have |= {int(c["name"]) for c in found}
+        if len(found) < 1000:
+            return have
+    raise RuntimeError("more than 100,000 species?")
+
+
 def cache_url(key, url):
     """GBIF's own 800 px copy; the originals are about 2 MB each, on a small public server."""
     return f"{API}/image/cache/fit-in/800x800/occurrence/{key}/media/{hashlib.md5(url.encode()).hexdigest()}"
@@ -122,8 +134,7 @@ def main():
     # Four at a time, for names and photos alike: these are free public services.
     with ThreadPoolExecutor(4) as pool:
         keys = one_key_each(dict(zip(names, pool.map(species_key, names.values()))))
-        facets = json.loads(get(f"{API}/occurrence/search?datasetKey={ARTER}&mediaType=StillImage&limit=0&facet=speciesKey&facetLimit=100000"))
-        have = {int(c["name"]) for c in facets["facets"][0]["counts"]}
+        have = species_with_photos()
         wanted = {t: k for t, k in keys.items() if k in have}
         print(f"{len(names)} species, {len(keys)} matched by name, {len(wanted)} with Danish photos", flush=True)
 

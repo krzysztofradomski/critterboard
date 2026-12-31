@@ -2,10 +2,13 @@
 
 import hashlib
 import io
+import json
+import urllib.parse
 from collections import Counter
 
 from PIL import Image, ImageOps
 
+import gbif_photos
 from gbif_photos import cache_url, choose, dhash, free_photo, licence, near_copy, one_key_each
 
 BY, NC = "http://creativecommons.org/licenses/by/4.0/", "http://creativecommons.org/licenses/by-nc/4.0/"
@@ -63,3 +66,13 @@ def test_near_copies_are_found_after_shrinking_and_saving_again():
     assert not near_copy(dhash(picture()), [dhash(img)])
     assert not near_copy(dhash(ImageOps.invert(img)), [dhash(img)])
     assert near_copy(1, []) is False
+
+
+def test_species_with_photos_come_in_pages_of_a_thousand(monkeypatch):
+    def fake(url):  # as GBIF does: never more than 1,000, whatever facetLimit says
+        q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(url).query))
+        start = int(q.get("facetOffset", 0))
+        return json.dumps({"facets": [{"counts": [{"name": str(k)} for k in range(start, min(2300, start + 1000))]}]}).encode()
+
+    monkeypatch.setattr(gbif_photos, "get", fake)
+    assert gbif_photos.species_with_photos() == set(range(2300))
