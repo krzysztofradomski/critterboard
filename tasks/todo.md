@@ -19,7 +19,8 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 - [x] The packages `nh-2k-v1` was trained with are now a record (`environment.md`), not a file to install from.
 - [x] `tar` 8 (2026-12-31): `eas-cli` is written for version 7, so `patches/eas-cli@28.3.1.patch` changes the three calls that broke (template download, build metadata on upload, write permission of folders in the project archive).
 - [x] `minimatch` 11 (2026-12-31): `glob` 9 and 10 can't use it, so they are now `glob` 14. `patches/babel-plugin-module-resolver@5.0.3.patch` replaces the default export that `glob` 14 no longer has.
-- [ ] From 2027-01-03, 18:30 UTC (7-day rule): raise the overrides to `node-forge` `^1.5.0` and `minimatch` `^11.0.25`.
+- [ ] From 2027-01-03, 18:30 UTC (7-day rule): raise the overrides to `node-forge` 1.5.0, `minimatch` 11.0.25, `tar` 8.2.2, `glob` 15.0.14 and `@isaacs/nonrecursive-glob-match` 1.1.11, or later. `glob` 15 drops its stream functions; nothing here uses them.
+- [x] `ws` 7.5.16 and 8.23.4 (2026-12-31), in the app tooling and in `worker` (npm override, because `miniflare` pins an older one).
 - [ ] Left open: `pillow` in `training/local` has no fixed version yet.
 - [ ] Left open: `minimatch` needs version 11, but `babel-plugin-module-resolver` needs glob 9, which can't use it.
 
