@@ -6,6 +6,8 @@ The MIT licence in [`LICENSE`](LICENSE) covers the **source code**. The files be
 
 ## Species model: `packs/models/nh-3k-v1-256-int8dyn.pte`
 
+Also on [Hugging Face](https://huggingface.co/radomski-dev/critterboard-northern-hemisphere-3k).
+
 - **Base weights:** Google ViT-S/16 AugReg checkpoint, © Google, [Apache License 2.0](packs/models/LICENSE-google-vit-apache-2.0.txt). Modified: fine-tuned to classify insects, arachnids, slugs and snails.
 - **Photos:** 1,063,074 photos from iNaturalist and GBIF licensed **CC0** or **CC-BY 4.0**, by 16,513 photographers, and CC0 plant photos. They were used to train and test the model and are not reproduced. Credits: [`ATTRIBUTION.md`](training/vision/results/nh-3k-v1/ATTRIBUTION.md), per-photo list in [`credits.csv.gz`](training/vision/results/nh-3k-v1/credits.csv.gz).
 - **Licence of the fine-tuned weights:** [Apache License 2.0](packs/models/LICENSE-google-vit-apache-2.0.txt) (the same text applies), © 2026 Krzysztof Radomski, **with required attribution** (below). Commercial use is allowed.

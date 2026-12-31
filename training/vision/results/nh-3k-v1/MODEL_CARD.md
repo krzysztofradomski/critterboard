@@ -7,8 +7,8 @@ The successor of [`nh-2k-v1`](../nh-2k-v1/MODEL_CARD.md) for Europe and North Am
 | | |
 |---|---|
 | File | `packs/models/nh-3k-v1-256-int8dyn.pte`, for both packs (`packs/v2/`): 256 px, ExecuTorch, XNNPACK, int8 weights, 24.8 MB, MD5 `6af612e9a94ba0f81ce668306e50da6f` |
-| Output | 3,478 probabilities, in the order of [`labels.csv`](labels.csv). The last one is "No animal" |
-| Checkpoint | `best.pth`, SHA-256 `0605b83048588b7e4662b105f9f6b68f4d5ed8e651113386665c85d2f82108b6` |
+| Output | 3,478 raw scores (logits, before softmax), in the order of [`labels.csv`](labels.csv). The last one is "No animal" |
+| Checkpoint | `best.pth`, SHA-256 `0605b83048588b7e4662b105f9f6b68f4d5ed8e651113386665c85d2f82108b6`; weights on [Hugging Face](https://huggingface.co/radomski-dev/critterboard-northern-hemisphere-3k) |
 | Architecture | ViT-S/16 (timm `vit_small_patch16_224`, 22M params), warm-started from `nh-2k-v1` |
 | Classes | 3,478: 3,463 species, 14 groups (genus, family or order) and "No animal". Insects, arachnids, slugs and snails |
 | Photos | 922,901 to train, 51,874 to validate, 84,198 to test. Of the training photos, 199,987 show 12,509 species without a class ("teachers", see below) |

@@ -39,7 +39,7 @@ Key facts:
 
 - [GitHub repository](https://github.com/krzysztofradomski/critterboard): full source code under the MIT license
 
-- [Species model](https://github.com/krzysztofradomski/critterboard/tree/main/packs/models): the weights in the app, Apache 2.0; the version before it is [on Hugging Face](https://huggingface.co/radomski-dev/critterboard-northern-hemisphere) with labels, credits and limits
+- [Species model on Hugging Face](https://huggingface.co/radomski-dev/critterboard-northern-hemisphere-3k): weights, labels, credits and limits, Apache 2.0
 
 ## Optional
 

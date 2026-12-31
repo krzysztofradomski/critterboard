@@ -1,7 +1,7 @@
 """Assemble the Hugging Face upload folder for the shipped species model, then check it. Uploads nothing.
 
-  # best.pth and model_int8dyn.pte: the run folder (~/runs/nh-2k-v1, backed up in private storage)
-  python training/vision/huggingface/build.py --ckpt <run>/best.pth --pte <run>/model_int8dyn.pte --repo <user>/<name>
+  # best.pth: the run folder (~/runs/nh-3k-v1, backed up in private storage)
+  python training/vision/huggingface/build.py --ckpt <run>/best.pth
 
 Needs the venv from training/vision/requirements.txt. Output: training/vision/huggingface/out/ (git-ignored).
 """
@@ -14,15 +14,15 @@ from timm.layers import resample_abs_pos_embed
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-RUN = ROOT / "training/vision/results/nh-2k-v1"
-PTE_EUROPE = ROOT / "packs/models/nh-2k-v1-europe-256-int8dyn.pte"  # what the app ships
-CKPT_SHA256 = "d5296d67751e18e70d485a829c3be3b2b241dbc881dd2e0fa8dc32a3b473f44f"
-PTE_NAME = "nh-2k-v1-256-int8dyn.pte"
+RUN = ROOT / "training/vision/results/nh-3k-v1"
+BACKGROUNDS = ROOT / "training/vision/results/nh-2k-v1/backgrounds.csv"  # the same plant photos were used again
+CKPT_SHA256 = "0605b83048588b7e4662b105f9f6b68f4d5ed8e651113386665c85d2f82108b6"
+PTE_NAME = "nh-3k-v1-256-int8dyn.pte"  # what the app ships
 ARCH, SIZE, OUT = "vit_small_patch16_224", 256, HERE / "out"
 
 
-def build(ckpt, pte, repo):
-    assert hashlib.sha256(ckpt.read_bytes()).hexdigest() == CKPT_SHA256, "not the nh-2k-v1 checkpoint"
+def build(ckpt, repo):
+    assert hashlib.sha256(ckpt.read_bytes()).hexdigest() == CKPT_SHA256, "not the nh-3k-v1 checkpoint"
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
     names = [r["latin"] for r in csv.DictReader(open(RUN / "labels.csv"))]
@@ -35,17 +35,17 @@ def build(ckpt, pte, repo):
         "architecture": ARCH, "num_classes": len(names), "num_features": model.num_features, "global_pool": "token",
         "model_args": {"img_size": SIZE},
         "pretrained_cfg": {
-            "tag": "nh_2k_v1", "input_size": [3, SIZE, SIZE], "fixed_input_size": True, "interpolation": "bilinear", "crop_pct": 1.0, "crop_mode": "squash",
+            "tag": "nh_3k_v1", "input_size": [3, SIZE, SIZE], "fixed_input_size": True, "interpolation": "bilinear", "crop_pct": 1.0, "crop_mode": "squash",
             "mean": [0.485, 0.456, 0.406], "std": [0.229, 0.224, 0.225], "num_classes": len(names), "pool_size": None,
             "first_conv": "patch_embed.proj", "classifier": "head", "license": "apache-2.0", "label_names": names},
     }, indent=1) + "\n")
     (OUT / "README.md").write_text((HERE / "README.md").read_text().replace("REPO_ID", repo))
     shutil.copy(HERE / "NOTICE", OUT)
     shutil.copy(ROOT / "packs/models/LICENSE-google-vit-apache-2.0.txt", OUT / "LICENSE")
-    for f in ("labels.csv", "species.csv", "ATTRIBUTION.md", "credits.csv.gz", "backgrounds.csv", "regions.csv", "eval.json"):
+    for f in ("labels.csv", "species.csv", "ATTRIBUTION.md", "credits.csv.gz", "regions.csv", "report.json"):
         shutil.copy(RUN / f, OUT)
-    shutil.copy(pte, OUT / PTE_NAME)
-    shutil.copy(PTE_EUROPE, OUT)
+    shutil.copy(BACKGROUNDS, OUT)
+    shutil.copy(ROOT / "packs/models" / PTE_NAME, OUT)
 
 
 def check():
@@ -75,8 +75,7 @@ def check():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", type=pathlib.Path, required=True)
-    ap.add_argument("--pte", type=pathlib.Path, required=True, help="export.py --int8-dynamic output, all classes")
-    ap.add_argument("--repo", default="radomski-dev/critterboard-northern-hemisphere")
+    ap.add_argument("--repo", default="radomski-dev/critterboard-northern-hemisphere-3k")
     a = ap.parse_args()
-    build(a.ckpt, a.pte, a.repo)
+    build(a.ckpt, a.repo)
     check()

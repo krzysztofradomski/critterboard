@@ -1,4 +1,4 @@
-Critterboard species model (nh-2k-v1)
+Critterboard species model (nh-3k-v1)
 Copyright 2026 Krzysztof Radomski. Licensed under the Apache License 2.0 (see LICENSE).
 
 This is a modified version of Google's ViT-S/16 AugReg checkpoint
@@ -11,5 +11,6 @@ this notice and show the following in their app's credits or documentation:
   (https://github.com/krzysztofradomski/critterboard), a fine-tune of Google's Vision
   Transformer (AugReg, Apache 2.0), trained on iNaturalist photos under CC0 and CC-BY 4.0.
 
-Photos: 487,220 iNaturalist photos by 12,001 photographers, CC0 or CC-BY 4.0, plus CC0 plant photos.
+Photos: 1,063,074 photos by 16,513 photographers from iNaturalist and, through GBIF, the Danish
+Arter collection, CC0 or CC-BY 4.0, plus CC0 plant photos.
 Credits: ATTRIBUTION.md (people) and credits.csv.gz (every photo). Keep both with the weights.

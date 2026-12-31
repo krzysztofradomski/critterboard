@@ -27,7 +27,9 @@ describe("landing page", () => {
 });
 
 const LANGS = ["", "pl/", "de/", "es/"];
-const HUGGING_FACE = "https://huggingface.co/radomski-dev/critterboard-northern-hemisphere";
+/** The model the training guide describes, and the newer one in the app. */
+const GUIDE_MODEL = "https://huggingface.co/radomski-dev/critterboard-northern-hemisphere";
+const APP_MODEL = `${GUIDE_MODEL}-3k`;
 /** Species in `training/vision/results/nh-3k-v1/labels.csv`, without its 14 groups and "No animal". */
 const MODEL_SPECIES = /\b3[.,]?463\b/;
 const LANDING = [
@@ -120,7 +122,9 @@ describe("landing pages", () => {
 
 	it.each(LANGS)("tell how the model on Hugging Face was trained and admit the train/test overlap (%s)", (lang) => {
 		const page = read(`public/train-vision-model/${lang}index.html`);
-		expect(page).toContain(HUGGING_FACE);
+		expect(page).toContain(`href="${GUIDE_MODEL}"`);
+		expect(page).toContain(`href="${APP_MODEL}"`);
+		expect(page).toContain("hf-hub:radomski-dev/critterboard-northern-hemisphere-3k");
 		expect(page).toMatch(/6[.,]?969/);
 		expect(page).toMatch(/1[.,]?949/);
 		expect(page).toContain("<pre");
@@ -128,10 +132,9 @@ describe("landing pages", () => {
 		expect(page).toMatch(MODEL_SPECIES);
 	});
 
-	it.each(LANGS)("link the app's own model and the one on Hugging Face (%s)", (lang) => {
+	it.each(LANGS)("link the app's model on Hugging Face (%s)", (lang) => {
 		const page = read(`public/open-source-insect-identification/${lang}index.html`);
-		expect(page).toContain("https://github.com/krzysztofradomski/critterboard/tree/main/packs/models");
-		expect(page).toContain(HUGGING_FACE);
+		expect(page).toContain(`href="${APP_MODEL}"`);
 	});
 
 	it("have a unique title and description each", () => {
