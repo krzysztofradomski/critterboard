@@ -2,6 +2,7 @@
 # The nh-3k-v1 round on a rented GPU, one step at a time, each safe to run again.
 #   DATA=/workspace/data RUNS=/workspace/runs ./run_nh3k.sh <step>
 # Copy there first: $DATA/fresh.csv (photo_id,species,region,kind of the last fresh-photo test).
+# A rented container shows all of its host's cores: set CORES and OMP_NUM_THREADS to the number you rent.
 # No login of any kind goes on the machine: backup_r2.py runs elsewhere and reads the photos over SSH.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -10,7 +11,7 @@ CORES="${CORES:-$(nproc)}"
 PX=320
 HF=https://huggingface.co/radomski-dev/critterboard-northern-hemisphere/resolve/main
 SKIP=(results/*/credits.csv.gz "$DATA/fresh.csv")
-export DATA
+export DATA PIP_BREAK_SYSTEM_PACKAGES=1  # the machine is ours alone
 
 fine_tune() {  # name, training folder, extra arguments
   local name=$1 data=$2; shift 2
@@ -34,7 +35,7 @@ setup)
   nvidia-smi --query-gpu=name,memory.total --format=csv && nproc && df -h "$DATA"
   ;;
 old-test)  # today's model on its own validation photos: which species does it confuse?
-  python download.py --data "$DATA/old" --credits $OLD/credits.csv.gz --splits val test --short-side $PX --threads 64
+  python download.py --data "$DATA/old" --credits $OLD/credits.csv.gz --splits val test --short-side $PX --threads 16 --processes "$CORES"
   python trials.py confused --data "$DATA/old" --run "$RUNS/nh-2k-v1" --out "$DATA" --workers "$CORES"
   ;;
 lists)  # 14 GB and 22 GB of lists to read; can run next to old-test and old-train, but select needs more.txt
@@ -50,12 +51,12 @@ select)
   python place_counts.py --data "$DATA"
   ;;
 old-train)
-  python download.py --data "$DATA/old" --credits $OLD/credits.csv.gz --short-side $PX --threads 64
-  python download.py --data "$DATA" --list $OLD/backgrounds.csv --out "$DATA/backgrounds" --short-side 512 --threads 64
+  python download.py --data "$DATA/old" --credits $OLD/credits.csv.gz --short-side $PX --threads 16 --processes "$CORES"
+  python download.py --data "$DATA" --list $OLD/backgrounds.csv --out "$DATA/backgrounds" --short-side 512 --threads 16 --processes "$CORES"
   cp $OLD/backgrounds.csv "$DATA/backgrounds/manifest.csv"  # who took them
   ;;
 new-photos)
-  python download.py --data "$DATA/commercial" --short-side $PX --threads 64
+  python download.py --data "$DATA/commercial" --short-side $PX --threads 16 --processes "$CORES"
   ;;
 merge)
   python merge_garden.py --old "$DATA/old" --new "$DATA/commercial" --backgrounds "$DATA/backgrounds" --out "$DATA/merged"
@@ -68,7 +69,7 @@ freeze)  # the test list, before anything is measured
     --skip results/commercial-1k-v1/credits.csv.gz results/household-v3/credits.csv.gz
   ;;
 eval-photos)
-  python download.py --data "$DATA" --list "$DATA/eval.csv" --version large --out "$DATA/eval" --short-side 768 --threads 64
+  python download.py --data "$DATA" --list "$DATA/eval.csv" --version large --out "$DATA/eval" --short-side 768 --threads 16 --processes "$CORES"
   ;;
 score)  # run name: which place rule, then every rule the apps could use
   run="$RUNS/${2:?run name}"

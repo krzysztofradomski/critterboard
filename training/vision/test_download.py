@@ -47,3 +47,16 @@ def test_list_keeps_a_split_and_credits_can_be_fetched_in_parts(tmp_path, monkey
     with gzip.open(tmp_path / "c.csv.gz", "wt") as f:
         f.write("photo_id,license,species,split\n3,CC0,Apis mellifera,train\n4,CC0,Apis mellifera,val\n")
     assert run("--credits", str(tmp_path / "c.csv.gz"), "--splits", "val", "test") == [("4", "val", "7")]
+
+
+def test_several_processes_fetch_every_photo_once(monkeypatch, tmp_path, capsys):
+    buf = io.BytesIO()
+    Image.new("RGB", (400, 400)).save(buf, "JPEG")
+    monkeypatch.setattr(download, "CHUNK", 3)
+    monkeypatch.setattr(download, "fetch", lambda url: buf.getvalue() if "/13/" not in url else (_ for _ in ()).throw(download.NotFound(url)))
+    (tmp_path / "list.csv").write_text("photo_id\n" + "".join(f"{i}\n" for i in range(10, 20)))
+    monkeypatch.setattr("sys.argv", ["download.py", "--data", str(tmp_path), "--list", str(tmp_path / "list.csv"),
+                                     "--out", str(tmp_path / "out"), "--short-side", "32", "--threads", "2", "--processes", "3"])
+    download.main()
+    assert sorted(p.stem for p in (tmp_path / "out").rglob("*.jpg")) == [str(i) for i in range(10, 20) if i != 13]
+    assert "done: ok=9 failed=1" in capsys.readouterr().out

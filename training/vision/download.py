@@ -20,13 +20,16 @@ import csv
 import gzip
 import io
 import os
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from functools import partial
+from multiprocessing import get_context
 from pathlib import Path
 
 import urllib3
 from PIL import Image
 
 BUCKET = "https://inaturalist-open-data.s3.amazonaws.com/photos"
+CHUNK = 2000  # photos handed to a process at a time
 
 
 # One pool for all threads: keep-alive connections and a single TLS context
@@ -99,10 +102,16 @@ def process(row, out_root: Path, short_side: int, quality: int = 90, version: st
         return False
 
 
+def process_many(rows, threads: int, how: tuple) -> int:
+    with ThreadPoolExecutor(threads) as pool:
+        return sum(pool.map(lambda r: process(r, *how), rows))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", type=Path, required=True)
-    ap.add_argument("--threads", type=int, default=48)
+    ap.add_argument("--threads", type=int, default=48, help="for each process")
+    ap.add_argument("--processes", type=int, default=1, help="one process tops out near 5 cores and 200 photos a second")
     ap.add_argument("--short-side", type=int, default=256, help="resize so the short side is this many px")
     ap.add_argument("--quality", type=int, default=90, help="JPEG quality")
     ap.add_argument("--credits", type=Path, help="a run's credits.csv.gz instead of sampled.tsv + photos.tsv")
@@ -133,16 +142,14 @@ def main():
 
     out_root = args.out if args.list else args.data / "images"
     others = [] if args.list else other_rows(args.data)
-    ok = failed = 0
-    with ThreadPoolExecutor(args.threads) as pool:
-        futures = {pool.submit(process, r, out_root, args.short_side, args.quality, args.version): r for r in [*rows, *others]}
-        for i, fut in enumerate(as_completed(futures), 1):
-            if fut.result():
-                ok += 1
-            else:
-                failed += 1
-            if i % 2000 == 0:
-                print(f"{i}/{len(futures)}  ok={ok} failed={failed}", flush=True)
+    rows_all, ok, seen = [*rows, *others], 0, 0
+    chunks = [rows_all[i:i + CHUNK] for i in range(0, len(rows_all), CHUNK)]
+    work = partial(process_many, threads=args.threads, how=(out_root, args.short_side, args.quality, args.version))
+    with ProcessPoolExecutor(args.processes, mp_context=get_context("fork")) as pool:
+        for chunk, n in zip(chunks, pool.map(work, chunks) if args.processes > 1 else map(work, chunks)):
+            ok, seen = ok + n, seen + len(chunk)
+            print(f"{seen}/{len(rows_all)}  ok={ok} failed={seen - ok}", flush=True)
+    failed = seen - ok
 
     print(f"done: ok={ok} failed={failed}")
     if args.list:
