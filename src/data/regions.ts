@@ -17,7 +17,7 @@ export type Region = {
 };
 
 /**
- * Regions that have a real pack. Keep in sync with `packs/manifest.json`
+ * Regions that have a real pack. Keep in sync with `packs/v2/manifest.json`
  * (a test enforces it); every other region renders as "coming soon".
  */
 export const AVAILABLE_REGION_IDS: ReadonlySet<string> = new Set(["eu-ce", "na"]);
@@ -28,8 +28,8 @@ export function suggestedRegionId(timeZone: string | undefined): string {
 }
 
 export const REGIONS: Region[] = [
-	{ id: "eu-ce", emoji: "🌿", size: 91, mapSize: 56, color: PB.green },
-	{ id: "na", emoji: "🍁", size: 80, mapSize: 45, color: PB.orange },
+	{ id: "eu-ce", emoji: "🌿", size: 100, mapSize: 56, color: PB.green },
+	{ id: "na", emoji: "🍁", size: 88, mapSize: 45, color: PB.orange },
 	{ id: "eu-uk", emoji: "🇬🇧", size: 62, mapSize: 0, color: PB.green },
 	{ id: "eu-md", emoji: "🫒", size: 96, mapSize: 0, color: PB.blue },
 	{ id: "sa-am", emoji: "🦋", size: 218, mapSize: 0, color: PB.purple },
@@ -68,17 +68,17 @@ export const REGION_DETAILS: Record<string, RegionDetail> = {
 		id: "eu-ce",
 		emoji: "🌿",
 		color: PB.green,
-		species: 1075,
-		size: 91,
+		species: 2075,
+		size: 100,
 		version: "v2026.12",
-		updated: "Dec 27, 2026",
+		updated: "Dec 31, 2026",
 		families: [
-			{ key: "lep", count: 447, color: PB.purple },
-			{ key: "col", count: 155, color: PB.green },
-			{ key: "hem", count: 96, color: PB.blue },
-			{ key: "hym", count: 84, color: PB.yellow },
-			{ key: "odo", count: 47, color: PB.red },
-			{ key: "oth", count: 246, color: PB.orange },
+			{ key: "lep", count: 761, color: PB.purple },
+			{ key: "col", count: 360, color: PB.green },
+			{ key: "hem", count: 184, color: PB.blue },
+			{ key: "hym", count: 172, color: PB.yellow },
+			{ key: "odo", count: 54, color: PB.red },
+			{ key: "oth", count: 544, color: PB.orange },
 		],
 		samples: [
 			{ id: "peac", whyKey: "peac" },
@@ -94,17 +94,17 @@ export const REGION_DETAILS: Record<string, RegionDetail> = {
 		id: "na",
 		emoji: "🍁",
 		color: PB.orange,
-		species: 1194,
-		size: 80,
+		species: 1980,
+		size: 88,
 		version: "v2026.12",
-		updated: "Dec 27, 2026",
+		updated: "Dec 31, 2026",
 		families: [
-			{ key: "lep", count: 503, color: PB.purple },
-			{ key: "hym", count: 116, color: PB.yellow },
-			{ key: "hem", count: 112, color: PB.blue },
-			{ key: "col", count: 101, color: PB.green },
-			{ key: "odo", count: 79, color: PB.red },
-			{ key: "oth", count: 283, color: PB.orange },
+			{ key: "lep", count: 814, color: PB.purple },
+			{ key: "col", count: 203, color: PB.green },
+			{ key: "hym", count: 193, color: PB.yellow },
+			{ key: "hem", count: 162, color: PB.blue },
+			{ key: "odo", count: 108, color: PB.red },
+			{ key: "oth", count: 500, color: PB.orange },
 		],
 		samples: [
 			{ id: "danaus-plexippus", whyKey: "monarch" },

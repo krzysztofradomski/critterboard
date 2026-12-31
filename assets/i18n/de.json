@@ -77,7 +77,7 @@
       "takePhoto": "Foto aufnehmen",
       "matching": "vergleiche…",
       "needPackTitle": "Artenpaket holen",
-      "needPackBody": "Die Bestimmung läuft auf deinem Handy. Installiere einmal ein Regionspaket, Europa oder Nordamerika (über 1.000 Arten und die Offline-Karte, bis zu 95 MB), um loszulegen.",
+      "needPackBody": "Die Bestimmung läuft auf deinem Handy. Installiere einmal ein Regionspaket, Europa oder Nordamerika (über 1.900 Arten und die Offline-Karte, bis zu 105 MB), um loszulegen.",
       "needPackCta": "Artenpakete öffnen",
       "modelNotReady": "Das Artenmodell lädt noch. Versuch es gleich noch einmal.",
       "modelFetching": "Modell wird geladen… {pct}%",
@@ -205,7 +205,9 @@
         "Thysanoptera": "Fransenflügler (Thripse)",
         "Scorpiones": "Skorpione",
         "Megaloptera": "Großflügler",
-        "Phasmida": "Gespenstschrecken"
+        "Phasmida": "Gespenstschrecken",
+        "Embioptera": "Tarsenspinner",
+        "Raphidioptera": "Kamelhalsfliegen"
       },
       "badge": {
         "pollinator": "🌼 Bestäuber",
@@ -873,11 +875,11 @@
       "list": {
         "eu-ce": {
           "name": "Europa",
-          "sub": "1.000+ Arten · die meistbeobachteten Europas"
+          "sub": "2.050+ Arten · die meistbeobachteten Europas"
         },
         "na": {
           "name": "Nordamerika",
-          "sub": "1.180+ Arten · die meistbeobachteten in den USA und Kanada"
+          "sub": "1.950+ Arten · die meistbeobachteten in den USA und Kanada"
         },
         "eu-uk": {
           "name": "UK & Irland",
@@ -932,7 +934,7 @@
             "lantern": "invasiv: melden, wo sie neu ist"
           },
           "notes": [
-            "1.180+ Arten aus Gärten, Prärien und Wäldern der USA und Kanadas.",
+            "1.950+ Arten aus Gärten, Prärien und Wäldern der USA und Kanadas.",
             "BugNet: ein Bildmodell, trainiert mit iNaturalist-Fotos (CC BY / CC0).",
             "Funktioniert nach dem Download komplett offline: Modell, Artenliste, Icons und Karte."
           ]
@@ -956,7 +958,7 @@
             "bdam": "häufige Libelle am Wasser"
           },
           "notes": [
-            "1.000+ Arten aus Gärten, Wiesen und Wäldern in ganz Europa.",
+            "2.050+ Arten aus Gärten, Wiesen und Wäldern in ganz Europa.",
             "BugNet: ein Bildmodell, trainiert mit iNaturalist-Fotos (CC BY / CC0).",
             "Funktioniert nach dem Download komplett offline: Modell, Artenliste, Icons und Karte."
           ]

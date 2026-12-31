@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { Bug } from "@/data/bugs";
 import names from "@/data/groupNames.json";
-import europe from "../../../../packs/eu-ce.json";
-import northAmerica from "../../../../packs/na.json";
+import europe from "../../../../packs/v2/eu-ce.json";
+import northAmerica from "../../../../packs/v2/na.json";
 
 const facts = [...(europe.bugs as Bug[]), ...(northAmerica.bugs as Bug[])].flatMap((b) => b.facts ?? []);
 const groups = [...new Set(facts.flatMap((f) => [f.fa, f.o]))].filter((g) => g !== undefined).sort();

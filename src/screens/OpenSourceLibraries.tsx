@@ -32,7 +32,7 @@ const DEV_LIBRARIES = toLibraries(pkg.devDependencies);
 const REPO = "https://github.com/krzysztofradomski/critterboard/blob/main";
 
 /**
- * Licence notices for the on-device models: species ID (nh-2k-v1),
+ * Licence notices for the on-device models: species ID (nh-3k-v1),
  * and species icons. (Chat runs on Apple Intelligence, part of iOS: nothing to credit.)
  * Apache 2.0 asks for the licence + a notice with redistributed weights;
  * CC BY asks for credit to the photographers whose photos trained it
@@ -42,12 +42,12 @@ const MODEL_CREDITS: readonly { name: string; detail: string; url: string }[] = 
 	{
 		name: `Species model: ${VISION_MODEL_LABEL}`,
 		detail: "Fine-tuned for insects by Critterboard. Model card, sources, accuracy",
-		url: `${REPO}/training/vision/results/nh-2k-v1/MODEL_CARD.md`,
+		url: `${REPO}/training/vision/results/nh-3k-v1/MODEL_CARD.md`,
 	},
 	{
-		name: "Training photos: 12,001 iNaturalist contributors",
+		name: "Training photos: 16,513 iNaturalist and GBIF contributors",
 		detail: "CC BY 4.0 / CC0. Photos used for training only; full credits list",
-		url: `${REPO}/training/vision/results/nh-2k-v1/ATTRIBUTION.md`,
+		url: `${REPO}/training/vision/results/nh-3k-v1/ATTRIBUTION.md`,
 	},
 	{
 		name: "Base weights: Google Vision Transformer (AugReg)",

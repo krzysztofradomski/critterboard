@@ -82,26 +82,26 @@ describe("where a finished scan leads", () => {
 		});
 
 		it("leaves a sure species, and a scan that knows nothing, as they are", () => {
-			expect(scanOutcome(scores(0.8, 0.1), 33, shot).params).not.toHaveProperty("wider");
+			expect(scanOutcome(scores(0.8, 0.15), 33, shot).params).not.toHaveProperty("wider");
 			expect(scanOutcome(scores(0.4, 0.2), 33, shot).params).not.toHaveProperty("wider");
 		});
 
 		it.each([10, 33, 95])(
-			"needs the scan's own cutoff for a group too, whatever the player's threshold (%i)",
+			"has to be surer of a group than of a species, whatever the player's threshold (%i)",
 			(min) => {
-				expect(scanOutcome(scores(0.5, 0.3), min, shot).params).toMatchObject({ wider });
-				expect(scanOutcome(scores(0.5, 0.29), min, shot).params).not.toHaveProperty("wider");
-				expect(scanOutcome(scores(0.5, 0.35), min, tapped).params).toMatchObject({ wider });
-				expect(scanOutcome(scores(0.5, 0.34), min, tapped).params).not.toHaveProperty("wider");
+				for (const taken of [shot, tapped]) {
+					expect(scanOutcome(scores(0.5, 0.35), min, taken).params).toMatchObject({ wider });
+					expect(scanOutcome(scores(0.5, 0.34), min, taken).params).not.toHaveProperty("wider");
+				}
 			},
 		);
 	});
 
 	it.each([
-		["the automatic search", shot, 0.8],
-		["a tap", tapped, 0.85],
-	])("is sure of a species after %s from its own cutoff", (_how, taken, cutoff) => {
-		expect(scanOutcome(guesses(cutoff, 0.1), 33, taken).name).toBe("result");
-		expect(scanOutcome(guesses(cutoff - 0.01, 0.1), 33, taken).name).toBe("disambiguate");
+		["the automatic search", shot],
+		["a tap", tapped],
+	])("is sure of a species after %s from the measured cutoff", (_how, taken) => {
+		expect(scanOutcome(guesses(0.8, 0.1), 33, taken).name).toBe("result");
+		expect(scanOutcome(guesses(0.79, 0.1), 33, taken).name).toBe("disambiguate");
 	});
 });

@@ -39,10 +39,10 @@ flowchart LR
 | Tile | Source | How reliable |
 |---|---|---|
 | Range | GBIF occurrence counts per region (kept when ≥1% and ≥20 records) | Good, but reflects where people *record* species |
-| Size / wingspan | First length or wingspan sentence in the English Wikipedia article (~75% of species) | Good; mm/cm range, otherwise the tile shows the family |
+| Size / wingspan | First length or wingspan sentence in the English Wikipedia article (about 6 in 10 European and half of the North American species) | Good; mm/cm range, otherwise the tile shows the family. Left out where the text measures something else: galls, two spiders' web and leg span, and any butterfly or moth "length" (the caterpillar or one forewing) |
 | Habitat | Rules by order/family in `build_facts.py` | **Typical for the family**, not species research |
 | Diet | Same rules | **Typical for the family**; texts say "mostly" where families differ |
-| Order, family | iNaturalist, as listed in `training/vision/results/*/species.csv`; the exceptions are in `SETTLED` in `fetch_taxonomy.py` | Good. Checked in December 2026 for all 2,065 species against GBIF's Catalogue of Life; where those two differ, Wikidata or the species' Wikipedia article decided. A genus is in one family and a family in one order (tested) |
+| Order, family | iNaturalist, as listed in `training/vision/results/*/species.csv`; the exceptions are in `SETTLED` in `fetch_taxonomy.py` | Good. Checked in December 2026 for the first 2,065 species against GBIF's Catalogue of Life; where those two differ, Wikidata or the species' Wikipedia article decided. A genus is in one family and a family in one order (tested) |
 | Season (`m`) | GBIF records per month, 0–9 relative to the busiest month | Good; shows when people *record* it, which follows when it's active. Europe, except species only the `na` pack has (`na: true`) |
 | About (`ab`) | First two sentences of the Wikipedia intro per language; kept only when the intro names the binomial | Good; missing where that language has no article |
 

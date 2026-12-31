@@ -50,6 +50,13 @@ flowchart LR
 - `make_icons.py` now runs SAM (`facebook/sam-vit-base`, through `transformers`) and the species model on the Mac's graphics chip in half precision, and downloads the next species' photos while it draws. About 12 s per icon on an M1.
 - `build_icon_atlas.py --keep <published packs>` carries icons over from an already published atlas, so a run only needs the new ones.
 
+### Icons v4 (`eu-ce`) and v2 (`na`), Dec 2026
+
+- 1,514 new icons for the species `nh-3k-v1` added, drawn with that model. The published ones are unchanged, and the species both packs share have the same icon in both.
+- Review: all looked at by eye on contact sheets. 146 were redone with another photo and 14 of those a second time, nearly always because a leaf, flower or wall was cut out with the animal. For the harvestman *Leiobunum verrucosum* the third photo was worse, so the second is kept (it sits on a leaf).
+- `mask_quality` now marks down a cut-out that runs along the edge of the photo: that is a leaf, a flower or the wall. In the 886 icons drawn before that rule 11% were rejected, in the 628 after it 8%.
+- Licences: every source photo is CC0, in both packs. Credits: `packs/icons/CREDITS.md` and `packs/icons/CREDITS-na.md`.
+
 ## Delivery with the pack
 
 ```mermaid
@@ -57,7 +64,7 @@ sequenceDiagram
   participant App
   participant GitHub as packs/ on GitHub
   App->>GitHub: pack JSON (v5+ has an icons block)
-  App->>GitHub: icon atlas (~11 MB, all .webp back to back)
+  App->>GitHub: icon atlas (~20 MB, all .webp back to back)
   App->>App: split into icons/<pack>/<bugId>.webp, write .v<version>
   App->>App: register file URIs → BugIcon re-renders
 ```

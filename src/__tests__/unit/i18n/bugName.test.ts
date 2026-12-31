@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { type Bug, mergeBugs } from "@/data/bugs";
 import { bugName } from "@/i18n/helpers";
-import pack from "../../../../packs/eu-ce.json";
+import pack from "../../../../packs/v2/eu-ce.json";
 
 describe("bugName for pack species", () => {
 	mergeBugs([

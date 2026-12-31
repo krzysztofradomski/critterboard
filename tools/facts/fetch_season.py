@@ -9,8 +9,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 known = json.load(open(ROOT / "tools/facts/season.json"))  # delete the file to fetch every species again
-european = {b["latin"] for b in json.load(open(ROOT / "packs/eu-ce.json"))["bugs"]}
-latins = sorted({b["latin"] for p in (ROOT / "packs").glob("*.json") if p.name != "manifest.json" for b in json.load(open(p))["bugs"]}
+european = {b["latin"] for b in json.load(open(ROOT / "packs/v2/eu-ce.json"))["bugs"]}
+latins = sorted({b["latin"] for p in (ROOT / "packs/v2").glob("*.json") if p.name != "manifest.json" for b in json.load(open(p))["bugs"]}
                 - known.keys())
 
 def get(url):

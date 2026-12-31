@@ -24,6 +24,7 @@ import {
 	usePhotoOutput,
 } from "react-native-vision-camera";
 import { type Candidate, USE_NATIVE_VISION, useExecutorchClassifier, vision } from "@/ai";
+import type { Position } from "@/ai/place";
 import { selectScanClassifier } from "@/ai/scanClassifier";
 import { type Aim, scanCrops } from "@/ai/scanCrops";
 import { useLiveGuess } from "@/ai/useLiveGuess";
@@ -33,10 +34,11 @@ import { IconBtn } from "@/components/IconBtn";
 import { PhotoTipsDialog } from "@/components/PhotoTipsDialog";
 import { Sticker } from "@/components/Sticker";
 import { TabBar } from "@/components/TabBar";
-import { getModelPath } from "@/data/regionPacks";
+import { getModelPath, getPackData } from "@/data/regionPacks";
 import { bugName, useT } from "@/i18n/helpers";
 import { track } from "@/lib/analytics";
 import { haptics } from "@/lib/haptics";
+import { photoPosition, roughPosition } from "@/lib/roughPosition";
 import { scanOutcome } from "@/lib/scanOutcome";
 import { isScanDoubleTap, type Point, type ScanTap } from "@/lib/scanTap";
 import { usePersona } from "@/personas/hooks";
@@ -45,7 +47,8 @@ import { useNav } from "@/store/useNav";
 import { PB } from "@/tokens/pb";
 
 type Phase = "aim" | "flash" | "analyzing";
-type Shot = { uri: string; fromCamera: boolean };
+/** `at`: where a photo from the library was taken, null when it doesn't say. */
+type Shot = { uri: string; fromCamera: boolean; at?: Position | null };
 
 /** Live guess: shown from this confidence; snaps on its own when the same species stays this sure. */
 const LIVE_SHOW = 0.3;
@@ -105,6 +108,7 @@ export function Scan() {
 	const executorch = useExecutorchClassifier({
 		modelSource,
 		labelMap: activeLabelMap,
+		places: activeRegionId ? getPackData(activeRegionId)?.places : undefined,
 		preventLoad: !USE_NATIVE_VISION || !activeRegionId,
 	});
 
@@ -158,6 +162,13 @@ export function Scan() {
 	const view = useRef({ width: 0, height: 0 }).current;
 	// Where the last photo was searched (view coordinates), for a shared training photo.
 	const aimRef = useRef<Aim | undefined>(undefined);
+	// Which species are likely depends on the place; without one, only on the continent.
+	const position = useRef<Position | null>(null);
+	useEffect(() => {
+		void roughPosition().then((p) => {
+			position.current = p;
+		});
+	}, []);
 	const onLayout = (e: LayoutChangeEvent) => Object.assign(view, e.nativeEvent.layout);
 
 	// Zoom is relative to the 1× lens, so pinching scales it consistently on multi-lens devices.
@@ -263,7 +274,12 @@ export function Scan() {
 	 * spread. Holds the analysing animation for ~2 s so the UX feels
 	 * deliberate even when inference is sub-100 ms.
 	 */
-	const classifyAndRoute = (photoUri: string | null, fromCamera: boolean, tap: Point | null = null) => {
+	const classifyAndRoute = (
+		photoUri: string | null,
+		fromCamera: boolean,
+		tap: Point | null = null,
+		at: Position | null = position.current,
+	) => {
 		if (photoUri) setLastPhotoUri(photoUri);
 		const startedAt = Date.now();
 		void (async () => {
@@ -300,9 +316,13 @@ export function Scan() {
 							}
 						: undefined;
 				aimRef.current = aim;
-				const frame = photoUri && !isWeb ? await scanCrops(photoUri, aim) : photoUri;
-				// Every score, not only the best: a wider answer adds them up (see widerAnswer).
-				candidates = await classifyFn(frame, { hint, topK: Number.POSITIVE_INFINITY });
+				const crops = photoUri && !isWeb ? await scanCrops(photoUri, aim) : null;
+				try {
+					// Every score, not only the best: a wider answer adds them up (see widerAnswer).
+					candidates = await classifyFn(crops ?? photoUri, { hint, topK: Number.POSITIVE_INFINITY, at });
+				} finally {
+					crops?.release();
+				}
 			} catch {
 				candidates = [];
 			}
@@ -333,7 +353,7 @@ export function Scan() {
 		setShot(next);
 		setTapPoint(tap);
 		setPhase("analyzing");
-		classifyAndRoute(next.uri, next.fromCamera, tap);
+		classifyAndRoute(next.uri, next.fromCamera, tap, next.at);
 	};
 
 	const focusAt = (point: Point) =>
@@ -430,6 +450,7 @@ export function Scan() {
 				mediaTypes: ["images"],
 				quality: 0.85,
 				allowsEditing: false,
+				exif: true, // for where it was taken; read here and not kept
 			});
 			if (result.canceled || !result.assets?.length) {
 				captureInFlight.current = false;
@@ -438,7 +459,7 @@ export function Scan() {
 			const photoUri = result.assets[0]?.uri ?? null;
 			haptics.tap();
 			if (photoUri && !isWeb) {
-				analyse({ uri: photoUri, fromCamera: false }, null);
+				analyse({ uri: photoUri, fromCamera: false, at: photoPosition(result.assets[0]?.exif) }, null);
 				return;
 			}
 			setPhase("analyzing");

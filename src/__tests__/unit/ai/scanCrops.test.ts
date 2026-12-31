@@ -46,6 +46,7 @@ vi.mock("expo-image-manipulator", () => {
 });
 
 import {
+	closerRects,
 	combineScores,
 	cropRects,
 	meanScores,
@@ -131,7 +132,7 @@ describe("scanCrops geometry", () => {
 
 	it("crops around a tap at fruit-fly to butterfly sizes, inside the photo", () => {
 		const rects = tapRects({ width: 3000, height: 4000 }, 2950, 100);
-		expect(rects.map((r) => r.width)).toEqual([360, 750, 1500]);
+		expect(rects.map((r) => r.width)).toEqual([180, 360, 750, 1500]);
 		for (const r of rects) {
 			expect(r.originX + r.width).toBeLessThanOrEqual(3000);
 			expect(r.originY).toBeGreaterThanOrEqual(0);
@@ -146,6 +147,18 @@ describe("scanCrops geometry", () => {
 		expect(Math.max(...rects.map((r) => r.originX + r.width))).toBe(2000);
 		expect(Math.min(...rects.map((r) => r.originY))).toBe(1340);
 		expect(Math.max(...rects.map((r) => r.originY + r.height))).toBe(2340);
+	});
+
+	it("looks closer at the four corners and the middle of a tile", () => {
+		const rects = closerRects({ originX: 100, originY: 200, width: 400, height: 400 });
+		expect(rects.map((r) => [r.originX, r.originY])).toEqual([
+			[100, 200],
+			[300, 200],
+			[100, 400],
+			[300, 400],
+			[200, 300],
+		]);
+		expect(rects.every((r) => r.width === 200 && r.height === 200)).toBe(true);
 	});
 
 	it("keeps the most confident crop of each group, then averages the groups weighted by their top score", () => {
@@ -198,33 +211,45 @@ describe("the crops a scan looks at", () => {
 	});
 
 	it("without a tap: a grid of tiles over the reticle as one group, then each centred crop on its own", async () => {
-		const groups = await scanCrops("photo.jpg", { view, fit: "cover", reticle });
+		const { groups } = await scanCrops("photo.jpg", { view, fit: "cover", reticle });
 		expect(groups.map((g) => g.length)).toEqual([9, 1, 1, 1]);
 		expect(saved.map((c) => c.side)).toEqual([...Array.from({ length: 9 }, () => 400), 1000, 1600, 3000]);
 		expect(new Set(groups.flat()).size).toBe(12);
 	});
 
 	it("with a tap: only crops around it, all in one group", async () => {
-		const groups = await scanCrops("photo.jpg", { view, fit: "cover", reticle, tap: { x: 10, y: 10 } });
-		expect(groups.map((g) => g.length)).toEqual([3]);
-		expect(saved.map((c) => c.side)).toEqual([360, 750, 1500]);
+		const { groups, closer } = await scanCrops("photo.jpg", { view, fit: "cover", reticle, tap: { x: 10, y: 10 } });
+		expect(groups.map((g) => g.length)).toEqual([4]);
+		expect(saved.map((c) => c.side)).toEqual([180, 360, 750, 1500]);
+		expect(closer).toBeUndefined();
 	});
 
 	it("a gallery photo is searched around its centre, and looked at whole as well", async () => {
-		const groups = await scanCrops("photo.jpg", { view, fit: "contain" });
+		const { groups } = await scanCrops("photo.jpg", { view, fit: "contain" });
 		expect(groups.map((g) => g.length)).toEqual([9, 1, 1, 1, 1]);
 		expect(groups[4]).toEqual(["photo.jpg"]);
 	});
 
 	it("shrinks each crop for the model, never enlarges it, and keeps none in memory", async () => {
-		await scanCrops("photo.jpg", { view, fit: "cover", reticle: { ...reticle, side: 10 } });
+		const { release } = await scanCrops("photo.jpg", { view, fit: "cover", reticle: { ...reticle, side: 10 } });
+		release();
 		expect(saved[0]).toEqual({ side: 40, savedAs: 40 });
 		expect(saved[11]).toEqual({ side: 3000, savedAs: 320 });
 		expect(inMemory.images).toBe(0);
 	});
 
+	it("can look closer at one tile afterwards, as the photo stays open until it is released", async () => {
+		const { closer, release } = await scanCrops("photo.jpg", { view, fit: "cover", reticle });
+		saved.length = 0;
+		expect(await closer!(4)).toHaveLength(5);
+		expect(saved.map((c) => c.side)).toEqual([200, 200, 200, 200, 200]);
+		expect(inMemory.images).toBe(1);
+		release();
+		expect(inMemory.images).toBe(0);
+	});
+
 	it("falls back to the whole photo when it can't be cropped", async () => {
 		photo.broken = true;
-		expect(await scanCrops("photo.jpg")).toEqual([["photo.jpg"]]);
+		expect((await scanCrops("photo.jpg")).groups).toEqual([["photo.jpg"]]);
 	});
 });

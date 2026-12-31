@@ -6,7 +6,7 @@ import { type Bug, mergeBugs } from "@/data/bugs";
 import { VISION_MODEL_LABEL } from "@/data/visionModel";
 import { buildGbifOccurrenceCsv } from "@/lib/export";
 import type { CatchEvent } from "@/lib/streak";
-import europe from "../../../../packs/eu-ce.json";
+import europe from "../../../../packs/v2/eu-ce.json";
 
 // The pack JSON widens literal types (rarity, traits, …); its shape is checked in packSpecies.test.ts.
 const PACK = europe.bugs as unknown as Bug[];

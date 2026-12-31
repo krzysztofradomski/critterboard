@@ -9,9 +9,10 @@
  *   one wins (the right size depends on the bug, which the tap doesn't tell).
  * - **Not tapped:** auto search. A grid of tiles over the reticle finds a small bug anywhere in it
  *   (the most confident tile), averaged with crops centred on the reticle, which keep big bugs whole.
+ *   When even that tile is unsure, the classifier asks for a closer look at it (`closer`).
  *
- * On synthetic shots (docs/ml-roadmap.md, "Scan preprocessing") a fruit-fly-sized bug went from 5%
- * top-1 with reticle crops alone to ~27% with auto search and ~48% when tapped.
+ * On synthetic shots (docs/ml-roadmap.md, "Scan preprocessing") small bugs are named right in 59% of auto
+ * searches and 74% of taps with the closer look; without it, and with the model before, in 35% and 52%.
  *
  * Crops are returned in groups: the classifier keeps the most confident crop of each group and
  * averages the groups, weighting each by how sure it is (see combineScores).
@@ -34,7 +35,7 @@ export type Aim = { view: Size; fit: Fit; reticle?: Reticle; tap?: { x: number; 
 /** Crop sides as multiples of the reticle; the last crop is always the photo's full short side. */
 const RETICLE_SCALES = [1, 1.6];
 /** Crops around a tap, as fractions of the photo's short side: fruit fly to butterfly. */
-const TAP_FRACS = [0.12, 0.25, 0.5];
+const TAP_FRACS = [0.06, 0.12, 0.25, 0.5];
 /** Auto-search tiles: side and step as fractions of the reticle (a 3×3 grid). */
 const TILE = 0.4;
 const TILE_STEP = 0.3;
@@ -105,6 +106,21 @@ export function tapRects(img: Size, x: number, y: number): CropRect[] {
 	return TAP_FRACS.map((f) => squareAround(img, x, y, f * short));
 }
 
+/** A closer look at a tile: its corners and its middle, at half its size. */
+export function closerRects({ originX: x, originY: y, width }: CropRect): CropRect[] {
+	const s = Math.round(width / 2);
+	const far = width - s;
+	const mid = Math.floor(far / 2);
+	const corners = [
+		[0, 0],
+		[far, 0],
+		[0, far],
+		[far, far],
+		[mid, mid],
+	] as const;
+	return corners.map(([dx, dy]) => ({ originX: x + dx, originY: y + dy, width: s, height: s }));
+}
+
 /** A grid of tiles covering the search area, for a small bug anywhere in it. */
 export function tileRects(img: Size, area: Reticle): CropRect[] {
 	const side = TILE * area.side;
@@ -129,7 +145,7 @@ export function meanScores(maps: Record<string, number>[]): Record<string, numbe
 	return out;
 }
 
-const topScore = (m: Record<string, number>) => Math.max(0, ...Object.values(m));
+export const topScore = (m: Record<string, number>) => Math.max(0, ...Object.values(m));
 
 /** The most confident of several score maps. */
 function mostConfident(maps: Record<string, number>[]): Record<string, number> {
@@ -153,13 +169,22 @@ export function combineScores(groups: Record<string, number>[][]): Record<string
 	return out;
 }
 
+/** The crops of a photo, as file URIs in groups (see combineScores). */
+export type ScanFrame = {
+	groups: string[][];
+	/** Auto search only: closer crops of one tile, by its place in the first group. */
+	closer?: (tile: number) => Promise<string[]>;
+	/** Lets go of the full-size photo, which `closer` cuts from. Call it when the scan is done. */
+	release: () => void;
+};
+
 /**
- * Write the crops for `uri` and return their file URIs, in groups (see combineScores). With a tap:
+ * Write the crops for `uri`. With a tap:
  * one group of crops around it. Without: one group of search tiles, then each crop centred on the
  * search area as its own group (plus the untouched photo for gallery picks). On any failure it
- * returns `[[uri]]`, which is what Scan classified before crops existed.
+ * returns just the photo, which is what Scan classified before crops existed.
  */
-export async function scanCrops(uri: string, aim?: Aim): Promise<string[][]> {
+export async function scanCrops(uri: string, aim?: Aim): Promise<ScanFrame> {
 	try {
 		// Loading through the manipulator applies EXIF orientation, so width/height and the crops
 		// are in upright pixels whatever the camera wrote.
@@ -178,21 +203,19 @@ export async function scanCrops(uri: string, aim?: Aim): Promise<string[][]> {
 			return uris;
 		};
 
-		let groups: string[][];
+		const release = () => photo.release();
 		if (aim?.tap) {
 			const p = reticleInPhoto(img, aim.view, { cx: aim.tap.x, cy: aim.tap.y, side: 0 }, aim.fit);
-			groups = [await save(tapRects(img, p.cx, p.cy))];
-		} else {
-			const area = aim?.reticle
-				? reticleInPhoto(img, aim.view, aim.reticle, aim.fit)
-				: { cx: img.width / 2, cy: img.height / 2, side: CENTRE_FRAC * Math.min(img.width, img.height) };
-			const tiles = await save(tileRects(img, area));
-			const centred = await save(cropRects(img, area));
-			groups = [tiles, ...centred.map((u) => [u]), ...(aim?.reticle ? [] : [[uri]])];
+			return { groups: [await save(tapRects(img, p.cx, p.cy))], release };
 		}
-		photo.release();
-		return groups;
+		const area = aim?.reticle
+			? reticleInPhoto(img, aim.view, aim.reticle, aim.fit)
+			: { cx: img.width / 2, cy: img.height / 2, side: CENTRE_FRAC * Math.min(img.width, img.height) };
+		const tiles = tileRects(img, area);
+		const groups = [await save(tiles), ...(await save(cropRects(img, area))).map((u) => [u])];
+		if (!aim?.reticle) groups.push([uri]);
+		return { groups, closer: (tile) => save(closerRects(tiles[tile]!)), release };
 	} catch {
-		return [[uri]];
+		return { groups: [[uri]], release: () => undefined };
 	}
 }

@@ -77,7 +77,7 @@
       "takePhoto": "Tomar foto",
       "matching": "buscando coincidencia…",
       "needPackTitle": "Descarga el paquete de especies",
-      "needPackBody": "La identificación funciona en tu teléfono. Instala una vez un paquete regional, Europa o Norteamérica (más de 1.000 especies y el mapa sin conexión, hasta 95 MB), para empezar a escanear.",
+      "needPackBody": "La identificación funciona en tu teléfono. Instala una vez un paquete regional, Europa o Norteamérica (más de 1.900 especies y el mapa sin conexión, hasta 105 MB), para empezar a escanear.",
       "needPackCta": "Abrir paquetes de especies",
       "modelNotReady": "El modelo de especies aún se está cargando. Inténtalo de nuevo en un momento.",
       "modelFetching": "Descargando modelo… {pct}%",
@@ -205,7 +205,9 @@
         "Thysanoptera": "Trips",
         "Scorpiones": "Escorpiones",
         "Megaloptera": "Megalópteros",
-        "Phasmida": "Insectos palo"
+        "Phasmida": "Insectos palo",
+        "Embioptera": "Embiópteros",
+        "Raphidioptera": "Moscas serpiente"
       },
       "badge": {
         "pollinator": "🌼 Polinizador",
@@ -873,11 +875,11 @@
       "list": {
         "eu-ce": {
           "name": "Europa",
-          "sub": "1.000+ especies · las más observadas de Europa"
+          "sub": "2.050+ especies · las más observadas de Europa"
         },
         "na": {
           "name": "Norteamérica",
-          "sub": "1.180+ especies · las más observadas en EE. UU. y Canadá"
+          "sub": "1.950+ especies · las más observadas en EE. UU. y Canadá"
         },
         "eu-uk": {
           "name": "Reino Unido e Irlanda",
@@ -932,7 +934,7 @@
             "lantern": "invasora: avisa si es nueva en tu zona"
           },
           "notes": [
-            "1.180+ especies de jardines, praderas y bosques de EE. UU. y Canadá.",
+            "1.950+ especies de jardines, praderas y bosques de EE. UU. y Canadá.",
             "BugNet: un modelo de visión entrenado con fotos de iNaturalist (CC BY / CC0).",
             "Funciona sin conexión una vez descargado: modelo, lista de especies, iconos y mapa."
           ]
@@ -956,7 +958,7 @@
             "bdam": "caballito del diablo común junto al agua"
           },
           "notes": [
-            "1.000+ especies de jardines, prados y bosques de toda Europa.",
+            "2.050+ especies de jardines, prados y bosques de toda Europa.",
             "BugNet: un modelo de visión entrenado con fotos de iNaturalist (CC BY / CC0).",
             "Funciona sin conexión una vez descargado: modelo, lista de especies, iconos y mapa."
           ]

@@ -77,7 +77,7 @@
       "takePhoto": "Zrób zdjęcie",
       "matching": "dopasowuję…",
       "needPackTitle": "Pobierz paczkę gatunków",
-      "needPackBody": "Rozpoznawanie działa na Twoim telefonie. Zainstaluj raz paczkę regionu: Europa albo Ameryka Północna (ponad 1000 gatunków i mapa offline, do 95 MB), aby zacząć skanować.",
+      "needPackBody": "Rozpoznawanie działa na Twoim telefonie. Zainstaluj raz paczkę regionu: Europa albo Ameryka Północna (ponad 1900 gatunków i mapa offline, do 105 MB), aby zacząć skanować.",
       "needPackCta": "Otwórz paczki gatunków",
       "modelNotReady": "Model gatunków wciąż się wczytuje. Spróbuj za chwilę.",
       "modelFetching": "Pobieranie modelu… {pct}%",
@@ -205,7 +205,9 @@
         "Thysanoptera": "Wciornastki",
         "Scorpiones": "Skorpiony",
         "Megaloptera": "Wielkoskrzydłe",
-        "Phasmida": "Patyczaki"
+        "Phasmida": "Patyczaki",
+        "Embioptera": "Nogoprządki",
+        "Raphidioptera": "Wielbłądki"
       },
       "badge": {
         "pollinator": "🌼 Zapylacz",
@@ -873,11 +875,11 @@
       "list": {
         "eu-ce": {
           "name": "Europa",
-          "sub": "1000+ gatunków · najczęściej obserwowane w Europie"
+          "sub": "2050+ gatunków · najczęściej obserwowane w Europie"
         },
         "na": {
           "name": "Ameryka Północna",
-          "sub": "1180+ gatunków · najczęstsze w USA i Kanadzie"
+          "sub": "1950+ gatunków · najczęstsze w USA i Kanadzie"
         },
         "eu-uk": {
           "name": "Wlk. Bryt. i Irlandia",
@@ -932,7 +934,7 @@
             "lantern": "gatunek inwazyjny: zgłoś, jeśli jest nowy w okolicy"
           },
           "notes": [
-            "1180+ gatunków z ogrodów, prerii i lasów USA i Kanady.",
+            "1950+ gatunków z ogrodów, prerii i lasów USA i Kanady.",
             "BugNet: model wizyjny wytrenowany na zdjęciach z iNaturalist (CC BY / CC0).",
             "Po pobraniu działa w pełni offline: model, lista gatunków, ikony i mapa."
           ]
@@ -956,7 +958,7 @@
             "bdam": "pospolita ważka nad wodą"
           },
           "notes": [
-            "1000+ gatunków z ogrodów, łąk i lasów całej Europy.",
+            "2050+ gatunków z ogrodów, łąk i lasów całej Europy.",
             "BugNet: model wizyjny wytrenowany na zdjęciach z iNaturalist (CC BY / CC0).",
             "Po pobraniu działa w pełni offline: model, lista gatunków, ikony i mapa."
           ]

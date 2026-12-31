@@ -8,7 +8,7 @@ import math
 import numpy as np
 
 RETICLE_SCALES = (1, 1.6)
-TAP_FRACS = (0.12, 0.25, 0.5)
+TAP_FRACS = (0.06, 0.12, 0.25, 0.5)
 TILE = 0.4
 TILE_STEP = 0.3
 CENTRE_FRAC = 0.6

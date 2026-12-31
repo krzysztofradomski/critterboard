@@ -19,7 +19,7 @@ import { withGuardrails } from "@/ai/guardrails";
 import { mockClassifier, type VisionClassifier } from "@/ai/vision";
 
 // The .pte is NOT bundled — Settings → Regional packs downloads the file named
-// in the pack JSON → modelUrl (e.g. packs/models/nh-2k-v1-europe-256-int8dyn.pte).
+// in the pack JSON → modelUrl (e.g. packs/models/nh-3k-v1-256-int8dyn.pte).
 export const USE_NATIVE_VISION = true;
 
 /** Web-preview fallback only; native builds never classify with the mock. */

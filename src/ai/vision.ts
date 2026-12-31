@@ -16,6 +16,7 @@
  * Swap is one line in `src/ai/index.ts`. See `docs/ml-roadmap.md` § Track 1.
  */
 
+import type { Position } from "@/ai/place";
 import { BUGS } from "@/data/bugs";
 
 /** Opaque handle to a camera frame. The mock impl never reads it. */
@@ -36,6 +37,8 @@ export type ClassifyOptions = {
 	 * read the frame instead.
 	 */
 	hint?: string;
+	/** Where the photo was taken, if known. The mock ignores it. */
+	at?: Position | null;
 };
 
 export interface VisionClassifier {

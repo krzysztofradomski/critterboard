@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { pendingUpdates, type UpdateManifest } from "@/lib/updates";
-import manifestJson from "../../../../packs/manifest.json";
+import manifestJson from "../../../../packs/v2/manifest.json";
 
 const manifest: UpdateManifest = {
 	manifest: 1,

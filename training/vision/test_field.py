@@ -61,7 +61,7 @@ def test_fetch_photo_tries_extensions(monkeypatch):
 
 def test_scan_crops_match_typescript():
     # Reference values printed by node --experimental-strip-types from the pure functions of
-    # src/ai/scanCrops.ts (2026-10-08). Re-pin when that file changes.
+    # src/ai/scanCrops.ts (2026-10-08, taps 2026-12-31). Re-pin when that file changes.
     img = (3024, 4032)
     area = sc.reticle_in_photo(img, sc.APP_VIEW, sc.APP_RETICLE)
     assert np.allclose(area, (1512, 1854.72, 1092.4137931034481))
@@ -70,9 +70,11 @@ def test_scan_crops_match_typescript():
         (1294, 1308, 437, 437), (1294, 1636, 437, 437), (1294, 1964, 437, 437),
         (1621, 1308, 437, 437), (1621, 1636, 437, 437), (1621, 1964, 437, 437)]
     assert sc.crop_rects(img, area) == [(966, 1309, 1092, 1092), (638, 981, 1748, 1748), (0, 343, 3024, 3024)]
-    assert sc.tap_rects(img, 100, 4000) == [(0, 3669, 363, 363), (0, 3276, 756, 756), (0, 2520, 1512, 1512)]
+    assert sc.tap_rects(img, 100, 4000) == [
+        (10, 3851, 181, 181), (0, 3669, 363, 363), (0, 3276, 756, 756), (0, 2520, 1512, 1512)]
     # Unclamped .5 coordinates: JS Math.round rounds up, Python's round() would give 818/1818.
-    assert sc.tap_rects(img, 1000, 2000) == [(819, 1819, 363, 363), (622, 1622, 756, 756), (244, 1244, 1512, 1512)]
+    assert sc.tap_rects(img, 1000, 2000) == [
+        (910, 1910, 181, 181), (819, 1819, 363, 363), (622, 1622, 756, 756), (244, 1244, 1512, 1512)]
 
 
 def test_combine_scores_best_of_group_then_confidence_weighted_mean():
@@ -188,7 +190,7 @@ def test_fit_temperature_field_recovers_overconfidence_on_single_crops():
 
 
 def test_score_reports_the_apps_direct_to_result_rule():
-    # scanOutcome.ts: after a shot, go straight to Result when top >= 0.8 (0.85 after a tap) and top - second >= 0.15.
+    # scanOutcome.ts: after a shot, go straight to Result when top >= 0.8 (0.85 after a tap, until app 1.7) and top - second >= 0.15.
     preds = [np.array([0.80, 0.10, 0.10]),   # direct, right
              np.array([0.82, 0.70, 0.00]),   # top high but too close to the second: not direct
              np.array([0.85, 0.05, 0.10])]   # direct, wrong (label 2)

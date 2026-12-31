@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PATH = ROOT / "tools/names/names.json"
 names = json.load(open(PATH))
-latins = sorted({b["latin"] for b in json.load(open(ROOT / "packs/eu-ce.json"))["bugs"]})
+latins = sorted({b["latin"] for b in json.load(open(ROOT / "packs/v2/eu-ce.json"))["bugs"]})
 CODE = {"spa": "es", "pol": "pl", "deu": "de"}
 GENERA = {l.split()[0] for l in latins}
 

@@ -11,7 +11,7 @@ What to run locally to finish Critterboard, in order. Everything below assumes t
 | Area | State on `main` | Needs you |
 |---|---|---|
 | Build | Typecheck + 395 tests pass; iOS Release build runs in the Simulator (2026-10-03); dev builds tested on an iPhone | Android device run |
-| Vision | One Northern Hemisphere model, `nh-2k-v1` (1,949 species and 14 groups), exported once per region pack. On held-out photos: Europe 81.2% top-1 / 91.8% top-3, North America 76.6% / 89.4%. Trained on CC0 and CC-BY photos only; downloads on pack install | On-device check (load time, latency) |
+| Vision | One Northern Hemisphere model, `nh-3k-v1` (3,463 species and 14 groups), one file for both region packs; a table in each pack says what is likely where. First guess right for 91.5% of known species in Europe, 90.7% in North America. Trained on CC0 and CC-BY photos only; downloads on pack install | On-device check (load time, latency) |
 | Species icons | Photo-based sticker icon for every pack species (one file per pack, about 11 MB, split on the phone; emoji fallback) | Phone check (§3) |
 | Map | Offline MapLibre + PMTiles maps of Europe (56 MB, `eu-ce` pack) and North America (45 MB, `na` pack), downloaded on demand; catch pins as a map layer | Check pins on a phone with geotagged catches |
 | Chat | Apple Intelligence (Apple's on-device model, iOS 26+) via our own module `modules/apple-chat`; nothing to download. Off on older iPhones, Android, web and in Polish (no scripted replies); regex guardrails (ADR 009) | Replies in EN/DE/ES on an iPhone 15 Pro+ or the simulator (§3) |
@@ -172,7 +172,7 @@ Needs the Apple Developer Program, and the app record created in App Store Conne
 | 4 | Cloudflare deploy (§5) | You | Account/DNS steps can't be done from the cloud sandbox |
 | 5 | Pack & model hosting on R2 (instead of GitHub raw) | Me, after 4 | Needs an R2 bucket and an API token |
 | 6 | Translate 180 new species (pl/de/es) | Me or you | They fall back to English today; I couldn't reach a name source |
-| 7 | ~~Commercial-clean vision model~~ | Done | First `eu-1k-commercial-v1`, now `nh-2k-v1`; see its MODEL_CARD |
+| 7 | ~~Commercial-clean vision model~~ | Done | First `eu-1k-commercial-v1`, now `nh-3k-v1`; see its MODEL_CARD |
 | 10 | ~~Dex: list all pack species~~ | Done | Virtualised grid over bundled + pack species; caught species first |
 | 11 | ~~Photo-based species icons~~ | Done | Pack `eu-ce` v5; see [[modules/species-icons]] |
 | 12 | Phone check: icon download/split time, Dex scrolling (§3) | You → me | If the split is slow, I'll batch it or ship per-species files |
@@ -202,4 +202,4 @@ training/vision/stream_photos.sh && python training/vision/download.py --data $D
 - **Chat** needs Apple Intelligence: iPhone 15 Pro or later, iOS 26+, turned on, app not in Polish (ADR 009). Nothing to download or license.
 - **Licence notices:** the model's Apache-2.0 notice and CC-BY photo credits are linked from Settings → Open source libraries → On-device models. Keep them there if you fork the app.
 - **Guardrails are regex-only** since the Node-only library was removed. They are fine for obvious cases, not a full moderation system.
-- **Licences:** the shipped model uses only CC0/CC-BY photos and Google's Apache-2.0 base weights. The residual risk is the base weights' ImageNet-21k pretraining; see `training/vision/results/nh-2k-v1/MODEL_CARD.md`. The older v3 model (NonCommercial photos) is no longer referenced by the pack.
+- **Licences:** the shipped model uses only CC0/CC-BY photos and Google's Apache-2.0 base weights. The residual risk is the base weights' ImageNet-21k pretraining; see `training/vision/results/nh-3k-v1/MODEL_CARD.md`. The older v3 model (NonCommercial photos) is no longer referenced by the pack.

@@ -9,18 +9,19 @@ import json, pathlib, re, time, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 known = json.load(open(ROOT / "tools/facts/wiki_en.json"))  # delete the file to fetch every species again
-latins = sorted({b["latin"] for p in (ROOT / "packs").glob("*.json") if p.name != "manifest.json" for b in json.load(open(p))["bugs"]} - known.keys())
+latins = sorted({b["latin"] for p in (ROOT / "packs/v2").glob("*.json") if p.name != "manifest.json" for b in json.load(open(p))["bugs"]} - known.keys())
 API = "https://en.wikipedia.org/w/api.php"
 
 def get(params):
     url = API + "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": "species-facts-script/1.0"})
-    for attempt in range(4):
+    for attempt in range(10):
         try:
             return json.load(urllib.request.urlopen(req, timeout=60))
-        except Exception:
-            time.sleep(3 * (attempt + 1))
-    return {}
+        except OSError as e:  # Wikipedia says how long to wait when it gets too many requests
+            wait = getattr(e, "headers", None) and e.headers.get("Retry-After")
+            time.sleep(int(wait) + 1 if wait and wait.isdigit() else 3 * (attempt + 1))
+    raise RuntimeError(f"no answer: {url}")  # an empty answer would be saved as "has no article"
 
 NUM = r"(\d+(?:[.,]\d+)?)"
 RANGE = re.compile(NUM + r"\s*(?:[–\-]|to)\s*" + NUM + r"\s*(mm|millimet\w+|cm|centimet\w+)")
@@ -75,7 +76,7 @@ def full_text_size(latin):
     return latin, (None, None)
 
 todo = [k for k, v in out.items() if not v["size_mm"]]
-with ThreadPoolExecutor(6) as ex:
+with ThreadPoolExecutor(2) as ex:
     for latin, (size, kind) in ex.map(full_text_size, todo):
         if size:
             out[latin]["size_mm"], out[latin]["kind"] = size, kind

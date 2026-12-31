@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import europe from "../../../../packs/eu-ce.json";
-import northAmerica from "../../../../packs/na.json";
+import europe from "../../../../packs/v2/eu-ce.json";
+import northAmerica from "../../../../packs/v2/na.json";
 import { SPECIES_XP } from "../../../../worker/src/speciesXp";
 
 // The worker scores leaderboard XP (and validates training uploads) from its own copy of the

@@ -26,7 +26,7 @@
 
 Point the camera at an insect (or pick a photo) and the phone names it. Nothing is uploaded: the species model runs on the device.
 
-- **Scan & ID:** 1,963 European and North American insects, spiders, slugs and snails, recognised on-device. Unsure results show the top candidates; anything under your confidence floor (default 33%) can't enter the Dex. Tap the photo on a species page to zoom in.
+- **Scan & ID:** 3,477 European and North American insects, spiders, slugs and snails, recognised on-device. If you allow location, species that live near you come first; the lookup happens on the phone. Unsure results show the top candidates; anything under your confidence floor (default 33%) can't enter the Dex. Tap the photo on a species page to zoom in.
 - **Name it yourself:** when the model gets it wrong or finds nothing, search the region's species by name (your language, English or Latin) and add it. It counts for the Dex, quests and streak, but not for the leaderboard.
 - **Dex:** every species as a sticker icon drawn from a real photo, with habitat, size, range and diet. Uncaught species show as silhouettes.
 - **Hunt & level up:** XP per species by rarity, daily and weekly quests, badges, levels and day streaks (with freezes that cover a missed day).
@@ -44,7 +44,7 @@ The app itself is small. Species and the map come as a **region pack**, download
 
 | Download | Size | Needed for |
 | --- | --- | --- |
-| Species model (one per region) | 24 MB | Scan |
+| Species model | 25 MB | Scan |
 | Offline map of Europe | 56 MB | Map |
 | Offline map of North America | 45 MB | Map |
 
@@ -56,7 +56,7 @@ Bug ID and chat always stay on-device. If you turn **Network** on in Brains, the
 
 Status lives in [`tasks/todo.md`](tasks/todo.md), the living checklist of what's shipped and what's next.
 
-- **Vision:** `nh-2k-v1`, 1,963 European and North American insects, spiders, slugs and snails, a 24 MB int8 download per region. With the region's prior: 81.2% top-1 in Europe and 76.6% in North America, on photos never trained on. It still names some animals it has no class for. Runs through `react-native-executorch`. Licence-clean for commercial use: trained only on CC0/CC-BY photos on Google's Apache-2.0 base. See [`training/vision/README.md`](training/vision/README.md) and the [model card](training/vision/results/nh-2k-v1/MODEL_CARD.md).
+- **Vision:** `nh-3k-v1`, 3,477 European and North American insects, spiders, slugs and snails, one 25 MB int8 download. The first guess is right for 91.5% of known species in Europe and 90.7% in North America, on photos by people whose photos were never trained on. It still names 2–3% of the animals it has no class for. Runs through `react-native-executorch`. Licence-clean for commercial use: trained only on CC0/CC-BY photos on Google's Apache-2.0 base. See [`training/vision/README.md`](training/vision/README.md) and the [model card](training/vision/results/nh-3k-v1/MODEL_CARD.md).
 - **Chat:** Apple's on-device model (Foundation Models, Apple Intelligence) through our own Expo module in [`modules/apple-chat`](modules/apple-chat/). It replaced the downloaded Qwen3 1.7B, which overheated and froze a 4 GB iPhone ([ADR 009](docs/decisions/009-apple-intelligence-chat.md)). Chat is off on older iPhones, Android, web and in Polish. No scripted fallback. Personas are system prompts; a LoRA pipeline for per-persona adapters is in [`training/personas/`](training/personas/), not shipped.
 - **Map:** MapLibre Native drawing a local PMTiles file in the app's sticker style ([`docs/modules/offline-map.md`](docs/modules/offline-map.md)).
 - **Backend:** live on Cloudflare Workers (D1, KV, a Durable Object), deployed 2 Oct 2026 ([`docs/modules/backend-adapter.md`](docs/modules/backend-adapter.md)). Training contributions add an R2 bucket and need a deploy ([`docs/modules/training-contributions.md`](docs/modules/training-contributions.md)).

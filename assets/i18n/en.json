@@ -77,7 +77,7 @@
       "takePhoto": "Take photo",
       "matching": "matching…",
       "needPackTitle": "Get the species pack",
-      "needPackBody": "Bug ID runs on your phone. Install a region pack once, Europe or North America (1,000+ species and the offline map, up to 95 MB), to start scanning.",
+      "needPackBody": "Bug ID runs on your phone. Install a region pack once, Europe or North America (1,900+ species and the offline map, up to 105 MB), to start scanning.",
       "needPackCta": "Open species packs",
       "modelNotReady": "The species model is still loading. Try again in a moment.",
       "modelFetching": "Fetching model… {pct}%",
@@ -205,7 +205,9 @@
         "Thysanoptera": "Thrips",
         "Scorpiones": "Scorpions",
         "Megaloptera": "Dobsonflies & fishflies",
-        "Phasmida": "Stick insects"
+        "Phasmida": "Stick insects",
+        "Embioptera": "Webspinners",
+        "Raphidioptera": "Snakeflies"
       },
       "badge": {
         "pollinator": "🌼 Pollinator",
@@ -873,11 +875,11 @@
       "list": {
         "eu-ce": {
           "name": "Europe",
-          "sub": "1,000+ species · most-seen in Europe"
+          "sub": "2,050+ species · most-seen in Europe"
         },
         "na": {
           "name": "North America",
-          "sub": "1,180+ species · most-seen in the US and Canada"
+          "sub": "1,950+ species · most-seen in the US and Canada"
         },
         "eu-uk": {
           "name": "UK & Ireland",
@@ -932,7 +934,7 @@
             "bdam": "common waterside damselfly"
           },
           "notes": [
-            "1,000+ species from gardens, meadows and woodland across Europe.",
+            "2,050+ species from gardens, meadows and woodland across Europe.",
             "BugNet: a vision model fine-tuned on iNaturalist photos (CC BY / CC0).",
             "Works fully offline once downloaded: model, species list, icons and map."
           ]
@@ -956,7 +958,7 @@
             "lantern": "invasive: report it where it is new"
           },
           "notes": [
-            "1,180+ species from backyards, prairies and woodland across the US and Canada.",
+            "1,950+ species from backyards, prairies and woodland across the US and Canada.",
             "BugNet: a vision model fine-tuned on iNaturalist photos (CC BY / CC0).",
             "Works fully offline once downloaded: model, species list, icons and map."
           ]

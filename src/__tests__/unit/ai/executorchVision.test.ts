@@ -124,4 +124,56 @@ describe("what the model says about a photo", () => {
 		const [top] = await scan.now.classify([["blurred", "sharp"]]);
 		expect(top).toEqual({ bugId: "lady", confidence: 0.9 });
 	});
+
+	describe("when it may look closer at a tile", () => {
+		const closer = vi.fn(async (tile: number) => [`closer${tile}`]);
+		const frame = { groups: [["empty", "found"], ["centre"]], closer, release: () => undefined };
+		const scores = (lady: number) => ({ "Coccinella septempunctata": lady, "Apis mellifera": 0.05 });
+		const sees = (found: number) =>
+			forward.mockImplementation(async (crop) =>
+				scores({ empty: 0.1, found, centre: 0.1, closer1: 0.95 }[crop as "empty"]!),
+			);
+		beforeEach(() => closer.mockClear());
+
+		it("does so at the surest one when even that is unsure, and counts what it finds as one more tile", async () => {
+			sees(0.79);
+			await open(EU);
+			const [top] = await scan.now.classify(frame);
+			expect(closer).toHaveBeenCalledExactlyOnceWith(1);
+			expect(top!.bugId).toBe("lady");
+			expect(top!.confidence).toBeCloseTo((0.95 ** 2 + 0.1 ** 2) / 1.05);
+		});
+
+		it("doesn't when a tile is sure already", async () => {
+			sees(0.8);
+			await open(EU);
+			await scan.now.classify(frame);
+			expect(closer).not.toHaveBeenCalled();
+		});
+
+		it("goes on without it when the closer crops can't be made", async () => {
+			sees(0.5);
+			closer.mockRejectedValueOnce(new Error("no memory"));
+			await open(EU);
+			expect((await scan.now.classify(frame))[0]!.bugId).toBe("lady");
+		});
+
+		it("goes on without it when the model fails on the closer crops", async () => {
+			sees(0.5);
+			const seen = forward.getMockImplementation()!;
+			forward.mockImplementation(async (crop) => {
+				if (crop === "closer1") throw new Error("no memory");
+				return seen(crop);
+			});
+			await open(EU);
+			expect((await scan.now.classify(frame))[0]!.bugId).toBe("lady");
+		});
+	});
+
+	it("holds back what isn't seen where the photo was taken", async () => {
+		forward.mockResolvedValue({ "Apis mellifera": 0.6, "Coccinella septempunctata": 0.4 });
+		await open({ ...EU, places: { default: "}}}", cells: { "8144": "}#}" } } });
+		expect((await scan.now.classify("photo.jpg"))[0]!.bugId).toBe("hcat");
+		expect((await scan.now.classify("photo.jpg", { at: { lat: 52.2, lng: 21 } }))[0]!.bugId).toBe("lady");
+	});
 });

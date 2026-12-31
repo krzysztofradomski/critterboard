@@ -16,7 +16,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ClassificationModule } from "react-native-executorch";
 
 import { SCIENTIFIC_TO_BUG_ID } from "@/ai/classMap";
-import { combineScores } from "@/ai/scanCrops";
+import { heldBack, type PackPlaces, placeTable } from "@/ai/place";
+import { combineScores, type ScanFrame, topScore } from "@/ai/scanCrops";
 import type { Candidate, ClassifyOptions, VisionFrame } from "@/ai/vision";
 import { findBugByLatin } from "@/data/bugs";
 
@@ -36,6 +37,8 @@ export type ExecutorchClassifierConfig = {
 	modelSource: string | number | null;
 	/** scientific name → class index, must match the model's output layer. */
 	labelMap: Record<string, number>;
+	/** What is likely where (packs since nh-3k-v1). */
+	places?: PackPlaces;
 	/** When true the hook skips loading even if modelSource is non-null. */
 	preventLoad?: boolean;
 };
@@ -51,6 +54,12 @@ export type ExecutorchState = {
 	/** Set when model loading fails; the Scan screen falls back to cloud/mock. */
 	error: Error | null;
 };
+
+/** Below this, the surest tile of an automatic search gets a closer look. The value it was measured with. */
+const LOOK_CLOSER_BELOW = 0.8;
+
+const isScanFrame = (frame: VisionFrame): frame is ScanFrame =>
+	typeof frame === "object" && frame !== null && "groups" in frame;
 
 /**
  * Model label (latin name) → app bug id. Installed region packs register
@@ -145,7 +154,7 @@ function releaseModel(entry: CacheEntry): void {
 // ── Hook ───────────────────────────────────────────────────────────────────
 
 export function useExecutorchClassifier(config: ExecutorchClassifierConfig): ExecutorchState {
-	const { modelSource, labelMap, preventLoad = false } = config;
+	const { modelSource, labelMap, places, preventLoad = false } = config;
 
 	const moduleRef = useRef<Module | null>(null);
 	const [isReady, setIsReady] = useState(false);
@@ -191,14 +200,31 @@ export function useExecutorchClassifier(config: ExecutorchClassifierConfig): Exe
 		async (frame: VisionFrame, opts?: ClassifyOptions): Promise<Candidate[]> => {
 			if (!moduleRef.current || !isReady) return [];
 			const topK = opts?.topK ?? 3;
-			// Crops of one photo in groups (see scanCrops): the most confident crop of each group,
-			// averaged. A plain URI or a flat list (each crop its own group) work too.
-			const groups = (Array.isArray(frame) ? frame : [frame]).map((g) => (Array.isArray(g) ? g : [g])) as string[][];
-			const scores: Record<string, number>[][] = [];
-			for (const g of groups) {
+			const table = placeTable(places, opts?.at);
+			const model = moduleRef.current;
+			const score = async (crops: string[]) => {
 				const maps: Record<string, number>[] = [];
-				for (const f of g) maps.push((await moduleRef.current.forward(f)) as Record<string, number>);
-				scores.push(maps);
+				for (const f of crops) maps.push(heldBack(await model.forward(f), labelMap, table));
+				return maps;
+			};
+			// Crops of one photo in groups (see scanCrops): the most confident crop of each group,
+			// averaged. A plain URI, live pixels or a flat list (each crop its own group) work too.
+			const { groups, closer } = isScanFrame(frame)
+				? frame
+				: { groups: (Array.isArray(frame) ? frame : [frame]).map((g) => (Array.isArray(g) ? g : [g])) as string[][] };
+			const scores: Record<string, number>[][] = [];
+			for (const g of groups) scores.push(await score(g));
+			if (closer) {
+				const tops = scores[0]!.map(topScore);
+				const surest = Math.max(...tops);
+				// A failed closer look must not cost the answer the other crops gave.
+				if (surest < LOOK_CLOSER_BELOW) {
+					scores[0]!.push(
+						...(await closer(tops.indexOf(surest))
+							.then(score)
+							.catch(() => [])),
+					);
+				}
 			}
 			return Object.entries(combineScores(scores))
 				.sort(([, a], [, b]) => b - a)
@@ -208,7 +234,7 @@ export function useExecutorchClassifier(config: ExecutorchClassifierConfig): Exe
 				})
 				.slice(0, topK);
 		},
-		[isReady],
+		[isReady, labelMap, places],
 	);
 
 	return { classify, isReady, downloadProgress, error };

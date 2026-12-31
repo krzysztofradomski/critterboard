@@ -1,6 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as FileSystem from "expo-file-system/legacy";
 
+import type { PackPlaces } from "@/ai/place";
 import { clearBugIcons, ensurePackIcons, type PackIcons } from "@/data/bugIcons";
 import { type Bug, mergeBugs } from "@/data/bugs";
 import { cancelDownloads, downloadFile } from "@/lib/download";
@@ -19,6 +20,8 @@ export type RegionPack = {
 	bugs: Bug[];
 	/** scientific name → class index, matching the model's output layer. */
 	labelMap: Record<string, number>;
+	/** Which classes are likely where; absent in packs from before nh-3k-v1. */
+	places?: PackPlaces;
 	/** Photo-based species icons (pack v5+); see bugIcons.ts. */
 	icons?: PackIcons;
 	/** Offline map (PMTiles) for this region, downloaded with the pack. Absent until hosted. */
@@ -31,7 +34,10 @@ export type RegionPack = {
 /** packs/manifest.json: pack versions, plus the chat model entry (see src/lib/updates.ts). */
 export type PackManifest = UpdateManifest;
 
-const PACK_MANIFEST_URL = "https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/manifest.json";
+// v2: packs whose model has a "No animal" class and a table of what is likely where. App builds before 1.7 can't
+// read those, and update their packs from packs/manifest.json by themselves, so that one stays as it is.
+const PACK_MANIFEST_URL =
+	"https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/v2/manifest.json";
 
 const STORAGE_PREFIX = "critterboard:regionpack:";
 

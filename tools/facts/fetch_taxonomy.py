@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "tools/facts/taxa.json"
 known = json.load(open(OUT))  # delete the file to fetch every species again
-latins = sorted({b["latin"] for p in (ROOT / "packs").glob("*.json") if p.name != "manifest.json" for b in json.load(open(p))["bugs"]} - known.keys())
+latins = sorted({b["latin"] for p in (ROOT / "packs/v2").glob("*.json") if p.name != "manifest.json" for b in json.load(open(p))["bugs"]} - known.keys())
 
 # iNaturalist family or genus -> the family that GBIF's Catalogue of Life and Wikidata (or the species'
 # Wikipedia article) give today.

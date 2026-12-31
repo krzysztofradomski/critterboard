@@ -9,7 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 xp = {}
 for m in re.finditer(r"\{\s*id:\s*'([^']+)'.*?\bxp:\s*(\d+)", (ROOT / "src/data/bugs.ts").read_text()):
     xp[m.group(1)] = int(m.group(2))
-for pack in (ROOT / "packs").glob("*.json"):
+for pack in (ROOT / "packs/v2").glob("*.json"):
     if pack.name == "manifest.json":
         continue
     for b in json.load(open(pack)).get("bugs", []):

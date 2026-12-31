@@ -6,7 +6,7 @@ Only keeps labels that differ from the Latin name (Wikidata falls back to it).
 import json, urllib.request, urllib.parse, time, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-bugs = json.load(open(ROOT / "packs/eu-ce.json"))["bugs"]
+bugs = json.load(open(ROOT / "packs/v2/eu-ce.json"))["bugs"]
 LANGS = ["pl", "de", "es"]
 out = {}
 latins = sorted({b["latin"] for b in bugs})

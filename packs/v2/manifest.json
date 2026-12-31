@@ -1,0 +1,13 @@
+{
+  "manifest": 1,
+  "packs": {
+    "eu-ce": {
+      "version": 31,
+      "url": "https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/v2/eu-ce.json"
+    },
+    "na": {
+      "version": 11,
+      "url": "https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/v2/na.json"
+    }
+  }
+}

@@ -23,7 +23,7 @@ import {
 	syncInstalledPacks,
 	updatePack,
 } from "@/data/regionPacks";
-import europe from "../../../../packs/eu-ce.json";
+import europe from "../../../../packs/v2/eu-ce.json";
 
 describe("isPackOutdated", () => {
 	it("is true when the manifest advertises a newer version", () => {

@@ -48,7 +48,11 @@ vi.mock("@/ai", () => ({
 	useExecutorchClassifier: () => ({ ...phone.model, classify }),
 	vision: undefined,
 }));
-vi.mock("@/ai/scanCrops", () => ({ scanCrops: vi.fn(async (uri: string) => [[uri]]) }));
+const release = vi.hoisted(() => vi.fn());
+vi.mock("@/ai/scanCrops", () => ({ scanCrops: vi.fn(async (uri: string) => ({ groups: [[uri]], release })) }));
+const roughPosition = vi.hoisted(() => vi.fn<() => Promise<{ lat: number; lng: number } | null>>());
+vi.mock("@/lib/roughPosition", async (original) => ({ ...(await original<object>()), roughPosition }));
+vi.mock("expo-location", () => ({}));
 vi.mock("@/ai/useLiveGuess", () => ({
 	useLiveGuess: () => ({ guess: phone.guess, onPreviewStarted: () => undefined, idle: async () => undefined }),
 }));
@@ -128,6 +132,7 @@ beforeEach(() => {
 	});
 	capture.mockReset().mockResolvedValue({ filePath: "/tmp/shot.jpg" });
 	classify.mockReset().mockResolvedValue([{ bugId: "lady", confidence: 0.92 }]);
+	roughPosition.mockReset().mockResolvedValue(null);
 	useAppStore.setState({ ...FRESH, activeRegion: "eu", installedRegions: ["eu"] });
 	useAppStore.getState().go("scan");
 });
@@ -199,6 +204,16 @@ describe("taking a photo", () => {
 		await press(say("scan.takePhoto"));
 		await finish();
 		expect(top().name).toBe("nomatch");
+	});
+
+	it("tells the model where the phone is, and lets go of the photo afterwards, also when it fails", async () => {
+		roughPosition.mockResolvedValue({ lat: 52.2, lng: 21 });
+		classify.mockRejectedValue(new Error("model failed"));
+		await open();
+		await press(say("scan.takePhoto"));
+		await finish();
+		expect(classify.mock.lastCall![1]).toMatchObject({ at: { lat: 52.2, lng: 21 } });
+		expect(release).toHaveBeenCalledOnce();
 	});
 
 	it("takes one photo however often the button is pressed", async () => {
@@ -294,6 +309,25 @@ describe("choosing a photo from the gallery", () => {
 		});
 		await finish();
 		expect(top()).toMatchObject({ name: "result", params: { photoUri: "file:///gallery.jpg" } });
+	});
+
+	it("goes by where that photo was taken, not by where the phone is now", async () => {
+		roughPosition.mockResolvedValue({ lat: 52.2, lng: 21 });
+		const exif = { GPSLatitude: 40.7, GPSLatitudeRef: "N", GPSLongitude: 74, GPSLongitudeRef: "W" };
+		await open();
+		for (const [asset, at] of [
+			[{ exif }, { lat: 40.7, lng: -74 }],
+			[{ exif: {} }, null],
+			[{}, null],
+		] as const) {
+			useAppStore.getState().go("scan");
+			pick({ canceled: false, assets: [{ uri: "file:///gallery.jpg", width: 1, height: 1, ...asset }] });
+			await screen.unmount();
+			await open();
+			await press(say("scan.fromGallery"));
+			expect(classify.mock.lastCall![1]).toMatchObject({ at });
+			await finish();
+		}
 	});
 
 	it("goes back to the camera when none was chosen", async () => {

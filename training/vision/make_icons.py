@@ -114,7 +114,7 @@ def _grow(box, f, size):
 
 
 def mask_quality(rgb, mk):
-    """0..1: enough pixels on the insect for a crisp icon, one solid shape, sharp.
+    """0..1: enough pixels on the insect for a crisp icon, one solid and whole shape, sharp.
 
     The mask comes from a crop around the insect, so its share of the crop
     says little; what matters is the insect's size in pixels.
@@ -123,12 +123,15 @@ def mask_quality(rgb, mk):
     frac = a.mean()
     if frac < 0.01 or frac > 0.75:  # nothing, or SAM took the background
         return 0.0
+    # Running along the edge of the photo: a leaf, a flower or the wall came along with the insect.
+    along = a[0].sum() + a[-1].sum() + a[:, 0].sum() + a[:, -1].sum()
+    whole = 0.1 if along > 0.3 * a.sum() ** 0.5 else 1.0
     size = min(1.0, a.sum() ** 0.5 / 150)
     n, _, st, _ = cv2.connectedComponentsWithStats(a.astype(np.uint8))
     dom = st[1:, cv2.CC_STAT_AREA].max() / a.sum() if n > 1 else 0
     g = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
     sharp = min(1.0, cv2.Laplacian(g, cv2.CV_64F)[a].var() / 400)
-    return size * dom * (0.4 + 0.6 * sharp)
+    return whole * size * dom * (0.4 + 0.6 * sharp)
 
 
 def sticker(img, mask, size=256):

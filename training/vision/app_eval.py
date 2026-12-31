@@ -30,7 +30,6 @@ from field_aug import paste
 LEVELS = ("genus", "family", "order")
 EPS = 1e-6
 N_TILES, CENTRED, WHOLE, TAP, TAP_SMALL = 9, slice(9, 12), 12, slice(13, 16), 16
-SMALL_TAP_FRAC = 0.06
 FULL = (3024, 4032)  # a 12 MP phone photo, portrait
 SURE = {"critter": {"auto": 0.8, "tap": 0.85}, "garden": {"auto": 0.9, "tap": 0.9}}
 
@@ -254,8 +253,8 @@ def draw_shot(photo, bg, seed, span):
 
 
 def first_rects(size, area, tap):
-    small = sc.square_around(size, *tap, SMALL_TAP_FRAC * min(size))
-    return [*sc.tile_rects(size, area), *sc.crop_rects(size, area), (0, 0, *size), *sc.tap_rects(size, *tap), small]
+    small, *tapped = sc.tap_rects(size, *tap)  # the small one last: only rule B2 has it
+    return [*sc.tile_rects(size, area), *sc.crop_rects(size, area), (0, 0, *size), *tapped, small]
 
 
 def as_input(img, rects):

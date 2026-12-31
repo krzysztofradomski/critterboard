@@ -36,13 +36,15 @@ training/vision/stream_photos.sh
     --pack packs/eu-ce.json --version 3 --model-url <url>
 ```
 
-## Trained, not in the app yet — nh-3k-v1 (31 Dec 2026)
+## Results — nh-3k-v1 (31 Dec 2026)
+
+In the packs of `packs/v2/`, which app versions from 1.7 on read: [`results/nh-3k-v1/MODEL_CARD.md`](results/nh-3k-v1/MODEL_CARD.md).
 
 1,514 more species (3,477 and "No animal"), photos at 320 px instead of 224, Danish photos from Arter.dk, and 200,000 photos of rare species that teach the model their genus, family or order. 12 passes on a rented L40S, 2 h 44 min. Files: [`results/nh-3k-v1`](results/nh-3k-v1).
 
 Scored the way the app looks at a photo (`app_eval.py`), on people whose photos were never trained on:
 
-| | nh-2k-v1, as in the app | nh-3k-v1 |
+| | nh-2k-v1, as in app 1.6 | nh-3k-v1 |
 |---|---|---|
 | Known species, first guess, Europe / North America | 87.9 / 81.9% | 89.4 / 87.4% |
 | ... with the place by 2.5° square and a closer second look | 89.7 / 85.5% | **91.5 / 90.7%** |
@@ -70,7 +72,7 @@ Tests: `python -m pytest training/vision`. `test_pipeline.py` runs the whole cha
 
 ## Results — nh-2k-v1 (Dec 2026)
 
-In the app since pack `eu-ce` v26 and `na` v6 (model v8): [`results/nh-2k-v1/MODEL_CARD.md`](results/nh-2k-v1/MODEL_CARD.md). v7 fine-tuned for 2 epochs with 959 more classes, mostly North American, and a "No animal" class.
+In the packs `eu-ce` v26 and `na` v6 (model v8), for app versions before 1.7: [`results/nh-2k-v1/MODEL_CARD.md`](results/nh-2k-v1/MODEL_CARD.md). v7 fine-tuned for 2 epochs with 959 more classes, mostly North American, and a "No animal" class.
 
 - With the region's prior: 81.2% top-1 on Europe's species, 76.6% on North America's.
 - Without it, 78.5% on v7's species (v7: 81.7%).

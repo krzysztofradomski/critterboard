@@ -101,15 +101,18 @@ Phone tests showed busy backgrounds and damaged bugs were hard to identify. A ma
 
 `src/ai/scanCrops.ts` feeds the model square crops. Tap the bug on the live preview to focus. Double-tap the same spot to take the photo and search around the second tap. The shutter button searches around the reticle, and gallery picks search around the photo centre.
 
-- **Aimed capture:** three squares around the second tap, at 12%, 25% and 50% of the photo's short side (fruit fly to butterfly). The most confident one wins, since the tap marks the bug's location.
+- **Aimed capture:** four squares around the second tap, at 6%, 12%, 25% and 50% of the photo's short side (fruit fly to butterfly; the smallest since app 1.7). The most confident one wins, since the tap marks the bug's location.
 - **Shutter or gallery:** auto search. A 3×3 grid of tiles, each 0.4× the reticle, finds a small bug anywhere in it. The most confident tile is averaged with three squares centred on the reticle (1×, 1.6× and the full short side), which keep big bugs whole. Gallery picks search the photo centre and also add the untouched photo.
+- **Closer look** (since app 1.7): when even the best tile stays below 80%, its four corners and its middle are classified again at half its size, and the most confident of all of them counts.
+- **Place** (since app 1.7): each crop's scores are multiplied by what is likely where the photo was taken, see `nh-3k-v1` below.
 - **Combining:** crops come in groups. `useExecutorchClassifier().classify` keeps the most confident crop of each group and averages the groups, each weighted by its top score (`combineScores`, since app 1.5.0). A plain mean let an unsure wide crop drag down a tile that had found the bug.
   - Measured with the int8 model on 1,000 fake shots, the rule chosen on val photos and checked on test photos. Test: top-1 56.1% → 56.4%, top-3 66.6% → 67.2%, and shots that go straight to Result (≥ 0.7 and 0.15 ahead) 8.5% → 20.4%, right 98.8% → 98.5% of the time. Taking only the most confident crop reached 46% straight to Result on val, but only 82% right on small bugs, so it was dropped.
 
 ```mermaid
 flowchart LR
-  P[photo] -->|tap on the preview| T[3 squares around the tap] --> B1[most confident] --> R[top-3]
+  P[photo] -->|tap on the preview| T[4 squares around the tap] --> B1[most confident] --> R[top-3]
   P -->|shutter / gallery| G[3×3 tiles over the reticle] --> B2[most confident tile]
+  B2 -->|below 80%| D[5 squares inside it] --> B2
   P -->|shutter / gallery| C[1× · 1.6× · full short side]
   B2 & C --> A[mean] --> R
 ```
@@ -144,13 +147,24 @@ Since pack v17 the app downloads v7 as dynamic int8: 23.8 MB instead of 88.5 MB,
 
 One model for Europe and North America: v7's 1,004 species plus 959 classes and "No animal". Each region pack (`eu-ce`, `na`) gets its own export with the region's prior built in, because the model alone is 3 points worse than v7 on European species and level with it once it knows the continent. Numbers, misses and method: [`training/vision/results/nh-2k-v1/MODEL_CARD.md`](../training/vision/results/nh-2k-v1/MODEL_CARD.md).
 
+#### Finer places and more species: `nh-3k-v1` *(31 Dec 2026)*
+
+`nh-2k-v1`'s classes plus 1,514 species, in one file for both packs. Results, method and limits: [`training/vision/results/nh-3k-v1/MODEL_CARD.md`](../training/vision/results/nh-3k-v1/MODEL_CARD.md).
+
+- **Place table** (`places` in the pack, `src/ai/place.ts`): one character per class and 2.5° square, for how often the class was recorded in and around it. Never below 10% for a species of the continent and 5% for one never recorded there. Without a position the table for the whole continent counts.
+- **Where the position comes from** (`src/lib/roughPosition.ts`): the phone's location, if the player already allowed it; for a photo from the library, the place stored in the photo. The lookup happens on the phone. Scan never asks for permission.
+- **Cutoffs** (`src/lib/scanOutcome.ts`): 80% to name a species, 85% for a family or order, the same after a tap. Chosen on photos of animals without a class, so that 2–3% of them get a name.
+- **Two sets of packs:** app versions before 1.7 can't read the table and don't know the "No animal" class, and they update packs by themselves. They keep reading `packs/manifest.json`; from 1.7 on the app reads `packs/v2/manifest.json`.
+
+#### Notes on the scan
+
 - **Confidence:** v7 needs no temperature. Fitted on fake val shots through the crop search, it comes out at T = 1.0. Fitting on clean photos instead (`calibrate.py` without `--field-pte`) would sharpen v3 (T = 0.75) and make small tapped bugs snap wrongly half the time.
 - **Auto search stays unsure** (45% mean confidence on big bugs that are right 78% of the time). The cause is `combineScores` averaging four groups, of which the wide crops often disagree. Fixed in app 1.5.0: the groups are now weighted by their top score (see *Combining* above).
 - **Real photos:** `field_eval.py photos --dir <folder> --pte <v3.pte> <v7.pte> --labels labels.csv` runs iPhone photos (HEIC fine) through the app's gallery path and prints both models side by side. Name a file `Genus species 1.heic` to have it scored.
 
 - **EXIF:** OpenCV's `imread` in react-native-executorch already applies EXIF orientation. The crops come out of the manipulator upright anyway.
 - **Camera:** VisionCamera v5 (since Oct 2026; expo-camera before). The photo is the whole sensor frame and the preview shows it `cover`ed, so the on-screen reticle and a tap map onto the photo with `fit: 'cover'` (gallery photos are shown whole, `fit: 'contain'`).
-- **Cost:** tapped, 3 inferences; auto search, 12 (about 1.3 s on a phone, mostly inside the 2.2 s analysing hold).
+- **Cost:** tapped, 4 inferences; auto search, 12, or 17 with the closer look (12 took about 1.3 s on a phone, mostly inside the 2.2 s analysing hold; 17 has not been timed yet).
 - **Focus:** a single tap calls `focusTo()` and briefly shows the focus point on cameras that support it. A second tap within 300 ms and 32 points focuses at the second point, then captures after focus settles or 0.8 s passes. Pinches, drags and long presses break the tap pair.
 - **Lens:** Scan keeps the multi-lens back camera, so iPhones can switch to the ultra-wide for macro up close. The main lens is the 1× baseline. The preview pill shows the current pinch zoom and resets it to 1× when tapped.
 - **Live guess** (`src/ai/useLiveGuess.ts`): every 0.5 s a preview frame is cropped to the reticle, turned upright, resized to 256 px and classified. Scan shows the top guess from 30% confidence and can capture automatically when the same species scores at least 85% twice in a row. After a focus tap, live guesses continue and the shutter or a double tap controls capture for the rest of that Scan visit. The crop runs on VisionCamera's async runner, and photo search waits for any live guess already in flight.

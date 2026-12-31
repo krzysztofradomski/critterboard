@@ -6,15 +6,18 @@ import de from "../../../../assets/i18n/de.json";
 import en from "../../../../assets/i18n/en.json";
 import es from "../../../../assets/i18n/es.json";
 import pl from "../../../../assets/i18n/pl.json";
-import europe from "../../../../packs/eu-ce.json";
-import manifest from "../../../../packs/manifest.json";
-import northAmerica from "../../../../packs/na.json";
+import oldEurope from "../../../../packs/eu-ce.json";
+import oldManifest from "../../../../packs/manifest.json";
+import oldNorthAmerica from "../../../../packs/na.json";
+import europe from "../../../../packs/v2/eu-ce.json";
+import manifest from "../../../../packs/v2/manifest.json";
+import northAmerica from "../../../../packs/v2/na.json";
 
 const TRAITS = new Set(["pollinator", "beetle", "butterfly", "wasp", "damselfly", "bug"]);
 describe.each([
 	["eu-ce", europe],
 	["na", northAmerica],
-] as const)("packs/%s.json", (id, pack) => {
+] as const)("packs/v2/%s.json", (id, pack) => {
 	const bugs = pack.bugs as Bug[];
 
 	it("matches the manifest version", () => {
@@ -57,7 +60,17 @@ describe.each([
 		expect(idx).toEqual(Array.from({ length: idx.length }, (_, i) => i));
 		// The model also knows species of other continents; the app drops labels without a bug.
 		// Bugs without a label are kept from older packs so earlier catches still resolve.
-		expect(VISION_MODEL.species).toBe(idx.length);
+		expect(VISION_MODEL.species).toBe(Object.keys(pack.labelMap).filter((latin) => latin !== "No animal").length);
+	});
+
+	it("says how likely every class is in enough squares, in characters the app can read", () => {
+		const tables = [pack.places.default, ...Object.values(pack.places.cells)];
+		expect(tables.length).toBeGreaterThan(200);
+		const classes = Object.keys(pack.labelMap).length;
+		for (const table of tables) expect(table).toMatch(new RegExp(`^[#-}]{${classes}}$`));
+		// A photo without an animal is as likely everywhere.
+		expect(pack.labelMap["No animal"]).toBe(classes - 1);
+		expect(new Set(tables.map((table) => table.slice(-1)))).toEqual(new Set(["}"]));
 	});
 
 	it("names every species (English common name or its Latin name)", () => {
@@ -126,10 +139,24 @@ describe("the taxonomy of both packs", () => {
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
+describe("the packs of app versions before 1.7", () => {
+	// Those apps update from packs/manifest.json on their own and can't read a model with a "No animal" class.
+	it.each([
+		["eu-ce", oldEurope, 27],
+		["na", oldNorthAmerica, 7],
+	] as const)("%s stays as it was", (id, pack, version) => {
+		expect(pack.version).toBe(version);
+		expect(oldManifest.packs[id].version).toBe(version);
+		expect(pack.labelMap).not.toHaveProperty("No animal");
+	});
+});
+
 describe.each([
-	["eu-ce", europe],
-	["na", northAmerica],
-] as const)("packs/%s.json pinned checksums", (_id, pack) => {
+	["packs/eu-ce.json", oldEurope],
+	["packs/na.json", oldNorthAmerica],
+	["packs/v2/eu-ce.json", europe],
+	["packs/v2/na.json", northAmerica],
+] as const)("%s pinned checksums", (_file, pack) => {
 	// The app discards a download that doesn't match; a stale pin would break every install.
 	// Re-pin with: python3 tools/packs/pin_checksums.py
 	const local = (url: string) => readFileSync(url.replace(/^.*\/critterboard\/main\//, ""));

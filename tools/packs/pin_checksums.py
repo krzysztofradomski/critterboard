@@ -45,7 +45,7 @@ def pin(obj, url_key, bytes_key, md5_key):
     return out
 
 
-for pack_path in sorted((ROOT / "packs").glob("*.json")):
+for pack_path in sorted((ROOT / "packs/v2").glob("*.json")):
     if pack_path.name == "manifest.json":
         continue
     pack = json.loads(pack_path.read_text())

@@ -5,12 +5,12 @@ import de from "../../../../assets/i18n/de.json";
 import en from "../../../../assets/i18n/en.json";
 import es from "../../../../assets/i18n/es.json";
 import pl from "../../../../assets/i18n/pl.json";
-import europe from "../../../../packs/eu-ce.json";
-import manifest from "../../../../packs/manifest.json";
-import northAmerica from "../../../../packs/na.json";
+import europe from "../../../../packs/v2/eu-ce.json";
+import manifest from "../../../../packs/v2/manifest.json";
+import northAmerica from "../../../../packs/v2/na.json";
 
 describe("available regions", () => {
-	it("match the packs listed in packs/manifest.json", () => {
+	it("match the packs listed in packs/v2/manifest.json", () => {
 		expect([...AVAILABLE_REGION_IDS].sort()).toEqual(Object.keys(manifest.packs).sort());
 	});
 
