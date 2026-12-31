@@ -39,6 +39,7 @@ old-test)  # today's model on its own validation photos: which species does it c
   python trials.py confused --data "$DATA/old" --run "$RUNS/nh-2k-v1" --out "$DATA" --workers "$CORES"
   ;;
 lists)  # 14 GB and 22 GB of lists to read; can run next to old-test and old-train, but select needs more.txt
+  # much faster with 36 GB of room: python fetch_dump.py $DATA/../dumps {taxa,observations,photos}.csv.gz, then BUCKET=file://...
   ./stream_garden.sh
   ;;
 select)
