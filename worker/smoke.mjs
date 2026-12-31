@@ -307,9 +307,9 @@ try {
 	const benAfter = await call("GET", "/v1/feed", ben.token);
 	assert.ok(!benAfter.body.events.some((e) => e.actor.userId === ann.id), "no events naming a deleted user");
 
-	// 13: auth is rate-limited per IP (5 logins so far; the limit is 10 a minute).
+	// 13: auth is rate-limited per IP, 10 a minute. A new minute may start halfway: of 21, one minute gets 11.
 	let limited = false;
-	for (let i = 0; i < 10 && !limited; i++) {
+	for (let i = 0; i < 21 && !limited; i++) {
 		limited =
 			(await call("POST", "/v1/auth", null, { userId: `smoke_rl_${i}_abcdef`, secret: "s".repeat(40) })).status === 429;
 	}
