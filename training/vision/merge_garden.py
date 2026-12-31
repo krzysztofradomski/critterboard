@@ -5,12 +5,14 @@ photos) add photos to known classes only. images/teach holds teacher photos by g
 fetch_backgrounds.py; its train part is also the background folder for field shots.
 
   python merge_garden.py --old $DATA/old --new $DATA/commercial --more $DATA/arter \
-      --backgrounds $DATA/backgrounds --out $DATA/merged
+      --taxa $DATA/taxa.tsv --backgrounds $DATA/backgrounds --out $DATA/merged
 """
 
 import argparse
 import csv
 from pathlib import Path
+
+from select_species import lineage, load_taxa
 
 NO_ANIMAL = {"taxon_id": "0", "latin": "No animal", "class": "", "order": "", "family": "", "obs_count": "0", "forced": "1"}
 
@@ -42,11 +44,28 @@ def merge(old, new, backgrounds, out, more=()):
         for p in root.glob("*/*.jpg"):
             link(out / "images" / p.parent.name / "0" / p.name, p)
 
-    with (out / "species.csv").open("w", newline="") as f:
+    write_species(rows, out / "species.csv")
+    return rows
+
+
+def renew_families(rows, taxa: Path):
+    """Families get split between rounds. The teacher groups use today's, so the classes must too."""
+    by_id, changed = load_taxa(taxa)[0], []
+    for r in rows:
+        if r["taxon_id"] in by_id:
+            names = lineage(r["taxon_id"], by_id) | {by_id[r["taxon_id"]][1]: by_id[r["taxon_id"]][2]}
+            for level in ("order", "family"):
+                if (now := names.get(level, "")) != r[level]:
+                    changed.append(f"{r['latin']}: {r[level]} -> {now}")
+                    r[level] = now
+    return changed
+
+
+def write_species(rows, path: Path):
+    with path.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(NO_ANIMAL), extrasaction="ignore")  # new species also say where they are common
         w.writeheader()
         w.writerows(rows)
-    return rows
 
 
 def main():
@@ -55,9 +74,12 @@ def main():
     ap.add_argument("--new", type=Path, required=True)
     ap.add_argument("--backgrounds", type=Path, nargs="*", default=[])
     ap.add_argument("--more", type=Path, nargs="*", default=[], help="folders with more photos of known classes")
+    ap.add_argument("--taxa", type=Path, required=True, help="iNaturalist's taxa.tsv, for the current families")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     rows = merge(args.old, args.new, args.backgrounds, args.out, args.more)
+    print("families renewed:", renew_families(rows, args.taxa))
+    write_species(rows, args.out / "species.csv")
     for split in ("train", "val", "test", "teach"):
         if not (args.out / "images" / split).exists():
             continue

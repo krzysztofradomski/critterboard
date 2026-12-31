@@ -123,7 +123,7 @@ def test_from_lists_to_report(tmp_path, monkeypatch):
     run(download.main, "--data", com, "--short-side", 64, "--threads", 4)
     run(download.main, "--data", data / "old", "--credits", tmp_path / "credits.csv.gz", "--short-side", 64, "--threads", 4)
     run(place_counts.main, "--data", data)
-    run(merge_garden.main, "--old", data / "old", "--new", com, "--backgrounds", data / "backgrounds", "--out", data / "merged")
+    run(merge_garden.main, "--old", data / "old", "--new", com, "--backgrounds", data / "backgrounds", "--taxa", data / "taxa.tsv", "--out", data / "merged")
     species = list(csv.DictReader((data / "merged/species.csv").open()))
     assert len(species) == len(OLD) + len(groups) + 3 + 1
 

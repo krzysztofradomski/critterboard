@@ -2,7 +2,7 @@
 
 import csv
 
-from merge_garden import merge
+from merge_garden import merge, renew_families
 
 
 def photo(root, split, taxon, pid):
@@ -64,3 +64,15 @@ def test_merge_refuses_a_class_present_twice(tmp_path):
         assert "Apis mellifera" in str(e)
     else:
         raise AssertionError("expected a ValueError")
+
+
+def test_families_follow_the_current_list(tmp_path):
+    (tmp_path / "taxa.tsv").write_text("".join("\t".join(r) + "\n" for r in (
+        ("taxon_id", "ancestry", "rank_level", "rank", "name", "active"), ("1", "", "40", "order", "Hymenoptera", "true"),
+        ("2", "1", "30", "family", "Philanthidae", "true"), ("3", "1/2", "10", "species", "Philanthus triangulum", "true"))))
+    rows = [{"taxon_id": "3", "latin": "Philanthus triangulum", "order": "Hymenoptera", "family": "Crabronidae"},
+            {"taxon_id": "2", "latin": "Philanthidae", "order": "Hymenoptera", "family": ""},
+            {"taxon_id": "0", "latin": "No animal", "order": "", "family": ""}]
+    assert renew_families(rows, tmp_path / "taxa.tsv") == ["Philanthus triangulum: Crabronidae -> Philanthidae",
+                                                          "Philanthidae:  -> Philanthidae"]
+    assert [r["family"] for r in rows] == ["Philanthidae", "Philanthidae", ""]

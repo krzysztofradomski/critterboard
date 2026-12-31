@@ -60,9 +60,9 @@ new-photos)
   python download.py --data "$DATA/commercial" --short-side $PX --threads 16 --processes "$CORES"
   ;;
 merge)
-  python merge_garden.py --old "$DATA/old" --new "$DATA/commercial" --backgrounds "$DATA/backgrounds" --out "$DATA/merged"
+  python merge_garden.py --old "$DATA/old" --new "$DATA/commercial" --backgrounds "$DATA/backgrounds" --taxa "$DATA/taxa.tsv" --out "$DATA/merged"
   python gbif_photos.py --data "$DATA" --classes "$DATA/merged/species.csv" --photos "$DATA/merged/images" --short-side $PX
-  python merge_garden.py --old "$DATA/old" --new "$DATA/commercial" --more "$DATA/arter" --backgrounds "$DATA/backgrounds" --out "$DATA/merged"
+  python merge_garden.py --old "$DATA/old" --new "$DATA/commercial" --more "$DATA/arter" --backgrounds "$DATA/backgrounds" --taxa "$DATA/taxa.tsv" --out "$DATA/merged"
   ;;
 freeze)  # the test list, before anything is measured
   [ ! -e "$DATA/eval.csv" ] || { echo "eval.csv exists: the test set stays as it is"; exit 1; }
