@@ -33,12 +33,12 @@ CONTENT = {
 "en": [
  ("start", "Getting started", [
    "Open the <b>Scan</b> tab, point the camera at an insect and take the photo. Critterboard identifies it on your phone, adds it to your <b>Dex</b> and gives you XP.",
-   "Identification needs a regional pack. Go to <b>Me → Brains</b>, pick your region and tap <b>Get</b>. The pack holds the species list and the BugNet vision model (about 24 MB) and is downloaded once.",
+   "Identification needs a regional pack. Go to <b>Me → Brains</b>, pick your region and tap <b>Get</b>. The pack holds the species list and the BugNet vision model (about 25 MB) and is downloaded once.",
  ]),
  ("regions", "Regional packs and the offline map", [
-   "Only one regional pack is active at a time. It decides which species Critterboard can recognise and which map you see. Europe (1,062 species) and North America (1,180 species) are available; other regions are marked <i>soon</i>.",
-   "The offline map comes with the pack and shows the whole continent at low detail. With the map, the Europe pack is 91 MB and the North America pack 80 MB. The <b>Map</b> tab stays locked until it is downloaded. After that it works without any connection and shows pins where you caught things.",
-   ("ul", ["Download packs on Wi-Fi: the model and the map are tens of megabytes.", "Your location is used only to centre the map and place pins. It is never sent anywhere unless you turn on location sharing."]),
+   "Only one regional pack is active at a time. It decides which species Critterboard can recognise and which map you see. Europe (2,062 species) and North America (1,966 species) are available; other regions are marked <i>soon</i>.",
+   "The offline map comes with the pack and shows the whole continent at low detail. With the map, the Europe pack is 100 MB and the North America pack 88 MB. The <b>Map</b> tab stays locked until it is downloaded. After that it works without any connection and shows pins where you caught things.",
+   ("ul", ["Download packs on Wi-Fi: the model and the map are tens of megabytes.", "Your location centres the map, places pins and puts species recorded near you first. For a photo from your gallery, the app can use the place saved in it. All of that happens on your phone. Your location isn't sent to us unless you turn on location sharing or others' sightings."]),
  ]),
  ("progress", "XP, rarity, quests, badges and streaks", [
    ("ul", [
@@ -89,12 +89,12 @@ CONTENT = {
 "pl": [
  ("start", "Pierwsze kroki", [
    "Otwórz zakładkę <b>Skan</b>, skieruj aparat na owada i zrób zdjęcie. Critterboard rozpoznaje go na telefonie, dodaje do twojego <b>Dexa</b> i przyznaje XP.",
-   "Rozpoznawanie wymaga pakietu regionalnego. Wejdź w <b>Ja → Mózg</b>, wybierz swój region i dotknij <b>Pobierz</b>. Pakiet zawiera listę gatunków i model wizji BugNet (ok. 24 MB) i pobiera się tylko raz.",
+   "Rozpoznawanie wymaga pakietu regionalnego. Wejdź w <b>Ja → Mózg</b>, wybierz swój region i dotknij <b>Pobierz</b>. Pakiet zawiera listę gatunków i model wizji BugNet (ok. 25 MB) i pobiera się tylko raz.",
  ]),
  ("regions", "Pakiety regionalne i mapa offline", [
-   "Naraz aktywny jest tylko jeden pakiet regionalny. Decyduje, które gatunki Critterboard rozpozna i jaką mapę zobaczysz. Dostępne są Europa (1062 gatunki) i Ameryka Północna (1180 gatunków); pozostałe regiony oznaczono jako <i>wkrótce</i>.",
-   "Mapa offline jest częścią pakietu i pokazuje cały kontynent w niewielkim stopniu szczegółowości. Razem z mapą pakiet Europa zajmuje 91 MB, a Ameryka Północna 80 MB. Zakładka <b>Mapa</b> jest zablokowana, dopóki jej nie pobierzesz. Potem działa bez internetu i pokazuje pinezki tam, gdzie coś złapałeś.",
-   ("ul", ["Pakiety pobieraj przez Wi-Fi: model i mapa mają dziesiątki megabajtów.", "Lokalizacja służy tylko do wyśrodkowania mapy i stawiania pinezek. Nigdzie nie jest wysyłana, chyba że włączysz udostępnianie lokalizacji."]),
+   "Naraz aktywny jest tylko jeden pakiet regionalny. Decyduje, które gatunki Critterboard rozpozna i jaką mapę zobaczysz. Dostępne są Europa (2062 gatunki) i Ameryka Północna (1966 gatunków); pozostałe regiony oznaczono jako <i>wkrótce</i>.",
+   "Mapa offline jest częścią pakietu i pokazuje cały kontynent w niewielkim stopniu szczegółowości. Razem z mapą pakiet Europa zajmuje 100 MB, a Ameryka Północna 88 MB. Zakładka <b>Mapa</b> jest zablokowana, dopóki jej nie pobierzesz. Potem działa bez internetu i pokazuje pinezki tam, gdzie coś złapałeś.",
+   ("ul", ["Pakiety pobieraj przez Wi-Fi: model i mapa mają dziesiątki megabajtów.", "Lokalizacja służy do wyśrodkowania mapy, stawiania pinezek i podpowiadania najpierw gatunków notowanych w okolicy. Przy zdjęciu z galerii aplikacja może użyć zapisanego w nim miejsca. Wszystko to dzieje się w telefonie. Lokalizacja nie trafia do nas, chyba że włączysz udostępnianie lokalizacji lub obserwacje innych graczy."]),
  ]),
  ("progress", "XP, rzadkość, zadania, odznaki i passy", [
    ("ul", [
@@ -145,12 +145,12 @@ CONTENT = {
 "de": [
  ("start", "Erste Schritte", [
    "Öffne den Tab <b>Scan</b>, richte die Kamera auf ein Insekt und mach das Foto. Critterboard erkennt es auf deinem Telefon, legt es in deinem <b>Dex</b> ab und gibt dir XP.",
-   "Für die Erkennung brauchst du ein Regionalpaket. Gehe zu <b>Ich → Hirn</b>, wähle deine Region und tippe auf <b>Laden</b>. Das Paket enthält die Artenliste und das Vision-Modell BugNet (etwa 24 MB) und wird nur einmal geladen.",
+   "Für die Erkennung brauchst du ein Regionalpaket. Gehe zu <b>Ich → Hirn</b>, wähle deine Region und tippe auf <b>Laden</b>. Das Paket enthält die Artenliste und das Vision-Modell BugNet (etwa 25 MB) und wird nur einmal geladen.",
  ]),
  ("regions", "Regionalpakete und Offline-Karte", [
-   "Es ist immer nur ein Regionalpaket aktiv. Es bestimmt, welche Arten Critterboard erkennt und welche Karte du siehst. Es gibt Europa (1.062 Arten) und Nordamerika (1.180 Arten); andere Regionen sind als <i>bald</i> markiert.",
-   "Die Offline-Karte gehört zum Paket und zeigt den ganzen Kontinent in geringer Detailstufe. Mit Karte ist das Europa-Paket 91 MB groß, das Nordamerika-Paket 80 MB. Der Tab <b>Karte</b> bleibt gesperrt, bis sie geladen ist. Danach funktioniert sie ohne Verbindung und zeigt Pins dort, wo du etwas gefangen hast.",
-   ("ul", ["Lade Pakete im WLAN: Modell und Karte sind jeweils einige Dutzend Megabyte groß.", "Dein Standort dient nur dazu, die Karte zu zentrieren und Pins zu setzen. Er wird nirgendwohin gesendet, außer du aktivierst das Teilen von Standorten."]),
+   "Es ist immer nur ein Regionalpaket aktiv. Es bestimmt, welche Arten Critterboard erkennt und welche Karte du siehst. Es gibt Europa (2.062 Arten) und Nordamerika (1.966 Arten); andere Regionen sind als <i>bald</i> markiert.",
+   "Die Offline-Karte gehört zum Paket und zeigt den ganzen Kontinent in geringer Detailstufe. Mit Karte ist das Europa-Paket 100 MB groß, das Nordamerika-Paket 88 MB. Der Tab <b>Karte</b> bleibt gesperrt, bis sie geladen ist. Danach funktioniert sie ohne Verbindung und zeigt Pins dort, wo du etwas gefangen hast.",
+   ("ul", ["Lade Pakete im WLAN: Modell und Karte sind jeweils einige Dutzend Megabyte groß.", "Mit deinem Standort zentriert die App die Karte, setzt Pins und zeigt zuerst Arten, die in deiner Nähe gemeldet wurden. Bei einem Foto aus der Galerie kann sie den darin gespeicherten Ort nehmen. Das alles passiert auf deinem Handy. Dein Standort wird nicht an uns gesendet, außer du aktivierst das Teilen von Standorten oder die Funde anderer."]),
  ]),
  ("progress", "XP, Seltenheit, Quests, Abzeichen und Serien", [
    ("ul", [
@@ -201,12 +201,12 @@ CONTENT = {
 "es": [
  ("start", "Primeros pasos", [
    "Abre la pestaña <b>Escanear</b>, apunta la cámara a un insecto y haz la foto. Critterboard lo identifica en tu teléfono, lo añade a tu <b>Dex</b> y te da XP.",
-   "La identificación necesita un pack regional. Ve a <b>Yo → Cerebro</b>, elige tu región y toca <b>Descargar</b>. El pack incluye la lista de especies y el modelo de visión BugNet (unos 24 MB) y se descarga una sola vez.",
+   "La identificación necesita un pack regional. Ve a <b>Yo → Cerebro</b>, elige tu región y toca <b>Descargar</b>. El pack incluye la lista de especies y el modelo de visión BugNet (unos 25 MB) y se descarga una sola vez.",
  ]),
  ("regions", "Packs regionales y mapa sin conexión", [
-   "Solo hay un pack regional activo a la vez. Decide qué especies reconoce Critterboard y qué mapa ves. Están disponibles Europa (1062 especies) y Norteamérica (1180 especies); las demás regiones aparecen como <i>próximamente</i>.",
-   "El mapa sin conexión viene con el pack y muestra todo el continente con poco detalle. Con el mapa, el pack de Europa ocupa 91 MB y el de Norteamérica, 80 MB. La pestaña <b>Mapa</b> permanece bloqueada hasta que lo descargues. Después funciona sin conexión y muestra chinchetas donde capturaste algo.",
-   ("ul", ["Descarga los packs con Wi-Fi: el modelo y el mapa pesan decenas de megabytes.", "Tu ubicación solo sirve para centrar el mapa y colocar chinchetas. No se envía a ningún sitio salvo que actives compartir ubicaciones."]),
+   "Solo hay un pack regional activo a la vez. Decide qué especies reconoce Critterboard y qué mapa ves. Están disponibles Europa (2062 especies) y Norteamérica (1966 especies); las demás regiones aparecen como <i>próximamente</i>.",
+   "El mapa sin conexión viene con el pack y muestra todo el continente con poco detalle. Con el mapa, el pack de Europa ocupa 100 MB y el de Norteamérica, 88 MB. La pestaña <b>Mapa</b> permanece bloqueada hasta que lo descargues. Después funciona sin conexión y muestra chinchetas donde capturaste algo.",
+   ("ul", ["Descarga los packs con Wi-Fi: el modelo y el mapa pesan decenas de megabytes.", "Tu ubicación sirve para centrar el mapa, colocar chinchetas y mostrar primero las especies registradas cerca de ti. Con una foto de la galería, la app puede usar el lugar guardado en ella. Todo eso ocurre en tu móvil. No recibimos tu ubicación salvo que actives compartir ubicaciones o ver los avistamientos de otras personas."]),
  ]),
  ("progress", "XP, rareza, misiones, insignias y rachas", [
    ("ul", [

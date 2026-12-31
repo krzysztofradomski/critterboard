@@ -4,7 +4,7 @@ Each page is (eyebrow, headline, updated-label, intro, [(title, [paragraph | ("u
 Facts here must match the code: see docs/modules/backend-adapter.md and the worker schema.
 """
 UPDATED = "2 October 2026"  # terms
-PRIVACY_UPDATED = "20 December 2026"  # opt-in usage statistics and errors (Maywind) replace Sentry crash reports
+PRIVACY_UPDATED = "31 December 2026"  # the place saved in a picked photo helps rank species
 
 PRIVACY = {
 "en": ("YOUR BUGS, YOURS TO KEEP", "Privacy, simply.", f"Last updated: {PRIVACY_UPDATED}",
@@ -12,7 +12,7 @@ PRIVACY = {
  [
  ("On your phone", ["Your Dex, sightings, photos, settings and chat history are stored on your device. Identifying a bug runs on your phone. Chatting with the guides uses Apple Intelligence's on-device model, built into iOS (on iPhones that support it); what you type is not sent to us or to Apple. Photos you take or pick stay on your device unless you choose an online image search, or turn on “Help train the model” and share one (both described below). They stay on your device until you delete them or wipe the app's data. Your phone's own backup settings may also apply."]),
  ("Camera, photos and location", [
-   "Critterboard asks for the camera and, if you choose, your photo library to identify a bug. This happens on your phone.",
+   "Critterboard asks for the camera and, if you choose, your photo library to identify a bug. This happens on your phone. If a photo you pick has a place saved in it, the app uses it to prefer species found there; that place is never sent.",
    "Location is optional. It centres your map and helps prefer nearby species. To show a place name, your phone's system location service may be asked to look up the address of your coordinates; that is handled by Apple under Apple's privacy policy. Your location is not sent to us unless you turn on “Share spotting locations”.",
  ]),
  ("Online features (off by default)", [
@@ -51,12 +51,12 @@ PRIVACY = {
  ("Your rights and contact", ["Depending on where you live, you may have the right to access, correct or delete the data we hold about you, or to object to its use. Email hello@critterboard.app and we will help. Support correspondence is kept while we resolve your request. Please send only what is needed."]),
  ("Changes", ["If this policy changes in a meaningful way, we will update the date above and, where it matters, tell you in the app."]),
  ]),
-"pl": ("TWOJE OWADY, TWOJE", "Prywatność, po prostu.", "Ostatnia aktualizacja: 15 listopada 2026",
+"pl": ("TWOJE OWADY, TWOJE", "Prywatność, po prostu.", "Ostatnia aktualizacja: 31 grudnia 2026",
  "Critterboard to darmowa gra do rozpoznawania owadów. Nie ma kont, reklam ani zakupów, a statystyki wysyła tylko wtedy, gdy je włączysz. Działa w pełni offline, a twoja kolekcja jest przechowywana na telefonie.",
  [
  ("Na twoim telefonie", ["Twój Dex, obserwacje, zdjęcia, ustawienia i historia czatu są przechowywane na urządzeniu. Rozpoznawanie owadów odbywa się na telefonie. Rozmowy z przewodnikami korzystają z modelu Apple Intelligence wbudowanego w iOS i działającego na telefonie (na iPhone'ach, które to obsługują); to, co wpiszesz, nie trafia ani do nas, ani do Apple. Zdjęcia, które robisz lub wybierasz, pozostają na urządzeniu, chyba że wybierzesz wyszukiwanie obrazem w internecie albo włączysz „Pomóż uczyć model” i udostępnisz zdjęcie (obie funkcje opisujemy niżej). Pozostają na urządzeniu, dopóki ich nie usuniesz lub nie wymażesz danych aplikacji. Mogą mieć zastosowanie także ustawienia kopii zapasowej twojego telefonu."]),
  ("Aparat, zdjęcia i lokalizacja", [
-   "Critterboard prosi o dostęp do aparatu i, jeśli zechcesz, do biblioteki zdjęć, aby rozpoznać owada. Dzieje się to na telefonie.",
+   "Critterboard prosi o dostęp do aparatu i, jeśli zechcesz, do biblioteki zdjęć, aby rozpoznać owada. Dzieje się to na telefonie. Jeśli w wybranym zdjęciu zapisano miejsce, aplikacja używa go, by wskazać najpierw gatunki z tamtej okolicy; nigdzie go nie wysyła.",
    "Lokalizacja jest opcjonalna. Wyśrodkowuje mapę i pomaga wskazać gatunki z okolicy. Aby pokazać nazwę miejsca, system telefonu może zostać poproszony o ustalenie adresu dla twoich współrzędnych; obsługuje to Apple zgodnie z własną polityką prywatności. Lokalizacja nie jest wysyłana do nas, chyba że włączysz „Udostępniaj miejsca obserwacji”.",
  ]),
  ("Funkcje online (domyślnie wyłączone)", [
@@ -95,12 +95,12 @@ PRIVACY = {
  ("Twoje prawa i kontakt", ["W zależności od miejsca zamieszkania możesz mieć prawo dostępu do danych, które o tobie przechowujemy, ich poprawiania, usunięcia lub sprzeciwu wobec ich wykorzystania. Napisz na hello@critterboard.app, a pomożemy. Korespondencję przechowujemy do czasu załatwienia sprawy. Prosimy o przesyłanie tylko tego, co potrzebne."]),
  ("Zmiany", ["Jeśli polityka istotnie się zmieni, zaktualizujemy datę powyżej i, gdy to ważne, poinformujemy cię w aplikacji."]),
  ]),
-"de": ("DEINE INSEKTEN, DEINE DATEN", "Datenschutz, einfach erklärt.", "Zuletzt aktualisiert: 15. November 2026",
+"de": ("DEINE INSEKTEN, DEINE DATEN", "Datenschutz, einfach erklärt.", "Zuletzt aktualisiert: 31. Dezember 2026",
  "Critterboard ist ein kostenloses Spiel zum Bestimmen von Insekten. Es gibt keine Konten, keine Werbung und keine Käufe, und Nutzungsstatistiken sendet es nur, wenn du sie einschaltest. Es funktioniert komplett offline, und deine Sammlung liegt auf deinem Telefon.",
  [
  ("Auf deinem Telefon", ["Dein Dex, Sichtungen, Fotos, Einstellungen und Chatverlauf werden auf deinem Gerät gespeichert. Die Bestimmung eines Insekts läuft auf deinem Telefon. Der Chat mit den Guides nutzt das in iOS integrierte On-Device-Modell von Apple Intelligence (auf iPhones, die es unterstützen); was du tippst, geht weder an uns noch an Apple. Fotos, die du aufnimmst oder auswählst, bleiben auf deinem Gerät, außer du nutzt die Online-Bildersuche oder schaltest „Hilf, das Modell zu trainieren“ ein und teilst ein Foto (beides unten beschrieben). Sie bleiben auf deinem Gerät, bis du sie löschst oder die App-Daten löschst. Auch die Backup-Einstellungen deines Telefons können gelten."]),
  ("Kamera, Fotos und Standort", [
-   "Critterboard fragt nach der Kamera und, wenn du willst, nach deiner Fotomediathek, um ein Insekt zu bestimmen. Das passiert auf deinem Telefon.",
+   "Critterboard fragt nach der Kamera und, wenn du willst, nach deiner Fotomediathek, um ein Insekt zu bestimmen. Das passiert auf deinem Telefon. Ist in einem gewählten Foto ein Ort gespeichert, nutzt die App ihn, um Arten von dort zu bevorzugen; gesendet wird er nicht.",
    "Der Standort ist optional. Er zentriert deine Karte und hilft, Arten in der Nähe zu bevorzugen. Um einen Ortsnamen anzuzeigen, kann der Standortdienst deines Telefons die Adresse zu deinen Koordinaten nachschlagen; das übernimmt Apple nach der eigenen Datenschutzerklärung. Dein Standort wird nicht an uns gesendet, es sei denn, du aktivierst „Sichtungsorte teilen“.",
  ]),
  ("Online-Funktionen (standardmäßig aus)", [
@@ -139,12 +139,12 @@ PRIVACY = {
  ("Deine Rechte und Kontakt", ["Je nachdem, wo du lebst, hast du möglicherweise das Recht auf Auskunft, Berichtigung oder Löschung der über dich gespeicherten Daten oder auf Widerspruch gegen ihre Nutzung. Schreibe an hello@critterboard.app, wir helfen dir. Korrespondenz bewahren wir auf, bis dein Anliegen geklärt ist. Bitte sende nur, was nötig ist."]),
  ("Änderungen", ["Wenn sich diese Erklärung wesentlich ändert, aktualisieren wir das Datum oben und informieren dich, wo es wichtig ist, in der App."]),
  ]),
-"es": ("TUS BICHOS, TUYOS", "Privacidad, sin rodeos.", "Última actualización: 15 de noviembre de 2026",
+"es": ("TUS BICHOS, TUYOS", "Privacidad, sin rodeos.", "Última actualización: 31 de diciembre de 2026",
  "Critterboard es un juego gratuito para identificar bichos. No tiene cuentas, publicidad ni compras, y solo envía estadísticas de uso si tú lo activas. Funciona totalmente sin conexión y tu colección se guarda en tu teléfono.",
  [
  ("En tu teléfono", ["Tu Dex, avistamientos, fotos, ajustes e historial de chat se guardan en tu dispositivo. Identificar un bicho ocurre en tu teléfono. Charlar con las guías usa el modelo en el dispositivo de Apple Intelligence, integrado en iOS (en los iPhone que lo admiten); lo que escribes no se envía ni a nosotros ni a Apple. Las fotos que haces o eliges permanecen en tu dispositivo, salvo que uses la búsqueda de imágenes en línea o actives «Ayuda a entrenar el modelo» y compartas una (ambas funciones se describen abajo). Permanecen en tu dispositivo hasta que las borres o borres los datos de la app. También pueden aplicarse los ajustes de copia de seguridad de tu teléfono."]),
  ("Cámara, fotos y ubicación", [
-   "Critterboard pide acceso a la cámara y, si quieres, a tu fototeca para identificar un bicho. Esto ocurre en tu teléfono.",
+   "Critterboard pide acceso a la cámara y, si quieres, a tu fototeca para identificar un bicho. Esto ocurre en tu teléfono. Si la foto que eliges tiene un lugar guardado, la app lo usa para priorizar las especies de allí; ese lugar no se envía.",
    "La ubicación es opcional. Centra tu mapa y ayuda a priorizar especies cercanas. Para mostrar el nombre de un lugar, se puede pedir al servicio de ubicación del sistema que busque la dirección de tus coordenadas; lo gestiona Apple según su política de privacidad. Tu ubicación no se nos envía salvo que actives «Compartir ubicaciones de avistamientos».",
  ]),
  ("Funciones en línea (desactivadas por defecto)", [

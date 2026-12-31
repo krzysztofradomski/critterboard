@@ -5,8 +5,8 @@
 Key facts:
 
 - Identification runs entirely on the device, with no photo upload. A photo leaves the phone only if the user taps an online image search (Google Lens or Bing), or opts in to share it for training the next model (off by default).
-- One species model covers Europe and North America: 1,949 species and 14 groups of insects, arachnids, slugs and snails. It ships in two offline region packs, each tuned to what has been recorded on that continent: Europe (1,062 species, 91 MB) and North America (1,180 species, 80 MB). A pack holds the model (24 MB), species icons and an offline map. Download it once on Wi-Fi; after that the app works with no signal.
-- Accuracy on test photos, with the continent known: the right species first for 81.2% of photos in Europe and 76.6% in North America, and in the top three for 91.8% and 89.4%. Small insects in casual phone shots are much harder.
+- One species model covers Europe and North America: 3,463 species and 14 groups of insects, arachnids, slugs and snails. It ships in two offline region packs, each with a table of what has been recorded where, so species found nearby come first (the lookup happens on the phone): Europe (2,062 species, 100 MB) and North America (1,966 species, 88 MB). A pack holds the model (25 MB), species icons and an offline map. Download it once on Wi-Fi; after that the app works with no signal.
+- Accuracy on 9,990 test photos with a known place, by people whose photos were not used in training: the app's first guess is the right species for 90%, and the right one is in the top three for 97%. It names a species by itself from 80% confidence. Small insects in casual phone shots are much harder.
 - Game loop: XP and levels (rarer species earn more), daily streaks with freezes, weekly quests, badges, species cards and an offline map of every catch.
 - Online features (global and weekly rankings, following friends, sharing sighting locations) are opt-in and off by default. There are still no accounts, and users can delete their online data at any time.
 - Usage statistics and error reports are a separate opt-in, off by default. When on, they go to maywind.app, a service run by Critterboard's developer, with a random ID and no name, photos, species or exact location.
@@ -39,7 +39,7 @@ Key facts:
 
 - [GitHub repository](https://github.com/krzysztofradomski/critterboard): full source code under the MIT license
 
-- [Species model on Hugging Face](https://huggingface.co/radomski-dev/critterboard-northern-hemisphere): weights, labels, credits and limits, Apache 2.0
+- [Species model](https://github.com/krzysztofradomski/critterboard/tree/main/packs/models): the weights in the app, Apache 2.0; the version before it is [on Hugging Face](https://huggingface.co/radomski-dev/critterboard-northern-hemisphere) with labels, credits and limits
 
 ## Optional
 

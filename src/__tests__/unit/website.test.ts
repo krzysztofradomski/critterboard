@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import europe from "../../../packs/eu-ce.json";
-import northAmerica from "../../../packs/na.json";
+import europe from "../../../packs/v2/eu-ce.json";
+import northAmerica from "../../../packs/v2/na.json";
 import site from "../../../website/worker";
 
 const read = (path: string) => readFileSync(`website/${path}`, "utf8");
@@ -27,6 +27,9 @@ describe("landing page", () => {
 });
 
 const LANGS = ["", "pl/", "de/", "es/"];
+const HUGGING_FACE = "https://huggingface.co/radomski-dev/critterboard-northern-hemisphere";
+/** Species in `training/vision/results/nh-3k-v1/labels.csv`, without its 14 groups and "No animal". */
+const MODEL_SPECIES = /\b3[.,]?463\b/;
 const LANDING = [
 	"bug-collecting-game/",
 	"common-bugs-europe/",
@@ -115,14 +118,20 @@ describe("landing pages", () => {
 		expect(sitemap.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)?.length).toBe(sitemap.match(/<loc>/g)?.length);
 	});
 
-	it.each(LANGS)("link the published model and admit the train/test overlap (%s)", (lang) => {
-		for (const slug of ["train-vision-model", "open-source-insect-identification"]) {
-			const page = read(`public/${slug}/${lang}index.html`);
-			expect(page).toContain("https://huggingface.co/radomski-dev/critterboard-northern-hemisphere");
-			expect(page).toMatch(/6[.,]?969/);
-			expect(page).toMatch(/1[.,]?949/);
-		}
-		expect(read(`public/train-vision-model/${lang}index.html`)).toContain("<pre");
+	it.each(LANGS)("tell how the model on Hugging Face was trained and admit the train/test overlap (%s)", (lang) => {
+		const page = read(`public/train-vision-model/${lang}index.html`);
+		expect(page).toContain(HUGGING_FACE);
+		expect(page).toMatch(/6[.,]?969/);
+		expect(page).toMatch(/1[.,]?949/);
+		expect(page).toContain("<pre");
+		// That is the app's previous model: the page names the current one too.
+		expect(page).toMatch(MODEL_SPECIES);
+	});
+
+	it.each(LANGS)("link the app's own model and the one on Hugging Face (%s)", (lang) => {
+		const page = read(`public/open-source-insect-identification/${lang}index.html`);
+		expect(page).toContain("https://github.com/krzysztofradomski/critterboard/tree/main/packs/models");
+		expect(page).toContain(HUGGING_FACE);
 	});
 
 	it("have a unique title and description each", () => {
@@ -150,10 +159,31 @@ describe("species model and region packs", () => {
 	it.each(LANGS)("the pages about packs give the species each pack can identify (/%s)", (lang) => {
 		for (const page of ["", "offline-insect-identification/", "support/"]) {
 			const text = read(`public/${page}${lang}index.html`);
-			for (const fact of [...packs, /91 MB/, /80 MB/]) expect(text).toMatch(fact);
+			for (const fact of [...packs, /100 MB/, /88 MB/]) expect(text).toMatch(fact);
 		}
 		for (const page of ["bug-collecting-game/", "open-source-insect-identification/"])
 			for (const fact of packs) expect(read(`public/${page}${lang}index.html`)).toMatch(fact);
+	});
+
+	it.each(LANGS)("the pages about the model give the species it knows (/%s)", (lang) => {
+		for (const page of ["", "free-insect-identifier/", "insect-app-comparison/", "open-source-insect-identification/"])
+			expect(read(`public/${page}${lang}index.html`)).toMatch(MODEL_SPECIES);
+		expect(read(`public/${lang}index.html`)).toContain(">88–100 MB<");
+	});
+
+	it.each([...pages.map((p) => `public/${p}index.html`), "public/llms.txt"])(
+		"%s does not describe the packs before app 1.7",
+		(path) => {
+			expect(read(path)).not.toMatch(/\b1[.,]?062\b|\b1[.,]?180\b(?!px)|\b(80|91) MB|80–91/);
+			// The guide on training, and its card in the hub, are about the model before.
+			if (!/train-vision-model|guides/.test(path)) expect(read(path)).not.toMatch(/\b1[.,]?949\b/);
+		},
+	);
+
+	it.each(LANGS)("help says the location also ranks likely species (/%s)", (lang) => {
+		const only =
+			/used only to centre the map|służy tylko do wyśrodkowania|dient nur dazu, die Karte|solo sirve para centrar/;
+		expect(read(`public/support/${lang}index.html`)).not.toMatch(only);
 	});
 
 	it.each([...pages.map((p) => `public/${p}index.html`), "public/llms.txt"])(
