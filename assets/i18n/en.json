@@ -801,7 +801,7 @@
         "l33": "Balanced",
         "l50": "Strict",
         "l70": "Very strict",
-        "foot": "Higher means fewer wrong IDs, but more \"no match\"."
+        "foot": "From {sure}% the app names the species itself. Between your threshold and {sure}%, it shows the likely species and you choose. A higher threshold means fewer wrong suggestions, but more \"no match\"."
       },
       "sync": {
         "upToDate": "All {n} catches are online",
@@ -1138,7 +1138,7 @@
         },
         "faq2": {
           "q": "Why is my ID confidence low?",
-          "a": "Usually one of three things: the photo is blurry, the bug fills less than 1/4 of the frame, or you're outside an installed regional pack. Scans under your match threshold (Brains, 33% by default) can't be added at all. Try a closer crop, brighter light, and a side profile. If it still gets it wrong, you can name it yourself (see below)."
+          "a": "Usually one of three things: the photo is blurry, the bug fills less than 1/4 of the frame, or you're outside an installed regional pack. Scans under your match threshold (Brains, 33% by default) can't be added at all. Between that and {sure}% you choose from the likely species; from {sure}% the app names it for you. Try a closer crop, brighter light, and a side profile. If it still gets it wrong, you can name it yourself (see below)."
         },
         "faq3": {
           "q": "How do streak freezes work?",

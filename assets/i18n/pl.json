@@ -801,7 +801,7 @@
         "l33": "Wyważony",
         "l50": "Ścisły",
         "l70": "Bardzo ścisły",
-        "foot": "Wyższy próg to mniej błędnych rozpoznań, ale więcej „brak dopasowania”."
+        "foot": "Od {sure}% aplikacja sama podaje gatunek. Między twoim progiem a {sure}% pokazuje prawdopodobne gatunki, a ty wybierasz. Wyższy próg to mniej błędnych podpowiedzi, ale częściej „brak dopasowania”."
       },
       "sync": {
         "upToDate": "Wszystkie złapania ({n}) są online",
@@ -1138,7 +1138,7 @@
         },
         "faq2": {
           "q": "Dlaczego mam niską pewność ID?",
-          "a": "Zwykle jedno z trzech: rozmyte zdjęcie, owad zajmuje mniej niż 1/4 kadru lub jesteś poza zainstalowanym pakietem regionalnym. Skanów poniżej progu dopasowania (Mózg, domyślnie 33%) w ogóle nie można dodać. Spróbuj ciaśniejszego kadru, jaśniejszego światła i profilu z boku. Jeśli dalej się myli, możesz nazwać go sam (zobacz niżej)."
+          "a": "Zwykle jedno z trzech: rozmyte zdjęcie, owad zajmuje mniej niż 1/4 kadru lub jesteś poza zainstalowanym pakietem regionalnym. Skanów poniżej progu dopasowania (Mózg, domyślnie 33%) w ogóle nie można dodać. Między nim a {sure}% wybierasz spośród prawdopodobnych gatunków, a od {sure}% aplikacja sama podaje nazwę. Spróbuj ciaśniejszego kadru, jaśniejszego światła i profilu z boku. Jeśli dalej się myli, możesz nazwać go sam (zobacz niżej)."
         },
         "faq3": {
           "q": "Jak działają zamrożenia passy?",

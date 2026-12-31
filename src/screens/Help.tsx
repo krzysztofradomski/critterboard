@@ -6,6 +6,7 @@ import { IconBtn } from "@/components/IconBtn";
 import { Sticker } from "@/components/Sticker";
 import { useT } from "@/i18n/helpers";
 import { buildAllDataJson, buildDexJson, buildGbifOccurrenceCsv, buildSightingsCsv, shareBlob } from "@/lib/export";
+import { SURE } from "@/lib/scanOutcome";
 import { useBackupActions } from "@/lib/useBackupActions";
 import { useAppStore } from "@/store/useAppStore";
 import { useNav } from "@/store/useNav";
@@ -114,7 +115,7 @@ export function Help() {
 								{open && (
 									<View style={{ paddingHorizontal: 14, paddingBottom: 14 }}>
 										<View style={styles.faqAnswerBox}>
-											<Text style={styles.faqA}>{t(`help.faq.${id}.a`)}</Text>
+											<Text style={styles.faqA}>{t(`help.faq.${id}.a`, { sure: SURE.species * 100 })}</Text>
 										</View>
 									</View>
 								)}

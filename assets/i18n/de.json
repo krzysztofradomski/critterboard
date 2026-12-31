@@ -801,7 +801,7 @@
         "l33": "Ausgewogen",
         "l50": "Streng",
         "l70": "Sehr streng",
-        "foot": "Höher heißt weniger falsche Treffer, aber öfter „kein Treffer“."
+        "foot": "Ab {sure} % nennt die App die Art selbst. Zwischen deiner Schwelle und {sure} % zeigt sie wahrscheinliche Arten und du wählst aus. Eine höhere Schwelle bedeutet weniger falsche Vorschläge, aber öfter „kein Treffer“."
       },
       "sync": {
         "upToDate": "Alle {n} Fänge sind online",
@@ -1138,7 +1138,7 @@
         },
         "faq2": {
           "q": "Warum ist meine ID-Sicherheit niedrig?",
-          "a": "Meist eines von dreien: Das Foto ist unscharf, das Insekt füllt weniger als 1/4 des Bildes oder du bist außerhalb eines installierten Regionalpakets. Scans unter deiner Trefferschwelle (Hirn, standardmäßig 33 %) können gar nicht hinzugefügt werden. Versuch einen engeren Ausschnitt, mehr Licht und ein Seitenprofil. Liegt es weiter falsch, kannst du es selbst benennen (siehe unten)."
+          "a": "Meist eines von dreien: Das Foto ist unscharf, das Insekt füllt weniger als 1/4 des Bildes oder du bist außerhalb eines installierten Regionalpakets. Scans unter deiner Trefferschwelle (Hirn, standardmäßig 33 %) können gar nicht hinzugefügt werden. Darüber wählst du bis {sure} % unter wahrscheinlichen Arten aus, ab {sure} % nennt die App die Art selbst. Versuch einen engeren Ausschnitt, mehr Licht und ein Seitenprofil. Liegt es weiter falsch, kannst du es selbst benennen (siehe unten)."
         },
         "faq3": {
           "q": "Wie funktionieren Serien-Frostschilde?",

@@ -16,6 +16,7 @@ import { useT } from "@/i18n/helpers";
 import { analyticsAvailable } from "@/lib/analytics";
 import { haptics } from "@/lib/haptics";
 import { isOffensiveName } from "@/lib/moderation";
+import { SURE } from "@/lib/scanOutcome";
 import { useChatAvailability } from "@/lib/useChatAvailability";
 import { PERSONA_IDS } from "@/personas";
 import { usePersona } from "@/personas/hooks";
@@ -440,7 +441,7 @@ export function Settings() {
 						})}
 					</View>
 					<Text style={[styles.regionFoot, { paddingHorizontal: 14, paddingBottom: 12 }]}>
-						{t("settings.minConf.foot")}
+						{t("settings.minConf.foot", { sure: SURE.species * 100 })}
 					</Text>
 				</Sticker>
 

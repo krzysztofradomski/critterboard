@@ -7,7 +7,7 @@ import type { RouteParamMap } from "@/navigation/routes";
  * Sure enough for one answer: at least this confident of the species, or, when no species is, of a wider group.
  * Measured on photos of known and unknown animals, see docs/ml-roadmap.md.
  */
-const SURE = { species: 0.8, group: 0.85 };
+export const SURE = { species: 0.8, group: 0.85 };
 /** Species the player chooses from. */
 const CHOICES = 3;
 

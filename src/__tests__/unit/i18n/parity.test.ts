@@ -48,3 +48,12 @@ it.each([en, de, es, pl])("names the photo licences the model was trained on (CC
 	expect(text).not.toMatch(/BY-NC/);
 	expect(pack.strings.help.faq.faq5.a).toMatch(/CC0.*CC BY/);
 });
+
+it.each(Object.entries({ en, de, es, pl }))(
+	"%s says from what confidence the app names a species itself, next to the player's own threshold",
+	(_lang, pack) => {
+		const strings = flatten(pack.strings as Tree);
+		expect(placeholders(strings["settings.minConf.foot"]!)).toContain("sure");
+		expect(placeholders(strings["help.faq.faq2.a"]!)).toContain("sure");
+	},
+);

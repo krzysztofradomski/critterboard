@@ -801,7 +801,7 @@
         "l33": "Equilibrado",
         "l50": "Estricto",
         "l70": "Muy estricto",
-        "foot": "Más alto significa menos errores, pero más «sin coincidencia»."
+        "foot": "A partir del {sure} %, la app nombra la especie por sí sola. Entre tu umbral y el {sure} %, muestra las especies probables y tú eliges. Un umbral más alto significa menos sugerencias erróneas, pero más «sin coincidencia»."
       },
       "sync": {
         "upToDate": "Las {n} capturas están en línea",
@@ -1138,7 +1138,7 @@
         },
         "faq2": {
           "q": "¿Por qué tengo poca confianza en la ID?",
-          "a": "Suele ser una de tres: foto borrosa, el bicho ocupa menos de 1/4 del encuadre, o estás fuera de un pack regional instalado. Los escaneos por debajo de tu umbral de coincidencia (Cerebro, 33 % por defecto) no se pueden añadir. Prueba con un encuadre más cerrado, más luz y un perfil lateral. Si aun así se equivoca, puedes ponerle nombre tú (mira abajo)."
+          "a": "Suele ser una de tres: foto borrosa, el bicho ocupa menos de 1/4 del encuadre, o estás fuera de un pack regional instalado. Los escaneos por debajo de tu umbral de coincidencia (Cerebro, 33 % por defecto) no se pueden añadir. Entre ese umbral y el {sure} % eliges entre las especies probables; a partir del {sure} %, la app la nombra por ti. Prueba con un encuadre más cerrado, más luz y un perfil lateral. Si aun así se equivoca, puedes ponerle nombre tú (mira abajo)."
         },
         "faq3": {
           "q": "¿Cómo funcionan los congeladores de racha?",
