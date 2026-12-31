@@ -144,7 +144,8 @@ def test_from_lists_to_report(tmp_path, monkeypatch):
     assert 0 <= json.loads((tmp_path / "trials.json").read_text())["run"]["named@3%"] <= 1
 
     # The apps' steps.
-    run(app_eval.main, "list", "--data", data, "--old", tmp_path / "old_species.csv", "--fresh", tmp_path / "fresh.csv")
+    run(app_eval.main, "list", "--data", data, "--old", tmp_path / "old_species.csv", "--fresh", tmp_path / "fresh.csv",
+        "--skip", tmp_path / "credits.csv.gz")  # its own test photos may still be tested on
     run(download.main, "--data", data, "--list", data / "eval.csv", "--version", "large", "--out", data / "eval", "--short-side", 768, "--threads", 4)
     run(app_eval.main, "place", "--data", data, "--run", tmp_path / "run", "--arch", ARCH, "--workers", 0)
     assert json.loads((tmp_path / "run/place.json").read_text())["photos"] == 18

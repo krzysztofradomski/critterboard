@@ -290,14 +290,14 @@ def read_csv(path):
 
 
 def cmd_list(args):
-    from select_commercial import skipped_ids
+    from overlap_eval import trained_ids
     from select_others import earlier_species
     from select_species import lineage, load_taxa
     by_id, by_name = load_taxa(args.data / "taxa.tsv")
     old = {r["taxon_id"] for r in read_csv(args.old)}
     species = read_csv(args.data / "merged/species.csv")
     where = {r["photo_id"]: r for p in ("photo_places.csv", "arter/photo_places.csv") if (args.data / p).exists() for r in read_csv(args.data / p)}
-    skip, pools = skipped_ids(args.skip), defaultdict(list)
+    skip, pools = trained_ids(args.skip), defaultdict(list)
     for r in species:
         if r["taxon_id"] != "0":
             for p in (args.data / "merged/images/test" / r["taxon_id"]).glob("*.jpg"):
