@@ -12,7 +12,8 @@ How Critterboard ships to **iOS TestFlight** and **Google Play internal testing*
 - Before the build: CI green on this commit; all 1,598 app tests passed. In the simulator, the app replaced last week's pack with v31, and the icons, pack sizes and threshold text were right.
 - The worker followed the same day (its species list grew): version `7f8b1dbd-3e90-45b3-b5d9-088e510433a3`, all traffic. Before it: typecheck, 48 worker tests and the local smoke test. After it: requests without a login get a 401. XP for a new species was not tried live, since that needs an account. Rollback: `a09d9ff2-1622-4d89-b472-fcdd3f09e532`.
 - The website followed too (new counts, sizes, accuracy, how location is used, Brains screenshots): version `c7ecaf9c-fc5f-4456-86c9-8571f9894a4c`. All 42 changed files on `critterboard.app` matched the committed ones. Rollback: `a5a4b78f-e8a2-42df-afa9-e1ae1788d5ee`.
-- The training guide still tells the story of `nh-2k-v1`, the model on Hugging Face, and says the app now uses a newer one. Update both together when `nh-3k-v1` is published there.
+- `nh-3k-v1` is on Hugging Face, on a page of its own: [critterboard-northern-hemisphere-3k](https://huggingface.co/radomski-dev/critterboard-northern-hemisphere-3k). All 13 files matched the local ones, and the page's example code ran without a login. The page of `nh-2k-v1` was not changed.
+- The website links it since version `385ce2a2-7529-4bef-ba8e-661d5c525804`. The training guide still tells the story of `nh-2k-v1`, on purpose.
 - Still to do: a phone check (load the model, time a scan: at most 2 s, about 50 real photos). Build 31 (1.6.0) is the rollback candidate.
 
 ## Northern Hemisphere model TestFlight release — 27 December 2026
