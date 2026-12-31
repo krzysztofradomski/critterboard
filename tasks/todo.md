@@ -19,8 +19,8 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 - [x] Names, facts and icons for the new species.
 - [x] Version 1.7.0, build 32 to TestFlight ([[docs/deployment]]).
 - [ ] A phone check of that build (load the model, time a scan: at most 2 s, about 50 real photos).
-- [ ] With the release: deploy the worker (its species list grew), then the website with the new species counts, pack sizes and accuracy, and "your location is used only to centre the map" on the help page (it now also ranks likely species).
-- [ ] Publish the model on Hugging Face.
+- [x] With the release: deploy the worker (its species list grew), then the website with the new species counts, pack sizes and accuracy, and "your location is used only to centre the map" on the help page (it now also ranks likely species).
+- [ ] Publish the model on Hugging Face, then point the website's training guide and open-source page to it.
 
 ## Test coverage and security updates (2026-12-27)
 
