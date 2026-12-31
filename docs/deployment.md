@@ -4,6 +4,15 @@
 
 How Critterboard ships to **iOS TestFlight** and **Google Play internal testing** via [EAS](https://docs.expo.dev/eas/) (Expo Application Services). Managed workflow — no `ios/` or `android/` folders are committed; EAS prebuilds in the cloud.
 
+## `nh-3k-v1` TestFlight release — 31 December 2026
+
+- App version **1.7.0**, iOS build **32**; source commit `ac1cc47687ddf0d48fbf499c2e8f5646fbd90c38` on `main`. The `nh-3k-v1` model (3,477 species and groups) for both packs, places in 2.5° squares, a closer look when a scan is unsure, and a clearer text about the match threshold ([[ml-roadmap]]).
+- [EAS build](https://expo.dev/accounts/stronginarm/projects/critterboard/builds/4d59b393-1277-4e6a-b28f-f3c34fadaed1) and [submission](https://expo.dev/accounts/stronginarm/projects/critterboard/submissions/defdfa53-649a-4d47-9a32-75e0b4e1fa02) finished without errors. Apple's processing state was not checked from here.
+- The new packs are in `packs/v2/` (`eu-ce` v31, `na` v11). Apps before 1.7 keep reading `packs/manifest.json`, which did not change. After the push, every file the packs name was downloaded from GitHub and matched its pinned size and MD5.
+- Before the build: CI green on this commit; all 1,598 app tests passed. In the simulator, the app replaced last week's pack with v31, and the icons, pack sizes and threshold text were right.
+- Not deployed with it: the worker (until then a catch of a new species is stored but gives no leaderboard XP) and the website.
+- Still to do: a phone check (load the model, time a scan: at most 2 s, about 50 real photos). Build 31 (1.6.0) is the rollback candidate.
+
 ## Northern Hemisphere model TestFlight release — 27 December 2026
 
 - App version **1.6.0**, iOS build **31**; source commit `3d1d559adf27ee080812f368cfde7184b266ff91` on `main`. The `nh-2k-v1` model, the North America pack, stricter cutoffs for naming a species (80% automatic, 85% after a tap) and wider answers when the species isn't sure ([[ml-roadmap]]).

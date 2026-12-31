@@ -17,7 +17,8 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 - [x] Automatic search looks closer when it is unsure; a tap adds a smaller square.
 - [x] New packs in `packs/v2/`, for app 1.7 and later. The packs older versions read are unchanged, and a test keeps them so.
 - [x] Names, facts and icons for the new species.
-- [ ] Before a release: version 1.7.0, a phone check (load the model, time a scan: at most 2 s, about 50 real photos).
+- [x] Version 1.7.0, build 32 to TestFlight ([[docs/deployment]]).
+- [ ] A phone check of that build (load the model, time a scan: at most 2 s, about 50 real photos).
 - [ ] With the release: deploy the worker (its species list grew), then the website with the new species counts, pack sizes and accuracy, and "your location is used only to centre the map" on the help page (it now also ranks likely species).
 - [ ] Publish the model on Hugging Face.
 
