@@ -70,7 +70,7 @@ class Places:
         self.totals = dict(totals)
         index = {c: i for i, c in enumerate(classes)}
         self.n, self.free = len(classes), index.get(NO_ANIMAL)
-        self.cells, self.months = {}, {}
+        self.cells, self.months, self.known = {}, {}, {}
         for (c, where), k in cells.items():
             if c in index:
                 self.cells.setdefault(where, []).append((index[c], k))
@@ -86,12 +86,14 @@ class Places:
         return f
 
     def nearby(self, lat, lon):
-        """Records per class in the square and its 8 neighbours."""
-        n = np.zeros(self.n)
-        for c in around(cell(lat, lon)):
-            for i, k in self.cells.get(c, ()):
-                n[i] += k
-        return n
+        """Records per class in the square and its 8 neighbours. Don't change the answer: it is kept for the next photo."""
+        here = cell(lat, lon)
+        if here not in self.known:
+            n = self.known[here] = np.zeros(self.n)
+            for c in around(here):
+                for i, k in self.cells.get(c, ()):
+                    n[i] += k
+        return self.known[here]
 
     def continent(self, region):
         """A0, what the apps do today."""
@@ -101,7 +103,7 @@ class Places:
         """A1: held back when not recorded nearby."""
         if self.totals.get(cell(lat, lon), 0) < MIN_TOTAL:
             return self.continent(region)
-        return self._factors(self.nearby(lat, lon) >= MIN_RECORDS, floor)
+        return self._factors(self.nearby(lat, lon) >= MIN_RECORDS, np.minimum(floor, self.continent(region)))
 
     def season(self, lat, region, month, floor):
         """The second half of A2: held back when not recorded in this month or the ones next to it."""
@@ -117,8 +119,8 @@ class Places:
         if self.totals.get(cell(lat, lon), 0) < MIN_TOTAL:
             return self.continent(region)
         n = self.nearby(lat, lon)
-        n[n < MIN_RECORDS] = 0
-        f = np.maximum(floor, (n / max(1, n.max())) ** power)
+        n = np.where(n < MIN_RECORDS, 0, n)
+        f = np.maximum(np.minimum(floor, self.continent(region)), (n / max(1, n.max())) ** power)
         if self.free is not None:
             f[self.free] = 1.0
         return f

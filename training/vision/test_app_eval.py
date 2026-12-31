@@ -127,11 +127,13 @@ def test_place_rule_must_keep_newcomers_findable():
     probs = np.stack([q(rapae=0.4, napi=0.5), q(rapae=0.4, napi=0.5), q(io=0.6, wasp=0.3), q(napi=0.4, io=0.3, wasp=0.2, rapae=0.1)])
     y = np.array([0, 0, 2, 1])
     only = lambda *seen: lambda p, r: np.array([1.0 if i in seen else 0.001 for i in range(6)])
-    rules = {"A0": lambda p, r: np.ones(6), "A1 x": only(0, 2, 3, 4)}  # napi was never seen here, and the last photo shows one
+    rules = {"A0": lambda p, r: np.ones(6), "A1 0.001": only(0, 2, 3, 4), "A1 0.5": only(0, 2, 3, 4)}  # napi was never seen here
     got = rule_scores(probs, y, items, Places(), rules)
-    assert got["A0"] == {"first": 0.5, "E": 0.0, "N": 1.0, "newcomers": 1.0, "newcomers_n": 0}
-    assert got["A1 x"] == {"first": 0.75, "E": 1.0, "N": 0.5, "newcomers": 0.0, "newcomers_n": 1}
-    assert allowed(got) == {"A0": 0.5}  # better, but a new arrival would never be found
+    # Newcomers: each photo as if its species had never been recorded here. The last one drops out of the best three.
+    assert got["A0"] == {"first": 0.5, "E": 0.0, "N": 1.0, "newcomers": 1.0, "newcomers_n": 4}
+    assert got["A1 0.001"] == {"first": 0.75, "E": 1.0, "N": 0.5, "newcomers": 0.75, "newcomers_n": 4}
+    assert got["A1 0.5"]["newcomers"] == 1.0
+    assert allowed(got) == {"A0": 0.5, "A1 0.5": 0.75}  # better, but a new arrival would never be found
 
 
 def test_photos_from_elsewhere_or_without_a_place_are_not_held_back():

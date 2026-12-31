@@ -54,7 +54,7 @@ def test_continent_rule_holds_back_what_was_never_seen_there():
 def test_near_rule_wants_three_records_in_the_square_or_next_to_it():
     p = places()
     # Class 2 is only known from Lisbon, class 3 has two records; "No animal" is never held back.
-    assert p.near(*WARSAW, "E", 0.1).tolist() == [1, 0.1, 0.1, 0.1, 1]
+    assert p.near(*WARSAW, "E", 0.1).tolist() == [1, 0.1, 0.1, 0.05, 1]
     # One square east of Warsaw: its own total is too small to prove anything, so the continent rule.
     assert p.near(52.2, 23.0, "E", 0.1).tolist() == [1, 1, 1, 0.05, 1]
 
@@ -62,7 +62,7 @@ def test_near_rule_wants_three_records_in_the_square_or_next_to_it():
 def test_near_rule_sees_the_neighbouring_squares():
     p = places()
     p.totals[cell(52.2, 23.0)] = 5000
-    assert p.near(52.2, 23.0, "E", 0.1).tolist() == [1, 0.1, 0.1, 0.1, 1]
+    assert p.near(52.2, 23.0, "E", 0.1).tolist() == [1, 0.1, 0.1, 0.05, 1]
 
 
 def test_season_rule_allows_the_month_next_to_a_record_and_wraps_the_year():
@@ -76,4 +76,12 @@ def test_season_rule_allows_the_month_next_to_a_record_and_wraps_the_year():
 def test_common_rule_favours_what_is_seen_most_nearby_but_never_below_the_floor():
     f = places().common(*WARSAW, "E", 0.1, 0.5)
     assert f[0] == 1 and f[4] == 1
-    assert np.allclose(f[1:4], 0.1)
+    assert np.allclose(f[1:4], [0.1, 0.1, 0.05])
+
+
+def test_no_rule_makes_a_species_from_another_continent_likelier_than_today():
+    p = places()
+    foreign = [i for i, seen in enumerate(p.seen["E"]) if not seen]
+    assert foreign
+    for f in (p.near(*WARSAW, "E", 0.5), p.common(*WARSAW, "E", 0.2, 0.5)):
+        assert (f[foreign] <= p.continent("E")[foreign]).all()

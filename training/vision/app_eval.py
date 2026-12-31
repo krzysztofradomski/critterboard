@@ -197,20 +197,26 @@ def factors(rule, places, items):
 
 
 def rule_scores(probs, y, items, places, rules):
-    """First guess right per rule (mean of both continents, so the bigger one doesn't decide), and of the species a
-    rule holds back where they were in fact photographed, how many that were among the best three still are."""
+    """First guess right per rule (mean of both continents, so the bigger one doesn't decide), and how often a
+    newcomer is still found: each photo as if its species had never been recorded there, so held back all the way.
+    Of those that are among the best three with the first rule, the share that stays there."""
     rows, region, out = np.arange(len(y)), np.array([r["region"] for r in items]), {}
     for name, rule in rules.items():
         f = factors(rule, places, items)
         q = placed(probs, f)
-        mine = q[rows, y][:, None]
-        in3, right = (q > mine).sum(1) < 3, q.argmax(1) == y
+        right = q.argmax(1) == y
         if name == "A0":
-            f0, base3 = f[rows, y], in3
-        newcomer = (f[rows, y] < f0) & base3
+            f0, floor = f[rows, y], 1.0
+        else:
+            floor = float(name.split()[1])
+        q = probs * f
+        q[rows, y] = probs[rows, y] * np.minimum(f0, floor)
+        found = (q > q[rows, y][:, None]).sum(1) < 3
+        if name == "A0":
+            base = found
         by = {r: round(float(right[region == r].mean()), 4) for r in ("E", "N")}
-        out[name] = {"first": round(sum(by.values()) / 2, 4), **by, "newcomers": round(float(in3[newcomer].mean()), 4) if newcomer.any() else 1.0,
-                     "newcomers_n": int(newcomer.sum())}
+        out[name] = {"first": round(sum(by.values()) / 2, 4), **by, "newcomers": round(float(found[base].mean()), 4) if base.any() else 1.0,
+                     "newcomers_n": int(base.sum())}
     return out
 
 
