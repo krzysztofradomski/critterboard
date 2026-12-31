@@ -36,6 +36,10 @@ How Critterboard ships to **iOS TestFlight** and **Google Play internal testing*
 need a global install — call it with `pnpm exec eas`. (Install globally
 with `npm install -g eas-cli` if you'd rather type `eas` directly.)
 
+`eas-cli` is patched to work with `tar` 8 (`patches/eas-cli@28.3.1.patch`). When
+you update `eas-cli`, make the patch again with `pnpm patch eas-cli`, or delete it
+and the `tar` override if the new version already uses `tar` 8.
+
 ```bash
 # one-time
 pnpm install

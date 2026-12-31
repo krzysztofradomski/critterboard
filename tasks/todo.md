@@ -17,7 +17,10 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 - [x] App tooling: vite, css-select, glob, node-forge, semver, uuid, ws and tar updated. Worker: `wrangler` 4.176.
 - [x] `training/local`: patched versions; executorch 1.4.1, torchvision 0.28 and torchao 0.18 now fit torch 2.13 (the old set could not be installed). Export and runtime checked.
 - [x] The packages `nh-2k-v1` was trained with are now a record (`environment.md`), not a file to install from.
-- [ ] Left open: `tar` needs version 8, but `eas-cli` calls version 7. `expo-doctor` advises against having `eas-cli` in the project; running it with `pnpm dlx` would clear these.
+- [x] `tar` 8 (2026-12-31): `eas-cli` is written for version 7, so `patches/eas-cli@28.3.1.patch` changes the three calls that broke (template download, build metadata on upload, write permission of folders in the project archive).
+- [x] `minimatch` 11 (2026-12-31): `glob` 9 and 10 can't use it, so they are now `glob` 14. `patches/babel-plugin-module-resolver@5.0.3.patch` replaces the default export that `glob` 14 no longer has.
+- [ ] From 2027-01-03, 18:30 UTC (7-day rule): raise the overrides to `node-forge` `^1.5.0` and `minimatch` `^11.0.25`.
+- [ ] Left open: `pillow` in `training/local` has no fixed version yet.
 - [ ] Left open: `minimatch` needs version 11, but `babel-plugin-module-resolver` needs glob 9, which can't use it.
 
 ## Northern Hemisphere model and a North America pack (2026-12-27)

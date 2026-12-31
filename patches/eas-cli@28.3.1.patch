@@ -1,0 +1,77 @@
+diff --git a/build/build/utils/repository.js b/build/build/utils/repository.js
+index f9ceb89fbfa816f2802db50383e1654ccfce741e..4b43cade3081a2984ad95ad476ac4d1847fc2164 100644
+--- a/build/build/utils/repository.js
++++ b/build/build/utils/repository.js
+@@ -118,8 +118,8 @@ async function makeProjectTarballAsync(vcsClient) {
+                 // Read-only directories may have files inside them. This causes trouble on tar extraction.
+                 // Hence, we're forcing the owner write bit on directories in Windows
+                 // to avoid this issue.
+-                if (entry.type === 'Directory' && entry.stat) {
+-                    entry.stat.mode |= 0o200;
++                if (entry.type === 'Directory' && entry.mode !== undefined) {
++                    entry.mode |= 0o200;
+                 }
+             },
+         }, ['.']);
+diff --git a/build/commandUtils/new/commands.js b/build/commandUtils/new/commands.js
+index 1e7fcaac23a5ff9dc88d8a4593d2677fda0e949e..1210c26f73a7166cdb1fcfaae33d35cabb1152ed 100644
+--- a/build/commandUtils/new/commands.js
++++ b/build/commandUtils/new/commands.js
+@@ -10,7 +10,6 @@ const chalk_1 = tslib_1.__importDefault(require("chalk"));
+ const fast_glob_1 = tslib_1.__importDefault(require("fast-glob"));
+ const fs_extra_1 = tslib_1.__importDefault(require("fs-extra"));
+ const path_1 = tslib_1.__importDefault(require("path"));
+-const promises_1 = require("stream/promises");
+ const tar_1 = require("tar");
+ const utils_1 = require("./utils");
+ const fetch_1 = tslib_1.__importDefault(require("../../fetch"));
+@@ -38,7 +37,7 @@ async function downloadTemplateAsync(targetProjectDir, template) {
+         }
+         await fs_extra_1.default.mkdirp(targetProjectDir);
+         const tarballResponse = await (0, fetch_1.default)(template.tarballUrl);
+-        await (0, promises_1.pipeline)(tarballResponse.body, (0, tar_1.extract)({ cwd: targetProjectDir, strip: 1 }));
++        await (0, tar_1.extract)({ input: tarballResponse.body, cwd: targetProjectDir, strip: 1 });
+         await restoreTemplateDotfilesAsync(targetProjectDir);
+         spinner.succeed(`Downloaded ${chalk_1.default.bold(`${exports.TEMPLATE_PACKAGE_NAME}@${template.version}`)} to ${(0, utils_1.printDirectory)(targetProjectDir)}`);
+     }
+diff --git a/build/commands/upload.js b/build/commands/upload.js
+index e25ef71b5d1a1e6dcece4bb40042e80c94ceab29..54a8e4052986f1d052a4c8d60df3a75b632289b5 100644
+--- a/build/commands/upload.js
++++ b/build/commands/upload.js
+@@ -315,33 +315,11 @@ async function extractAppMetadataAsync(buildPath, platform) {
+                         developmentClient = true;
+                     }
+                     if (entry.path.endsWith(fingerprintFilePath)) {
+-                        fingerprintHashPromise = new Promise(async (resolve, reject) => {
+-                            try {
+-                                let content = '';
+-                                for await (const chunk of entry) {
+-                                    content += chunk.toString('utf8');
+-                                }
+-                                resolve(content);
+-                            }
+-                            catch (error) {
+-                                reject(error);
+-                            }
+-                        });
++                        // tar 8 reads the next entry only after this promise, so return it.
++                        return (fingerprintHashPromise = entry.text());
+                     }
+                     if (entry.path.endsWith('Info.plist')) {
+-                        infoPlistPromise = new Promise(async (resolve, reject) => {
+-                            try {
+-                                const chunks = [];
+-                                for await (const chunk of entry) {
+-                                    chunks.push(chunk);
+-                                }
+-                                const content = Buffer.concat(chunks);
+-                                resolve(content);
+-                            }
+-                            catch (error) {
+-                                reject(error);
+-                            }
+-                        });
++                        return (infoPlistPromise = entry.bytes().then(bytes => Buffer.from(bytes)));
+                     }
+                 },
+             });
