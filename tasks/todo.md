@@ -10,6 +10,32 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 
 > Local runbook for everything below: [[docs/handoff]].
 
+## Ready for Android and real players, and four new features (2027-01-02)
+
+Fixes before launch:
+
+- [x] Android config: iOS permission texts kept out of Android, icon fitted, backup rules that save the Dex ([[docs/modules/backup-restore]]).
+- [x] Player card with real data, working follow, report and block ([[docs/modules/backend-adapter]]).
+- [x] Library photos keep their own day and place.
+- [x] Packs, models and maps come from `packs.critterboard.app` (R2) instead of GitHub ([[docs/deployment]]).
+- [x] Sharing sends the photo and a link on both systems, without the photo's metadata. Shorter scans, and a role on every button for screen readers.
+
+New ([[docs/modules/catches]]):
+
+- [x] Up to 30 library photos at once.
+- [x] A species seen again counts for quests and the streak.
+- [x] "Near you this month" on Home and in the Dex.
+- [x] Bug of the Day is in season and one the model can recognise.
+
+Before the next release:
+
+- [ ] Put the server side live: first `0002_reports_and_blocks.sql`, then the worker, then the website (its privacy page now covers packs, reports and blocks).
+- [ ] First Android build on EAS. Nothing was compiled for Android yet; the config is only checked by tests.
+- [ ] Phone check: add several photos, scan a species twice, share a photo, follow/report/block, "Near you" with location on.
+- [ ] Privacy page for Android: it names only Apple for place names and the phone's own backup.
+
+Review: a second model read the new features and found five real problems (an old photo blocking today's sighting, a list that doubled after a pack update, no way out when the model fails, the picker opening again on Back, many photos on the web). All fixed, each with a test except the web one. Home, Dex and the species card were checked in the web preview; adding many photos runs only on a phone.
+
 ## 3,477 species, finer places and a closer look (2026-12-31)
 
 - [x] Model `nh-3k-v1` for both packs: 1,514 more species ([[docs/ml-roadmap]], `training/vision/results/nh-3k-v1/MODEL_CARD.md`).
@@ -67,7 +93,7 @@ Living checklist of what's shipped and what's left. Treat this as the source of 
 - [x] oxlint `--type-aware` with the correctness rules and no `any`; knip for unused files, exports and dependencies. `pnpm run lint` runs all three and is the first step of `pnpm run check`.
 - [x] Fixed on the way: `Btn` and `IconBtn` only wrapped a plain string in `<Text>`, so the quest dialog's `✨ {label}` and `✓ {label}` buttons put raw text in a `Pressable` (`components/isTextOnly.ts`); Result called three hooks after an early return; dead code and unused exports removed; `expo-device` and `react-native-screens` removed (nothing imported them).
 - [x] Review the effect dependency lists (2026-12-22): fixed the Chat typing dots (restarted on every render), the paged fetchers' stale `opts`, NameItSheet's names and PhotoLightbox's list; the 17 deliberate lists say why in a `biome-ignore`. Biome's rule is on again. Phone check: Chat while a reply streams.
-- [ ] Install `expo-system-ui`: Android needs it for app.json's `userInterfaceStyle` (knip ignores it until then).
+- [x] Install `expo-system-ui` (2027-01-01): Android needs it for app.json's `userInterfaceStyle` (knip ignores it until then).
 - [x] CI (`.github/workflows/check.yml`): lint, typecheck and tests for the app, typecheck and smoke test for the worker, on every push to main and pull request.
 
 

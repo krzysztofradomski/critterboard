@@ -21,7 +21,7 @@ One adapter, one chokepoint:
 | File | Role |
 |---|---|
 | `src/backend/types.ts` | Wire schemas — `BackendUser`, `LeaderboardEntry`, `FriendNode`, `FeedEvent`, page envelopes, `BackendError`. |
-| `src/backend/adapter.ts` | `BackendAdapter` interface — `identity / syncProfile / publishCatch / fetchLeaderboard / fetchFriends / fetchFeed / follow / unfollow / ready`, plus training contributions: `uploadContribution / fetchContributionCount / deleteContributions` ([[training-contributions]]). |
+| `src/backend/adapter.ts` | `BackendAdapter` interface — `identity / syncProfile / publishCatch / fetchLeaderboard / fetchFriends / fetchFeed / follow / unfollow / ready`, `block / unblock / report`, plus training contributions: `uploadContribution / fetchContributionCount / deleteContributions` ([[training-contributions]]). |
 | `src/backend/mock.ts` | Default impl. Projects `LEADERS` and `FRIENDS` onto the wire types (empty apart from the user unless `EXPO_PUBLIC_DEMO_PEERS=1`, see [[../decisions/006-fresh-start-no-seed-data]]), generates a deterministic peer-activity ticker for the social feed. Identity is injected via `bindMockIdentity`. |
 | `src/backend/cloudflare.ts` | Real HTTP client for `worker/`. Exchanges `backendUserId` for a JWT, retries once on 401. Auto-selected when `EXPO_PUBLIC_BACKEND_URL` is set. |
 | `src/backend/index.ts` | Switchboard. `USE_REMOTE_BACKEND` flag picks mock or cloudflare. Re-exports types so consumers can import from `@/backend`. |
@@ -178,6 +178,28 @@ What the Worker enforces, whatever a client sends. `worker/smoke.mjs` (`cd worke
 - **Sightings** never include the caller's own catches, anything without coordinates (cleared or never shared), or anything older than a year, and carry no user id. Index: `idx_catches_lat` (partial, `lat IS NOT NULL`).
 - **Follows**: the target must exist (`404` otherwise); only a new follow notifies, and an inbox keeps one "followed you" per person, so follow/unfollow cycling can't flood it.
 - **Errors** answer JSON with CORS headers: bad JSON is `400`, anything unexpected `500`.
+
+### Reports and blocks
+
+The player card (from the ranking, friends and feed) has **Report** and **Block**. Both app stores ask for this where players see each other's names.
+
+- **Block** works both ways: neither sees the other on a board, list, feed or map, and both follows end. The blocker keeps the name as it was, to undo it later. Nobody is told.
+- **Report** has a reason: `name`, `cheating` or `other`. A second report of the same player replaces the first.
+- "Delete my online data" removes the player's blocks and reports, and reports about them.
+
+Nothing sends the developer a message, so **look at the reports by hand**, from `worker/`:
+
+```bash
+npx wrangler d1 execute critterboard --remote --command "SELECT reported_id, reported_name, reason, COUNT(*) AS n, datetime(MAX(created_at)/1000, 'unixepoch') AS last FROM reports GROUP BY reported_id, reason ORDER BY n DESC"
+```
+
+To ban a player, put their id in both statements. They can still read, and delete their own data, but nothing they send is kept, and they leave the boards within 5 minutes:
+
+```bash
+npx wrangler d1 execute critterboard --remote --command "INSERT INTO banned VALUES ('<id>', unixepoch()*1000); UPDATE users SET leaderboard_visible = 0 WHERE id = '<id>'"
+```
+
+A ban sticks to the id. Someone who wipes the app starts with a new one.
 
 ### Confirmations
 

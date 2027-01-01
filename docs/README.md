@@ -21,6 +21,7 @@ Architecture notes, decisions, and module guides. Written for skimming in Obsidi
 | [[modules/permissions-web]] | Camera is "recommended, not required" — explains why mobile Safari can't prompt over HTTP and how the gallery-picker fallback covers it. |
 | [[modules/analytics]] | Opt-in usage statistics and errors (Maywind) — what is sent, the switch, scrubbing, setup. |
 | [[modules/backend-adapter]] | Backend adapter seam — mock today, Cloudflare Workers tomorrow. Schemas, hooks, privacy gating. |
+| [[modules/catches]] | What counts as a catch: first finds, species seen again, many library photos at once, what is near you, Bug of the Day. |
 | [[modules/offline-map]] | Offline 2D map — MapLibre Native + local PMTiles packs, sticker style, download-once flow. |
 | [[modules/backup-restore]] | Manual file backup and restore: what's in it, the optional online key, how restore merges. |
 | [[modules/species-facts]] | Everything on the species card (facts, badges, safety, season, life cycle, description), plus optional automatic Google Lens / Bing photo searches: data sources, app-side rules and rebuild steps. |

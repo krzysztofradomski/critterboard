@@ -220,6 +220,14 @@ Repeat with `--environment preview` / `development` for the other profiles. `EXP
 
 Or add a non-secret `env` block per profile in `eas.json`. Keep real keys out of git either way.
 
+## Order of a release that changes the server
+
+1. The database: `cd worker`, then `npx wrangler d1 execute critterboard --remote --file=migrations/<file>.sql`.
+2. The worker, which reads the new tables.
+3. The app, which calls the new worker.
+
+`0002_reports_and_blocks.sql` and the worker that needs it are **not live yet** (2 January 2027). Both must be before the next app version goes out.
+
 ## Checklist before a store build
 
 - [ ] `pnpm exec eas init` has run and `extra.eas.projectId` is committed

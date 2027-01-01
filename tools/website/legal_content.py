@@ -4,7 +4,7 @@ Each page is (eyebrow, headline, updated-label, intro, [(title, [paragraph | ("u
 Facts here must match the code: see docs/modules/backend-adapter.md and the worker schema.
 """
 UPDATED = "2 October 2026"  # terms
-PRIVACY_UPDATED = "31 December 2026"  # the place saved in a picked photo helps rank species
+PRIVACY_UPDATED = "2 January 2027"  # packs come from our own server; players can report and block
 
 PRIVACY = {
 "en": ("YOUR BUGS, YOURS TO KEEP", "Privacy, simply.", f"Last updated: {PRIVACY_UPDATED}",
@@ -24,6 +24,7 @@ PRIVACY = {
      "A country or region label and the exact catch location, only if you turn on “Share spotting locations”. Players nearby who turn on “Show others' sightings” see these catches on their map, with species and date but never your name. Turning sharing off deletes the stored locations. Showing others' sightings sends your location rounded to about 1 km to find them; it is not stored.",
    ]),
    "Your display name and XP are visible to other players only if you choose to appear on the leaderboard or if they follow you. Names are checked against a basic filter.",
+   "You can block or report another player. We store whom you blocked or reported, the name they had then, the reason for a report and when. The other player is not told. Your blocks last until you undo them; deleting your online data also deletes your blocks, your reports and reports about you.",
    "For security, we briefly count login attempts by IP address (for about a minute) to limit abuse. Cloudflare, our hosting provider, also processes connection data such as your IP address to deliver the service; see Cloudflare's privacy policy.",
  ]),
  ("Online image search (optional)", [
@@ -31,7 +32,7 @@ PRIVACY = {
    "The selected provider processes the photo under its own privacy policy: <a href=\"https://policies.google.com/privacy\">Google</a> or <a href=\"https://privacy.microsoft.com/privacystatement\">Microsoft</a>. Critterboard does not host the photo or store a copy on its servers. This action requires an internet connection and is independent of the social Network switch and photo-sharing choices for model training; it happens only when you tap a search button.",
  ]),
  ("Help train the model (off by default)", ["If you turn this on in Brains (it needs the network switch), you can share a photo when you add a bug to your Dex, to train the next species model. Each photo can be held back. A shared photo is sent smaller and without its metadata (no location, no device details), together with the species, the model's guesses and where the bug is in the photo. It is shared under the CC BY 4.0 licence and credited with your in-app name. Photos are stored with Cloudflare. “Delete shared photos” in Brains removes all of them, and so does deleting your online data. Photos already used in a released model stay in that model."]),
- ("Downloads", ["Regional packs and the offline map are downloaded from GitHub. Like any download, those hosts can see your IP address and the file you request. We do not add any identifier to these requests."]),
+ ("Downloads", ["Regional packs and the offline map are downloaded from our own storage at Cloudflare, or from GitHub in app versions up to 1.7.0. Like any download, those hosts can see your IP address and the file you request. We do not add any identifier to these requests."]),
  ("Usage statistics and errors (off by default)", [
    "If you turn on “Share usage statistics and errors” in Brains (it needs the network switch), the app sends statistics to <a href=\"https://maywind.app\">maywind.app</a>, a separate service run by Critterboard's developer on Cloudflare. We use them to see which parts of the app are used and to fix errors.",
    "It receives:",
@@ -51,7 +52,7 @@ PRIVACY = {
  ("Your rights and contact", ["Depending on where you live, you may have the right to access, correct or delete the data we hold about you, or to object to its use. Email hello@critterboard.app and we will help. Support correspondence is kept while we resolve your request. Please send only what is needed."]),
  ("Changes", ["If this policy changes in a meaningful way, we will update the date above and, where it matters, tell you in the app."]),
  ]),
-"pl": ("TWOJE OWADY, TWOJE", "Prywatność, po prostu.", "Ostatnia aktualizacja: 31 grudnia 2026",
+"pl": ("TWOJE OWADY, TWOJE", "Prywatność, po prostu.", "Ostatnia aktualizacja: 2 stycznia 2027",
  "Critterboard to darmowa gra do rozpoznawania owadów. Nie ma kont, reklam ani zakupów, a statystyki wysyła tylko wtedy, gdy je włączysz. Działa w pełni offline, a twoja kolekcja jest przechowywana na telefonie.",
  [
  ("Na twoim telefonie", ["Twój Dex, obserwacje, zdjęcia, ustawienia i historia czatu są przechowywane na urządzeniu. Rozpoznawanie owadów odbywa się na telefonie. Rozmowy z przewodnikami korzystają z modelu Apple Intelligence wbudowanego w iOS i działającego na telefonie (na iPhone'ach, które to obsługują); to, co wpiszesz, nie trafia ani do nas, ani do Apple. Zdjęcia, które robisz lub wybierasz, pozostają na urządzeniu, chyba że wybierzesz wyszukiwanie obrazem w internecie albo włączysz „Pomóż uczyć model” i udostępnisz zdjęcie (obie funkcje opisujemy niżej). Pozostają na urządzeniu, dopóki ich nie usuniesz lub nie wymażesz danych aplikacji. Mogą mieć zastosowanie także ustawienia kopii zapasowej twojego telefonu."]),
@@ -68,6 +69,7 @@ PRIVACY = {
      "Etykietę kraju lub regionu i dokładną lokalizację złapania, wyłącznie jeśli włączysz „Udostępniaj miejsca obserwacji”. Gracze w pobliżu, którzy włączą „Pokazuj obserwacje innych”, widzą te złapania na mapie – z gatunkiem i datą, ale nigdy z twoją nazwą. Wyłączenie udostępniania usuwa zapisane lokalizacje. Pokazywanie obserwacji innych wysyła twoją lokalizację zaokrągloną do ok. 1 km, by je znaleźć; nie jest ona zapisywana.",
    ]),
    "Twoja nazwa i XP są widoczne dla innych graczy tylko wtedy, gdy zdecydujesz się pojawiać w rankingu lub gdy cię obserwują. Nazwy przechodzą podstawowy filtr.",
+   "Możesz zablokować lub zgłosić innego gracza. Zapisujemy, kogo blokujesz lub zgłaszasz, nazwę z tamtej chwili, powód zgłoszenia i datę. Druga osoba się o tym nie dowiaduje. Blokada trwa, dopóki jej nie cofniesz; usunięcie danych online usuwa też twoje blokady, twoje zgłoszenia i zgłoszenia dotyczące ciebie.",
    "Dla bezpieczeństwa na krótko (ok. minuty) liczymy próby logowania według adresu IP, aby ograniczać nadużycia. Cloudflare, nasz dostawca hostingu, przetwarza też dane połączenia, takie jak adres IP, aby dostarczać usługę; zobacz politykę prywatności Cloudflare.",
  ]),
  ("Wyszukiwanie obrazem w internecie (opcjonalne)", [
@@ -75,7 +77,7 @@ PRIVACY = {
    "Wybrana firma przetwarza zdjęcie zgodnie ze swoją polityką prywatności: <a href=\"https://policies.google.com/privacy?hl=pl\">Google</a> lub <a href=\"https://privacy.microsoft.com/pl-pl/privacystatement\">Microsoft</a>. Critterboard nie udostępnia zdjęcia pod publicznym adresem ani nie przechowuje jego kopii na swoich serwerach. Ta funkcja wymaga połączenia z internetem i działa niezależnie od przełącznika sieci funkcji społecznościowych oraz zgody na udostępnianie zdjęć do nauki modelu. Zdjęcie jest wysyłane tylko po stuknięciu przycisku wyszukiwania.",
  ]),
  ("Pomóż uczyć model (domyślnie wyłączone)", ["Jeśli włączysz to w Mózgu (wymaga przełącznika sieci), dodając owada do Dexa, możesz udostępnić jego zdjęcie do nauki kolejnego modelu. Każde zdjęcie możesz zatrzymać. Udostępnione zdjęcie jest wysyłane mniejsze i bez metadanych (bez lokalizacji i danych urządzenia), razem z gatunkiem, podpowiedziami modelu i miejscem owada na zdjęciu. Jest udostępniane na licencji CC BY 4.0, podpisane twoim imieniem z aplikacji. Zdjęcia są przechowywane w Cloudflare. „Usuń udostępnione” w Mózgu usuwa wszystkie, tak samo jak usunięcie danych online. Zdjęcia użyte już w wydanym modelu zostają w tym modelu."]),
- ("Pobieranie plików", ["Pakiety regionalne i mapa offline są pobierane z GitHuba. Jak przy każdym pobieraniu, te serwisy widzą twój adres IP i żądany plik. Do tych żądań nie dodajemy żadnego identyfikatora."]),
+ ("Pobieranie plików", ["Pakiety regionalne i mapa offline są pobierane z naszego magazynu plików w Cloudflare, a w wersjach aplikacji do 1.7.0 z GitHuba. Jak przy każdym pobieraniu, te serwisy widzą twój adres IP i żądany plik. Do tych żądań nie dodajemy żadnego identyfikatora."]),
  ("Statystyki i błędy (domyślnie wyłączone)", [
    "Jeśli włączysz „Wysyłaj statystyki i błędy” w Mózgu (wymaga przełącznika sieci), aplikacja będzie wysyłać statystyki do <a href=\"https://maywind.app\">maywind.app</a>, osobnej usługi prowadzonej przez twórcę Critterboard na Cloudflare. Dzięki nim wiemy, z których części aplikacji się korzysta, i możemy naprawiać błędy.",
    "Trafiają tam:",
@@ -95,7 +97,7 @@ PRIVACY = {
  ("Twoje prawa i kontakt", ["W zależności od miejsca zamieszkania możesz mieć prawo dostępu do danych, które o tobie przechowujemy, ich poprawiania, usunięcia lub sprzeciwu wobec ich wykorzystania. Napisz na hello@critterboard.app, a pomożemy. Korespondencję przechowujemy do czasu załatwienia sprawy. Prosimy o przesyłanie tylko tego, co potrzebne."]),
  ("Zmiany", ["Jeśli polityka istotnie się zmieni, zaktualizujemy datę powyżej i, gdy to ważne, poinformujemy cię w aplikacji."]),
  ]),
-"de": ("DEINE INSEKTEN, DEINE DATEN", "Datenschutz, einfach erklärt.", "Zuletzt aktualisiert: 31. Dezember 2026",
+"de": ("DEINE INSEKTEN, DEINE DATEN", "Datenschutz, einfach erklärt.", "Zuletzt aktualisiert: 2. Januar 2027",
  "Critterboard ist ein kostenloses Spiel zum Bestimmen von Insekten. Es gibt keine Konten, keine Werbung und keine Käufe, und Nutzungsstatistiken sendet es nur, wenn du sie einschaltest. Es funktioniert komplett offline, und deine Sammlung liegt auf deinem Telefon.",
  [
  ("Auf deinem Telefon", ["Dein Dex, Sichtungen, Fotos, Einstellungen und Chatverlauf werden auf deinem Gerät gespeichert. Die Bestimmung eines Insekts läuft auf deinem Telefon. Der Chat mit den Guides nutzt das in iOS integrierte On-Device-Modell von Apple Intelligence (auf iPhones, die es unterstützen); was du tippst, geht weder an uns noch an Apple. Fotos, die du aufnimmst oder auswählst, bleiben auf deinem Gerät, außer du nutzt die Online-Bildersuche oder schaltest „Hilf, das Modell zu trainieren“ ein und teilst ein Foto (beides unten beschrieben). Sie bleiben auf deinem Gerät, bis du sie löschst oder die App-Daten löschst. Auch die Backup-Einstellungen deines Telefons können gelten."]),
@@ -112,6 +114,7 @@ PRIVACY = {
      "Ein Länder- oder Regionskennzeichen und den genauen Fangort, nur wenn du „Sichtungsorte teilen“ einschaltest. Spieler in der Nähe, die „Sichtungen anderer zeigen“ einschalten, sehen diese Fänge auf ihrer Karte, mit Art und Datum, aber nie mit deinem Namen. Wenn du das Teilen ausschaltest, werden die gespeicherten Orte gelöscht. Sichtungen anderer zu zeigen sendet deinen Standort, auf etwa 1 km gerundet, um sie zu finden; er wird nicht gespeichert.",
    ]),
    "Dein Anzeigename und deine XP sind für andere Spieler nur sichtbar, wenn du in der Rangliste erscheinen willst oder sie dir folgen. Namen werden mit einem einfachen Filter geprüft.",
+   "Du kannst andere Spieler blockieren oder melden. Wir speichern, wen du blockiert oder gemeldet hast, den damaligen Namen, den Grund einer Meldung und den Zeitpunkt. Die andere Person erfährt davon nichts. Blockierungen gelten, bis du sie aufhebst; mit deinen Online-Daten werden auch deine Blockierungen, deine Meldungen und Meldungen über dich gelöscht.",
    "Zur Sicherheit zählen wir Anmeldeversuche kurz (etwa eine Minute) nach IP-Adresse, um Missbrauch zu begrenzen. Cloudflare, unser Hosting-Anbieter, verarbeitet außerdem Verbindungsdaten wie deine IP-Adresse, um den Dienst auszuliefern; siehe die Datenschutzerklärung von Cloudflare.",
  ]),
  ("Online-Bildersuche (optional)", [
@@ -119,7 +122,7 @@ PRIVACY = {
    "Der gewählte Anbieter verarbeitet das Foto gemäß seiner eigenen Datenschutzerklärung: <a href=\"https://policies.google.com/privacy?hl=de\">Google</a> oder <a href=\"https://privacy.microsoft.com/de-de/privacystatement\">Microsoft</a>. Critterboard hostet das Foto nicht und speichert keine Kopie auf seinen Servern. Diese Funktion braucht eine Internetverbindung und ist unabhängig vom Netzwerk-Schalter für soziale Funktionen und von deiner Entscheidung zur Freigabe von Trainingsfotos. Das Foto wird nur gesendet, wenn du auf eine Suchschaltfläche tippst.",
  ]),
  ("Hilf, das Modell zu trainieren (standardmäßig aus)", ["Wenn du das im Hirn einschaltest (braucht den Netzwerk-Schalter), kannst du beim Hinzufügen eines Insekts zum Dex sein Foto teilen, um das nächste Artenmodell zu trainieren. Jedes Foto kannst du zurückhalten. Ein geteiltes Foto wird kleiner und ohne Metadaten gesendet (kein Standort, keine Gerätedaten), zusammen mit der Art, den Vermutungen des Modells und der Position des Insekts im Bild. Es steht unter der Lizenz CC BY 4.0 und wird mit deinem App-Namen genannt. Fotos werden bei Cloudflare gespeichert. „Geteilte Fotos löschen“ im Hirn entfernt alle, ebenso das Löschen deiner Online-Daten. Fotos, die schon in einem veröffentlichten Modell stecken, bleiben darin."]),
- ("Downloads", ["Regionalpakete und die Offline-Karte werden von GitHub geladen. Wie bei jedem Download sehen diese Hosts deine IP-Adresse und die angeforderte Datei. Wir fügen diesen Anfragen keine Kennung hinzu."]),
+ ("Downloads", ["Regionalpakete und die Offline-Karte werden aus unserem eigenen Speicher bei Cloudflare geladen, in App-Versionen bis 1.7.0 von GitHub. Wie bei jedem Download sehen diese Hosts deine IP-Adresse und die angeforderte Datei. Wir fügen diesen Anfragen keine Kennung hinzu."]),
  ("Nutzungsstatistik und Fehler (standardmäßig aus)", [
    "Wenn du im Hirn „Nutzungsstatistik und Fehler senden“ einschaltest (dafür muss das Netzwerk an sein), sendet die App Statistiken an <a href=\"https://maywind.app\">maywind.app</a>, einen eigenen Dienst des Critterboard-Entwicklers, der auf Cloudflare läuft. So sehen wir, welche Teile der App genutzt werden, und können Fehler beheben.",
    "Gesendet werden:",
@@ -139,7 +142,7 @@ PRIVACY = {
  ("Deine Rechte und Kontakt", ["Je nachdem, wo du lebst, hast du möglicherweise das Recht auf Auskunft, Berichtigung oder Löschung der über dich gespeicherten Daten oder auf Widerspruch gegen ihre Nutzung. Schreibe an hello@critterboard.app, wir helfen dir. Korrespondenz bewahren wir auf, bis dein Anliegen geklärt ist. Bitte sende nur, was nötig ist."]),
  ("Änderungen", ["Wenn sich diese Erklärung wesentlich ändert, aktualisieren wir das Datum oben und informieren dich, wo es wichtig ist, in der App."]),
  ]),
-"es": ("TUS BICHOS, TUYOS", "Privacidad, sin rodeos.", "Última actualización: 31 de diciembre de 2026",
+"es": ("TUS BICHOS, TUYOS", "Privacidad, sin rodeos.", "Última actualización: 2 de enero de 2027",
  "Critterboard es un juego gratuito para identificar bichos. No tiene cuentas, publicidad ni compras, y solo envía estadísticas de uso si tú lo activas. Funciona totalmente sin conexión y tu colección se guarda en tu teléfono.",
  [
  ("En tu teléfono", ["Tu Dex, avistamientos, fotos, ajustes e historial de chat se guardan en tu dispositivo. Identificar un bicho ocurre en tu teléfono. Charlar con las guías usa el modelo en el dispositivo de Apple Intelligence, integrado en iOS (en los iPhone que lo admiten); lo que escribes no se envía ni a nosotros ni a Apple. Las fotos que haces o eliges permanecen en tu dispositivo, salvo que uses la búsqueda de imágenes en línea o actives «Ayuda a entrenar el modelo» y compartas una (ambas funciones se describen abajo). Permanecen en tu dispositivo hasta que las borres o borres los datos de la app. También pueden aplicarse los ajustes de copia de seguridad de tu teléfono."]),
@@ -156,6 +159,7 @@ PRIVACY = {
      "Una etiqueta de país o región y la ubicación exacta de la captura, solo si activas «Compartir ubicaciones de avistamientos». Los jugadores cercanos que activen «Mostrar avistamientos de otros» ven estas capturas en su mapa, con especie y fecha pero nunca tu nombre. Al desactivar el uso compartido se borran las ubicaciones guardadas. Mostrar avistamientos de otros envía tu ubicación redondeada a 1 km aprox. para encontrarlos; no se guarda.",
    ]),
    "Tu nombre y tu XP solo son visibles para otros jugadores si decides aparecer en el ranking o si te siguen. Los nombres pasan por un filtro básico.",
+   "Puedes bloquear o denunciar a otro jugador. Guardamos a quién bloqueas o denuncias, el nombre que tenía entonces, el motivo de la denuncia y la fecha. La otra persona no recibe ningún aviso. Los bloqueos duran hasta que los quites; al borrar tus datos en línea se borran también tus bloqueos, tus denuncias y las denuncias sobre ti.",
    "Por seguridad, contamos brevemente (alrededor de un minuto) los intentos de inicio de sesión por dirección IP para limitar abusos. Cloudflare, nuestro proveedor de alojamiento, también procesa datos de conexión como tu dirección IP para prestar el servicio; consulta su política de privacidad.",
  ]),
  ("Búsqueda de imágenes en línea (opcional)", [
@@ -163,7 +167,7 @@ PRIVACY = {
    "El proveedor elegido procesa la foto según su propia política de privacidad: <a href=\"https://policies.google.com/privacy?hl=es\">Google</a> o <a href=\"https://privacy.microsoft.com/es-es/privacystatement\">Microsoft</a>. Critterboard no aloja la foto ni guarda una copia en sus servidores. Esta función necesita conexión a internet y es independiente del interruptor de red para las funciones sociales y de tus opciones para compartir fotos de entrenamiento. La foto solo se envía cuando tocas un botón de búsqueda.",
  ]),
  ("Ayuda a entrenar el modelo (desactivado por defecto)", ["Si lo activas en Cerebro (necesita el interruptor de red), al añadir un bicho a tu Dex puedes compartir su foto para entrenar el próximo modelo de especies. Puedes guardarte cualquier foto. Una foto compartida se envía más pequeña y sin metadatos (sin ubicación ni datos del dispositivo), junto con la especie, lo que creyó el modelo y dónde está el bicho en la foto. Se comparte con licencia CC BY 4.0 y con tu nombre de la app como crédito. Las fotos se guardan en Cloudflare. «Borrar fotos compartidas» en Cerebro las quita todas, igual que borrar tus datos en línea. Las fotos ya usadas en un modelo publicado se quedan en ese modelo."]),
- ("Descargas", ["Los packs regionales y el mapa sin conexión se descargan desde GitHub. Como en cualquier descarga, esos servidores ven tu dirección IP y el archivo que pides. No añadimos ningún identificador a esas peticiones."]),
+ ("Descargas", ["Los packs regionales y el mapa sin conexión se descargan de nuestro propio almacenamiento en Cloudflare, o de GitHub en las versiones de la app hasta la 1.7.0. Como en cualquier descarga, esos servidores ven tu dirección IP y el archivo que pides. No añadimos ningún identificador a esas peticiones."]),
  ("Estadísticas de uso y errores (desactivado por defecto)", [
    "Si activas «Enviar estadísticas de uso y errores» en Cerebro (necesita el interruptor de red), la app envía estadísticas a <a href=\"https://maywind.app\">maywind.app</a>, un servicio aparte que gestiona el desarrollador de Critterboard en Cloudflare. Nos sirven para saber qué partes de la app se usan y para corregir errores.",
    "Recibe:",

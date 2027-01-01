@@ -9,4 +9,7 @@ Reinstalling the app wipes its data. Rather than keeping a copy in iCloud or on 
 - **Restore:** Me → Help → "Restore from a backup", or "Have a backup? Restore it" on the first screen. It **merges**: Dex, catches and collected quest rewards are unions, settings come from the file. Nothing is deleted. The identity is adopted only when the phone has no online data of its own, and then every sharing switch starts off; the app asks to download the region pack again.
 - **Safety:** the file is untrusted input. `parseBackup` checks the schema, id formats, number ranges and sizes (50,000 entries max) before anything is applied.
 
+- **Dates and repeats:** the catch log keeps the day of a library photo (`takenAt`) and the "seen again" mark ([[catches]]). Files from before these existed still load.
+- **The phone's own backup:** iPhones include the app in iCloud and computer backups. On Android only the database (Dex, catches, settings) goes to Google's backup, and only where the phone encrypts it first, because Google skips apps over 25 MB and a pack is about 100 MB (`plugins/withBackupRules.ts`). Photos aren't in the file or in Google's backup.
+
 Code: `src/lib/backup.ts` (format, validation, merge plan), `src/lib/useBackupActions.ts` (file picker, share sheet, dialogs). Related: [[backend-adapter]], [[i18n]].
