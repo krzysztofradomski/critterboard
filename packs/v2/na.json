@@ -1,11 +1,11 @@
 {
   "id": "na",
   "version": 11,
-  "mapUrl": "https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/maps/north-america.pmtiles",
+  "mapUrl": "https://packs.critterboard.app/maps/north-america.pmtiles",
   "mapBytes": 45212445,
   "mapMd5": "db9979f8cf212576b0fedf0cd75c881f",
   "mapVersion": 1,
-  "modelUrl": "https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/models/nh-3k-v1-256-int8dyn.pte",
+  "modelUrl": "https://packs.critterboard.app/models/nh-3k-v1-256-int8dyn.pte",
   "modelBytes": 24814680,
   "modelMd5": "6af612e9a94ba0f81ce668306e50da6f",
   "modelVersion": 2,
@@ -65601,7 +65601,7 @@
     "No animal": 3477
   },
   "icons": {
-    "url": "https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/icons/na-icons-v2.bin",
+    "url": "https://packs.critterboard.app/icons/na-icons-v2.bin",
     "bytes": 18138322,
     "md5": "046a2976c486d5a483d8ebd33be7b75e",
     "version": 2,

@@ -22,6 +22,7 @@
 		"test": "vitest run",
 		"test:watch": "vitest",
 		"test:coverage": "vitest run --coverage",
+		"packs:upload": "node tools/packs/upload.ts",
 		"build:dev": "eas build --profile development",
 		"build:dev-device": "eas build --profile development-device",
 		"build:dev-ios": "eas build --platform ios --profile development-device",

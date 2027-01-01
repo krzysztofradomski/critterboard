@@ -62,9 +62,9 @@ flowchart LR
 ```mermaid
 sequenceDiagram
   participant App
-  participant GitHub as packs/ on GitHub
-  App->>GitHub: pack JSON (v5+ has an icons block)
-  App->>GitHub: icon atlas (~20 MB, all .webp back to back)
+  participant R2 as packs.critterboard.app
+  App->>R2: pack JSON (v5+ has an icons block)
+  App->>R2: icon atlas (~20 MB, all .webp back to back)
   App->>App: split into icons/<pack>/<bugId>.webp, write .v<version>
   App->>App: register file URIs → BugIcon re-renders
 ```

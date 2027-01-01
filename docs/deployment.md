@@ -8,7 +8,7 @@ How Critterboard ships to **iOS TestFlight** and **Google Play internal testing*
 
 - App version **1.7.0**, iOS build **32**; source commit `ac1cc47687ddf0d48fbf499c2e8f5646fbd90c38` on `main`. The `nh-3k-v1` model (3,477 species and groups) for both packs, places in 2.5° squares, a closer look when a scan is unsure, and a clearer text about the match threshold ([[ml-roadmap]]).
 - [EAS build](https://expo.dev/accounts/stronginarm/projects/critterboard/builds/4d59b393-1277-4e6a-b28f-f3c34fadaed1) and [submission](https://expo.dev/accounts/stronginarm/projects/critterboard/submissions/defdfa53-649a-4d47-9a32-75e0b4e1fa02) finished without errors. Apple's processing state was not checked from here.
-- The new packs are in `packs/v2/` (`eu-ce` v31, `na` v11). Apps before 1.7 keep reading `packs/manifest.json`, which did not change. After the push, every file the packs name was downloaded from GitHub and matched its pinned size and MD5.
+- The new packs are in `packs/v2/` (`eu-ce` v31, `na` v11). Apps before 1.7 keep reading `packs/manifest.json`, which did not change. After the push, every file the packs name was downloaded from GitHub and matched its pinned size and MD5. Since 2 January 2027 the packs name `packs.critterboard.app` instead (same files, same versions).
 - Before the build: CI green on this commit; all 1,598 app tests passed. In the simulator, the app replaced last week's pack with v31, and the icons, pack sizes and threshold text were right.
 - The worker followed the same day (its species list grew): version `7f8b1dbd-3e90-45b3-b5d9-088e510433a3`, all traffic. Before it: typecheck, 48 worker tests and the local smoke test. After it: requests without a login get a 401. XP for a new species was not tried live, since that needs an account. Rollback: `a09d9ff2-1622-4d89-b472-fcdd3f09e532`.
 - The website followed too (new counts, sizes, accuracy, how location is used, Brains screenshots): version `c7ecaf9c-fc5f-4456-86c9-8571f9894a4c`. All 42 changed files on `critterboard.app` matched the committed ones. Rollback: `a5a4b78f-e8a2-42df-afa9-e1ae1788d5ee`.
@@ -191,6 +191,21 @@ Fill in the placeholders in `eas.json` → `submit.production` before running th
 - `track` — `internal` (internal testing). Promote to `alpha` / `beta` / `production` later in the Play Console.
 
 After `pnpm run submit:ios`, the build appears in TestFlight once Apple finishes processing (a few minutes to an hour). Add it to an internal or external test group from App Store Connect. For Android, the build lands on the **internal testing** track in the Play Console.
+
+## Region packs (packs.critterboard.app)
+
+The app downloads packs, models, maps and icons from `packs.critterboard.app`, a Cloudflare R2 bucket (`critterboard-packs`) that mirrors `packs/`. GitHub limits how many raw downloads one address may make, R2 does not.
+
+After a pack change, with the files and their new pins committed ([[decisions/007-download-integrity]]):
+
+```bash
+pnpm run packs:upload
+```
+
+- It uploads only what changed: files first, then the packs, then the manifest, so a phone never sees a pack before its files are there. It compares MD5 sums after each upload.
+- A model, map or atlas with new contents needs a **new file name**. Phones with the old pack check the old file against its pin, so the script refuses to replace one.
+- Pack JSON is cached for 5 minutes, files for a year.
+- App 1.7.0 reads `packs/v2/manifest.json` from GitHub, and older apps `packs/manifest.json`. So push pack changes too, and keep the repo public until nobody has those.
 
 ## Secrets & env
 

@@ -284,7 +284,7 @@ Findings from the audit of the committed model and training pipeline. The model 
 - [x] Hugging Face package prepared and checked against the `.pte` (`training/vision/huggingface/`)
 - [x] Published on 2026-12-20 as `radomski-dev/critterboard-european-insects`; landing page `/train-vision-model/` links to it
 - [ ] Measure the model on a test set with no overlap with any ancestor's training photos
-- [ ] Decide where the model lives (R2 / Releases / Hugging Face / stays in git). `packs/eu-ce.json` `modelUrl` points at `raw.githubusercontent.com/.../main/`, so the app needs the repo public. Then `.gitignore` `*.pte`, bump the pack version
+- [x] Decide where the model lives: R2, `packs.critterboard.app`, mirrored from `packs/` by `pnpm run packs:upload` (2027-01-02). GitHub still serves `packs/v2/manifest.json` to app 1.7.0 and `packs/*.json` to older ones, so the repo stays public until nobody has those
 - [x] Weights licence: Apache-2.0 + required attribution (`NOTICE.md`)
 - [ ] Lawyer review before commercial launch
 - [ ] Old `eu-ce-v3.pte` is still in git history; rewrite history or start a clean public repo if the repo goes public

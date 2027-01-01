@@ -1,11 +1,11 @@
 {
   "id": "eu-ce",
   "version": 31,
-  "mapUrl": "https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/maps/europe.pmtiles",
+  "mapUrl": "https://packs.critterboard.app/maps/europe.pmtiles",
   "mapBytes": 55624156,
   "mapMd5": "ddba235fc14911cbb519a40eec19771f",
   "mapVersion": 1,
-  "modelUrl": "https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/models/nh-3k-v1-256-int8dyn.pte",
+  "modelUrl": "https://packs.critterboard.app/models/nh-3k-v1-256-int8dyn.pte",
   "modelBytes": 24814680,
   "modelMd5": "6af612e9a94ba0f81ce668306e50da6f",
   "modelVersion": 9,
@@ -76338,7 +76338,7 @@
     "No animal": 3477
   },
   "icons": {
-    "url": "https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/icons/eu-ce-icons-v4.bin",
+    "url": "https://packs.critterboard.app/icons/eu-ce-icons-v4.bin",
     "bytes": 19598588,
     "md5": "ef47e2ea1fc27c66efdabb9770290073",
     "version": 4,

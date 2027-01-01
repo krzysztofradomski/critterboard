@@ -2,7 +2,7 @@
 {
 	"$schema": "./node_modules/knip/schema-jsonc.json",
 	"entry": ["src/__tests__/**/*.{ts,tsx}", "src/**/*.{native,web,ios,android}.{ts,tsx}"],
-	"project": ["App.tsx", "src/**/*.{ts,tsx}"],
+	"project": ["App.tsx", "src/**/*.{ts,tsx}", "tools/**/*.ts", "plugins/**/*.ts"],
 	"ignoreDependencies": [
 		// VisionCamera loads it itself for its frame processors.
 		"react-native-vision-camera-worklets"

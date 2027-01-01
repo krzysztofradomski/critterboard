@@ -6,19 +6,19 @@ training/vision/build_pack.py or build_icon_atlas.py:
 
     python3 tools/packs/pin_checksums.py
 
-URLs must point into this repo (`.../critterboard/main/<path>`): the local file at
-<path> is what gets hashed, so commit and push it together with the updated JSON.
+URLs must point at packs.critterboard.app, which mirrors packs/: the local file is what
+gets hashed. Then put both online with `pnpm run packs:upload`.
 """
-import hashlib, json, pathlib, re
+import hashlib, json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 
 def local_file(url):
-    m = re.search(r"/critterboard/main/(.+)$", url)
-    if not m or not (ROOT / m.group(1)).is_file():
+    path = ROOT / "packs" / url.removeprefix("https://packs.critterboard.app/")
+    if not path.is_file():
         raise SystemExit(f"no local file for {url}")
-    return ROOT / m.group(1)
+    return path
 
 
 def checksum(url):

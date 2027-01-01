@@ -26,14 +26,14 @@ flowchart TB
 
   subgraph Remote["🌐 Remote (all optional)"]
     Worker[worker/ Cloudflare Worker<br/>D1 · KV · Durable Object · Cron]
-    GH[GitHub raw + Releases<br/>packs/: species, models,<br/>icons, maps per region]
+    PK[packs.critterboard.app R2<br/>species, models,<br/>icons, maps per region]
     Maywind[Maywind<br/>statistics and errors, opt-in]
     Search[Google Lens / Bing<br/>photo search on tap]
   end
 
   CF -->|JWT, networkOn only| Worker
-  App -->|region + i18n packs| GH
-  Vision -. model download .-> GH
+  App -->|region + i18n packs| PK
+  Vision -. model download .-> PK
   App -. if opted in .-> Maywind
   Screens -->|explicit photo-search tap| Search
 ```
@@ -53,7 +53,7 @@ flowchart TB
 | `src/data/` | Static seeds (bugs, sightings, quests, badges, regions) + region-pack loader. |
 | `src/i18n/`, `assets/i18n/` | Bundled en/pl/de/es packs + remote pack sync. |
 | `worker/` | Cloudflare Worker (`critterboard-api`), D1 schema, wrangler config. Deployed on its own, not bundled into the app. |
-| `packs/` | Region-pack manifest + pack JSON, served from `raw.githubusercontent.com`. |
+| `packs/` | Region-pack manifest + pack JSON, model, icons and maps. `pnpm run packs:upload` mirrors what the v2 packs name to `packs.critterboard.app` (R2). |
 | `training/`, `tools/training-ui/` | Python pipelines for the vision model and persona LoRAs. |
 | `website/` | Landing page at critterboard.app: static pages on Cloudflare, no server code (see [[deployment]]). |
 | `evals/` | Evalite chat evals. |
@@ -73,7 +73,7 @@ Everything below is optional. Without it the app degrades to bundled or mock beh
 
 | Call | When | Source |
 |---|---|---|
-| Region pack + `.pte` model + species icon atlas ([[modules/species-icons]]) | User installs a pack; refreshed on boot while Network is on (model only if its URL or pinned MD5 changed), or by hand with **Update model** on the region screen, which appears when the manifest has a newer pack. Both go through `updatePack`, which shares one download if they overlap. **Remove pack** on the same screen deletes the model, pack, icons and map; Settings downloads it again. Every file is checked against the size/MD5 pinned in the pack JSON ([[decisions/007-download-integrity]]) | `packs/manifest.json` → GitHub raw / Releases |
+| Region pack + `.pte` model + species icon atlas ([[modules/species-icons]]) | User installs a pack; refreshed on boot while Network is on (model only if its URL or pinned MD5 changed), or by hand with **Update model** on the region screen, which appears when the manifest has a newer pack. Both go through `updatePack`, which shares one download if they overlap. **Remove pack** on the same screen deletes the model, pack, icons and map; Settings downloads it again. Every file is checked against the size/MD5 pinned in the pack JSON ([[decisions/007-download-integrity]]) | `packs.critterboard.app/v2/manifest.json` (R2) |
 | Translation packs | Boot, best-effort | `src/i18n/loader.ts` |
 | Map pack (PMTiles) | Once, when the Map tab first opens (spike: `EXPO_PUBLIC_MAP_PACK_URL`) | `src/map/mapPack.ts` |
 | Cloudflare Worker | `profile.networkOn` **and** `EXPO_PUBLIC_BACKEND_URL` set | `src/backend/cloudflare.ts` |

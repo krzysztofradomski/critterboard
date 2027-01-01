@@ -56,7 +56,7 @@ venv/
 
 # Offline map packs (tools/map/extract.sh output)
 *.pmtiles
-# Hosted map packs (served via raw.githubusercontent.com until they move elsewhere)
+# Hosted map packs (mirrored to packs.critterboard.app by tools/packs/upload.ts)
 !packs/maps/*.pmtiles
 tools/map/out/
 .wrangler/

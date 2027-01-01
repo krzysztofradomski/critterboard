@@ -19,7 +19,7 @@
 			"@/*": ["./src/*"]
 		}
 	},
-	"include": ["src/**/*", "plugins/**/*.ts", "App.tsx", "index.ts"],
+	"include": ["src/**/*", "plugins/**/*.ts", "tools/**/*.ts", "App.tsx", "index.ts"],
 	"exclude": ["node_modules", "_handoff"],
 	"extends": "expo/tsconfig.base"
 }
