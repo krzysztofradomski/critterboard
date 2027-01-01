@@ -50,6 +50,15 @@ describe("pendingCatches", () => {
 		expect(pendingCatches(useAppStore.getState()).due.map((c) => c.id)).toEqual(["hcat"]);
 	});
 
+	it("never uploads a species seen again: the leaderboard counts each once", () => {
+		const catchLog: CatchEvent[] = [
+			{ id: "lady", at: 9_000 },
+			{ id: "lady", at: 9_100, again: true },
+		];
+		setup({ catchLog, online: { since: 5_000 } });
+		expect(pendingCatches(useAppStore.getState()).due.map((c) => c.at)).toEqual([9_000]);
+	});
+
 	it("holds earlier catches back until the user agrees", () => {
 		setup({ catchLog: [...log(2, 1_000), ...log(1, 9_000)], online: { since: 5_000 } });
 		const { due, older } = pendingCatches(useAppStore.getState());

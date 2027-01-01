@@ -43,6 +43,7 @@ import {
 } from "@/backend/trainingQueue";
 import { findBug } from "@/data/bugs";
 import { useXp } from "@/lib/level";
+import { staysOnPhone } from "@/lib/streak";
 import { useAppStore } from "@/store/useAppStore";
 
 // ──────────────────────────────────────────────────────────────────────────
@@ -253,9 +254,8 @@ export function usePublishCatch(): (bugId: string, at: number, lat?: number, lng
 		// Read now: a catch waits for its position first, and Network may have gone off meanwhile.
 		const { catchLog, profile } = useAppStore.getState();
 		if (!profile.networkOn) return;
-		// A self-named species never goes online (the batch sync skips it too).
-		const ev = catchLog.find((c) => c.id === bugId && c.at === at);
-		if (ev?.source === "manual") return;
+		// The batch sync skips those too.
+		if (catchLog.some((c) => c.id === bugId && c.at === at && staysOnPhone(c))) return;
 		const input = lat != null && lng != null ? { bugId, at, lat, lng } : { bugId, at };
 		// Not lost when it fails: it stays pending in the catch log and the batch upload picks it up.
 		void publishCatch(input).catch(() => void syncCatches());

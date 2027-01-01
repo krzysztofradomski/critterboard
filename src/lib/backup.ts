@@ -63,6 +63,7 @@ export function buildBackup(src: Source, opts: { includeIdentity: boolean }, now
 			...(c.lat !== undefined && c.lng !== undefined ? { lat: c.lat, lng: c.lng } : {}),
 			...(c.source === "manual" ? { source: "manual" as const } : {}),
 			...(c.takenAt !== undefined ? { takenAt: c.takenAt } : {}),
+			...(c.again ? { again: true as const } : {}),
 		})),
 		questClaims: [...src.questClaims],
 		questProgress: {},
@@ -147,6 +148,7 @@ export function parseBackup(text: string): Backup | null {
 			...(hasLoc ? { lat: c.lat as number, lng: c.lng as number } : {}),
 			...(c.source === "manual" ? { source: "manual" as const } : {}),
 			...(c.takenAt !== undefined ? { takenAt: c.takenAt } : {}),
+			...(c.again === true ? { again: true as const } : {}),
 		});
 	}
 	const questClaims = claimsFrom(r);

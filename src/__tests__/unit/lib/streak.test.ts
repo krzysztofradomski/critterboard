@@ -21,6 +21,7 @@ import {
 	geotaggedCatches,
 	latestPhotoFor,
 	recentBugIds,
+	seenOnDay,
 	streakSummary,
 	totalCatches,
 } from "@/lib/streak";
@@ -262,5 +263,25 @@ describe("streakSummary", () => {
 				freezes: computeFreezeState(log).available,
 			});
 		}
+	});
+});
+
+describe("sightings of a species that is already in the Dex", () => {
+	const NOON = new Date("2026-07-15T12:00").getTime();
+	const DAY = 86_400_000;
+	const first = { id: "lady", at: NOON - DAY };
+
+	it("keep a streak going, unless they come from an old photo", () => {
+		const again = { id: "lady", at: NOON, again: true as const };
+		expect(currentStreak([first, again], NOON)).toBe(2);
+		expect(currentStreak([first, { ...again, takenAt: NOON - 40 * DAY }], NOON)).toBe(1);
+	});
+
+	it("are one a day: by the day it was added, and by the day of its photo", () => {
+		const photo = { id: "lady", at: NOON, takenAt: NOON - 40 * DAY };
+		expect(seenOnDay([photo], "lady", NOON + 60_000)).toBe(true);
+		expect(seenOnDay([photo], "lady", NOON - 40 * DAY + 60_000)).toBe(true);
+		expect(seenOnDay([photo], "lady", NOON - DAY)).toBe(false);
+		expect(seenOnDay([photo], "hcat", NOON)).toBe(false);
 	});
 });

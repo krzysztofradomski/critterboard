@@ -8,13 +8,14 @@ import { haptics } from "@/lib/haptics";
 import { keepPhoto } from "@/lib/photos";
 import type { Taken } from "@/lib/roughPosition";
 import { shareForTraining } from "@/lib/shareTraining";
+import { isRepeat } from "@/lib/streak";
 import { isOnTop, useAppStore } from "@/store/useAppStore";
 import { PB } from "@/tokens/pb";
 
 export type AddCatchOpts = {
 	/** 'manual': the player named the species themselves (no XP, never uploaded). */
 	source?: "manual";
-	/** Toast name for a manual catch (the localized species name). */
+	/** The species' name in the player's language, for the toast. */
 	name?: string;
 	/** When and where a photo from the library was taken. Without it the bug is here and now. */
 	taken?: Taken;
@@ -57,14 +58,16 @@ async function currentPosition(): Promise<{ lat: number; lng: number } | null> {
 export function addCatch(bug: Bug, photoUri: string | null, opts: AddCatchOpts = {}, { t, publish }: Deps): void {
 	if (adding) return;
 	adding = true;
-	const { showToast, stack } = useAppStore.getState();
+	const { showToast, stack, dex, catchLog } = useAppStore.getState();
 	const manual = opts.source === "manual";
+	const name = opts.name ?? bug.name;
 	haptics.success();
-	showToast(
-		manual
-			? { text: t("nameIt.addedToast", { name: opts.name ?? bug.name }), icon: bug.emoji, bg: PB.green }
-			: { text: t("result.caughtToast", { xp: bug.xp, tier: bug.tier }), icon: bug.emoji, bg: PB.green },
-	);
+	const text = manual
+		? t("nameIt.addedToast", { name })
+		: isRepeat(bug.id, dex, catchLog)
+			? t("result.againToast", { name, n: catchLog.filter((e) => e.id === bug.id).length + 1 })
+			: t("result.caughtToast", { xp: bug.xp, tier: bug.tier });
+	showToast({ text, icon: bug.emoji, bg: PB.green });
 	const from = stack[stack.length - 1];
 	setTimeout(() => {
 		adding = false;

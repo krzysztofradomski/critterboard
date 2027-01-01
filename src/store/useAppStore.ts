@@ -11,7 +11,7 @@ import { getPackData, removeAllPacks } from "@/data/regionPacks";
 import { coerceLang, DEFAULT_LANG, type LangId, t } from "@/i18n";
 import { deleteAllPhotos, hasPhotos, photoFileUri, sweepPhotos } from "@/lib/photos";
 import { claimStateOf, claimsFromMaps, type QuestClaim, questProgressOf } from "@/lib/quests";
-import { type CatchEvent, currentStreak } from "@/lib/streak";
+import { type CatchEvent, currentStreak, isRepeat, todayKey } from "@/lib/streak";
 import { isMainTab, ME_SUB_ALIAS, type RouteName, type RouteParamMap } from "@/navigation/routes";
 import { getPersonaName, type PersonaId } from "@/personas";
 
@@ -709,12 +709,17 @@ export const useAppStore = create<AppStore>()(
 					}
 					if (opts?.source === "manual") event.source = "manual";
 					if (opts?.takenAt !== undefined) event.takenAt = opts.takenAt;
+					if (opts?.source !== "manual" && isRepeat(id, s.dex, s.catchLog)) {
+						event.again = true;
+						// A photo of today is a sighting of today, like one just taken.
+						if (event.takenAt && todayKey(event.takenAt) === todayKey(at)) delete event.takenAt;
+					}
 
 					const nextDex = s.dex.has(id) ? s.dex : new Set(s.dex).add(id);
 					const nextCatchLog = [...s.catchLog, event];
 
-					// Activity log: every catch yields one entry. If today's first
-					// catch crosses a streak milestone, log a second.
+					// Activity log: every catch yields one entry (it says "Caught, +XP", so not one seen again).
+					// If today's first catch crosses a streak milestone, log a second.
 					const catchEntry: ActivityEntry = {
 						id: newActivityId(at),
 						kind: "catch",
@@ -722,7 +727,7 @@ export const useAppStore = create<AppStore>()(
 						bugId: id,
 						...(photoUri ? { photoUri } : {}),
 					};
-					let nextActivity = prependActivity(s.activityLog, catchEntry);
+					let nextActivity = event.again ? s.activityLog : prependActivity(s.activityLog, catchEntry);
 
 					const before = currentStreak(s.catchLog, at);
 					const after = currentStreak(nextCatchLog, at);

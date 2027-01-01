@@ -83,6 +83,13 @@ describe("questProgressOf (U-Q-*)", () => {
 		expect(questProgressOf(quest("q2"), [...log, caught("lady", "2026-07-15T10:00")], WED)).toBe(1);
 	});
 
+	it("counts a species seen again today, but not one from an old photo added today", () => {
+		const today = new Date("2026-07-15T09:00").getTime();
+		const again = { id: "lady", at: today, again: true as const };
+		expect(questProgressOf(quest("q2"), [again], WED)).toBe(1);
+		expect(questProgressOf(quest("q2"), [{ ...again, takenAt: today - 30 * 86_400_000 }], WED)).toBe(0);
+	});
+
 	it("U-Q-04: a daily quest counts from local midnight", () => {
 		const log = [caught("hcat", "2026-07-14T23:59"), caught("hcat", "2026-07-15T00:00")];
 		expect(questProgressOf(quest("q1"), log, WED)).toBe(1);

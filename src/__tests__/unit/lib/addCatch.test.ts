@@ -133,6 +133,14 @@ describe("adding a scanned bug to the Dex", () => {
 		expect(state().catchLog).toEqual([{ id: "lady", at: NOW, photoUri: "file:///cache/a.jpg", takenAt: null }]);
 	});
 
+	it("a species seen again says how often, and a photo of today counts as today", async () => {
+		useAppStore.setState({ dex: new Set(["lady"]), catchLog: [{ id: "lady", at: NOW - 86_400_000 }] });
+		add({ taken: { at: NOW - 60_000, place: null } });
+		expect(state().toast?.text).toBe("result.againToast");
+		await vi.advanceTimersByTimeAsync(0);
+		expect(state().catchLog[1]).toEqual({ id: "lady", at: NOW, photoUri: "file:///cache/a.jpg", again: true });
+	});
+
 	it("goes to the Dex after the toast, unless the player already went elsewhere", async () => {
 		add();
 		await vi.advanceTimersByTimeAsync(900);

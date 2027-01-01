@@ -109,6 +109,9 @@
       "addedOn": "Añadido el {date} desde tus fotos",
       "showOnMap": "Ver en el mapa 📍",
       "share": "Enviar a amigos 📤",
+      "again": "Lo he vuelto a ver 👀",
+      "againToast": "{name}: visto {n}×",
+      "seenTimes": "Visto {n}×",
       "shareText": "Mira lo que encontré con Critterboard: {name} ({latin}) {emoji}\nhttps://critterboard.app/es/",
       "about": "SOBRE LA ESPECIE",
       "wikiCredit": "De Wikipedia · CC BY-SA",
@@ -1128,7 +1131,7 @@
         },
         "faq3": {
           "q": "¿Cómo funcionan los congeladores de racha?",
-          "a": "Ganas uno cada 7 días de actividad, hasta tres acumulados. Si pierdes un día, se usa solo para mantener viva la racha. No tienes que hacer nada."
+          "a": "Ganas uno cada 7 días de actividad, hasta tres acumulados. Si pierdes un día, se usa solo para mantener viva la racha. No tienes que hacer nada. Una especie que ya tienes también cuenta, una vez al día: escanéala y toca «Lo he vuelto a ver»."
         },
         "faq4": {
           "q": "¿Puedo usar Critterboard si soy daltónico?",

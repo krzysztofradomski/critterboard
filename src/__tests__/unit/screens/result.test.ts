@@ -2,11 +2,12 @@ import { shareAsync } from "expo-sharing";
 import { createElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const { add, chat } = vi.hoisted(() => ({ add: vi.fn(), chat: { available: false } }));
+const { add, chat, prepare } = vi.hoisted(() => ({ add: vi.fn(), chat: { available: false }, prepare: vi.fn() }));
 vi.mock("react-native", async () => (await import("../../screen")).reactNative);
 vi.mock("@/ai/appleChat", () => ({ chatOffered: () => chat.available }));
 vi.mock("@/lib/useChatAvailability", () => ({ useChatAvailability: () => undefined }));
 vi.mock("@/lib/useAddCatch", () => ({ useAddCatch: () => add }));
+vi.mock("@/lib/prepareSearchPhoto", () => ({ prepareSearchPhoto: prepare }));
 // Parts with their own native views; each is its own file.
 vi.mock("@/components/ImageSearchCard", () => ({ ImageSearchCard: () => null }));
 type Sheet = { visible: boolean; onClose: () => void };
@@ -63,6 +64,7 @@ async function open(params: RouteParamMap["result"], caught: CatchEvent[] = []) 
 beforeEach(() => {
 	vi.clearAllMocks();
 	chat.available = false;
+	prepare.mockResolvedValue({ uri: "file:///clean.jpg" });
 	useAppStore.setState(FRESH);
 });
 afterEach(() => unmount());
@@ -91,7 +93,7 @@ describe("a fresh scan", () => {
 	it("is added once: the button stays, and doesn't turn into Share under the finger", async () => {
 		await open(SCAN);
 		await press(say("result.addToDex"));
-		expect(add).toHaveBeenCalledExactlyOnceWith(LADY, "file:///shot.jpg", {});
+		expect(add).toHaveBeenCalledExactlyOnceWith(LADY, "file:///shot.jpg", { name: NAME });
 		await change(() => useAppStore.setState({ dex: new Set(["lady"]), catchLog: [{ id: "lady", at: 5 }] }));
 		expect(button(say("result.addToDex"))).toBeDefined();
 		expect(button(say("result.share"))).toBeUndefined();
@@ -104,7 +106,7 @@ describe("a fresh scan", () => {
 		expect(add.mock.lastCall![2]).toMatchObject({ share: { kind: "confirmed", top3: SCAN.top3, top3p: SCAN.top3p } });
 		await press("☑");
 		await press(say("result.addToDex"));
-		expect(add.mock.lastCall![2]).toEqual({});
+		expect(add.mock.lastCall![2]).toEqual({ name: NAME });
 	});
 
 	it.each([
@@ -124,6 +126,41 @@ describe("a fresh scan", () => {
 		await press(say("result.addToDex"));
 		expect(add).not.toHaveBeenCalled();
 		expect(useAppStore.getState().toast?.text).toBe(say("result.tooUnsure", { min: 33 }));
+	});
+});
+
+describe("a scan of a species the model already caught", () => {
+	const DAY = 86_400_000;
+	const earlier: CatchEvent = { id: "lady", at: Date.now() - 2 * DAY };
+
+	it("can be added as seen again, or shared", async () => {
+		await open(SCAN, [earlier]);
+		expect(button(say("result.addToDex"))).toBeUndefined();
+		await press(say("result.share"));
+		expect(add).not.toHaveBeenCalled();
+		await press(say("result.again"));
+		expect(add).toHaveBeenCalledExactlyOnceWith(LADY, "file:///shot.jpg", { name: NAME });
+		// The button stays, and doesn't turn into another one under the finger.
+		await change(() => useAppStore.setState({ catchLog: [earlier, { id: "lady", at: Date.now(), again: true }] }));
+		expect(button(say("result.again"))).toBeDefined();
+	});
+
+	it("is only shared when it was already seen that day", async () => {
+		await open(SCAN, [{ ...earlier, at: Date.now() }]);
+		expect(button(say("result.again"))).toBeUndefined();
+		expect(button(say("result.share"))).toBeDefined();
+	});
+
+	it("goes by the day of a library photo; one without a date can't be told from a photo added before", async () => {
+		const photo = (at: number | null) => ({ ...SCAN, taken: { at, place: null } });
+		await open(photo(earlier.at), [earlier]);
+		expect(button(say("result.again"))).toBeUndefined();
+		await unmount();
+		await open(photo(null), [earlier]);
+		expect(button(say("result.again"))).toBeUndefined();
+		await unmount();
+		await open(photo(earlier.at - 30 * DAY), [earlier]);
+		expect(button(say("result.again"))).toBeDefined();
 	});
 });
 
@@ -150,8 +187,9 @@ describe("a species opened without a scan", () => {
 		await press(say("result.share"));
 		expect(reactNative.Share.share).toHaveBeenCalledExactlyOnceWith({
 			message: say("result.shareText", { name: NAME, latin: LADY.latin, emoji: LADY.emoji }),
-			url: "file:///mine.jpg",
+			url: "file:///clean.jpg",
 		});
+		expect(prepare).toHaveBeenCalledExactlyOnceWith("file:///mine.jpg", false);
 		await press(say("result.showOnMap"));
 		expect(top()).toMatchObject({ name: "map", params: { focus: { lat: 50, lng: 19 } } });
 	});
@@ -161,7 +199,7 @@ describe("a species opened without a scan", () => {
 		try {
 			await open({ id: "lady" }, [CAUGHT]);
 			await press(say("result.share"));
-			expect(shareAsync).toHaveBeenCalledExactlyOnceWith("file:///mine.jpg", {
+			expect(shareAsync).toHaveBeenCalledExactlyOnceWith("file:///clean.jpg", {
 				mimeType: "image/jpeg",
 				dialogTitle: expect.stringContaining(NAME),
 			});
@@ -171,8 +209,32 @@ describe("a species opened without a scan", () => {
 		}
 	});
 
+	it("never shares the original photo, which can say where it was taken: only text if it can't be cleaned", async () => {
+		prepare.mockRejectedValue(new Error("unreadable"));
+		await open({ id: "lady" }, [CAUGHT]);
+		await press(say("result.share"));
+		expect(reactNative.Share.share).toHaveBeenCalledExactlyOnceWith({
+			message: say("result.shareText", { name: NAME, latin: LADY.latin, emoji: LADY.emoji }),
+		});
+	});
+
 	it.each(["en", "pl", "de", "es"] as const)("the shared text says where the app is (%s)", (language) => {
 		expect(t(language, "result.shareText")).toMatch(/https:\/\/critterboard\.app/);
+	});
+
+	it("seen more often lists the later sightings, each with its own day and place", async () => {
+		const again = { id: "lady", again: true as const };
+		await open({ id: "lady" }, [
+			CAUGHT,
+			{ ...again, at: Date.UTC(2026, 7, 2, 12), lat: 41, lng: 2 },
+			{ ...again, at: Date.UTC(2026, 7, 3, 12), takenAt: Date.UTC(2025, 5, 1, 12) },
+		]);
+		expect(shows("July 15, 2026")).toBe(true);
+		expect(shows(say("result.seenTimes", { n: 3 }))).toBe(true);
+		expect(shows("August 2, 2026")).toBe(true);
+		expect(shows("June 1, 2025")).toBe(true);
+		await press("August 2, 2026");
+		expect(top()).toMatchObject({ name: "map", params: { focus: { lat: 41, lng: 2 } } });
 	});
 
 	it("named by the player says so, and shows no XP, as it earned none", async () => {

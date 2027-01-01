@@ -150,6 +150,7 @@ describe("publishing a catch", () => {
 			catchLog: [
 				{ id: "lady", at: 10 },
 				{ id: "hcat", at: 11, source: "manual" },
+				{ id: "lady", at: 12, again: true },
 			],
 		}),
 	);
@@ -162,10 +163,11 @@ describe("publishing a catch", () => {
 		expect(send.mock.calls).toEqual([[{ bugId: "lady", at: 10, lat: 50, lng: 19 }], [{ bugId: "lady", at: 10 }]]);
 	});
 
-	it("never sends a species the player named, or anything with Network off", async () => {
+	it("never sends a species the player named, one seen again, or anything with Network off", async () => {
 		const send = vi.spyOn(sync, "publishCatch");
 		const publish = await use(() => usePublishCatch());
 		publish.now("hcat", 11);
+		publish.now("lady", 12);
 		profile({ networkOn: false });
 		publish.now("lady", 10);
 		expect(send).not.toHaveBeenCalled();

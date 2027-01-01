@@ -109,6 +109,7 @@ describe("backup: self-named catches", () => {
 		const catchLog = [
 			{ id: "lady", at: 1000, takenAt: 500 },
 			{ id: "hcat", at: 2000, takenAt: null },
+			{ id: "lady", at: 3000, again: true as const },
 		];
 		const back = parseBackup(JSON.stringify(buildBackup({ ...src, catchLog }, { includeIdentity: false })))!;
 		expect(back.catchLog).toEqual(catchLog);

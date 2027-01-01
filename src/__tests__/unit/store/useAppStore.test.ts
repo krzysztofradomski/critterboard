@@ -481,3 +481,23 @@ describe("self-named catches: once per species", () => {
 		expect(useAppStore.getState().catchLog.length).toBe(n + 1);
 	});
 });
+
+describe("a species caught again", () => {
+	const store = () => useAppStore.getState();
+	beforeEach(() => useAppStore.setState({ dex: new Set(), catchLog: [], activityLog: [] }));
+
+	it("is marked, so XP and the online copy stay one per species", () => {
+		store().catchBug("lady", { at: 40 });
+		store().catchBug("lady", { at: 41 });
+		expect(store().catchLog.filter((c) => c.at >= 40)).toEqual([
+			{ id: "lady", at: 40 },
+			{ id: "lady", at: 41, again: true },
+		]);
+	});
+
+	it("makes no second Caught entry, but can still complete a streak", () => {
+		const day = 86_400_000;
+		for (const back of [2, 1, 0]) store().catchBug("lady", { at: Date.now() - back * day });
+		expect(store().activityLog.map((e) => e.kind)).toEqual(["streak", "catch"]);
+	});
+});

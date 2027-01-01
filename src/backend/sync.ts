@@ -3,7 +3,7 @@ import { backend } from "@/backend";
 import { resetBackendSession } from "@/backend/cloudflare";
 import { clearQueue, forgetShared } from "@/backend/trainingQueue";
 import type { PublishCatchInput } from "@/backend/types";
-import type { CatchEvent } from "@/lib/streak";
+import { type CatchEvent, staysOnPhone } from "@/lib/streak";
 import { EMPTY_ONLINE, lostOnlineAccount, newBackendIdentity, storeLoaded, useAppStore } from "@/store/useAppStore";
 
 /**
@@ -25,10 +25,9 @@ export function pendingCatches(state: ReturnType<typeof useAppStore.getState>): 
 } {
 	const { catchLog, online } = state;
 	const done = new Set(online.uploaded);
-	// Self-named species never go online: no leaderboard XP, no feed, no shared sighting.
 	const open = catchLog.filter((c) => {
 		const key = catchKey(c);
-		if (c.source === "manual" || done.has(key)) return false;
+		if (staysOnPhone(c) || done.has(key)) return false;
 		done.add(key); // an imported log can list a catch twice
 		return true;
 	});

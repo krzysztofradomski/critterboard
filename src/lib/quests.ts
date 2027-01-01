@@ -1,6 +1,6 @@
 import { findBug } from "@/data/bugs";
 import { QUEST_RULES, QUESTS, type Quest, type QuestRule } from "@/data/quests";
-import { type CatchEvent, currentStreak } from "@/lib/streak";
+import { type CatchEvent, currentStreak, isOldSighting } from "@/lib/streak";
 import type { Rarity } from "@/tokens/pb";
 
 /** Ordered weakest → strongest. Used by the rarity rule. */
@@ -37,7 +37,7 @@ export function questProgressOf(quest: Quest, catchLog: CatchEvent[], now: numbe
 	if (rule.kind === "streak") return Math.min(quest.total, currentStreak(catchLog, now));
 	const start = periodStart(quest.kind, now);
 	let n = 0;
-	for (const c of catchLog) if (c.at >= start && catchSatisfiesRule(rule, c.id)) n += 1;
+	for (const c of catchLog) if (c.at >= start && !isOldSighting(c) && catchSatisfiesRule(rule, c.id)) n += 1;
 	return Math.min(quest.total, n);
 }
 

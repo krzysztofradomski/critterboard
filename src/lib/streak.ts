@@ -23,10 +23,32 @@ export type CatchEvent = {
 	source?: "manual";
 	/** Only on a photo from the library: when it was taken, null when it doesn't say. `at` is when it was added. */
 	takenAt?: number | null;
+	/** The model saw a species again that already earned its XP. Counts for quests and the streak, but is
+	 * never uploaded. With `takenAt` it comes from an older photo, and counts for its date and place only. */
+	again?: true;
 };
 
 /** When the bug was seen; null for a library photo without a date. */
 export const seenAt = (e: CatchEvent): number | null => (e.takenAt === undefined ? e.at : e.takenAt);
+
+/** Catches that never go online: only the model's first of each species does, and it earns the XP. */
+export const staysOnPhone = (e: CatchEvent): boolean => e.source === "manual" || e.again === true;
+
+/** Seen again on an older photo: that day is over, so it can't complete a quest or a streak. */
+export const isOldSighting = (e: CatchEvent): boolean => e.again === true && e.takenAt !== undefined;
+
+/** Would a model catch of this species be a repeat? Not when the player only ever named it (no XP yet). */
+export function isRepeat(id: string, dex: ReadonlySet<string>, events: ReadonlyArray<CatchEvent>): boolean {
+	if (!dex.has(id)) return false;
+	const mine = events.filter((e) => e.id === id);
+	return mine.length === 0 || mine.some((e) => e.source !== "manual");
+}
+
+/** Was this species logged for the day of `at` already, by the day it was added or the day of its photo? */
+export function seenOnDay(events: ReadonlyArray<CatchEvent>, id: string, at: number): boolean {
+	const day = dayKey(at);
+	return events.some((e) => e.id === id && (dayKey(e.at) === day || dayKey(seenAt(e) ?? e.at) === day));
+}
 
 /** Calendar cell — what the Streak grid renders. */
 export type DayCell = {
@@ -78,6 +100,7 @@ function dayKeyOffset(now: number, daysAgo: number): string {
 export function bucketByLocalDay(events: CatchEvent[]): Map<string, number> {
 	const out = new Map<string, number>();
 	for (const e of events) {
+		if (isOldSighting(e)) continue;
 		const k = dayKey(e.at);
 		out.set(k, (out.get(k) ?? 0) + 1);
 	}

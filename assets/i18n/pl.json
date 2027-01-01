@@ -109,6 +109,9 @@
       "addedOn": "Dodany {date} z Twoich zdjęć",
       "showOnMap": "Pokaż na mapie 📍",
       "share": "Wyślij znajomym 📤",
+      "again": "Widzę go znowu 👀",
+      "againToast": "{name}: widziany {n}×",
+      "seenTimes": "Widziany {n}×",
       "shareText": "Mój nowy okaz w Critterboard: {name} ({latin}) {emoji}\nhttps://critterboard.app/pl/",
       "about": "O GATUNKU",
       "wikiCredit": "Z Wikipedii · CC BY-SA",
@@ -1128,7 +1131,7 @@
         },
         "faq3": {
           "q": "Jak działają zamrożenia passy?",
-          "a": "Co 7 dni aktywności zdobywasz jedno zamrożenie, maks. trzy w banku. Pominięty dzień zużywa zamrożenie automatycznie. Nic nie musisz robić."
+          "a": "Co 7 dni aktywności zdobywasz jedno zamrożenie, maks. trzy w banku. Pominięty dzień zużywa zamrożenie automatycznie. Nic nie musisz robić. Gatunek, który już masz, też się liczy, raz dziennie: zeskanuj go i stuknij „Widzę go znowu”."
         },
         "faq4": {
           "q": "Czy Critterboard nadaje się dla daltonistów?",

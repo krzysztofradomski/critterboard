@@ -109,6 +109,9 @@
       "addedOn": "Added {date} from your photos",
       "showOnMap": "Show on map 📍",
       "share": "Send to friends 📤",
+      "again": "Seen it again 👀",
+      "againToast": "{name}: seen {n}×",
+      "seenTimes": "Seen {n}×",
       "shareText": "Look what I found with Critterboard: {name} ({latin}) {emoji}\nhttps://critterboard.app",
       "about": "ABOUT",
       "wikiCredit": "From Wikipedia · CC BY-SA",
@@ -1128,7 +1131,7 @@
         },
         "faq3": {
           "q": "How do streak freezes work?",
-          "a": "You earn one freeze every 7 days of activity, capped at three banked. If you miss a day, the freeze auto-spends to keep your streak alive. You don't have to do anything."
+          "a": "You earn one freeze every 7 days of activity, capped at three banked. If you miss a day, the freeze auto-spends to keep your streak alive. You don't have to do anything. A species you already have counts too, once a day: scan it and tap \"Seen it again\"."
         },
         "faq4": {
           "q": "Can I use Critterboard if I'm colorblind?",

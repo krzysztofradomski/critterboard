@@ -24,9 +24,9 @@ import { BUGS, findBug } from "@/data/bugs";
 import { factTiles, orderKey } from "@/data/speciesFacts";
 import { useBugName, useT } from "@/i18n/helpers";
 import { haptics } from "@/lib/haptics";
-import { photoFileUri } from "@/lib/photos";
-import { resultAction } from "@/lib/resultAction";
-import { latestPhotoFor, seenAt } from "@/lib/streak";
+import { prepareSearchPhoto } from "@/lib/prepareSearchPhoto";
+import { type ResultAction, resultAction } from "@/lib/resultAction";
+import { isRepeat, latestPhotoFor, seenAt, seenOnDay } from "@/lib/streak";
 import { useAddCatch } from "@/lib/useAddCatch";
 import { useChatAvailability } from "@/lib/useChatAvailability";
 import type { RouteParamMap } from "@/navigation/routes";
@@ -34,6 +34,16 @@ import { usePersona } from "@/personas/hooks";
 import { useAppStore, useCurrentRoute } from "@/store/useAppStore";
 import { useNav } from "@/store/useNav";
 import { PB, RARITY_COLOR, UNDERLINE } from "@/tokens/pb";
+
+/** How many of the later sightings are listed. */
+const LATEST = 5;
+
+const BUTTON: Record<ResultAction, string> = {
+	add: "result.addToDex",
+	again: "result.again",
+	share: "result.share",
+	hunt: "home.hunt",
+};
 
 export function Result() {
 	const { go, back } = useNav();
@@ -59,7 +69,7 @@ export function Result() {
 	const [shareTraining, setShareTraining] = React.useState(true);
 	const canShare = useCanShareTraining();
 	const addCatch = useAddCatch();
-	const [added, setAdded] = React.useState(false);
+	const [added, setAdded] = React.useState<ResultAction | null>(null);
 	const P = usePersona(persona);
 	const language = useAppStore((s) => s.language);
 	if (!bug) return null;
@@ -70,28 +80,33 @@ export function Result() {
 	const unsure = conf !== undefined && !params?.sure;
 	const tiles = factTiles(bug, language, t);
 	const order = orderKey(bug);
-	// One catch per species (a re-scan doesn't add another): its date and, when known, its place.
-	const myCatch = alreadyCaught ? catchLog.find((e) => e.id === bug.id) : undefined;
-	// Opened from a map pin or a sighting there's no photo param; show and share the catch's own.
-	const mine = catchLog.filter((e) => e.id === bug.id);
-	// Only ever named by the player: no XP yet, and a fresh model scan may still add it.
-	const manualOnly = alreadyCaught && mine.length > 0 && mine.every((e) => e.source === "manual");
-	const namedOnly = manualOnly && conf === undefined;
+	// The first catch, then the latest sightings since: each with its date and, when known, its place.
+	const mine = alreadyCaught ? catchLog.filter((e) => e.id === bug.id) : [];
+	const myCatch = mine[0];
+	const sightings = [...mine.slice(0, 1), ...mine.slice(1).slice(-LATEST).reverse()];
+	const repeat = isRepeat(bug.id, dex, catchLog);
+	const namedOnly = alreadyCaught && !repeat && conf === undefined;
 	// Only on a Dex entry: a fresh scan's photo isn't the one that was shared.
 	const trainingMark = alreadyCaught && conf === undefined ? trainingMarkFor(bug.id) : null;
+	// The day this scan is a sighting of; a library photo without a date may have been added before.
+	const seen = params?.taken ? params.taken.at : Date.now();
+	const newDay = seen !== null && !seenOnDay(mine, bug.id, seen);
 	// Just added: the button stays as it was until the Dex opens, so a second tap can't hit "Share".
-	const action = added ? "add" : resultAction({ inDex: alreadyCaught, manualOnly, fresh: conf !== undefined });
+	const action = added ?? resultAction({ inDex: alreadyCaught, repeat, fresh: conf !== undefined, newDay });
+	const adds = action === "add" || action === "again";
 	const shownPhoto = photoUri ?? (alreadyCaught ? (latestPhotoFor(catchLog, bug.id) ?? null) : null);
 
-	const share = () => {
+	const share = async () => {
 		const message = t("result.shareText", { name: localizedName, latin: bug.latin, emoji: bug.emoji });
-		const url = shownPhoto ? photoFileUri(shownPhoto) : undefined;
+		// A copy without the photo's metadata, which can say where it was taken; no photo if that fails.
+		const copy = shownPhoto ? await prepareSearchPhoto(shownPhoto, false).catch(() => null) : null;
+		const url = copy?.uri;
 		// iOS shares the photo with the text. Android's Share takes only text and expo-sharing only a file: the photo wins.
 		const shared =
 			url && Platform.OS === "android"
 				? shareAsync(url, { mimeType: "image/jpeg", dialogTitle: message })
 				: Share.share(url ? { message, url } : { message });
-		void shared.catch(() => undefined);
+		await shared.catch(() => undefined);
 	};
 
 	const snarkLine = bug.rarity === "legendary" ? P.lines.legendary(localizedName) : P.lines.common(localizedName);
@@ -105,8 +120,9 @@ export function Result() {
 			showToast({ text: t("result.tooUnsure", { min: minConfidence }), icon: "🤔", bg: PB.yellow });
 			return;
 		}
-		setAdded(true);
+		setAdded(action);
 		addCatch(bug, photoUri, {
+			name: localizedName,
 			taken: params?.taken,
 			...(canShare && shareTraining && photoUri
 				? { share: { kind: "confirmed" as const, top3: params?.top3, top3p: params?.top3p, aim: params?.aim } }
@@ -247,22 +263,28 @@ export function Result() {
 
 				{myCatch && (
 					<Section title={t("result.yourCatch")} color={PB.red}>
-						<Text style={styles.catchDate}>
-							{t(seenAt(myCatch) === null ? "result.addedOn" : "result.caughtOn", {
-								date: new Intl.DateTimeFormat(language, { day: "numeric", month: "long", year: "numeric" }).format(
-									new Date(seenAt(myCatch) ?? myCatch.at),
-								),
-							})}
-						</Text>
-						{myCatch.lat !== undefined && myCatch.lng !== undefined && (
-							<Pressable
-								accessibilityRole="button"
-								onPress={() => go("map", { focus: { lat: myCatch.lat!, lng: myCatch.lng! } })}
-								style={{ marginTop: 6, alignSelf: "flex-start" }}
-							>
-								<Text style={styles.linkText}>{t("result.showOnMap")}</Text>
-							</Pressable>
-						)}
+						{sightings.map((e, i) => {
+							const { lat, lng } = e;
+							const date = new Intl.DateTimeFormat(language, { dateStyle: "long" }).format(seenAt(e) ?? e.at);
+							return (
+								<View key={`${e.at}`} style={{ marginBottom: 6 }}>
+									{i === 1 ? <Text style={styles.seenTimes}>{t("result.seenTimes", { n: mine.length })}</Text> : null}
+									<Text style={styles.catchDate}>
+										{i > 0 ? date : t(seenAt(e) === null ? "result.addedOn" : "result.caughtOn", { date })}
+									</Text>
+									{lat !== undefined && lng !== undefined && (
+										<Pressable
+											accessibilityRole="button"
+											accessibilityLabel={`${t("result.showOnMap")}, ${date}`}
+											onPress={() => go("map", { focus: { lat, lng } })}
+											style={{ marginTop: 6, alignSelf: "flex-start" }}
+										>
+											<Text style={styles.linkText}>{t("result.showOnMap")}</Text>
+										</Pressable>
+									)}
+								</View>
+							);
+						})}
 					</Section>
 				)}
 
@@ -273,7 +295,7 @@ export function Result() {
 				{alreadyCaught && conf === undefined && shownPhoto ? <ImageSearchCard photoUri={shownPhoto} /> : null}
 
 				<View style={{ marginTop: 14 }}>
-					{action === "add" && photoUri ? <ShareTick value={shareTraining} onChange={setShareTraining} /> : null}
+					{adds && photoUri ? <ShareTick value={shareTraining} onChange={setShareTraining} /> : null}
 					{/* Only a scan (which always has a confidence) can add a species. Opened from a
               sighting, a region sample or the like, an uncaught species is something to hunt. */}
 					<Btn
@@ -281,10 +303,15 @@ export function Result() {
 						bg={PB.ink}
 						color={PB.yellow}
 						size="lg"
-						onPress={action === "share" ? share : action === "add" ? onAdd : () => go("scan", { hint: bug.id })}
+						onPress={adds ? onAdd : action === "share" ? () => void share() : () => go("scan", { hint: bug.id })}
 					>
-						{action === "share" ? t("result.share") : action === "add" ? t("result.addToDex") : t("home.hunt")}
+						{t(BUTTON[action])}
 					</Btn>
+					{action === "again" ? (
+						<Pressable accessibilityRole="button" style={styles.removeLink} onPress={() => void share()}>
+							<Text style={styles.nameItText}>{t("result.share")}</Text>
+						</Pressable>
+					) : null}
 					{/* A fresh scan with a photo: the model may be wrong, so the player can name it. */}
 					{conf !== undefined && photoUri ? (
 						<Pressable accessibilityRole="button" style={styles.removeLink} onPress={() => setNameItOpen(true)}>
@@ -403,6 +430,7 @@ const styles = StyleSheet.create({
 	familyNote: { marginTop: 8, fontSize: 11, color: PB.ink, opacity: 0.7, textAlign: "center" },
 	taxon: { fontSize: 12, fontWeight: "800", color: PB.ink, marginTop: 6 },
 	catchDate: { fontSize: 15, fontWeight: "800", color: PB.ink },
+	seenTimes: { fontSize: 12, fontWeight: "800", color: PB.ink, opacity: 0.7, marginTop: 4, marginBottom: 4 },
 	linkText: { fontSize: 13, fontWeight: "800", color: PB.ink, ...UNDERLINE },
 	removeLink: { marginTop: 14, alignSelf: "center", paddingVertical: 8, paddingHorizontal: 16 },
 	nameItText: { fontSize: 14, fontWeight: "700", color: PB.ink, ...UNDERLINE },
