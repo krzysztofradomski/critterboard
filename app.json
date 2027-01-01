@@ -30,8 +30,8 @@
 		"android": {
 			"package": "app.critterboard.android",
 			"adaptiveIcon": {
-				"foregroundImage": "./assets/icons/icon-butterfly_1024x1024.png",
-				"backgroundColor": "#ffffff"
+				"foregroundImage": "./assets/icons/icon-butterfly-android_1024x1024.png",
+				"backgroundColor": "#fff4dc"
 			},
 			"permissions": [
 				"android.permission.CAMERA",
@@ -42,6 +42,7 @@
 		},
 		"plugins": [
 			"./plugins/withSceneDelegate",
+			"./plugins/withBackupRules",
 			[
 				"expo-camera",
 				{

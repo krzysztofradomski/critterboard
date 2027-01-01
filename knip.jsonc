@@ -5,8 +5,6 @@
 	"project": ["App.tsx", "src/**/*.{ts,tsx}"],
 	"ignoreDependencies": [
 		// VisionCamera loads it itself for its frame processors.
-		"react-native-vision-camera-worklets",
-		// Android needs it for app.json's userInterfaceStyle. Not installed yet: see tasks/todo.md.
-		"expo-system-ui"
+		"react-native-vision-camera-worklets"
 	]
 }
