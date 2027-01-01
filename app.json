@@ -3,7 +3,7 @@
 		"name": "Critterboard",
 		"slug": "critterboard",
 		"scheme": "critterboard",
-		"version": "1.7.0",
+		"version": "1.8.0",
 		"orientation": "portrait",
 		"userInterfaceStyle": "light",
 		"icon": "./assets/icons/icon-butterfly_1024x1024.png",
