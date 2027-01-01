@@ -417,13 +417,44 @@ describe("reporting and blocking", () => {
 		expect((await call("DELETE", "/v1/account", ben.token)).status).toBe(204);
 	});
 
-	it("deleting an account also deletes its blocks and reports", async () => {
+	it("deleting an account also deletes its blocks and every report with its name", async () => {
 		const [ann, ben] = [await player("Ann", true), await player("Ben", true)];
 		await block(ann, ben);
 		await call("POST", `/v1/reports/${ben.id}`, ann.token, { reason: "name" });
+		await call("POST", `/v1/reports/${ann.id}`, ben.token, { reason: "name" });
 		await call("DELETE", "/v1/account", ann.token);
 		for (const table of ["blocks", "reports"]) {
 			expect((await cf.env.DB.prepare(`SELECT * FROM ${table}`).all()).results).toEqual([]);
 		}
+	});
+
+	it("a blocked player can't shake the block off by deleting their account and coming back", async () => {
+		const [ann, ben] = [await player("Ann", true), await player("Ben", true)];
+		await block(ann, ben);
+		await call("DELETE", "/v1/account", ben.token);
+		await player("Ben", true);
+		expect(await names("global", ann)).toEqual(["Ann"]);
+	});
+
+	it("the list of blocked players shows only the name they had then", async () => {
+		const [ann, ben] = [await player("Ann", true), await player("Ben", true)];
+		await catches(ben);
+		await block(ann, ben);
+		await call("POST", "/v1/profile", ben.token, { displayName: "Benny", leaderboardVisible: true, country: "Spain" });
+		expect((await call("GET", "/v1/friends?scope=blocked", ann.token)).body.entries).toEqual([
+			{ userId: ben.id, displayName: "Ben", xp: 0, rank: null, rankDelta: null, rel: "none" },
+		]);
+	});
+
+	it("nothing in the feed names a player who blocked, unfollowed or left", async () => {
+		const [ann, ben] = [await player("Ann", true), await player("Ben", true)];
+		await call("POST", `/v1/follows/${ann.id}`, ben.token);
+		await block(ann, ben);
+		await call("DELETE", `/v1/blocks/${ben.id}`, ann.token);
+		expect(await feed(ann)).toEqual([]); // gone for good, not only hidden
+		await call("POST", `/v1/follows/${ann.id}`, ben.token);
+		await call("DELETE", `/v1/follows/${ann.id}`, ben.token);
+		await call("DELETE", "/v1/account", ben.token);
+		expect(await feed(ann)).toEqual([]);
 	});
 });

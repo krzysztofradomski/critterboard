@@ -1,9 +1,10 @@
 -- Live D1: wrangler d1 execute critterboard --remote --file=migrations/0002_reports_and_blocks.sql
 -- Run it before deploying the worker that reads these tables.
 CREATE TABLE IF NOT EXISTS blocks (
-  blocker_id TEXT NOT NULL,
-  blocked_id TEXT NOT NULL,
-  created_at INTEGER NOT NULL,
+  blocker_id   TEXT NOT NULL,
+  blocked_id   TEXT NOT NULL,
+  blocked_name TEXT NOT NULL,            -- as it was then: all the blocker sees of them from now on
+  created_at   INTEGER NOT NULL,
   PRIMARY KEY (blocker_id, blocked_id)
 );
 CREATE INDEX IF NOT EXISTS idx_blocks_blocked ON blocks(blocked_id);

@@ -647,6 +647,15 @@ async function handleNearbySightings(userId: string, url: URL, env: Env): Promis
 	});
 }
 
+/** Remove every event that names `actorId` from someone's feed. */
+function purgeActor(ownerId: string, actorId: string, env: Env): Promise<Response> {
+	return env.FEED_INBOX.get(env.FEED_INBOX.idFromName(ownerId)).fetch("https://inbox/purge-actor", {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ userId: actorId }),
+	});
+}
+
 async function handleDeleteAccount(userId: string, env: Env): Promise<Response> {
 	// Shared training photos go too (R2 objects and their rows).
 	await deleteUserContributions(userId, env);
@@ -657,21 +666,14 @@ async function handleDeleteAccount(userId: string, env: Env): Promise<Response> 
 	)
 		.bind(userId, userId)
 		.all<{ id: string }>();
-	await Promise.allSettled(
-		linked.results.map((row) =>
-			env.FEED_INBOX.get(env.FEED_INBOX.idFromName(row.id)).fetch("https://inbox/purge-actor", {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ userId }),
-			}),
-		),
-	);
+	await Promise.allSettled(linked.results.map((row) => purgeActor(row.id, userId, env)));
 	await env.FEED_INBOX.get(env.FEED_INBOX.idFromName(userId)).fetch("https://inbox/clear", { method: "POST" });
 
 	await env.DB.batch([
 		env.DB.prepare("DELETE FROM catches WHERE user_id = ?").bind(userId),
 		env.DB.prepare("DELETE FROM follows WHERE follower_id = ? OR followee_id = ?").bind(userId, userId),
-		env.DB.prepare("DELETE FROM blocks WHERE blocker_id = ? OR blocked_id = ?").bind(userId, userId),
+		// A block against this player stays: the same phone would come back with the same id.
+		env.DB.prepare("DELETE FROM blocks WHERE blocker_id = ?").bind(userId),
 		env.DB.prepare("DELETE FROM reports WHERE reporter_id = ? OR reported_id = ?").bind(userId, userId),
 		env.DB.prepare("DELETE FROM users WHERE id = ?").bind(userId),
 	]);
@@ -818,9 +820,8 @@ async function handleFriends(userId: string, url: URL, env: Env): Promise<Respon
 	} else if (scope === "blocked") {
 		// Only the players the caller blocked: being blocked is not something the app tells anyone.
 		const rows = await env.DB.prepare(
-			`SELECT u.id, u.display_name, u.avatar_emoji, u.country, u.xp_total
-       FROM blocks b JOIN users u ON u.id = b.blocked_id
-       WHERE b.blocker_id = ? ORDER BY b.created_at DESC`,
+			`SELECT blocked_id AS id, blocked_name AS display_name, NULL AS avatar_emoji, NULL AS country, 0 AS xp_total
+       FROM blocks WHERE blocker_id = ? ORDER BY created_at DESC`,
 		)
 			.bind(userId)
 			.all<Pick<UserRow, "id" | "display_name" | "avatar_emoji" | "country" | "xp_total">>();
@@ -879,17 +880,20 @@ async function handleFeed(userId: string, url: URL, env: Env): Promise<Response>
 	if (!res.ok) return res;
 	const page = (await res.json()) as FeedPage;
 
-	// Catches of players who have hidden or deleted themselves since stay out. The cursor counts
-	// inbox entries, so a page may be shorter than asked. A failed lookup throws: no unfiltered page.
-	const actors = [...new Set(page.events.filter((e) => e.kind === "catch").map((e) => e.actor.userId))];
+	// Players who have deleted themselves since stay out, and catches of those who have hidden. The
+	// cursor counts inbox entries, so a page may be shorter than asked. A failed lookup throws: no
+	// unfiltered page.
+	const actors = [...new Set(page.events.map((e) => e.actor.userId))];
 	if (actors.length > 0) {
 		const rows = await env.DB.prepare(
-			`SELECT id FROM users WHERE leaderboard_visible = 1 AND id IN (${actors.map(() => "?").join(", ")})`,
+			`SELECT id, leaderboard_visible FROM users WHERE id IN (${actors.map(() => "?").join(", ")})`,
 		)
 			.bind(...actors)
-			.all<Pick<UserRow, "id">>();
-		const visible = new Set(rows.results.map((r) => r.id));
-		page.events = page.events.filter((e) => e.kind !== "catch" || visible.has(e.actor.userId));
+			.all<Pick<UserRow, "id" | "leaderboard_visible">>();
+		const visible = new Map(rows.results.map((r) => [r.id, r.leaderboard_visible]));
+		page.events = page.events.filter((e) =>
+			e.kind === "catch" ? visible.get(e.actor.userId) : visible.has(e.actor.userId),
+		);
 	}
 	const blocked = await blockedIds(userId, env);
 	page.events = page.events.filter((e) => !blocked.has(e.actor.userId));
@@ -947,12 +951,16 @@ async function handleUnfollow(callerId: string, targetId: string, env: Env): Pro
 /** From now on the two don't see each other on any board, list, feed or map, and neither follows the other. */
 async function handleBlock(callerId: string, targetId: string, env: Env): Promise<Response> {
 	if (callerId === targetId) return json({ error: "cannot block self" }, 400);
-	const target = await env.DB.prepare("SELECT 1 AS ok FROM users WHERE id = ?").bind(targetId).first();
+	const target = await env.DB.prepare("SELECT display_name FROM users WHERE id = ?")
+		.bind(targetId)
+		.first<Pick<UserRow, "display_name">>();
 	if (!target) return json({ error: "not found" }, 404);
+	// First, while a failure still means "not blocked, try again": what each feed says about the other.
+	await Promise.all([purgeActor(callerId, targetId, env), purgeActor(targetId, callerId, env)]);
 	await env.DB.batch([
 		env.DB.prepare(
-			"INSERT INTO blocks (blocker_id, blocked_id, created_at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING",
-		).bind(callerId, targetId, Date.now()),
+			"INSERT INTO blocks (blocker_id, blocked_id, blocked_name, created_at) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING",
+		).bind(callerId, targetId, target.display_name, Date.now()),
 		env.DB.prepare(
 			"DELETE FROM follows WHERE (follower_id = ? AND followee_id = ?) OR (follower_id = ? AND followee_id = ?)",
 		).bind(callerId, targetId, targetId, callerId),
