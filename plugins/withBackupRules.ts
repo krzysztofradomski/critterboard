@@ -7,13 +7,20 @@ import { AndroidConfig, type ConfigPlugin, withAndroidManifest, withDangerousMod
  * (model, map, icons) is about 100 MB, so without rules nobody's Dex would be backed up. Only the
  * database goes in: AsyncStorage keeps the Dex, catches and settings there. Packs are downloaded
  * again and photos stay out. Moving to a new phone by cable or Wi-Fi has no limit and copies everything.
+ *
+ * The database also holds places, chats and the secret of the online profile, so it is only backed
+ * up where the phone encrypts it with its own screen lock first: never readable by Google, and not
+ * at all before Android 9 or without a screen lock.
  */
-const INCLUDE = '<include domain="database" path="."/>';
 const FILES = {
 	// Android 12 and later
-	"data_extraction_rules.xml": `<data-extraction-rules><cloud-backup>${INCLUDE}</cloud-backup></data-extraction-rules>`,
-	// Android 11 and earlier
-	"backup_rules.xml": `<full-backup-content>${INCLUDE}</full-backup-content>`,
+	"xml/data_extraction_rules.xml":
+		'<data-extraction-rules><cloud-backup disableIfNoEncryptionCapabilities="true"><include domain="database" path="."/></cloud-backup></data-extraction-rules>',
+	// Android 9 to 11
+	"xml-v28/backup_rules.xml":
+		'<full-backup-content><include domain="database" path="." requireFlags="clientSideEncryption"/></full-backup-content>',
+	// Before: an include of a file that doesn't exist leaves everything else out.
+	"xml/backup_rules.xml": '<full-backup-content><include domain="file" path="no_backup"/></full-backup-content>',
 };
 
 const withBackupRules: ConfigPlugin = (config) => {
@@ -28,10 +35,10 @@ const withBackupRules: ConfigPlugin = (config) => {
 	return withDangerousMod(withManifest, [
 		"android",
 		(c) => {
-			const dir = join(c.modRequest.platformProjectRoot, "app/src/main/res/xml");
-			mkdirSync(dir, { recursive: true });
+			const res = join(c.modRequest.platformProjectRoot, "app/src/main/res");
+			for (const dir of ["xml", "xml-v28"]) mkdirSync(join(res, dir), { recursive: true });
 			for (const [name, xml] of Object.entries(FILES)) {
-				writeFileSync(join(dir, name), `<?xml version="1.0" encoding="utf-8"?>\n${xml}\n`);
+				writeFileSync(join(res, name), `<?xml version="1.0" encoding="utf-8"?>\n${xml}\n`);
 			}
 			return c;
 		},
