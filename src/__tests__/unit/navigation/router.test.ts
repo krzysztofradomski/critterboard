@@ -43,6 +43,7 @@ vi.mock("@/screens/Dex", () => ({ Dex: screen("dex") }));
 vi.mock("@/screens/Disambiguate", () => ({ Disambiguate: screen("disambiguate") }));
 vi.mock("@/screens/Help", () => ({ Help: screen("help") }));
 vi.mock("@/screens/Home", () => ({ Home: screen("home") }));
+vi.mock("@/screens/ImportPhotos", () => ({ ImportPhotos: screen("importPhotos") }));
 vi.mock("@/screens/LoadFailed", () => ({ LoadFailed: screen("loadFailed") }));
 vi.mock("@/screens/Map", () => ({ MapScreen: screen("map") }));
 vi.mock("@/screens/MeHub", () => ({ MeHub: screen("me") }));
