@@ -40,10 +40,11 @@ async function upload(name: string): Promise<void> {
 	const json = name.endsWith(".json");
 	// Phones with an installed pack check this file against the MD5 they know: a new one needs a new name.
 	if (there !== null && !json) throw new Error(`${name} is online with other contents: give the new file a new name`);
-	const args = ["--file", `packs/${name}`, "--remote", "--content-type"];
+	const args = ["--file", `../packs/${name}`, "--remote", "--content-type"];
 	args.push(json ? "application/json" : "application/octet-stream");
 	args.push("--cache-control", json ? "public, max-age=300" : "public, max-age=31536000, immutable");
-	execFileSync("worker/node_modules/.bin/wrangler", ["r2", "object", "put", `${BUCKET}/${name}`, ...args], {
+	execFileSync("npx", ["wrangler", "r2", "object", "put", `${BUCKET}/${name}`, ...args], {
+		cwd: "worker", // wrangler is installed there
 		stdio: "inherit",
 	});
 	if ((await online(name)) !== local) throw new Error(`${name} didn't arrive whole`);

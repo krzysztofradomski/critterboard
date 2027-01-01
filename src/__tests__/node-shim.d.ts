@@ -11,7 +11,7 @@ declare module "node:fs" {
 }
 
 declare module "node:child_process" {
-	export function execFileSync(file: string, args: string[], options: { stdio: "inherit" }): void;
+	export function execFileSync(file: string, args: string[], options: { cwd: string; stdio: "inherit" }): void;
 }
 
 declare module "node:path" {
