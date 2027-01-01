@@ -34,7 +34,7 @@ import {
 } from "@/backend/types";
 import { BUGS } from "@/data/bugs";
 import { LEADERS } from "@/data/leaderboard";
-import { FRIENDS, PERSON_PROFILES } from "@/data/personProfiles";
+import { FRIENDS } from "@/data/personProfiles";
 
 /** Training photos "shared" with the mock: a count only, nothing is kept. */
 let mockContributions = 0;
@@ -391,7 +391,6 @@ export const mockAdapter: BackendAdapter = {
 		const self = requireSelf();
 
 		const all: FriendNode[] = FRIENDS.map((row) => {
-			const profile = PERSON_PROFILES[row.name];
 			const node: FriendNode = {
 				userId: row.name,
 				displayName: row.name,
@@ -403,7 +402,7 @@ export const mockAdapter: BackendAdapter = {
 				rankDelta: row.delta == null ? null : Number.parseInt(row.delta, 10) || 0,
 				rel: relationFor(row.name, self),
 				lastCatch: {
-					bugId: profile?.recent[0] ?? "mona",
+					bugId: row.lastBug,
 					at: Date.now() - (hashStr(row.name) % (24 * 3600 * 1000)),
 					emoji: row.catchEmoji,
 				},
@@ -429,6 +428,8 @@ export const mockAdapter: BackendAdapter = {
 			// Mock treats seeded "follower" rows + everyone I follow as
 			// mutual followers (the real server would compute this).
 			filtered = all.filter((n) => self.followed.has(n.userId) || n.rel === "follower");
+		} else if (scope === "blocked") {
+			filtered = [];
 		} else {
 			filtered = all.filter((n) => !self.followed.has(n.userId) && !!n.reason);
 		}
@@ -462,6 +463,19 @@ export const mockAdapter: BackendAdapter = {
 	},
 
 	async unfollow(_userId) {
+		await delay(40);
+	},
+
+	// The demo's players are invented: there is nobody to block or report.
+	async block(_userId) {
+		await delay(40);
+	},
+
+	async unblock(_userId) {
+		await delay(40);
+	},
+
+	async report(_userId, _reason) {
 		await delay(40);
 	},
 

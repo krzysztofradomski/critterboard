@@ -400,24 +400,33 @@
       "following": "✓ Folge ich",
       "ago": "vor {when}",
       "emptyTitle": "Noch niemand hier.",
-      "emptySub": "Freunde und Vorschläge erscheinen, sobald andere Naturforscher dabei sind."
+      "emptySub": "Freunde und Vorschläge erscheinen, sobald andere Naturforscher dabei sind.",
+      "blocked": "Blockierte Spieler",
+      "unblock": "Entsperren",
+      "blockedEmpty": "Du hast niemanden blockiert."
     },
     "person": {
       "rank": "RANG #{rank}",
-      "location": "{city} · {country} · Stufe {level}",
-      "recentCatches": "LETZTE FÄNGE",
-      "noCatches": "Keine öffentlichen Fänge.",
-      "mutualOne": "{n} gemeinsamer Follow",
-      "mutualMany": "{n} gemeinsame Follows",
+      "level": "Stufe {level}",
       "stat": {
         "xp": "XP",
-        "caught": "GEFANGEN",
-        "joined": "DABEI SEIT"
+        "species": "ARTEN",
+        "xpWeek": "XP DIESE WOCHE",
+        "speciesWeek": "ARTEN DIESE WOCHE"
       },
-      "catchesOnMap": "📍 Fänge auf Karte",
-      "theirDex": "📔 Sein Dex",
-      "blockReport": "Blockieren · Melden",
-      "defaultBio": "Noch keine Bio.",
+      "report": "Melden",
+      "block": "Blockieren",
+      "reportWhy": "Was stimmt nicht?",
+      "reason": {
+        "name": "Beleidigender Name",
+        "cheating": "Schummeln",
+        "other": "Etwas anderes"
+      },
+      "reported": "Danke. Wir sehen uns das an.",
+      "blockTitle": "{name} blockieren?",
+      "blockBody": "Ihr seht euch nicht mehr in Ranglisten, bei Freunden oder in der Aktivität. Die Person erfährt davon nichts.",
+      "blocked": "{name} ist blockiert",
+      "failed": "Das hat nicht geklappt. Prüfe deine Verbindung und versuche es noch einmal.",
       "country": {
         "JP": "Japan",
         "DE": "Deutschland",
@@ -429,31 +438,6 @@
         "NL": "Niederlande",
         "IE": "Irland",
         "private": "privat"
-      },
-      "bio": {
-        "mothwhisperer": "Nur Motten. Hauptsächlich Saturniidae.",
-        "bug_dad_42": "Käfer-Fan. Auch Papa.",
-        "antqueen": "Formicidae für immer. Diskussion zwecklos.",
-        "chitin_chris": "Eier, Oothecae, Larven.",
-        "wingedfren": "Schwebfliegen sind perfekt, wirklich.",
-        "you": "4-Tage-Serie. Hauptsächlich Bestäuber.",
-        "larva_loyd": "Raupen-Mann. Nicht streicheln.",
-        "molt_master": "Spinnentier. (Ja, kein Insekt.)",
-        "cricketwitch": "Geradflügler in der Dämmerung.",
-        "pillbug_dot": "Isopoden-neugierig. Gartenspezialistin.",
-        "aphid_attic": "Schaue nur."
-      },
-      "friend": {
-        "atlasMothLast": "Atlasspinner",
-        "stagBeetleLast": "Hirschkäfer",
-        "bulletAntLast": "Geschossameise",
-        "eggCaseLast": "Eihülle",
-        "hoverflyLast": "Schwebfliege",
-        "ladybirdLast": "Marienkäfer",
-        "huntsmanLast": "Jagdspinne",
-        "fieldCricketLast": "Feldgrille",
-        "pillbugLast": "Kellerassel",
-        "greenflyLast": "Blattlaus"
       },
       "why": {
         "sharedBugs": "fing 4 der gleichen Insekten",

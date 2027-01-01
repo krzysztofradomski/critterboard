@@ -34,6 +34,7 @@ import type {
 	LeaderboardScope,
 	ProfileSnapshot,
 	PublishCatchInput,
+	ReportReason,
 	Sighting,
 	UserId,
 } from "@/backend/types";
@@ -122,6 +123,15 @@ export interface BackendAdapter {
 
 	/** Unfollow a user. Idempotent. */
 	unfollow(userId: UserId): Promise<void>;
+
+	/** From now on the two don't see each other anywhere, and neither follows the other. Idempotent. */
+	block(userId: UserId): Promise<void>;
+
+	/** Undo one's own block. Idempotent. */
+	unblock(userId: UserId): Promise<void>;
+
+	/** Report a player to the developer. */
+	report(userId: UserId, reason: ReportReason): Promise<void>;
 
 	/**
 	 * `true` once the adapter is warm and reachable. The mock is always

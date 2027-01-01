@@ -400,24 +400,33 @@
       "following": "✓ Obserwujesz",
       "ago": "{when} temu",
       "emptyTitle": "Na razie nikogo tu nie ma.",
-      "emptySub": "Znajomi i propozycje pojawią się, gdy dołączą inni przyrodnicy."
+      "emptySub": "Znajomi i propozycje pojawią się, gdy dołączą inni przyrodnicy.",
+      "blocked": "Zablokowani gracze",
+      "unblock": "Odblokuj",
+      "blockedEmpty": "Nikt nie jest zablokowany."
     },
     "person": {
       "rank": "MIEJSCE #{rank}",
-      "location": "{city} · {country} · poziom {level}",
-      "recentCatches": "OSTATNIE ZŁAPANE",
-      "noCatches": "Brak publicznych zdobyczy.",
-      "mutualOne": "{n} wspólny obserwowany",
-      "mutualMany": "{n} wspólnych obserwowanych",
+      "level": "poziom {level}",
       "stat": {
         "xp": "XP",
-        "caught": "ZŁAPANE",
-        "joined": "DOŁĄCZYŁ"
+        "species": "GATUNKI",
+        "xpWeek": "XP W TYM TYGODNIU",
+        "speciesWeek": "GATUNKI W TYM TYGODNIU"
       },
-      "catchesOnMap": "📍 Złapane na mapie",
-      "theirDex": "📔 Ich dex",
-      "blockReport": "Zablokuj · Zgłoś",
-      "defaultBio": "Brak opisu.",
+      "report": "Zgłoś",
+      "block": "Zablokuj",
+      "reportWhy": "Co jest nie tak?",
+      "reason": {
+        "name": "Obraźliwa nazwa",
+        "cheating": "Oszustwo",
+        "other": "Coś innego"
+      },
+      "reported": "Dziękujemy. Sprawdzimy to.",
+      "blockTitle": "Zablokować {name}?",
+      "blockBody": "Nie będziecie się widzieć w rankingach, wśród znajomych ani w aktywności. Ta osoba się o tym nie dowie.",
+      "blocked": "Zablokowano: {name}",
+      "failed": "Nie udało się. Sprawdź połączenie i spróbuj ponownie.",
       "country": {
         "JP": "Japonia",
         "DE": "Niemcy",
@@ -429,31 +438,6 @@
         "NL": "Holandia",
         "IE": "Irlandia",
         "private": "prywatne"
-      },
-      "bio": {
-        "mothwhisperer": "Tylko ćmy. Głównie Saturniidae.",
-        "bug_dad_42": "Miłośnik chrząszczy. Także tata.",
-        "antqueen": "Formicidae na zawsze. Bez dyskusji.",
-        "chitin_chris": "Jaja, ooteki, larwy.",
-        "wingedfren": "Bzygi są idealne, naprawdę.",
-        "you": "Passa 4 dni. Głównie zapylacze.",
-        "larva_loyd": "Facet od gąsienic. Nie gładź ich.",
-        "molt_master": "Pajęczak. (Wiem, to nie owad.)",
-        "cricketwitch": "Prostoskrzydłe o zmierzchu.",
-        "pillbug_dot": "Ciekawa stonóg. Ekspertka od ogrodów.",
-        "aphid_attic": "Tylko patrzę."
-      },
-      "friend": {
-        "atlasMothLast": "Ćma Atlas",
-        "stagBeetleLast": "Jelonek rogacz",
-        "bulletAntLast": "Mrówka pocisk",
-        "eggCaseLast": "Kokon jajowy",
-        "hoverflyLast": "Bzyg",
-        "ladybirdLast": "Biedronka",
-        "huntsmanLast": "Pająk myśliwy",
-        "fieldCricketLast": "Świerszcz polny",
-        "pillbugLast": "Stonoga",
-        "greenflyLast": "Mszyca"
       },
       "why": {
         "sharedBugs": "złapał 4 z tych samych owadów",

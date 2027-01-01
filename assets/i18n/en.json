@@ -400,24 +400,33 @@
       "following": "✓ Following",
       "ago": "{when} ago",
       "emptyTitle": "Nobody here yet.",
-      "emptySub": "Friends and suggestions show up once other naturalists join."
+      "emptySub": "Friends and suggestions show up once other naturalists join.",
+      "blocked": "Blocked players",
+      "unblock": "Unblock",
+      "blockedEmpty": "You haven't blocked anyone."
     },
     "person": {
       "rank": "RANK #{rank}",
-      "location": "{city} · {country} · level {level}",
-      "recentCatches": "RECENT CATCHES",
-      "noCatches": "No public catches.",
-      "mutualOne": "{n} mutual follow",
-      "mutualMany": "{n} mutual follows",
+      "level": "level {level}",
       "stat": {
         "xp": "XP",
-        "caught": "CAUGHT",
-        "joined": "JOINED"
+        "species": "SPECIES",
+        "xpWeek": "XP THIS WEEK",
+        "speciesWeek": "SPECIES THIS WEEK"
       },
-      "catchesOnMap": "📍 Catches on map",
-      "theirDex": "📔 Their dex",
-      "blockReport": "Block · Report",
-      "defaultBio": "No bio yet.",
+      "report": "Report",
+      "block": "Block",
+      "reportWhy": "What's wrong?",
+      "reason": {
+        "name": "Offensive name",
+        "cheating": "Cheating",
+        "other": "Something else"
+      },
+      "reported": "Thank you. We'll look into it.",
+      "blockTitle": "Block {name}?",
+      "blockBody": "You won't see each other in rankings, friends or activity. They won't be told.",
+      "blocked": "{name} is blocked",
+      "failed": "That didn't work. Check your connection and try again.",
       "country": {
         "JP": "Japan",
         "DE": "Germany",
@@ -429,31 +438,6 @@
         "NL": "Netherlands",
         "IE": "Ireland",
         "private": "private"
-      },
-      "bio": {
-        "mothwhisperer": "Moths only. Mostly Saturniidae.",
-        "bug_dad_42": "Coleoptera enjoyer. Also a dad.",
-        "antqueen": "Formicidae forever. Don't @ me.",
-        "chitin_chris": "Eggs, oothecae, instars.",
-        "wingedfren": "Hoverflies are perfect, actually.",
-        "you": "4-day streak. Mostly pollinators.",
-        "larva_loyd": "Caterpillar guy. Don't pet them.",
-        "molt_master": "Arachnid. (I know, not a bug.)",
-        "cricketwitch": "Orthoptera at dusk.",
-        "pillbug_dot": "Isopod-curious. Garden specialist.",
-        "aphid_attic": "Just looking."
-      },
-      "friend": {
-        "atlasMothLast": "Atlas Moth",
-        "stagBeetleLast": "Stag Beetle",
-        "bulletAntLast": "Bullet Ant",
-        "eggCaseLast": "Egg case",
-        "hoverflyLast": "Hoverfly",
-        "ladybirdLast": "Ladybird",
-        "huntsmanLast": "Huntsman",
-        "fieldCricketLast": "Field Cricket",
-        "pillbugLast": "Pillbug",
-        "greenflyLast": "Greenfly"
       },
       "why": {
         "sharedBugs": "caught 4 of the same bugs",

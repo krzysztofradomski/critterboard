@@ -400,24 +400,33 @@
       "following": "✓ Siguiendo",
       "ago": "hace {when}",
       "emptyTitle": "Aún no hay nadie.",
-      "emptySub": "Los amigos y las sugerencias aparecerán cuando se unan otros naturalistas."
+      "emptySub": "Los amigos y las sugerencias aparecerán cuando se unan otros naturalistas.",
+      "blocked": "Jugadores bloqueados",
+      "unblock": "Desbloquear",
+      "blockedEmpty": "No has bloqueado a nadie."
     },
     "person": {
       "rank": "PUESTO #{rank}",
-      "location": "{city} · {country} · nivel {level}",
-      "recentCatches": "CAPTURAS RECIENTES",
-      "noCatches": "Sin capturas públicas.",
-      "mutualOne": "{n} seguidor en común",
-      "mutualMany": "{n} seguidores en común",
+      "level": "nivel {level}",
       "stat": {
         "xp": "XP",
-        "caught": "CAPTURADOS",
-        "joined": "DESDE"
+        "species": "ESPECIES",
+        "xpWeek": "XP ESTA SEMANA",
+        "speciesWeek": "ESPECIES ESTA SEMANA"
       },
-      "catchesOnMap": "📍 Capturas en el mapa",
-      "theirDex": "📔 Su dex",
-      "blockReport": "Bloquear · Reportar",
-      "defaultBio": "Sin bio todavía.",
+      "report": "Denunciar",
+      "block": "Bloquear",
+      "reportWhy": "¿Qué ocurre?",
+      "reason": {
+        "name": "Nombre ofensivo",
+        "cheating": "Hace trampas",
+        "other": "Otra cosa"
+      },
+      "reported": "Gracias. Lo revisaremos.",
+      "blockTitle": "¿Bloquear a {name}?",
+      "blockBody": "No os veréis en los rankings, los amigos ni la actividad. No se le avisará.",
+      "blocked": "Has bloqueado a {name}",
+      "failed": "No ha funcionado. Comprueba la conexión e inténtalo de nuevo.",
       "country": {
         "JP": "Japón",
         "DE": "Alemania",
@@ -429,31 +438,6 @@
         "NL": "Países Bajos",
         "IE": "Irlanda",
         "private": "privado"
-      },
-      "bio": {
-        "mothwhisperer": "Solo polillas. Sobre todo Saturniidae.",
-        "bug_dad_42": "Fan de coleópteros. También padre.",
-        "antqueen": "Formicidae para siempre. Sin discusión.",
-        "chitin_chris": "Huevos, ootecas, mudas.",
-        "wingedfren": "Los sírfidos son perfectos, en serio.",
-        "you": "Racha de 4 días. Sobre todo polinizadores.",
-        "larva_loyd": "Chico oruga. No las acaricies.",
-        "molt_master": "Arácnido. (Ya, no es un bicho.)",
-        "cricketwitch": "Ortópteros al atardecer.",
-        "pillbug_dot": "Curiosa de isópodos. Especialista en jardines.",
-        "aphid_attic": "Solo mirando."
-      },
-      "friend": {
-        "atlasMothLast": "Polilla Atlas",
-        "stagBeetleLast": "Escarabajo ciervo",
-        "bulletAntLast": "Hormiga bala",
-        "eggCaseLast": "Ooteca",
-        "hoverflyLast": "Sírfido",
-        "ladybirdLast": "Mariquita",
-        "huntsmanLast": "Araña cazadora",
-        "fieldCricketLast": "Grillo común",
-        "pillbugLast": "Cochinilla",
-        "greenflyLast": "Pulgón"
       },
       "why": {
         "sharedBugs": "capturó 4 de los mismos bichos",

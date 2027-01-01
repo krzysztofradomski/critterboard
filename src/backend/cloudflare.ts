@@ -25,6 +25,7 @@ import {
 	type LeaderboardScope,
 	type ProfileSnapshot,
 	type PublishCatchInput,
+	type ReportReason,
 	type Sighting,
 	type UserId,
 } from "@/backend/types";
@@ -262,6 +263,21 @@ export const cloudflareAdapter: BackendAdapter = {
 
 	async unfollow(userId: UserId): Promise<void> {
 		await authedFetch(`/v1/follows/${encodeURIComponent(userId)}`, { method: "DELETE" });
+	},
+
+	async block(userId: UserId): Promise<void> {
+		await authedFetch(`/v1/blocks/${encodeURIComponent(userId)}`, { method: "POST" });
+	},
+
+	async unblock(userId: UserId): Promise<void> {
+		await authedFetch(`/v1/blocks/${encodeURIComponent(userId)}`, { method: "DELETE" });
+	},
+
+	async report(userId: UserId, reason: ReportReason): Promise<void> {
+		await authedFetch(`/v1/reports/${encodeURIComponent(userId)}`, {
+			method: "POST",
+			body: JSON.stringify({ reason }),
+		});
 	},
 
 	ready(): boolean {

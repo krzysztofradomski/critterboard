@@ -90,7 +90,10 @@ export type LeaderboardPage = {
 // Friend graph
 // ──────────────────────────────────────────────────────────────────────────
 
-export type FriendScope = "following" | "followers" | "suggested";
+export type FriendScope = "following" | "followers" | "suggested" | "blocked";
+
+/** Why a player is reported. The worker takes only these. */
+export type ReportReason = "name" | "cheating" | "other";
 
 export type Relation = "following" | "follower" | "mutual" | "suggested" | "none";
 

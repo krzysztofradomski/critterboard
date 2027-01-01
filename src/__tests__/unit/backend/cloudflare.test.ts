@@ -100,6 +100,9 @@ describe("what is sent to the server", () => {
 		["deleting shared photos", () => cloudflareAdapter.deleteContributions(), "DELETE", "/v1/training/mine", undefined],
 		["following", () => cloudflareAdapter.follow("a/b"), "POST", "/v1/follows/a%2Fb", undefined],
 		["unfollowing", () => cloudflareAdapter.unfollow("ann"), "DELETE", "/v1/follows/ann", undefined],
+		["blocking", () => cloudflareAdapter.block("a/b"), "POST", "/v1/blocks/a%2Fb", undefined],
+		["unblocking", () => cloudflareAdapter.unblock("ann"), "DELETE", "/v1/blocks/ann", undefined],
+		["reporting", () => cloudflareAdapter.report("ann", "name"), "POST", "/v1/reports/ann", { reason: "name" }],
 	])("%s", async (_label, send, method, url, body) => {
 		await send();
 		expect(calls).toEqual([{ url, method, auth: "Bearer t1", body }]);

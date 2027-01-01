@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import type { FriendScope } from "@/backend";
+import { backend, type FriendScope } from "@/backend";
 import { useFriends, useToggleFollow } from "@/backend/hooks";
-import { PersonModal } from "@/components/PersonModal";
-import { type FriendWhyKey, friendWhyKey, PERSON_PROFILES } from "@/data/personProfiles";
+import { type Person, PersonModal } from "@/components/PersonModal";
+import { type FriendWhyKey, friendWhyKey } from "@/data/personProfiles";
 import { bugName, countryName, useT } from "@/i18n/helpers";
 import { haptics } from "@/lib/haptics";
 import { timeAgo } from "@/lib/timeAgo";
@@ -30,10 +30,16 @@ export function FriendsPanel() {
 	const followed = useAppStore((s) => s.followed);
 	const toggleFollow = useToggleFollow();
 	const [scope, setScope] = useState<FriendScope>("following");
-	const [openName, setOpenName] = useState<string | null>(null);
+	const [open, setOpen] = useState<Person | null>(null);
+	const showToast = useAppStore((s) => s.showToast);
 
-	const { data: page } = useFriends(scope);
-	const list = page?.entries ?? [];
+	const { data: page, refetch } = useFriends(scope);
+	// The last scope's page stays until the new one is here.
+	const list = page?.scope === scope ? page.entries : [];
+	const blockedList = scope === "blocked";
+
+	const unblock = (userId: string) =>
+		void backend.unblock(userId).then(refetch, () => showToast({ text: t("person.failed"), icon: "📡" }));
 
 	return (
 		<View>
@@ -41,6 +47,8 @@ export function FriendsPanel() {
 				{SCOPES.map((id) => (
 					<Pressable
 						key={id}
+						accessibilityRole="tab"
+						accessibilityState={{ selected: scope === id }}
 						onPress={() => {
 							haptics.select();
 							setScope(id);
@@ -56,18 +64,22 @@ export function FriendsPanel() {
 
 			<View>
 				{list.map((u) => {
-					const isFollowed = followed.has(u.userId);
+					const isFollowed = blockedList || followed.has(u.userId);
 					const whyKey = u.reason ? REASON_TO_WHY_KEY[u.reason.kind] : undefined;
 					const meta =
 						scope === "suggested" && whyKey
 							? t(friendWhyKey(whyKey))
 							: u.lastCatch
 								? `${bugName(language, u.lastCatch.bugId)} · ${timeAgo(u.lastCatch.at, language)}`
-								: countryName(language, u.country ?? "private");
+								: blockedList
+									? ""
+									: countryName(language, u.country ?? "private");
 					return (
 						<Pressable
 							key={u.userId}
-							onPress={() => setOpenName(u.displayName)}
+							disabled={blockedList}
+							accessibilityRole="button"
+							onPress={() => setOpen(u)}
 							style={[styles.row, { backgroundColor: PB.paper }]}
 						>
 							<View style={styles.avatar}>
@@ -77,16 +89,19 @@ export function FriendsPanel() {
 								<Text numberOfLines={1} style={styles.name}>
 									{u.displayName}
 								</Text>
-								<Text numberOfLines={1} style={styles.meta}>
-									{meta}
-								</Text>
+								{meta !== "" && (
+									<Text numberOfLines={1} style={styles.meta}>
+										{meta}
+									</Text>
+								)}
 							</View>
 							<Pressable
-								onPress={() => toggleFollow(u.userId)}
+								accessibilityRole="button"
+								onPress={() => (blockedList ? unblock(u.userId) : toggleFollow(u.userId))}
 								style={[styles.followBtn, { backgroundColor: isFollowed ? PB.cream : PB.green }]}
 							>
 								<Text style={[styles.followText, { color: isFollowed ? PB.ink : PB.cream }]}>
-									{isFollowed ? t("friends.following") : t("friends.follow")}
+									{t(blockedList ? "friends.unblock" : isFollowed ? "friends.following" : "friends.follow")}
 								</Text>
 							</Pressable>
 						</Pressable>
@@ -97,21 +112,20 @@ export function FriendsPanel() {
 					<View style={styles.empty}>
 						<Text style={{ fontSize: 22 }}>🐜</Text>
 						<View style={{ flex: 1, minWidth: 0 }}>
-							<Text style={styles.emptyTitle}>{t("friends.emptyTitle")}</Text>
-							<Text style={styles.emptySub}>{t("friends.emptySub")}</Text>
+							<Text style={styles.emptyTitle}>{t(blockedList ? "friends.blockedEmpty" : "friends.emptyTitle")}</Text>
+							{!blockedList && <Text style={styles.emptySub}>{t("friends.emptySub")}</Text>}
 						</View>
 					</View>
 				)}
 			</View>
 
-			<PersonModal
-				name={openName}
-				visible={!!openName}
-				onClose={() => setOpenName(null)}
-				isFollowed={openName ? followed.has(openName) : false}
-				onToggleFollow={openName ? () => toggleFollow(openName) : undefined}
-				mutuals={openName && PERSON_PROFILES[openName] && followed.has(openName) ? 3 : openName ? 1 : 0}
-			/>
+			{!blockedList && (
+				<Pressable accessibilityRole="button" onPress={() => setScope("blocked")} style={styles.blocked}>
+					<Text style={styles.blockedText}>{t("friends.blocked")}</Text>
+				</Pressable>
+			)}
+
+			<PersonModal person={open} onClose={() => setOpen(null)} onBlocked={refetch} />
 		</View>
 	);
 }
@@ -180,5 +194,7 @@ const styles = StyleSheet.create({
 		borderRadius: 14,
 	},
 	emptyTitle: { fontSize: 14, fontWeight: "800", color: PB.ink },
+	blocked: { alignSelf: "center", paddingVertical: 12, paddingHorizontal: 16 },
+	blockedText: { fontSize: 12, fontWeight: "700", color: PB.ink, opacity: 0.7, textDecorationLine: "underline" },
 	emptySub: { fontSize: 12, color: PB.ink, opacity: 0.7, fontWeight: "600", marginTop: 2 },
 });

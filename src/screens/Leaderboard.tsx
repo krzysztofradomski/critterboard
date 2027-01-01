@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { LeaderboardEntry, LeaderboardScope } from "@/backend";
 import { useLeaderboard } from "@/backend/hooks";
 import { FriendsPanel } from "@/components/FriendsPanel";
-import { PersonModal } from "@/components/PersonModal";
+import { type Person, PersonModal } from "@/components/PersonModal";
 import { LEADERS, type LeaderRow } from "@/data/leaderboard";
 import { countryName, useT } from "@/i18n/helpers";
 import { haptics } from "@/lib/haptics";
@@ -31,7 +31,7 @@ export function Leaderboard() {
 	const route = useCurrentRoute();
 	const startTab = (route.params as { tab?: TabName } | undefined)?.tab;
 	const [tab, setTab] = useState<TabName>(startTab ?? "global");
-	const [openName, setOpenName] = useState<string | null>(null);
+	const [open, setOpen] = useState<Person | null>(null);
 
 	const userVisible = profile.networkOn && profile.leaderboardOn;
 	const mapRegion = useAppStore((s) => s.mapLocation?.region);
@@ -42,7 +42,7 @@ export function Leaderboard() {
 	// synthesis we used before the seam was introduced so the screen
 	// still has something to render. When online the data comes from the
 	// mock adapter today, swappable to Cloudflare with one flag flip.
-	const { data: page } = useLeaderboard(tab === "friends" ? "global" : tab);
+	const { data: page, refetch } = useLeaderboard(tab === "friends" ? "global" : tab);
 
 	const sorted = useMemo<LeaderboardEntry[]>(() => {
 		if (page) return page.entries;
@@ -60,6 +60,10 @@ export function Leaderboard() {
 			...(l.self ? { isSelf: true, catches: dexSize } : {}),
 		}));
 	}, [page, userXp, dexSize, profile.name]);
+
+	/** The player's own row, as this phone shows it. */
+	const person = (e: LeaderboardEntry): Person =>
+		e.isSelf ? { ...e, displayName: profile.name, country: userCountry } : e;
 
 	// Under the score: level and species count (weekly: just the week's species; level needs a lifetime total).
 	const stats = (e: LeaderboardEntry): string => {
@@ -91,6 +95,8 @@ export function Leaderboard() {
 						{TABS.map((tabId) => (
 							<Pressable
 								key={tabId}
+								accessibilityRole="tab"
+								accessibilityState={{ selected: tab === tabId }}
 								onPress={() => {
 									haptics.select();
 									setTab(tabId);
@@ -118,7 +124,8 @@ export function Leaderboard() {
 								return (
 									<Pressable
 										key={row.rank}
-										onPress={() => setOpenName(row.isSelf ? "you" : row.displayName)}
+										accessibilityRole="button"
+										onPress={() => setOpen(person(row))}
 										style={{ flex: 1, alignItems: "center" }}
 									>
 										<View style={styles.medal}>
@@ -158,12 +165,13 @@ export function Leaderboard() {
 									return (
 										<Pressable
 											key={`${l.userId}-${l.rank}`}
-											onPress={() => setOpenName(l.isSelf ? "you" : l.displayName)}
+											accessibilityRole="button"
+											onPress={() => setOpen(person(l))}
 											style={[styles.row, { backgroundColor: l.isSelf ? PB.yellow : PB.paper }]}
 										>
 											<Text style={styles.rank}>{l.rank}</Text>
 											<View style={styles.avatar}>
-												<Text>🐛</Text>
+												<Text>{l.avatarEmoji ?? "🐛"}</Text>
 											</View>
 											<View style={{ flex: 1, minWidth: 0 }}>
 												<Text numberOfLines={1} style={styles.name}>
@@ -182,7 +190,7 @@ export function Leaderboard() {
 								})}
 
 							{!userVisible && (
-								<Pressable onPress={() => go("settings")} style={styles.hiddenRow}>
+								<Pressable accessibilityRole="button" onPress={() => go("settings")} style={styles.hiddenRow}>
 									<Text style={{ fontSize: 22 }}>🔒</Text>
 									<View style={{ flex: 1, minWidth: 0 }}>
 										<Text style={styles.hiddenTitle}>{t("leaderboard.hiddenTitle")}</Text>
@@ -198,12 +206,7 @@ export function Leaderboard() {
 				</View>
 			</ScrollView>
 
-			<PersonModal
-				name={openName}
-				visible={!!openName}
-				onClose={() => setOpenName(null)}
-				mutuals={openName === "you" ? 0 : 2}
-			/>
+			<PersonModal person={open} weekly={tab === "weekly"} onClose={() => setOpen(null)} onBlocked={refetch} />
 		</View>
 	);
 }
