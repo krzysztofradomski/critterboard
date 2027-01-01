@@ -380,6 +380,12 @@ describe("choosing a photo from the gallery", () => {
 		await redraw();
 		await redraw();
 		expect(ImagePicker.launchImageLibraryAsync).toHaveBeenCalledOnce();
+
+		// Scan isn't kept: coming back to it from the photos must not open the picker again.
+		await screen.unmount();
+		await open();
+		await redraw();
+		expect(ImagePicker.launchImageLibraryAsync).toHaveBeenCalledOnce();
 	});
 
 	it("goes back to the camera when none was chosen", async () => {

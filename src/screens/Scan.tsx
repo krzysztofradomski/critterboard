@@ -42,7 +42,7 @@ import { isScanDoubleTap, type Point, type ScanTap } from "@/lib/scanTap";
 import { useScanModel } from "@/lib/useScanModel";
 import type { RouteParamMap } from "@/navigation/routes";
 import { usePersona } from "@/personas/hooks";
-import { isOnTop, useAppStore, useCurrentRoute } from "@/store/useAppStore";
+import { isOnTop, type StackEntry, useAppStore, useCurrentRoute } from "@/store/useAppStore";
 import { useNav } from "@/store/useNav";
 import { PB } from "@/tokens/pb";
 
@@ -66,6 +66,8 @@ const FOCUS_RING_MS = 1000;
 const MIN_HOLD_MS = 600;
 /** Photos picked at once: the picker copies them all before it answers, about a second per ten. */
 const MAX_IMPORT = 30;
+/** Visits that opened the picker by themselves already: Scan isn't kept, so going back to it mounts it anew. */
+const galleryOpened = new WeakSet<StackEntry>();
 /** Bottom of the top bar and height of the shutter row + tab bar (pt). */
 const TOP_BAR_BOTTOM = 96;
 const CONTROLS_HEIGHT = 210;
@@ -441,7 +443,7 @@ export function Scan() {
 				quality: 0.85,
 				allowsEditing: false,
 				exif: true, // for when and where it was taken
-				allowsMultipleSelection: true,
+				allowsMultipleSelection: !isWeb, // the web preview has no model to look at them
 				selectionLimit: MAX_IMPORT,
 			});
 			if (result.canceled || !result.assets?.length) {
@@ -469,11 +471,10 @@ export function Scan() {
 	};
 
 	// Came here to add photos: open the picker once, as soon as the model could name them.
-	const galleryDue = useRef(params?.gallery === true);
 	// biome-ignore lint/correctness/useExhaustiveDependencies: runs when the model becomes ready; the picker function is read fresh then.
 	useEffect(() => {
-		if (!galleryDue.current || !executorch.isReady) return;
-		galleryDue.current = false;
+		if (!params?.gallery || galleryOpened.has(route) || !executorch.isReady) return;
+		galleryOpened.add(route);
 		void pickFromGallery();
 	}, [executorch.isReady]);
 

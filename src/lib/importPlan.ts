@@ -22,7 +22,7 @@ export function importPlan(
 		if (repeat && (taken.at === null || seenOnDay(log, bugId, taken.at))) return "same";
 		if (ticked) {
 			caught.add(bugId);
-			log.push({ id: bugId, at: now, takenAt: taken.at });
+			log.push({ id: bugId, at: now, takenAt: taken.at, ...(repeat ? { again: true } : {}) });
 		}
 		return repeat ? "again" : "new";
 	});

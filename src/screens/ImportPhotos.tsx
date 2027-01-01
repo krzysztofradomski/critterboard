@@ -37,15 +37,16 @@ export function ImportPhotos() {
 			(a, b) => (a.taken.at ?? Infinity) - (b.taken.at ?? Infinity),
 		),
 	);
-	const { isReady, classify } = useScanModel();
+	const { isReady, error, classify } = useScanModel();
 	const [rows, setRows] = useState<Row[]>([]);
 	const [adding, setAdding] = useState(false);
 	const added = useRef<Promise<void>>(Promise.resolve());
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: once the model is ready it looks at the photos once; the player's threshold can't change on this screen.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: runs when the model becomes ready; the player's threshold can't change on this screen.
 	useEffect(() => {
 		if (!isReady) return;
 		let stopped = false;
+		setRows([]); // a pack update loads the model again: start over with the new one
 		void (async () => {
 			for (const { uri, taken } of photos) {
 				let scores: Candidate[] = [];
@@ -70,6 +71,11 @@ export function ImportPhotos() {
 			stopped = true;
 		};
 	}, [isReady]);
+
+	// biome-ignore lint/correctness/useExhaustiveDependencies: only a model that fails to load sends the player back, to Scan, which says what to do.
+	useEffect(() => {
+		if (error && isOnTop(route)) back();
+	}, [error]);
 
 	// The picker made a copy of every photo; the ones that were added have been copied again by then.
 	useEffect(

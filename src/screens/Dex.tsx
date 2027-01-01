@@ -406,7 +406,7 @@ const styles = StyleSheet.create({
 	cellName: { marginTop: 8, fontSize: 13, fontWeight: "800", color: PB.ink, lineHeight: 14 },
 	cellId: { marginTop: 2, fontSize: 10, color: PB.ink, opacity: 0.55 },
 	empty: { padding: 32, alignItems: "center" },
-	emptyTitle: { marginTop: 8, fontSize: 18, fontWeight: "800", color: PB.ink },
+	emptyTitle: { marginTop: 8, fontSize: 18, fontWeight: "800", color: PB.ink, textAlign: "center" },
 	emptyDesc: { marginTop: 4, fontSize: 13, color: PB.ink, opacity: 0.7, fontWeight: "600", textAlign: "center" },
 	emptyHint: { marginTop: 10, fontSize: 10, color: PB.ink, opacity: 0.55, textAlign: "center" },
 	ribbonRow: { flexDirection: "row", alignItems: "center", gap: 12 },

@@ -3,14 +3,14 @@ import { createElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const { model, classify, release } = vi.hoisted(() => ({
-	model: { isReady: true },
+	model: { isReady: true, error: null as Error | null },
 	classify: vi.fn<(frame: { groups: string[][] }, opts: object) => Promise<{ bugId: string; confidence: number }[]>>(),
 	release: vi.fn(),
 }));
 vi.mock("react-native", async () => (await import("../../screen")).reactNative);
 vi.mock("@/ai", () => ({
 	USE_NATIVE_VISION: true,
-	useExecutorchClassifier: () => ({ ...model, error: null, classify }),
+	useExecutorchClassifier: () => ({ ...model, classify }),
 }));
 vi.mock("@/ai/scanCrops", () => ({ scanCrops: vi.fn(async (uri: string) => ({ groups: [[uri]], release })) }));
 vi.mock("@/backend/sync", () => ({ syncCatches: vi.fn(async () => undefined) }));
@@ -32,7 +32,7 @@ import type { LibraryPhoto } from "@/navigation/routes";
 import { ImportPhotos } from "@/screens/ImportPhotos";
 import { useAppStore } from "@/store/useAppStore";
 import { change, mount } from "../../mount";
-import { button, press, shows } from "../../screen";
+import { button, parts, press, shows } from "../../screen";
 
 const FRESH = useAppStore.getInitialState();
 const say = (key: string, vars?: Record<string, string | number>) => t("en", key, vars);
@@ -63,7 +63,7 @@ async function open(photos: LibraryPhoto[]) {
 
 beforeEach(() => {
 	vi.clearAllMocks();
-	model.isReady = true;
+	Object.assign(model, { isReady: true, error: null });
 	classify.mockImplementation(async ({ groups }) => ANSWERS[groups[0]![0]!] ?? []);
 	useAppStore.setState({ ...FRESH, profile: { ...FRESH.profile, networkOn: true } });
 });
@@ -126,6 +126,30 @@ describe("adding many photos at once", () => {
 		model.isReady = true;
 		await screen.update(createElement(ImportPhotos));
 		await vi.waitFor(() => expect(button(say("importPhotos.add", { n: 1 }))).toBeDefined());
+	});
+
+	it("starts over when a pack update loads the model again, with every photo in the list once", async () => {
+		await open([photo("lady", JULY), photo("maybe", JULY)]);
+		for (const isReady of [false, true]) {
+			model.isReady = isReady;
+			await screen.update(createElement(ImportPhotos));
+		}
+		await vi.waitFor(() => expect(classify).toHaveBeenCalledTimes(4));
+		await change(() => undefined);
+		expect(parts("Image").map((p) => p.source)).toEqual([
+			{ uri: "file:///cache/lady.jpg" },
+			{ uri: "file:///cache/maybe.jpg" },
+		]);
+	});
+
+	it("goes back to Scan, which says what to do, when the model can't be loaded", async () => {
+		store().go("scan");
+		model.isReady = false;
+		await open([photo("lady", JULY)]);
+		expect(top()).toBe("importPhotos");
+		model.error = new Error("no file");
+		await screen.update(createElement(ImportPhotos));
+		expect(top()).toBe("scan");
 	});
 
 	it("lets go of the picker's copies when the player leaves", async () => {

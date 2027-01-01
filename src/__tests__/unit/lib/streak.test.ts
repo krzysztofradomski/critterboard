@@ -284,4 +284,10 @@ describe("sightings of a species that is already in the Dex", () => {
 		expect(seenOnDay([photo], "lady", NOON - DAY)).toBe(false);
 		expect(seenOnDay([photo], "hcat", NOON)).toBe(false);
 	});
+
+	it("from an old photo leave the day they were added free for a real one", () => {
+		const old = { id: "lady", at: NOON, takenAt: NOON - 40 * DAY, again: true as const };
+		expect(seenOnDay([old], "lady", NOON + 60_000)).toBe(false);
+		expect(seenOnDay([old], "lady", NOON - 40 * DAY)).toBe(true);
+	});
 });

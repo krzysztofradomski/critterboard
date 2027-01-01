@@ -25,6 +25,15 @@ describe("what adding each photo would do", () => {
 		expect(plan([row("lady", JULY), row("lady", JULY - DAY)], caught)).toEqual(["same", "again"]);
 	});
 
+	it("an old photo of a known species doesn't stand in the way of one from today", () => {
+		const caught: CatchEvent[] = [{ id: "lady", at: NOW - 30 * DAY }];
+		expect(plan([row("lady", JULY), row("lady", NOW - 60_000), row("lady", NOW)], caught)).toEqual([
+			"again",
+			"again",
+			"same",
+		]);
+	});
+
 	it("a species only named by the player is still new to the model", () => {
 		expect(plan([row("lady", JULY)], [{ id: "lady", at: JULY, source: "manual" }])).toEqual(["new"]);
 	});

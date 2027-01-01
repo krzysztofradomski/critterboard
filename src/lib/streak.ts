@@ -44,10 +44,15 @@ export function isRepeat(id: string, dex: ReadonlySet<string>, events: ReadonlyA
 	return mine.length === 0 || mine.some((e) => e.source !== "manual");
 }
 
-/** Was this species logged for the day of `at` already, by the day it was added or the day of its photo? */
+/**
+ * Was this species logged for the day of `at` already, by the day of its photo or the day it was added?
+ * An old sighting counts for the day of its photo only, so a real one on the day it was added still can.
+ */
 export function seenOnDay(events: ReadonlyArray<CatchEvent>, id: string, at: number): boolean {
 	const day = dayKey(at);
-	return events.some((e) => e.id === id && (dayKey(e.at) === day || dayKey(seenAt(e) ?? e.at) === day));
+	return events.some(
+		(e) => e.id === id && [seenAt(e), isOldSighting(e) ? null : e.at].some((d) => d !== null && dayKey(d) === day),
+	);
 }
 
 /** Calendar cell — what the Streak grid renders. */
