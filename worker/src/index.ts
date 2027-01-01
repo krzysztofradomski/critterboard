@@ -672,8 +672,9 @@ async function handleDeleteAccount(userId: string, env: Env): Promise<Response> 
 	await env.DB.batch([
 		env.DB.prepare("DELETE FROM catches WHERE user_id = ?").bind(userId),
 		env.DB.prepare("DELETE FROM follows WHERE follower_id = ? OR followee_id = ?").bind(userId, userId),
-		// A block against this player stays: the same phone would come back with the same id.
+		// A block against this player stays, without their name: the same phone would come back with the same id.
 		env.DB.prepare("DELETE FROM blocks WHERE blocker_id = ?").bind(userId),
+		env.DB.prepare("UPDATE blocks SET blocked_name = '' WHERE blocked_id = ?").bind(userId),
 		env.DB.prepare("DELETE FROM reports WHERE reporter_id = ? OR reported_id = ?").bind(userId, userId),
 		env.DB.prepare("DELETE FROM users WHERE id = ?").bind(userId),
 	]);

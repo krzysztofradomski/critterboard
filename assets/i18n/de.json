@@ -403,7 +403,8 @@
       "emptySub": "Freunde und Vorschläge erscheinen, sobald andere Naturforscher dabei sind.",
       "blocked": "Blockierte Spieler",
       "unblock": "Entsperren",
-      "blockedEmpty": "Du hast niemanden blockiert."
+      "blockedEmpty": "Du hast niemanden blockiert.",
+      "deleted": "Gelöschter Spieler"
     },
     "person": {
       "rank": "RANG #{rank}",

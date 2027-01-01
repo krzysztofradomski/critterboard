@@ -403,7 +403,8 @@
       "emptySub": "Friends and suggestions show up once other naturalists join.",
       "blocked": "Blocked players",
       "unblock": "Unblock",
-      "blockedEmpty": "You haven't blocked anyone."
+      "blockedEmpty": "You haven't blocked anyone.",
+      "deleted": "Deleted player"
     },
     "person": {
       "rank": "RANK #{rank}",

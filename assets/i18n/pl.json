@@ -403,7 +403,8 @@
       "emptySub": "Znajomi i propozycje pojawią się, gdy dołączą inni przyrodnicy.",
       "blocked": "Zablokowani gracze",
       "unblock": "Odblokuj",
-      "blockedEmpty": "Nikt nie jest zablokowany."
+      "blockedEmpty": "Nikt nie jest zablokowany.",
+      "deleted": "Usunięty gracz"
     },
     "person": {
       "rank": "MIEJSCE #{rank}",

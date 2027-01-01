@@ -432,6 +432,7 @@ describe("reporting and blocking", () => {
 		const [ann, ben] = [await player("Ann", true), await player("Ben", true)];
 		await block(ann, ben);
 		await call("DELETE", "/v1/account", ben.token);
+		expect(await friends("blocked", ann)).toEqual([""]); // the name is theirs, and gone
 		await player("Ben", true);
 		expect(await names("global", ann)).toEqual(["Ann"]);
 	});

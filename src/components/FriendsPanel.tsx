@@ -87,7 +87,7 @@ export function FriendsPanel() {
 							</View>
 							<View style={{ flex: 1, minWidth: 0 }}>
 								<Text numberOfLines={1} style={styles.name}>
-									{u.displayName}
+									{u.displayName || t("friends.deleted")}
 								</Text>
 								{meta !== "" && (
 									<Text numberOfLines={1} style={styles.meta}>
