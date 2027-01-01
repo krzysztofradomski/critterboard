@@ -307,6 +307,18 @@ try {
 	const benAfter = await call("GET", "/v1/feed", ben.token);
 	assert.ok(!benAfter.body.events.some((e) => e.actor.userId === ann.id), "no events naming a deleted user");
 
+	// Reporting and blocking, on the real D1: the two no longer see each other, and a ban stops writing.
+	const [dan, eve] = [await user("Dan", true), await user("Eve", true)];
+	assert.equal((await call("POST", `/v1/reports/${eve.id}`, dan.token, { reason: "name" })).status, 204);
+	assert.equal((await call("POST", `/v1/blocks/${eve.id}`, dan.token)).status, 204);
+	assert.ok(!ids(await call("GET", "/v1/leaderboard?scope=global", dan.token)).includes(eve.id));
+	assert.ok(!ids(await call("GET", "/v1/leaderboard?scope=global", eve.token)).includes(dan.id));
+	assert.ok(!ids(await call("GET", "/v1/friends?scope=suggested", eve.token)).includes(dan.id));
+	assert.deepEqual(ids(await call("GET", "/v1/friends?scope=blocked", dan.token)), [eve.id]);
+	assert.equal((await call("GET", "/v1/sightings/nearby?lat=52&lng=21", dan.token)).status, 200);
+	assert.equal((await call("DELETE", `/v1/blocks/${eve.id}`, dan.token)).status, 204);
+	assert.ok(ids(await call("GET", "/v1/leaderboard?scope=global", dan.token)).includes(eve.id));
+
 	// 13: auth is rate-limited per IP, 10 a minute. A new minute may start halfway: of 21, one minute gets 11.
 	let limited = false;
 	for (let i = 0; i < 21 && !limited; i++) {

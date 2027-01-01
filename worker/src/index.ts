@@ -16,6 +16,8 @@
  *   GET    /v1/sightings/nearby  Other players' shared catches nearest to ?lat&lng (anonymous)
  *   POST   /v1/follows/:userId   Follow
  *   DELETE /v1/follows/:userId   Unfollow
+ *   POST   /v1/blocks/:userId    Block: the two no longer see each other anywhere (DELETE undoes it)
+ *   POST   /v1/reports/:userId   Report a player to the developer, { reason }
  *   POST   /v1/training          Share a labelled photo for training (see training.ts)
  *   GET    /v1/training/mine     Count, DELETE: remove, the caller's shared photos
  *   GET    /v1/training/export   Developer export (TRAINING_ADMIN_TOKEN), signed photo links
@@ -92,7 +94,7 @@ type LeaderboardPage = {
 	nextCursor: string | null;
 };
 
-type FriendScope = "following" | "followers" | "suggested";
+type FriendScope = "following" | "followers" | "suggested" | "blocked";
 type Relation = "following" | "follower" | "mutual" | "suggested" | "none";
 
 type SuggestionReason =
@@ -381,6 +383,17 @@ function rowToUser(row: UserRow): BackendUser {
 	return user;
 }
 
+// ── Blocks ────────────────────────────────────────────────────────────────────
+
+/** Everyone this player blocked or was blocked by, as a subquery that takes the player's id twice. */
+const BLOCKED_IDS =
+	"SELECT blocked_id FROM blocks WHERE blocker_id = ? UNION SELECT blocker_id FROM blocks WHERE blocked_id = ?";
+
+async function blockedIds(userId: string, env: Env): Promise<Set<string>> {
+	const rows = await env.DB.prepare(BLOCKED_IDS).bind(userId, userId).all<{ blocked_id: string }>();
+	return new Set(rows.results.map((r) => r.blocked_id));
+}
+
 // ── Handlers ──────────────────────────────────────────────────────────────────
 
 const USER_ID_RE = /^[a-zA-Z0-9_-]{8,128}$/;
@@ -609,6 +622,7 @@ async function handleNearbySightings(userId: string, url: URL, env: Env): Promis
 	const rows = await env.DB.prepare(
 		`SELECT bug_id, lat, lng, at FROM catches
      WHERE lat BETWEEN ? AND ? AND lng BETWEEN ? AND ? AND at >= ? AND user_id != ?
+       AND user_id NOT IN (${BLOCKED_IDS})
      ORDER BY (lat - ?) * (lat - ?) + (lng - ?) * (lng - ?) * ? LIMIT ?`,
 	)
 		.bind(
@@ -617,6 +631,8 @@ async function handleNearbySightings(userId: string, url: URL, env: Env): Promis
 			lng - boxLng,
 			lng + boxLng,
 			Date.now() - SIGHTINGS_MAX_AGE_MS,
+			userId,
+			userId,
 			userId,
 			lat,
 			lat,
@@ -655,6 +671,8 @@ async function handleDeleteAccount(userId: string, env: Env): Promise<Response> 
 	await env.DB.batch([
 		env.DB.prepare("DELETE FROM catches WHERE user_id = ?").bind(userId),
 		env.DB.prepare("DELETE FROM follows WHERE follower_id = ? OR followee_id = ?").bind(userId, userId),
+		env.DB.prepare("DELETE FROM blocks WHERE blocker_id = ? OR blocked_id = ?").bind(userId, userId),
+		env.DB.prepare("DELETE FROM reports WHERE reporter_id = ? OR reported_id = ?").bind(userId, userId),
 		env.DB.prepare("DELETE FROM users WHERE id = ?").bind(userId),
 	]);
 	await dropBoards(env.LEADERBOARD);
@@ -674,9 +692,11 @@ async function handleLeaderboard(userId: string, url: URL, env: Env): Promise<Re
 	let fetchedAt = Date.now();
 
 	if (scope === "global" || scope === "weekly") {
-		const board = await cachedBoard(scope, env);
+		const [board, blocked] = await Promise.all([cachedBoard(scope, env), blockedIds(userId, env)]);
 		fetchedAt = board.fetchedAt;
-		entries = board.entries.map((e) => (e.userId === userId ? { ...e, isSelf: true } : e));
+		entries = board.entries
+			.filter((e) => !blocked.has(e.userId))
+			.map((e) => (e.userId === userId ? { ...e, isSelf: true } : e));
 	} else {
 		// Friends scope — user + everyone they follow. Per caller, so the caller may see themselves while hidden.
 		const rows = await env.DB.prepare(
@@ -795,6 +815,16 @@ async function handleFriends(userId: string, url: URL, env: Env): Promise<Respon
 			.bind(userId, userId)
 			.all<Pick<UserRow, "id" | "display_name" | "avatar_emoji" | "country" | "xp_total"> & { i_follow: 1 | null }>();
 		nodes = rows.results.map((r) => friendNode(r, r.i_follow ? "mutual" : "follower"));
+	} else if (scope === "blocked") {
+		// Only the players the caller blocked: being blocked is not something the app tells anyone.
+		const rows = await env.DB.prepare(
+			`SELECT u.id, u.display_name, u.avatar_emoji, u.country, u.xp_total
+       FROM blocks b JOIN users u ON u.id = b.blocked_id
+       WHERE b.blocker_id = ? ORDER BY b.created_at DESC`,
+		)
+			.bind(userId)
+			.all<Pick<UserRow, "id" | "display_name" | "avatar_emoji" | "country" | "xp_total">>();
+		nodes = rows.results.map((r) => friendNode(r, "none"));
 	} else {
 		// Suggested: visible users not already followed, ranked by popularity (follower count).
 		// Hidden users are never suggested: being findable is what the leaderboard switch controls.
@@ -807,11 +837,12 @@ async function handleFriends(userId: string, url: URL, env: Env): Promise<Respon
        WHERE u.id != ?
          AND u.leaderboard_visible = 1
          AND NOT EXISTS (SELECT 1 FROM follows f WHERE f.follower_id = ? AND f.followee_id = u.id)
+         AND u.id NOT IN (${BLOCKED_IDS})
        GROUP BY u.id
        ORDER BY follower_count DESC, u.xp_total DESC
        LIMIT 50`,
 		)
-			.bind(userId, userId)
+			.bind(userId, userId, userId, userId)
 			.all<Pick<UserRow, "id" | "display_name" | "avatar_emoji" | "country" | "xp_total">>();
 		nodes = rows.results.map((r) => friendNode(r, "suggested"));
 	}
@@ -860,13 +891,18 @@ async function handleFeed(userId: string, url: URL, env: Env): Promise<Response>
 		const visible = new Set(rows.results.map((r) => r.id));
 		page.events = page.events.filter((e) => e.kind !== "catch" || visible.has(e.actor.userId));
 	}
+	const blocked = await blockedIds(userId, env);
+	page.events = page.events.filter((e) => !blocked.has(e.actor.userId));
 	return json(page);
 }
 
 async function handleFollow(callerId: string, targetId: string, env: Env): Promise<Response> {
 	if (callerId === targetId) return json({ error: "cannot follow self" }, 400);
 	// Only real users: following made-up ids would create an inbox (Durable Object) per id.
-	const target = await env.DB.prepare("SELECT 1 AS ok FROM users WHERE id = ?").bind(targetId).first();
+	// A blocked player gets the same answer, so nothing tells them about the block.
+	const target = await env.DB.prepare(`SELECT 1 AS ok FROM users WHERE id = ? AND id NOT IN (${BLOCKED_IDS})`)
+		.bind(targetId, callerId, callerId)
+		.first();
 	if (!target) return json({ error: "not found" }, 404);
 	const now = Date.now();
 
@@ -905,6 +941,47 @@ async function handleFollow(callerId: string, targetId: string, env: Env): Promi
 
 async function handleUnfollow(callerId: string, targetId: string, env: Env): Promise<Response> {
 	await env.DB.prepare("DELETE FROM follows WHERE follower_id = ? AND followee_id = ?").bind(callerId, targetId).run();
+	return noContent();
+}
+
+/** From now on the two don't see each other on any board, list, feed or map, and neither follows the other. */
+async function handleBlock(callerId: string, targetId: string, env: Env): Promise<Response> {
+	if (callerId === targetId) return json({ error: "cannot block self" }, 400);
+	const target = await env.DB.prepare("SELECT 1 AS ok FROM users WHERE id = ?").bind(targetId).first();
+	if (!target) return json({ error: "not found" }, 404);
+	await env.DB.batch([
+		env.DB.prepare(
+			"INSERT INTO blocks (blocker_id, blocked_id, created_at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING",
+		).bind(callerId, targetId, Date.now()),
+		env.DB.prepare(
+			"DELETE FROM follows WHERE (follower_id = ? AND followee_id = ?) OR (follower_id = ? AND followee_id = ?)",
+		).bind(callerId, targetId, targetId, callerId),
+	]);
+	return noContent();
+}
+
+async function handleUnblock(callerId: string, targetId: string, env: Env): Promise<Response> {
+	await env.DB.prepare("DELETE FROM blocks WHERE blocker_id = ? AND blocked_id = ?").bind(callerId, targetId).run();
+	return noContent();
+}
+
+const REPORT_REASONS: readonly unknown[] = ["name", "cheating", "other"];
+
+/** Keep a report for the developer to look at (see docs/modules/backend-adapter.md). */
+async function handleReport(callerId: string, targetId: string, request: Request, env: Env): Promise<Response> {
+	const reason = (await readJson<{ reason: unknown }>(request))?.reason;
+	if (callerId === targetId || !REPORT_REASONS.includes(reason)) return json({ error: "bad_report" }, 400);
+	const target = await env.DB.prepare("SELECT display_name FROM users WHERE id = ?")
+		.bind(targetId)
+		.first<Pick<UserRow, "display_name">>();
+	if (!target) return json({ error: "not found" }, 404);
+	await env.DB.prepare(
+		`INSERT INTO reports (reporter_id, reported_id, reason, reported_name, created_at) VALUES (?, ?, ?, ?, ?)
+     ON CONFLICT DO UPDATE SET reason = excluded.reason, reported_name = excluded.reported_name,
+       created_at = excluded.created_at`,
+	)
+		.bind(callerId, targetId, reason as string, target.display_name, Date.now())
+		.run();
 	return noContent();
 }
 
@@ -1000,6 +1077,14 @@ async function routeRequest(request: Request, env: Env): Promise<Response> {
 	const userId = authResult;
 	if (!(await env.API_LIMITER.limit({ key: userId })).success) return json({ error: "too many requests" }, 429);
 
+	// A banned player can read, and delete what they stored, but nothing of theirs reaches others.
+	if (
+		method === "POST" &&
+		(await env.DB.prepare("SELECT 1 AS ok FROM banned WHERE user_id = ?").bind(userId).first())
+	) {
+		return json({ error: "banned" }, 403);
+	}
+
 	if (method === "GET" && path === "/v1/identity") return handleIdentity(userId, env);
 	if (method === "POST" && path === "/v1/profile") return handleSyncProfile(userId, request, env);
 	if (method === "POST" && path === "/v1/catches") return handlePublishCatch(userId, request, env);
@@ -1021,6 +1106,14 @@ async function routeRequest(request: Request, env: Env): Promise<Response> {
 		if (method === "POST") return handleFollow(userId, targetId, env);
 		if (method === "DELETE") return handleUnfollow(userId, targetId, env);
 	}
+	const blockMatch = /^\/v1\/blocks\/([a-zA-Z0-9_-]{1,128})$/.exec(path);
+	if (blockMatch) {
+		const targetId = blockMatch[1]!;
+		if (method === "POST") return handleBlock(userId, targetId, env);
+		if (method === "DELETE") return handleUnblock(userId, targetId, env);
+	}
+	const reportMatch = /^\/v1\/reports\/([a-zA-Z0-9_-]{1,128})$/.exec(path);
+	if (method === "POST" && reportMatch) return handleReport(userId, reportMatch[1]!, request, env);
 
 	return json({ error: "not found" }, 404);
 }

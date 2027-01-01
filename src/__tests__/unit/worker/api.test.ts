@@ -349,3 +349,81 @@ describe("every answer", () => {
 		vi.restoreAllMocks();
 	});
 });
+
+describe("reporting and blocking", () => {
+	const block = (who: Player, whom: Player) => call("POST", `/v1/blocks/${whom.id}`, who.token);
+	const friends = async (scope: string, who: Player) =>
+		(await call("GET", `/v1/friends?scope=${scope}`, who.token)).body.entries.map(
+			(e: { displayName: string }) => e.displayName,
+		);
+
+	it("two players stop seeing each other everywhere, whoever blocked whom", async () => {
+		const [ann, ben, cat] = [await player("Ann", true), await player("Ben", true), await player("Cat", true)];
+		await call("POST", `/v1/follows/${ben.id}`, ann.token);
+		await call("POST", `/v1/follows/${ann.id}`, ben.token);
+		await catches(ben, { lat: 52.1, lng: 21.1 });
+		expect(await feed(ann)).toHaveLength(2); // Ben followed her and caught something
+
+		expect((await block(ann, ben)).status).toBe(204);
+		expect((await block(ann, ben)).status).toBe(204); // twice is fine
+		expect(await feed(ann)).toEqual([]);
+		for (const [who, other] of [
+			[ann, "Ben"],
+			[ben, "Ann"],
+		] as const) {
+			for (const scope of ["global", "weekly", "friends"]) expect(await names(scope, who)).not.toContain(other);
+			for (const scope of ["following", "followers", "suggested"]) {
+				expect(await friends(scope, who)).not.toContain(other);
+			}
+		}
+		const near = await call("GET", "/v1/sightings/nearby?lat=52&lng=21", ann.token);
+		expect(near.body.sightings).toEqual([]);
+		// Nobody else notices.
+		expect((await names("global", cat)).sort()).toEqual(["Ann", "Ben", "Cat"]);
+		// A blocked player can't follow back in.
+		expect((await call("POST", `/v1/follows/${ann.id}`, ben.token)).status).toBe(404);
+	});
+
+	it("only the one who blocked can undo it, from their own list", async () => {
+		const [ann, ben] = [await player("Ann", true), await player("Ben", true)];
+		await block(ann, ben);
+		expect(await friends("blocked", ann)).toEqual(["Ben"]);
+		expect(await friends("blocked", ben)).toEqual([]);
+		await call("DELETE", `/v1/blocks/${ann.id}`, ben.token);
+		expect(await names("global", ben)).toEqual(["Ben"]);
+		await call("DELETE", `/v1/blocks/${ben.id}`, ann.token);
+		expect((await names("global", ann)).sort()).toEqual(["Ann", "Ben"]);
+	});
+
+	it("keeps one report per pair, with the name as it was", async () => {
+		const [ann, ben] = [await player("Ann", true), await player("Ben", true)];
+		const report = (reason: unknown, whom = ben.id) => call("POST", `/v1/reports/${whom}`, ann.token, { reason });
+		expect((await report("other")).status).toBe(204);
+		expect((await report("name")).status).toBe(204);
+		expect((await report("because")).status).toBe(400);
+		expect((await report("name", "player_Nobody")).status).toBe(404);
+		expect((await report("name", ann.id)).status).toBe(400);
+		const rows = await cf.env.DB.prepare("SELECT reported_id, reason, reported_name FROM reports").all();
+		expect(rows.results).toEqual([{ reported_id: ben.id, reason: "name", reported_name: "Ben" }]);
+	});
+
+	it("a banned player can't write anything, but can still delete their account", async () => {
+		const [ann, ben] = [await player("Ann", true), await player("Ben", true)];
+		await cf.env.DB.prepare("INSERT INTO banned (user_id, at) VALUES (?, 0)").bind(ben.id).run();
+		const profile = { displayName: "Ben", leaderboardVisible: true };
+		expect((await call("POST", "/v1/profile", ben.token, profile)).status).toBe(403);
+		expect((await catches(ben)).status).toBe(403);
+		expect((await call("POST", `/v1/follows/${ann.id}`, ben.token)).status).toBe(403);
+		expect((await call("DELETE", "/v1/account", ben.token)).status).toBe(204);
+	});
+
+	it("deleting an account also deletes its blocks and reports", async () => {
+		const [ann, ben] = [await player("Ann", true), await player("Ben", true)];
+		await block(ann, ben);
+		await call("POST", `/v1/reports/${ben.id}`, ann.token, { reason: "name" });
+		await call("DELETE", "/v1/account", ann.token);
+		for (const table of ["blocks", "reports"]) {
+			expect((await cf.env.DB.prepare(`SELECT * FROM ${table}`).all()).results).toEqual([]);
+		}
+	});
+});
