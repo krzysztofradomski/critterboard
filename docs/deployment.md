@@ -4,6 +4,16 @@
 
 How Critterboard ships to **iOS TestFlight** and **Google Play internal testing** via [EAS](https://docs.expo.dev/eas/) (Expo Application Services). Managed workflow — no `ios/` or `android/` folders are committed; EAS prebuilds in the cloud.
 
+## Many photos, seen again, near you — 2 January 2027
+
+- App version **1.8.0**, iOS build **33**; source commit `ea80855b5938f3a31ccdaf97adaef592c34509fe` on `main`. Many library photos at once, species seen again, "Near you this month", a Bug of the Day in season ([[modules/catches]]), report and block ([[modules/backend-adapter]]), and packs from `packs.critterboard.app`.
+- [EAS build](https://expo.dev/accounts/stronginarm/projects/critterboard/builds/76c1a461-2209-46b1-b7d9-5fc18bcc1892) and [submission](https://expo.dev/accounts/stronginarm/projects/critterboard/submissions/65665f38-10c0-4121-b90a-2f94aeb577c5) finished without errors.
+- **Database** first: `0002_reports_and_blocks.sql` adds three tables and changes none. Users and catches counted the same before and after. Restore point from just before: bookmark `0000673c-00000000-00005153-3141dc37dca1346d094ae7f9b3cabe54` (D1 Time Travel; it expires after 7 or 30 days, depending on the plan).
+- **Worker** next: version `ae6d7b85-ec10-4dab-a53b-f2bc704c0c14`, all traffic. Before it: typecheck and the local smoke test. After it: requests without a login get a 401, and the next scheduled run finished without errors. Reporting and blocking were not tried live, since that needs two accounts. Rollback: `7f8b1dbd-3e90-45b3-b5d9-088e510433a3`, which ignores the new tables.
+- **Website**: version `46718df7-fd9a-4a0c-a871-3393f48522e3`, with the new privacy page. All 42 files changed since 1.7.0 matched the committed ones. Rollback: `385ce2a2-7529-4bef-ba8e-661d5c525804`.
+- Before the build: CI green on this commit, all 1,771 app tests passed. **Not run in the simulator**: the Mac had 12 GB free, and a clean build needs about 11. Home, Dex and the species card were checked in the web preview.
+- Still to do: a phone check. Above all: install a pack (the new download address), add several photos at once, scan a species twice, share a photo, report and block. Build 32 (1.7.0) is the rollback candidate.
+
 ## `nh-3k-v1` TestFlight release — 31 December 2026
 
 - App version **1.7.0**, iOS build **32**; source commit `ac1cc47687ddf0d48fbf499c2e8f5646fbd90c38` on `main`. The `nh-3k-v1` model (3,477 species and groups) for both packs, places in 2.5° squares, a closer look when a scan is unsure, and a clearer text about the match threshold ([[ml-roadmap]]).
@@ -225,8 +235,6 @@ Or add a non-secret `env` block per profile in `eas.json`. Keep real keys out of
 1. The database: `cd worker`, then `npx wrangler d1 execute critterboard --remote --file=migrations/<file>.sql`.
 2. The worker, which reads the new tables.
 3. The app, which calls the new worker.
-
-`0002_reports_and_blocks.sql` and the worker that needs it are **not live yet** (2 January 2027). Both must be before the next app version goes out.
 
 ## Checklist before a store build
 

@@ -27,11 +27,12 @@ New ([[docs/modules/catches]]):
 - [x] "Near you this month" on Home and in the Dex.
 - [x] Bug of the Day is in season and one the model can recognise.
 
-Before the next release:
+Release:
 
-- [ ] Put the server side live: first `0002_reports_and_blocks.sql`, then the worker, then the website (its privacy page now covers packs, reports and blocks).
+- [x] Put the server side live: first `0002_reports_and_blocks.sql`, then the worker, then the website (its privacy page now covers packs, reports and blocks).
+- [x] Version 1.8.0, build 33 to TestFlight ([[docs/deployment]]).
 - [ ] First Android build on EAS. Nothing was compiled for Android yet; the config is only checked by tests.
-- [ ] Phone check: add several photos, scan a species twice, share a photo, follow/report/block, "Near you" with location on.
+- [ ] Phone check of build 33: install a pack, add several photos, scan a species twice, share a photo, follow/report/block, "Near you" with location on.
 - [ ] Privacy page for Android: it names only Apple for place names and the phone's own backup.
 
 Review: a second model read the new features and found five real problems (an old photo blocking today's sighting, a list that doubled after a pack update, no way out when the model fails, the picker opening again on Back, many photos on the web). All fixed, each with a test except the web one. Home, Dex and the species card were checked in the web preview; adding many photos runs only on a phone.
