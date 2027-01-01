@@ -221,6 +221,8 @@ export function Activity() {
 				{(["all", "social", "system", "friends"] as const).map((id) => (
 					<Pressable
 						key={id}
+						accessibilityRole="tab"
+						accessibilityState={{ selected: tab === id }}
 						onPress={() => setTab(id)}
 						style={[
 							styles.tab,
@@ -243,7 +245,7 @@ export function Activity() {
 					</Sticker>
 				)}
 				{filtered.map((r) => (
-					<Pressable key={r.id} onPress={r.onPress} style={styles.row}>
+					<Pressable key={r.id} accessibilityRole="button" onPress={r.onPress} style={styles.row}>
 						<View style={[styles.icon, { backgroundColor: r.color, overflow: "hidden" }]}>
 							<CatchPhoto
 								uri={r.photoUri}

@@ -64,7 +64,7 @@ export function Home() {
 				<IconBtn onPress={() => go("activity")} accessibilityLabel={t("activity.title")}>
 					🔔
 				</IconBtn>
-				<Pressable onPress={() => go("streak")} style={styles.streakPill}>
+				<Pressable accessibilityRole="button" onPress={() => go("streak")} style={styles.streakPill}>
 					<Text style={{ fontSize: 14 }}>🔥</Text>
 					<Text style={styles.streakText}>{t("home.streakPill", { days: streakDays })}</Text>
 				</Pressable>
@@ -134,6 +134,7 @@ export function Home() {
 								return (
 									<Pressable
 										key={id}
+										accessibilityRole="button"
 										onPress={() => {
 											const photoUri = latestPhotoFor(catchLog, id);
 											go("result", photoUri ? { id, photoUri } : { id });
@@ -197,7 +198,12 @@ export function Home() {
 							route: "leaderboard" as const,
 						},
 					].map((s) => (
-						<Pressable key={s.k} onPress={() => go(s.route)} style={[styles.statTile, { backgroundColor: s.c }]}>
+						<Pressable
+							key={s.k}
+							accessibilityRole="button"
+							onPress={() => go(s.route)}
+							style={[styles.statTile, { backgroundColor: s.c }]}
+						>
 							<Text style={styles.statValue}>{s.v}</Text>
 							<Text style={styles.statLabel}>{s.k}</Text>
 						</Pressable>

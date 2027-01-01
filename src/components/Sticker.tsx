@@ -37,6 +37,7 @@ export function Sticker({ children, bg = PB.paper, rotate = 0, style, onPress }:
 
 	return (
 		<Pressable
+			accessibilityRole="button"
 			onPress={() => {
 				haptics.tap();
 				onPress?.();

@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { createElement, type FunctionComponent, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -58,4 +59,28 @@ describe("what a screen reader is told", () => {
 	it("a button is a button, also when it is off", () => {
 		expect(html(Btn, { children: "Go", disabled: true })).toContain('<i role="button" aria-disabled="true">');
 	});
+});
+
+/** Every `<Pressable …>` tag in the app's own source, with where it is. */
+function pressables(): [where: string, tag: string][] {
+	const found: [string, string][] = [];
+	for (const name of readdirSync("src", { recursive: true })) {
+		if (!name.endsWith(".tsx") || name.includes("__tests__")) continue;
+		const source = readFileSync(`src/${name}`, "utf8");
+		for (const { index } of source.matchAll(/<Pressable\b/g)) {
+			let depth = 0;
+			let end = index;
+			for (; source[end] !== ">" || depth > 0 || source[end - 1] === "="; end++) {
+				if (source[end] === "{") depth++;
+				else if (source[end] === "}") depth--;
+			}
+			found.push([`${name}:${source.slice(0, index).split("\n").length}`, source.slice(index, end)]);
+		}
+	}
+	return found;
+}
+
+it("everything that can be pressed says what it is, or lets a screen reader through to what is in it", () => {
+	const silent = pressables().filter(([, tag]) => !/accessibilityRole|accessible=\{false\}/.test(tag));
+	expect(silent.map(([where]) => where)).toEqual([]);
 });

@@ -304,7 +304,7 @@ const Bubble = memo(function Bubble({
 	const isMe = m.who === "me";
 	const segments = useMemo(() => parseBubble(m.t), [m.t]);
 	return (
-		<Pressable onLongPress={() => onDelete(index)} delayLongPress={400}>
+		<Pressable accessibilityRole="text" onLongPress={() => onDelete(index)} delayLongPress={400}>
 			<View
 				style={[
 					styles.bubble,

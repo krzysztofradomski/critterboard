@@ -38,10 +38,11 @@ export function ModalShell({
 
 	return (
 		<Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-			<Pressable onPress={onClose} style={[styles.backdrop, { paddingTop }]}>
+			<Pressable accessible={false} onPress={onClose} style={[styles.backdrop, { paddingTop }]}>
 				<Animated.View style={[styles.card, { maxWidth, opacity, transform: [{ translateY: ty }] }]}>
-					{/* Pressable child intercepts taps so they don't dismiss. */}
-					<Pressable onPress={() => null} style={{ width: "100%" }}>
+					{/* Pressable child intercepts taps so they don't dismiss. Neither is a button: a screen reader
+					    would read the whole dialog as one, and not reach what is in it. */}
+					<Pressable accessible={false} onPress={() => null} style={{ width: "100%" }}>
 						<View>{children}</View>
 					</Pressable>
 				</Animated.View>

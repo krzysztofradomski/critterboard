@@ -62,6 +62,8 @@ const FOCUS_WAIT_MS = 800;
 const TAP_SLOP = 10;
 const TAP_MAX_MS = 300;
 const FOCUS_RING_MS = 1000;
+/** A quick scan still shows the frozen photo this long, so the screen doesn't just jump. */
+const MIN_HOLD_MS = 600;
 /** Bottom of the top bar and height of the shutter row + tab bar (pt). */
 const TOP_BAR_BOTTOM = 96;
 const CONTROLS_HEIGHT = 210;
@@ -271,8 +273,7 @@ export function Scan() {
 	/**
 	 * Run the (mock or native) classifier on a captured/picked photo and
 	 * route to Result / Disambiguate / NoMatch based on the confidence
-	 * spread. Holds the analysing animation for ~2 s so the UX feels
-	 * deliberate even when inference is sub-100 ms.
+	 * spread.
 	 */
 	const classifyAndRoute = (photoUri: string | null, fromCamera: boolean, tap: Point | null = null, taken?: Taken) => {
 		if (photoUri) setLastPhotoUri(photoUri);
@@ -325,7 +326,7 @@ export function Scan() {
 			} catch {
 				candidates = [];
 			}
-			const minHold = 2200 - (Date.now() - startedAt);
+			const minHold = MIN_HOLD_MS - (Date.now() - startedAt);
 			setTimeout(
 				() => {
 					track("scan:complete"); // that a scan finished, never what it found

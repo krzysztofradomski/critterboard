@@ -216,10 +216,15 @@ export function MapScreen() {
 									) : null}
 								</View>
 								<View style={{ gap: 6 }}>
-									<Pressable onPress={() => go("result", { id: selectedPin.bugId })} style={styles.huntPill}>
+									<Pressable
+										accessibilityRole="button"
+										onPress={() => go("result", { id: selectedPin.bugId })}
+										style={styles.huntPill}
+									>
 										<Text style={styles.huntPillText}>{t("map.viewInsect")}</Text>
 									</Pressable>
 									<Pressable
+										accessibilityRole="button"
 										onPress={() => {
 											removeMapPin(selectedPin.at);
 											void clearOnlinePin({ id: selectedPin.bugId, at: selectedPin.at });
@@ -259,7 +264,11 @@ export function MapScreen() {
 									</Text>
 								</View>
 								<View style={{ gap: 6 }}>
-									<Pressable onPress={() => go("result", { id: selectedSighting.bugId })} style={styles.huntPill}>
+									<Pressable
+										accessibilityRole="button"
+										onPress={() => go("result", { id: selectedSighting.bugId })}
+										style={styles.huntPill}
+									>
 										<Text style={styles.huntPillText}>{t("map.viewInsect")}</Text>
 									</Pressable>
 									<Pressable

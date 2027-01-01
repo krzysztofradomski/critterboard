@@ -1,12 +1,17 @@
-// The few Node APIs the tests and the config plugins use (vitest and expo prebuild run on Node).
+// The few Node APIs the tests, tools and config plugins use (they run on Node).
 // ponytail: not @types/node, whose globals would leak into the React Native app's types.
 declare module "node:fs" {
 	export function existsSync(path: string): boolean;
+	export function readdirSync(path: string, options: { recursive: true }): string[];
 	export function readFileSync(path: string): Uint8Array;
 	export function readFileSync(path: string, encoding: "utf8"): string;
 	export function statSync(path: string): { size: number };
 	export function mkdirSync(path: string, options: { recursive: true }): void;
 	export function writeFileSync(path: string, text: string): void;
+}
+
+declare module "node:child_process" {
+	export function execFileSync(file: string, args: string[], options: { stdio: "ignore" | "inherit" }): void;
 }
 
 declare module "node:path" {

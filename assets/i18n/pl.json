@@ -109,7 +109,7 @@
       "addedOn": "Dodany {date} z Twoich zdjęć",
       "showOnMap": "Pokaż na mapie 📍",
       "share": "Wyślij znajomym 📤",
-      "shareText": "Mój nowy okaz w Critterboard: {name} ({latin}) {emoji}",
+      "shareText": "Mój nowy okaz w Critterboard: {name} ({latin}) {emoji}\nhttps://critterboard.app/pl/",
       "about": "O GATUNKU",
       "wikiCredit": "Z Wikipedii · CC BY-SA",
       "sizeTitle": "JAK DUŻY?",

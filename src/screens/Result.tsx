@@ -1,3 +1,4 @@
+import { shareAsync } from "expo-sharing";
 import React from "react";
 import { Alert, Platform, Pressable, ScrollView, Share, StyleSheet, Text, View } from "react-native";
 import { chatOffered } from "@/ai/appleChat";
@@ -84,10 +85,13 @@ export function Result() {
 
 	const share = () => {
 		const message = t("result.shareText", { name: localizedName, latin: bug.latin, emoji: bug.emoji });
-		// iOS shares the photo with the text; Android's share sheet takes text only.
-		void Share.share(
-			Platform.OS === "ios" && shownPhoto ? { message, url: photoFileUri(shownPhoto) } : { message },
-		).catch(() => undefined);
+		const url = shownPhoto ? photoFileUri(shownPhoto) : undefined;
+		// iOS shares the photo with the text. Android's Share takes only text and expo-sharing only a file: the photo wins.
+		const shared =
+			url && Platform.OS === "android"
+				? shareAsync(url, { mimeType: "image/jpeg", dialogTitle: message })
+				: Share.share(url ? { message, url } : { message });
+		void shared.catch(() => undefined);
 	};
 
 	const snarkLine = bug.rarity === "legendary" ? P.lines.legendary(localizedName) : P.lines.common(localizedName);

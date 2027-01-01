@@ -104,7 +104,12 @@ export function Quests() {
 						contentContainerStyle={{ gap: 10, paddingBottom: 6 }}
 					>
 						{badges.map((b) => (
-							<Pressable key={b.id} onPress={() => setOpenBadgeId(b.id)} style={styles.badgeCell}>
+							<Pressable
+								key={b.id}
+								accessibilityRole="button"
+								onPress={() => setOpenBadgeId(b.id)}
+								style={styles.badgeCell}
+							>
 								<View
 									style={[
 										styles.badgeBox,

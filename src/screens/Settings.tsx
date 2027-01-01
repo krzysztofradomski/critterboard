@@ -285,7 +285,7 @@ export function Settings() {
 					{!activeRegion && Object.keys(progress).length === 0 && (
 						<View style={{ paddingHorizontal: 10, paddingTop: 10, gap: 8 }}>
 							<Text style={styles.regionFoot}>{t("settings.packHint")}</Text>
-							<Pressable onPress={() => startDownload(suggested)} style={styles.packCta}>
+							<Pressable accessibilityRole="button" onPress={() => startDownload(suggested)} style={styles.packCta}>
 								<Text style={styles.packCtaText}>
 									{t("settings.packCta", {
 										name: t(`regions.list.${suggested.id}.name`),
@@ -309,6 +309,8 @@ export function Settings() {
 							return (
 								<Pressable
 									key={region.id}
+									accessibilityRole="button"
+									accessibilityState={{ selected: isActive, disabled: !available }}
 									disabled={!available}
 									onPress={() => {
 										if (isDownloading) return;
@@ -459,6 +461,8 @@ export function Settings() {
 							return (
 								<Pressable
 									key={L.id}
+									accessibilityRole="radio"
+									accessibilityState={{ checked: active }}
 									onPress={() => {
 										haptics.select();
 										setLanguage(L.id as LangId);
@@ -519,7 +523,7 @@ export function Settings() {
 								})}
 							</Text>
 						</View>
-						<Pressable onPress={wipeConversationMemory} style={styles.memoryClearBtn}>
+						<Pressable accessibilityRole="button" onPress={wipeConversationMemory} style={styles.memoryClearBtn}>
 							<Text style={styles.memoryClearBtnText}>
 								{confirmMemoryWipe ? t("settings.memoryClearConfirmCta") : t("settings.memoryClearCta")}
 							</Text>

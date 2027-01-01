@@ -32,6 +32,8 @@ export function PersonaPick({ pid, compact }: { pid: PersonaId; compact?: boolea
 
 	return (
 		<Pressable
+			accessibilityRole="radio"
+			accessibilityState={{ checked: active }}
 			onPress={() => {
 				haptics.select();
 				setPersona(pid);

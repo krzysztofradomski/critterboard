@@ -84,8 +84,9 @@ export function Dex() {
 			const mark = isCaught ? trainingMarkFor(b.id) : null;
 			return (
 				<Pressable
+					accessibilityRole="button"
+					disabled={!isCaught}
 					onPress={() => {
-						if (!isCaught) return;
 						const photoUri = latestPhotoFor(catchLog, b.id);
 						go("result", photoUri ? { id: b.id, photoUri } : { id: b.id });
 					}}
@@ -180,6 +181,8 @@ export function Dex() {
 					{FILTER_KEYS.map((c) => (
 						<Pressable
 							key={c}
+							accessibilityRole="button"
+							accessibilityState={{ selected: filter === c }}
 							onPress={() => {
 								haptics.select();
 								setFilter(c);

@@ -106,7 +106,12 @@ export function Help() {
 						const open = openId === id;
 						return (
 							<View key={id} style={{ borderTopColor: PB.cream2, borderTopWidth: i === 0 ? 0 : 1.5 }}>
-								<Pressable onPress={() => setOpenId(open ? null : id)} style={styles.faqRow}>
+								<Pressable
+									accessibilityRole="button"
+									accessibilityState={{ expanded: open }}
+									onPress={() => setOpenId(open ? null : id)}
+									style={styles.faqRow}
+								>
 									<Text style={styles.faqQ}>{t(`help.faq.${id}.q`)}</Text>
 									<View style={[styles.plus, { backgroundColor: open ? PB.yellow : PB.cream }]}>
 										<Text style={[styles.plusText, { transform: [{ rotate: open ? "45deg" : "0deg" }] }]}>+</Text>

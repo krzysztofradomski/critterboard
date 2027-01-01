@@ -78,6 +78,8 @@ export function FriendsPanel() {
 						<Pressable
 							key={u.userId}
 							disabled={blockedList}
+							// A screen reader can't reach a button inside another one: here the only thing to do is "Unblock".
+							accessible={!blockedList}
 							accessibilityRole="button"
 							onPress={() => setOpen(u)}
 							style={[styles.row, { backgroundColor: PB.paper }]}

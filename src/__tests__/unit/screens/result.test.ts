@@ -1,3 +1,4 @@
+import { shareAsync } from "expo-sharing";
 import { createElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -153,6 +154,25 @@ describe("a species opened without a scan", () => {
 		});
 		await press(say("result.showOnMap"));
 		expect(top()).toMatchObject({ name: "map", params: { focus: { lat: 50, lng: 19 } } });
+	});
+
+	it("shares the photo on Android too, where React Native can only share text", async () => {
+		reactNative.Platform.OS = "android";
+		try {
+			await open({ id: "lady" }, [CAUGHT]);
+			await press(say("result.share"));
+			expect(shareAsync).toHaveBeenCalledExactlyOnceWith("file:///mine.jpg", {
+				mimeType: "image/jpeg",
+				dialogTitle: expect.stringContaining(NAME),
+			});
+			expect(reactNative.Share.share).not.toHaveBeenCalled();
+		} finally {
+			reactNative.Platform.OS = "ios";
+		}
+	});
+
+	it.each(["en", "pl", "de", "es"] as const)("the shared text says where the app is (%s)", (language) => {
+		expect(t(language, "result.shareText")).toMatch(/https:\/\/critterboard\.app/);
 	});
 
 	it("named by the player says so, and shows no XP, as it earned none", async () => {

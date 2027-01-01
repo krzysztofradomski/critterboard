@@ -9,7 +9,11 @@ export function QuestCard({ quest, accent, onPress }: { quest: Quest; accent: st
 	const pct = (100 * quest.progress) / quest.total;
 	const claim = useClaimState(quest);
 	return (
-		<Pressable onPress={onPress} style={[styles.card, claim === "claimed" && styles.cardClaimed]}>
+		<Pressable
+			accessibilityRole="button"
+			onPress={onPress}
+			style={[styles.card, claim === "claimed" && styles.cardClaimed]}
+		>
 			<View style={styles.row}>
 				<Text style={styles.label}>{t(`quests.labels.${quest.id}`)}</Text>
 				{claim === "claimable" ? (

@@ -109,7 +109,7 @@
       "addedOn": "Añadido el {date} desde tus fotos",
       "showOnMap": "Ver en el mapa 📍",
       "share": "Enviar a amigos 📤",
-      "shareText": "Mira lo que encontré con Critterboard: {name} ({latin}) {emoji}",
+      "shareText": "Mira lo que encontré con Critterboard: {name} ({latin}) {emoji}\nhttps://critterboard.app/es/",
       "about": "SOBRE LA ESPECIE",
       "wikiCredit": "De Wikipedia · CC BY-SA",
       "sizeTitle": "¿QUÉ TAMAÑO?",

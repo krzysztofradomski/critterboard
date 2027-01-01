@@ -276,7 +276,7 @@ function SampleRow({
 	const b = findBug(sample.id);
 	if (!b) return null;
 	return (
-		<Pressable onPress={onPress} style={styles.sample}>
+		<Pressable accessibilityRole="button" onPress={onPress} style={styles.sample}>
 			<View style={[styles.sampleArt, { backgroundColor: b.color || PB.cream2 }]}>
 				<BugIcon bug={b} size={30} />
 			</View>

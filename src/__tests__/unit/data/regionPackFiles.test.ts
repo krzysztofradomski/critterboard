@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BUGS, type Bug } from "@/data/bugs";
+import { PACK_MANIFEST_URL } from "@/data/regionPacks";
 import { VISION_MODEL } from "@/data/visionModel";
 import { RARITY_COLOR } from "@/tokens/pb";
 import de from "../../../../assets/i18n/de.json";
@@ -151,6 +152,17 @@ describe("the packs of app versions before 1.7", () => {
 	});
 });
 
+const HOST = "https://packs.critterboard.app/";
+
+it("the app downloads nothing from GitHub, which limits how often one address may ask", () => {
+	const urls = [
+		...Object.values(manifest.packs).map((p) => p.url),
+		...[europe, northAmerica].flatMap((p) => [p.modelUrl, p.mapUrl, (p.icons as { url: string }).url]),
+		PACK_MANIFEST_URL,
+	];
+	for (const url of urls) expect(url.startsWith(HOST), url).toBe(true);
+});
+
 describe.each([
 	["packs/eu-ce.json", oldEurope],
 	["packs/na.json", oldNorthAmerica],
@@ -159,7 +171,7 @@ describe.each([
 ] as const)("%s pinned checksums", (_file, pack) => {
 	// The app discards a download that doesn't match; a stale pin would break every install.
 	// Re-pin with: python3 tools/packs/pin_checksums.py
-	const local = (url: string) => readFileSync(url.replace(/^.*\/critterboard\/main\//, ""));
+	const local = (url: string) => readFileSync(url.replace(HOST, "packs/").replace(/^.*\/critterboard\/main\//, ""));
 	const icons = pack.icons as { url: string; bytes: number; md5: string };
 	it.each([
 		["model", pack.modelUrl, pack.modelBytes, pack.modelMd5],

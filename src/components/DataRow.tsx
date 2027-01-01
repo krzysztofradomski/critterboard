@@ -23,7 +23,12 @@ export function DataRow({ icon, color, title, desc, cta, dark, onPress }: DataRo
 				<Text style={[styles.title, { color: fg }]}>{title}</Text>
 				<Text style={[styles.desc, { color: fg, opacity: dark ? 0.85 : 0.6 }]}>{desc}</Text>
 			</View>
-			<Pressable onPress={onPress} style={[styles.cta, { backgroundColor: dark ? PB.red : PB.yellow }]}>
+			<Pressable
+				accessibilityRole="button"
+				accessibilityLabel={`${title}, ${cta}`}
+				onPress={onPress}
+				style={[styles.cta, { backgroundColor: dark ? PB.red : PB.yellow }]}
+			>
 				<Text style={[styles.ctaText, { color: dark ? PB.cream : PB.ink }]}>{cta}</Text>
 			</Pressable>
 		</View>

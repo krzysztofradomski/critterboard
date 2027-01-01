@@ -173,6 +173,12 @@ describe("needsModelDownload", () => {
 		expect(await needsModelDownload("/docs/", { ...pack, modelUrl: "https://example.com/old.pte" }, pack)).toBe(true);
 	});
 
+	it("skips the download when the same file only moved to another host", async () => {
+		modelOnDisk.exists = true;
+		const moved = { ...pack, modelUrl: "https://example.org/m.pte", modelMd5: "a" };
+		expect(await needsModelDownload("/docs/", { ...pack, modelMd5: "a" }, moved)).toBe(false);
+	});
+
 	it("downloads when the pinned checksum changed (a model replaced at the same URL)", async () => {
 		modelOnDisk.exists = true;
 		expect(await needsModelDownload("/docs/", { ...pack, modelMd5: "a" }, { ...pack, modelMd5: "b" })).toBe(true);

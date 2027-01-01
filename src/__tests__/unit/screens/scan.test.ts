@@ -89,8 +89,8 @@ async function open() {
 	root.onLayout({ nativeEvent: { layout: { width: 400, height: 800 } } });
 }
 const redraw = () => screen.update(createElement(Scan));
-/** Let the scan finish: its animation is held for about two seconds. */
-const finish = () => change(() => vi.advanceTimersByTimeAsync(3_000));
+/** Let the scan finish: a quick one still shows the photo for a moment. */
+const finish = () => change(() => vi.advanceTimersByTimeAsync(700));
 
 type Touch = { pageX: number; pageY: number };
 /** Fingers on the preview; the handlers React Native would call, in its order. */

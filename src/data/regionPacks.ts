@@ -11,7 +11,7 @@ import { downloadMapPack, resolveMapUrl } from "@/map/mapPack";
 export type RegionPack = {
 	id: string;
 	version: number;
-	/** GitHub release asset URL for the .pte model file. */
+	/** URL of the .pte model file. */
 	modelUrl: string;
 	modelVersion: number;
 	/** Pinned size and MD5 of the model (tools/packs/pin_checksums.py); checked after download. */
@@ -35,9 +35,9 @@ export type RegionPack = {
 export type PackManifest = UpdateManifest;
 
 // v2: packs whose model has a "No animal" class and a table of what is likely where. App builds before 1.7 can't
-// read those, and update their packs from packs/manifest.json by themselves, so that one stays as it is.
-const PACK_MANIFEST_URL =
-	"https://raw.githubusercontent.com/krzysztofradomski/critterboard/main/packs/v2/manifest.json";
+// read those, and update their packs from packs/manifest.json on GitHub by themselves, so that one stays as it is.
+// The host is Cloudflare R2, filled from packs/ by `pnpm run packs:upload`.
+export const PACK_MANIFEST_URL = "https://packs.critterboard.app/v2/manifest.json";
 
 const STORAGE_PREFIX = "critterboard:regionpack:";
 
@@ -212,18 +212,18 @@ export async function downloadPackModel(
 }
 
 /**
- * Does an updated pack need its model downloaded again? Only when the model
- * URL or its pinned checksum changed, or the file is missing (a pack update
- * may only add icons or names, and the model is ~24 MB).
+ * Does an updated pack need its model downloaded again? Only when it is another
+ * file, or the file is missing (a pack update may only add icons or names, and
+ * the model is ~24 MB).
  */
 export async function needsModelDownload(
 	documentDirectory: string,
 	previous: RegionPack | null,
 	next: RegionPack,
 ): Promise<boolean> {
-	if (previous?.modelUrl !== next.modelUrl) return true;
-	// Same URL, new file (a model replaced in place). Packs pinned before checksums existed have none to compare.
-	if (previous.modelMd5 !== undefined && previous.modelMd5 !== next.modelMd5) return true;
+	// By checksum: the same file may move to another URL. Packs pinned before checksums existed have only the URL.
+	const same = previous?.modelMd5 ? previous.modelMd5 === next.modelMd5 : previous?.modelUrl === next.modelUrl;
+	if (!same) return true;
 	try {
 		const info = await FileSystem.getInfoAsync(getModelPath(documentDirectory, next.id));
 		return !info.exists;

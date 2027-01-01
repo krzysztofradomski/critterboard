@@ -97,6 +97,7 @@ export function Disambiguate() {
 						return (
 							<Pressable
 								key={c.id}
+								accessibilityRole="button"
 								onPress={() => go("result", { id: c.id, conf: c.conf, ...scan, ...(photoUri ? { photoUri } : {}) })}
 								style={styles.candidate}
 							>

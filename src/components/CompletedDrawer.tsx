@@ -35,7 +35,12 @@ export function CompletedDrawer({
 
 	return (
 		<View style={styles.wrap}>
-			<Pressable onPress={onToggle} style={[styles.header, { backgroundColor: open ? PB.cream2 : PB.paper }]}>
+			<Pressable
+				accessibilityRole="button"
+				accessibilityState={{ expanded: open }}
+				onPress={onToggle}
+				style={[styles.header, { backgroundColor: open ? PB.cream2 : PB.paper }]}
+			>
 				<View style={styles.headerIcon}>
 					<Text style={styles.headerIconText}>✓</Text>
 				</View>

@@ -40,7 +40,7 @@ export function SyncPanel() {
 					) : status.phase === "error" ? (
 						<View style={styles.row}>
 							<Text style={[styles.line, { flex: 1 }]}>{t("settings.sync.failed", { n: failed })}</Text>
-							<Pressable onPress={() => void syncCatches()} style={styles.btn}>
+							<Pressable accessibilityRole="button" onPress={() => void syncCatches()} style={styles.btn}>
 								<Text style={styles.btnText}>{t("settings.sync.retry")}</Text>
 							</Pressable>
 						</View>
@@ -55,6 +55,7 @@ export function SyncPanel() {
 						<View style={styles.row}>
 							<Text style={[styles.line, { flex: 1 }]}>{t("settings.sync.older", { n: older.length })}</Text>
 							<Pressable
+								accessibilityRole="button"
 								onPress={() => {
 									setOnline({ backfill: true });
 									void syncCatches();

@@ -190,6 +190,8 @@ export function Permissions() {
 								</View>
 								<View style={styles.choiceRow}>
 									<Pressable
+										accessibilityRole="button"
+										accessibilityState={{ selected: skipped }}
 										onPress={() => setValue(it.id, "skip")}
 										style={[styles.choiceBtn, { backgroundColor: skipped ? PB.ink : PB.cream }]}
 									>
@@ -198,6 +200,8 @@ export function Permissions() {
 										</Text>
 									</Pressable>
 									<Pressable
+										accessibilityRole="button"
+										accessibilityState={{ selected: allowed }}
 										onPress={() => requestPermission(it.id)}
 										style={[styles.choiceBtn, { backgroundColor: allowed ? PB.green : it.color }]}
 									>
