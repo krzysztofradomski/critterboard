@@ -1,4 +1,5 @@
 import type { Aim as ScanAim } from "@/ai/scanCrops";
+import type { Taken } from "@/lib/roughPosition";
 import type { WiderAnswer } from "@/lib/widerAnswer";
 
 /**
@@ -13,7 +14,14 @@ import type { WiderAnswer } from "@/lib/widerAnswer";
 
 type ScanHint = string;
 
-type UnsureScan = { photoUri?: string; top3?: string[]; top3p?: number[]; aim?: ScanAim; wider?: WiderAnswer };
+type UnsureScan = {
+	photoUri?: string;
+	top3?: string[];
+	top3p?: number[];
+	aim?: ScanAim;
+	taken?: Taken;
+	wider?: WiderAnswer;
+};
 
 export type RouteParamMap = {
 	onboarding: undefined;
@@ -24,6 +32,7 @@ export type RouteParamMap = {
 	 * top3/top3p: the model's guesses (bug ids) and their scores, offered first by "Name it yourself"
 	 * and sent with a shared training photo; aim: where the scan looked (view coordinates).
 	 * sure: the model was sure of a scan; without it the player picked the species.
+	 * taken: when and where a photo from the library was taken; absent on a photo taken now.
 	 */
 	result: {
 		id: string;
@@ -33,6 +42,7 @@ export type RouteParamMap = {
 		top3?: string[];
 		top3p?: number[];
 		aim?: ScanAim;
+		taken?: Taken;
 	};
 	chat: { topic?: string } | undefined;
 	dex: undefined;

@@ -119,6 +119,21 @@ describe("a scan that isn't sure of the species", () => {
 		expect([dex, catchLog, profile]).toEqual([before.dex, before.catchLog, before.profile]);
 	});
 
+	it("keeps when and where a library photo was taken, whichever way it goes on", async () => {
+		const taken = { at: 5, place: { lat: 40, lng: -3 } };
+		await open("disambiguate", { ...CHOICE, taken });
+		expect(sheet.props).toMatchObject({ taken });
+		await press("40%");
+		expect(top()).toMatchObject({ name: "result", params: { taken } });
+		await unmount();
+		await open("disambiguate", { ...CHOICE, taken });
+		await press(t("en", "disambiguate.noneOfThese"));
+		expect(top()).toMatchObject({ name: "nomatch", params: { taken } });
+		await unmount();
+		await open("nomatch", { ...SCAN, taken });
+		expect(sheet.props).toMatchObject({ taken });
+	});
+
 	it("still knows the group when none of the species is right, but not once one is picked", async () => {
 		await open("disambiguate", { ...CHOICE, wider: FAMILY });
 		await press(t("en", "disambiguate.noneOfThese"));

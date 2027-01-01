@@ -106,6 +106,7 @@
       "readMore": "Read more on Wikipedia ↗",
       "yourCatch": "YOUR CATCH",
       "caughtOn": "Caught {date}",
+      "addedOn": "Added {date} from your photos",
       "showOnMap": "Show on map 📍",
       "share": "Send to friends 📤",
       "shareText": "Look what I found with Critterboard: {name} ({latin}) {emoji}",

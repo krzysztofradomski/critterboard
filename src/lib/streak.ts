@@ -21,7 +21,12 @@ export type CatchEvent = {
 	/** 'manual': the player named this species themselves ("Name it yourself"). Counts for the
 	 * Dex, quests and streak, but is never uploaded and earns no leaderboard XP. */
 	source?: "manual";
+	/** Only on a photo from the library: when it was taken, null when it doesn't say. `at` is when it was added. */
+	takenAt?: number | null;
 };
+
+/** When the bug was seen; null for a library photo without a date. */
+export const seenAt = (e: CatchEvent): number | null => (e.takenAt === undefined ? e.at : e.takenAt);
 
 /** Calendar cell — what the Streak grid renders. */
 export type DayCell = {

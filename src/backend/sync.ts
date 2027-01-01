@@ -71,7 +71,8 @@ export async function publishCatch({ lat, lng, ...catchOnly }: PublishCatchInput
 
 function toInput(c: CatchEvent, { profile, online }: ReturnType<typeof useAppStore.getState>): PublishCatchInput {
 	const base: PublishCatchInput = { bugId: c.id, at: c.at };
-	const shareLocation = profile.locationShareOn && !online.clearLocationsOwed;
+	// A library photo's place stays here: the server would show it with the day it was added.
+	const shareLocation = profile.locationShareOn && !online.clearLocationsOwed && c.takenAt === undefined;
 	if (shareLocation && c.lat !== undefined && c.lng !== undefined) {
 		return { ...base, lat: c.lat, lng: c.lng };
 	}

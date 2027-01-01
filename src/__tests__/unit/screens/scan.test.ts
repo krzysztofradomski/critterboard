@@ -327,7 +327,24 @@ describe("choosing a photo from the gallery", () => {
 			await press(say("scan.fromGallery"));
 			expect(classify.mock.lastCall![1]).toMatchObject({ at });
 			await finish();
+			expect(top().params).toMatchObject({ taken: { at: null, place: at } });
 		}
+	});
+
+	it("passes on when the photo was taken; a photo taken now has no such date", async () => {
+		const exif = { DateTimeOriginal: "2026:07:14 10:00:00" };
+		pick({ canceled: false, assets: [{ uri: "file:///gallery.jpg", width: 1, height: 1, exif }] });
+		await open();
+		await press(say("scan.fromGallery"));
+		await finish();
+		expect(top().params).toMatchObject({ taken: { at: new Date(2026, 6, 14, 10).getTime(), place: null } });
+
+		await screen.unmount();
+		useAppStore.getState().go("scan");
+		await open();
+		await press(say("scan.takePhoto"));
+		await finish();
+		expect(top().params).not.toHaveProperty("taken");
 	});
 
 	it("goes back to the camera when none was chosen", async () => {

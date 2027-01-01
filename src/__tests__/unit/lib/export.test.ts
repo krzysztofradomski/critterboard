@@ -4,7 +4,7 @@ vi.mock("expo-sharing", () => ({}));
 
 import { type Bug, mergeBugs } from "@/data/bugs";
 import { VISION_MODEL_LABEL } from "@/data/visionModel";
-import { buildGbifOccurrenceCsv } from "@/lib/export";
+import { buildAllDataJson, buildGbifOccurrenceCsv, buildSightingsCsv } from "@/lib/export";
 import type { CatchEvent } from "@/lib/streak";
 import europe from "../../../../packs/v2/eu-ce.json";
 
@@ -64,6 +64,23 @@ describe("GBIF export", () => {
 			coordinateUncertaintyInMeters: "",
 			geodeticDatum: "WGS84",
 		});
+	});
+
+	it("gives the day a library photo was taken, or none when it isn't known", () => {
+		const day = Date.UTC(2025, 5, 1, 12);
+		const log = [
+			{ id: "lady", at: 1000, takenAt: day },
+			{ id: "lady", at: 2000, takenAt: null },
+		];
+		expect(rows(log).map((r) => r.eventDate)).toEqual(["2025-06-01T12:00:00.000Z", ""]);
+		const csv = buildSightingsCsv(log, "en").body.trim().split("\n").slice(1);
+		expect(csv.map((l) => l.split(",")[0])).toEqual(["2025-06-01T12:00:00.000Z", ""]);
+		const all = JSON.parse(buildAllDataJson(new Set(["lady"]), log, "en", "Ola", "id").body);
+		expect(all.sightings.map((x: { eventDate: string | null }) => x.eventDate)).toEqual([
+			"2025-06-01T12:00:00.000Z",
+			null,
+		]);
+		expect(all.dex.species.find((x: { id: string }) => x.id === "lady").firstCaughtAt).toBe("2025-06-01T12:00:00.000Z");
 	});
 
 	it("names who identified it: the model, or the player who named it", () => {

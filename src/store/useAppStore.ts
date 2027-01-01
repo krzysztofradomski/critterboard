@@ -159,6 +159,8 @@ type CatchBugOptions = {
 	lng?: number;
 	/** 'manual' for a species the player named themselves (see CatchEvent.source). */
 	source?: "manual";
+	/** When a library photo was taken (see CatchEvent.takenAt). */
+	takenAt?: number | null;
 };
 
 export type ChatMessage = {
@@ -706,6 +708,7 @@ export const useAppStore = create<AppStore>()(
 						event.lng = opts.lng;
 					}
 					if (opts?.source === "manual") event.source = "manual";
+					if (opts?.takenAt !== undefined) event.takenAt = opts.takenAt;
 
 					const nextDex = s.dex.has(id) ? s.dex : new Set(s.dex).add(id);
 					const nextCatchLog = [...s.catchLog, event];

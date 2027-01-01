@@ -22,7 +22,7 @@ export type Backup = {
 	exportedAt: string;
 	dex: string[];
 	/** `id` is the species id, as in the app's catch log. Photos are not included. */
-	catchLog: Array<{ id: string; at: number; lat?: number; lng?: number; source?: "manual" }>;
+	catchLog: Array<Omit<CatchEvent, "photoUri">>;
 	questClaims: QuestClaim[];
 	persona: PersonaId;
 	language: LangId;
@@ -62,6 +62,7 @@ export function buildBackup(src: Source, opts: { includeIdentity: boolean }, now
 			at: c.at,
 			...(c.lat !== undefined && c.lng !== undefined ? { lat: c.lat, lng: c.lng } : {}),
 			...(c.source === "manual" ? { source: "manual" as const } : {}),
+			...(c.takenAt !== undefined ? { takenAt: c.takenAt } : {}),
 		})),
 		questClaims: [...src.questClaims],
 		questProgress: {},
@@ -86,6 +87,8 @@ export function backupFilename(now = Date.now()): string {
 	return `critterboard-backup-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.json`;
 }
 
+/** The last moment a Date can hold: one later throws when it is exported. */
+const MAX_TIME = 8.64e15;
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 const numMap = (v: unknown): Record<string, number> | null => {
 	if (typeof v !== "object" || v === null || Array.isArray(v)) return null;
@@ -134,12 +137,16 @@ export function parseBackup(text: string): Backup | null {
 	const catchLog: Backup["catchLog"] = [];
 	for (const c of r.catchLog as Array<Record<string, unknown>>) {
 		if (typeof c?.id !== "string" || !ID_RE.test(c.id) || !isNum(c.at) || c.at < 0) return null;
+		if (c.at > MAX_TIME) return null;
+		if (c.takenAt !== undefined && c.takenAt !== null && !(isNum(c.takenAt) && Math.abs(c.takenAt) <= MAX_TIME))
+			return null;
 		const hasLoc = isNum(c.lat) && isNum(c.lng) && Math.abs(c.lat) <= 90 && Math.abs(c.lng) <= 180;
 		catchLog.push({
 			id: c.id,
 			at: c.at,
 			...(hasLoc ? { lat: c.lat as number, lng: c.lng as number } : {}),
 			...(c.source === "manual" ? { source: "manual" as const } : {}),
+			...(c.takenAt !== undefined ? { takenAt: c.takenAt } : {}),
 		});
 	}
 	const questClaims = claimsFrom(r);

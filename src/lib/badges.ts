@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import { BADGES, type Badge } from "@/data/badges";
 import { findBug } from "@/data/bugs";
-import { bestStreak, bucketByLocalDay, type CatchEvent } from "@/lib/streak";
+import { bestStreak, bucketByLocalDay, type CatchEvent, seenAt } from "@/lib/streak";
 import { useBugs } from "@/lib/useBugs";
 import { useAppStore } from "@/store/useAppStore";
 
@@ -15,6 +15,12 @@ function countDex(dex: Set<string>, pred: (b: NonNullable<ReturnType<typeof find
 	}
 	return n;
 }
+
+/** The local hour a bug was seen. */
+const hourOf = (e: CatchEvent): number | null => {
+	const at = seenAt(e);
+	return at === null ? null : new Date(at).getHours();
+};
 
 /**
  * Derive badge unlock state from real catch history.
@@ -39,8 +45,8 @@ export function isBadgeUnlocked(id: string, catchLog: CatchEvent[], dex: Set<str
 		case "b3":
 			// Night Owl — a catch between 21:00 and 04:00 local time.
 			return catchLog.some((e) => {
-				const h = new Date(e.at).getHours();
-				return h >= 21 || h < 4;
+				const h = hourOf(e);
+				return h !== null && (h >= 21 || h < 4);
 			});
 
 		case "b4": {
@@ -64,8 +70,8 @@ export function isBadgeUnlocked(id: string, catchLog: CatchEvent[], dex: Set<str
 		case "b7":
 			// Early Bird — a catch between 04:00 and 07:59 local time.
 			return catchLog.some((e) => {
-				const h = new Date(e.at).getHours();
-				return h >= 4 && h < 8;
+				const h = hourOf(e);
+				return h !== null && h >= 4 && h < 8;
 			});
 
 		case "b8":

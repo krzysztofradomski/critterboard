@@ -6,6 +6,7 @@ import type { Bug } from "@/data/bugs";
 import { useT } from "@/i18n/helpers";
 import { haptics } from "@/lib/haptics";
 import { keepPhoto } from "@/lib/photos";
+import type { Taken } from "@/lib/roughPosition";
 import { shareForTraining } from "@/lib/shareTraining";
 import { isOnTop, useAppStore } from "@/store/useAppStore";
 import { PB } from "@/tokens/pb";
@@ -15,6 +16,8 @@ export type AddCatchOpts = {
 	source?: "manual";
 	/** Toast name for a manual catch (the localized species name). */
 	name?: string;
+	/** When and where a photo from the library was taken. Without it the bug is here and now. */
+	taken?: Taken;
 	/** Also share the photo for training ("Help train the model" tick); needs a photo. */
 	share?: { kind: "manual" | "confirmed"; top3?: string[]; top3p?: number[]; aim?: Aim };
 };
@@ -70,12 +73,14 @@ export function addCatch(bug: Bug, photoUri: string | null, opts: AddCatchOpts =
 
 	void (async () => {
 		const at = Date.now();
-		const position = currentPosition();
+		// A library photo belongs where it was taken, not where the phone is now.
+		const position = opts.taken ? null : currentPosition();
 		const keptUri = photoUri ? await keepPhoto(photoUri) : null;
 		useAppStore.getState().catchBug(bug.id, {
 			at,
 			...(keptUri ? { photoUri: keptUri } : {}),
 			...(manual ? { source: "manual" as const } : {}),
+			...(opts.taken ? { takenAt: opts.taken.at, ...opts.taken.place } : {}),
 		});
 		if (opts.share && photoUri) {
 			void shareForTraining({ bugId: bug.id, latin: bug.latin, photoUri: keptUri ?? photoUri, ...opts.share });

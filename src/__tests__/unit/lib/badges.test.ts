@@ -64,6 +64,16 @@ describe("isBadgeUnlocked (U-B-*)", () => {
 		expect(isBadgeUnlocked("b3", [midday], emptyDex)).toBe(false);
 	});
 
+	it("b3 and b7 go by when a library photo was taken, not by when it was added", () => {
+		const night = new Date(2026, 6, 1, 23).getTime();
+		const noon = new Date(2026, 6, 2, 12).getTime();
+		expect(isBadgeUnlocked("b3", [{ id: "lady", at: noon, takenAt: night }], new Set())).toBe(true);
+		expect(isBadgeUnlocked("b3", [{ id: "lady", at: night, takenAt: noon }], new Set())).toBe(false);
+		expect(isBadgeUnlocked("b3", [{ id: "lady", at: night, takenAt: null }], new Set())).toBe(false);
+		const morning = new Date(2026, 6, 2, 5).getTime();
+		expect(isBadgeUnlocked("b7", [{ id: "lady", at: noon, takenAt: morning }], new Set())).toBe(true);
+	});
+
 	it("U-B-03: b4 (Pollinator Pal) requires 10 distinct pollinator species in dex", () => {
 		// Pollinators from data/bugs: hcat, buff, gbee, wasp, lady, rchf, brim, peac, lwhi, swhi, orng, radm, tort, pntl, swal
 		const pollinators = ["hcat", "buff", "gbee", "wasp", "lady", "rchf", "brim", "peac", "lwhi", "swhi"];

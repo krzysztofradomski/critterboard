@@ -30,6 +30,7 @@ export function Disambiguate() {
 		...(params.top3 ? { top3: params.top3 } : {}),
 		...(params.top3p ? { top3p: params.top3p } : {}),
 		...(params.aim ? { aim: params.aim } : {}),
+		...(params.taken ? { taken: params.taken } : {}),
 	};
 	const [nameItOpen, setNameItOpen] = React.useState(false);
 	const candIds = params.candidates ?? [];
@@ -156,6 +157,7 @@ export function Disambiguate() {
 						top3={params.top3 ?? params.candidates}
 						top3p={params.top3p}
 						aim={params.aim}
+						taken={params.taken}
 						onClose={() => setNameItOpen(false)}
 					/>
 				) : null}

@@ -116,6 +116,23 @@ describe("adding a scanned bug to the Dex", () => {
 		expect(publish).not.toHaveBeenCalled();
 	});
 
+	it("a photo from the library keeps its own date and place, and its place is never published", async () => {
+		const taken = { at: NOW - 30 * 86_400_000, place: { lat: 40, lng: -3 } };
+		add({ taken });
+		await vi.advanceTimersByTimeAsync(0);
+		expect(state().catchLog).toEqual([
+			{ id: "lady", at: NOW, photoUri: "file:///cache/a.jpg", takenAt: taken.at, lat: 40, lng: -3 },
+		]);
+		expect(Location.getCurrentPositionAsync).not.toHaveBeenCalled();
+		expect(publish).toHaveBeenCalledExactlyOnceWith("lady", NOW, undefined, undefined);
+	});
+
+	it("a library photo that says nothing gets neither today's date nor the phone's place", async () => {
+		add({ taken: { at: null, place: null } });
+		await vi.advanceTimersByTimeAsync(5000);
+		expect(state().catchLog).toEqual([{ id: "lady", at: NOW, photoUri: "file:///cache/a.jpg", takenAt: null }]);
+	});
+
 	it("goes to the Dex after the toast, unless the player already went elsewhere", async () => {
 		add();
 		await vi.advanceTimersByTimeAsync(900);

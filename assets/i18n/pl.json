@@ -106,6 +106,7 @@
       "readMore": "Więcej na Wikipedii ↗",
       "yourCatch": "TWÓJ OKAZ",
       "caughtOn": "Złapany {date}",
+      "addedOn": "Dodany {date} z Twoich zdjęć",
       "showOnMap": "Pokaż na mapie 📍",
       "share": "Wyślij znajomym 📤",
       "shareText": "Mój nowy okaz w Critterboard: {name} ({latin}) {emoji}",

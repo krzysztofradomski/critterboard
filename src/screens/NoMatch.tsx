@@ -100,6 +100,7 @@ export function NoMatch() {
 					top3={params.top3}
 					top3p={params.top3p}
 					aim={params.aim}
+					taken={params.taken}
 					onClose={() => setNameItOpen(false)}
 				/>
 			) : null}

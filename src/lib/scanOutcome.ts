@@ -1,5 +1,6 @@
 import type { Candidate } from "@/ai";
 import type { Aim } from "@/ai/scanCrops";
+import type { Taken } from "@/lib/roughPosition";
 import { widerAnswer } from "@/lib/widerAnswer";
 import type { RouteParamMap } from "@/navigation/routes";
 
@@ -23,7 +24,7 @@ export type ScanOutcome =
 export function scanOutcome(
 	scores: readonly Candidate[],
 	minConfidence: number,
-	shot: { photoUri: string | null; aim?: Aim },
+	shot: { photoUri: string | null; aim?: Aim; taken?: Taken },
 ): ScanOutcome {
 	// Anything under the user's floor can't be added to the Dex at all.
 	const floor = minConfidence / 100;
@@ -36,6 +37,7 @@ export function scanOutcome(
 		top3p: candidates.map((c) => c.confidence),
 		...(shot.aim ? { aim: shot.aim } : {}),
 		...(shot.photoUri ? { photoUri: shot.photoUri } : {}),
+		...(shot.taken ? { taken: shot.taken } : {}),
 	};
 	if (top && top.confidence >= Math.max(SURE.species, floor)) {
 		return { name: "result", params: { id: top.bugId, conf: Math.round(top.confidence * 100), sure: true, ...extras } };

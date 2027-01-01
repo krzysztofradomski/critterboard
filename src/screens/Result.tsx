@@ -1,7 +1,6 @@
 import React from "react";
 import { Alert, Platform, Pressable, ScrollView, Share, StyleSheet, Text, View } from "react-native";
 import { chatOffered } from "@/ai/appleChat";
-import type { Aim } from "@/ai/scanCrops";
 import { useNearbySightings, useTrainingMarks } from "@/backend/hooks";
 import { Btn } from "@/components/Btn";
 import { BugIcon } from "@/components/BugIcon";
@@ -26,9 +25,10 @@ import { useBugName, useT } from "@/i18n/helpers";
 import { haptics } from "@/lib/haptics";
 import { photoFileUri } from "@/lib/photos";
 import { resultAction } from "@/lib/resultAction";
-import { latestPhotoFor } from "@/lib/streak";
+import { latestPhotoFor, seenAt } from "@/lib/streak";
 import { useAddCatch } from "@/lib/useAddCatch";
 import { useChatAvailability } from "@/lib/useChatAvailability";
+import type { RouteParamMap } from "@/navigation/routes";
 import { usePersona } from "@/personas/hooks";
 import { useAppStore, useCurrentRoute } from "@/store/useAppStore";
 import { useNav } from "@/store/useNav";
@@ -42,9 +42,7 @@ export function Result() {
 	const dex = useAppStore((s) => s.dex);
 	const minConfidence = useAppStore((s) => s.profile.minConfidence);
 	const route = useCurrentRoute();
-	const params = route.params as
-		| { id?: string; photoUri?: string; conf?: number; sure?: boolean; top3?: string[]; top3p?: number[]; aim?: Aim }
-		| undefined;
+	const params = route.params as Partial<RouteParamMap["result"]> | undefined;
 	const id = params?.id ?? "mona";
 	const photoUri = params?.photoUri ?? null;
 	const bug = findBug(id) ?? BUGS[0];
@@ -104,13 +102,12 @@ export function Result() {
 			return;
 		}
 		setAdded(true);
-		addCatch(
-			bug,
-			photoUri,
-			canShare && shareTraining && photoUri
+		addCatch(bug, photoUri, {
+			taken: params?.taken,
+			...(canShare && shareTraining && photoUri
 				? { share: { kind: "confirmed" as const, top3: params?.top3, top3p: params?.top3p, aim: params?.aim } }
-				: {},
-		);
+				: {}),
+		});
 	};
 
 	const titleColor = bug.rarity === "legendary" ? PB.cream : PB.ink;
@@ -136,6 +133,7 @@ export function Result() {
 					top3={params?.top3}
 					top3p={params?.top3p}
 					aim={params?.aim}
+					taken={params?.taken}
 					onClose={() => setNameItOpen(false)}
 				/>
 			)}
@@ -246,9 +244,9 @@ export function Result() {
 				{myCatch && (
 					<Section title={t("result.yourCatch")} color={PB.red}>
 						<Text style={styles.catchDate}>
-							{t("result.caughtOn", {
+							{t(seenAt(myCatch) === null ? "result.addedOn" : "result.caughtOn", {
 								date: new Intl.DateTimeFormat(language, { day: "numeric", month: "long", year: "numeric" }).format(
-									new Date(myCatch.at),
+									new Date(seenAt(myCatch) ?? myCatch.at),
 								),
 							})}
 						</Text>

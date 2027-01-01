@@ -5,7 +5,7 @@ import { allBugs, type Bug, findBug } from "@/data/bugs";
 import { VISION_MODEL_LABEL } from "@/data/visionModel";
 import type { LangId } from "@/i18n";
 import { bugName } from "@/i18n/helpers";
-import type { CatchEvent } from "@/lib/streak";
+import { type CatchEvent, seenAt } from "@/lib/streak";
 
 /**
  * Filename-safe local-day stamp (`YYYY-MM-DD`). The exported file lands
@@ -36,6 +36,22 @@ export type ExportBlob = {
 // JSON export — the dex
 // ──────────────────────────────────────────────────────────────────────────
 
+/** When each species was first seen. */
+function firstSeen(catchLog: ReadonlyArray<CatchEvent>): Map<string, number> {
+	const first = new Map<string, number>();
+	for (const e of catchLog) {
+		const at = seenAt(e);
+		if (at !== null && at < (first.get(e.id) ?? Number.POSITIVE_INFINITY)) first.set(e.id, at);
+	}
+	return first;
+}
+
+/** The day of a sighting, for a file others read: nothing rather than the day a photo was added. */
+const isoSeen = (e: CatchEvent): string | null => {
+	const at = seenAt(e);
+	return at === null ? null : new Date(at).toISOString();
+};
+
 /**
  * Build the dex export JSON. Includes every known species (bundled +
  * installed region packs), flagged
@@ -50,11 +66,7 @@ export function buildDexJson(
 	trainerName: string,
 	now: number = Date.now(),
 ): ExportBlob {
-	const firstAt = new Map<string, number>();
-	for (const e of catchLog) {
-		const prev = firstAt.get(e.id);
-		if (prev === undefined || e.at < prev) firstAt.set(e.id, e.at);
-	}
+	const firstAt = firstSeen(catchLog);
 
 	const bugs = allBugs();
 	const species = bugs.map((b) => ({
@@ -111,7 +123,7 @@ export function buildSightingsCsv(
 	for (const e of sorted) {
 		const bug = findBug(e.id);
 		lines.push(
-			[new Date(e.at).toISOString(), e.id, bugName(lang, e.id), bug?.latin ?? "", bug?.rarity ?? "", bug?.xp ?? 0]
+			[isoSeen(e) ?? "", e.id, bugName(lang, e.id), bug?.latin ?? "", bug?.rarity ?? "", bug?.xp ?? 0]
 				.map(csvField)
 				.join(","),
 		);
@@ -207,7 +219,7 @@ export function buildGbifOccurrenceCsv(
 			[
 				`critterboard:${e.id}:${e.at}`,
 				"HumanObservation",
-				new Date(e.at).toISOString(),
+				isoSeen(e) ?? "",
 				bug?.latin ?? e.id,
 				bugName(lang, e.id),
 				taxon.rank,
@@ -251,11 +263,7 @@ export function buildAllDataJson(
 	deviceUserId: string,
 	now: number = Date.now(),
 ): ExportBlob {
-	const firstAt = new Map<string, number>();
-	for (const e of catchLog) {
-		const prev = firstAt.get(e.id);
-		if (prev === undefined || e.at < prev) firstAt.set(e.id, e.at);
-	}
+	const firstAt = firstSeen(catchLog);
 
 	const payload = {
 		schema: "critterboard.userdata.v1",
@@ -279,7 +287,7 @@ export function buildAllDataJson(
 			.map((e) => {
 				const bug = findBug(e.id);
 				const entry: Record<string, unknown> = {
-					eventDate: new Date(e.at).toISOString(),
+					eventDate: isoSeen(e),
 					speciesId: e.id,
 					scientificName: bug?.latin ?? e.id,
 					vernacularName: bugName(lang, e.id),

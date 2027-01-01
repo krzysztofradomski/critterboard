@@ -105,6 +105,15 @@ describe("planRestore", () => {
 });
 
 describe("backup: self-named catches", () => {
+	it("keeps when a library photo was taken, also when that isn't known", () => {
+		const catchLog = [
+			{ id: "lady", at: 1000, takenAt: 500 },
+			{ id: "hcat", at: 2000, takenAt: null },
+		];
+		const back = parseBackup(JSON.stringify(buildBackup({ ...src, catchLog }, { includeIdentity: false })))!;
+		expect(back.catchLog).toEqual(catchLog);
+	});
+
 	it("keeps source: manual through export and restore, and drops an unknown source", () => {
 		const b = buildBackup(
 			{
@@ -122,6 +131,9 @@ describe("backup: self-named catches", () => {
 			{ id: "hcat", at: 2000 },
 		]);
 		const forged = JSON.parse(JSON.stringify(b));
+		forged.catchLog[0].takenAt = "yesterday";
+		expect(parseBackup(JSON.stringify(forged))).toBeNull();
+		delete forged.catchLog[0].takenAt;
 		forged.catchLog[1].source = "admin";
 		expect(parseBackup(JSON.stringify(forged))!.catchLog[1]).toEqual({ id: "hcat", at: 2000 });
 	});

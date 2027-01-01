@@ -106,6 +106,7 @@
       "readMore": "Mehr auf Wikipedia ↗",
       "yourCatch": "DEIN FANG",
       "caughtOn": "Gefangen am {date}",
+      "addedOn": "Am {date} aus deinen Fotos hinzugefügt",
       "showOnMap": "Auf der Karte 📍",
       "share": "An Freunde senden 📤",
       "shareText": "Schau, was ich mit Critterboard gefunden habe: {name} ({latin}) {emoji}",

@@ -9,7 +9,7 @@ const location = vi.hoisted(() => ({
 }));
 vi.mock("expo-location", () => location);
 
-import { photoPosition, roughPosition } from "@/lib/roughPosition";
+import { photoPosition, photoTaken, roughPosition } from "@/lib/roughPosition";
 
 const warsaw = { coords: { latitude: 52.2, longitude: 21 } };
 beforeEach(() => {
@@ -60,5 +60,29 @@ describe("where a photo was taken", () => {
 		[{ GPSLatitude: 0, GPSLongitude: 0 }],
 	])("is unknown for %j", (exif) => {
 		expect(photoPosition(exif)).toBeNull();
+	});
+});
+
+describe("when a photo was taken", () => {
+	const at = (DateTimeOriginal?: unknown) => photoTaken({ DateTimeOriginal }).at;
+
+	it("is the camera's clock, as the phone would show it", () => {
+		expect(at("2026:07:14 22:05:09")).toBe(new Date(2026, 6, 14, 22, 5, 9).getTime());
+	});
+
+	it.each([
+		["nothing", undefined],
+		["an empty clock", "0000:00:00 00:00:00"],
+		["a clock that was never set", "1980:01:01 00:00:00"],
+		["the future", "2999:01:01 00:00:00"],
+		["a day that doesn't exist", "2026:02:31 10:00:00"],
+		["something else", 20260714],
+	])("is unknown from %s", (_label, value) => {
+		expect(at(value)).toBeNull();
+	});
+
+	it("comes with the place", () => {
+		expect(photoTaken({ GPSLatitude: 50, GPSLongitude: 19 })).toEqual({ at: null, place: { lat: 50, lng: 19 } });
+		expect(photoTaken(null)).toEqual({ at: null, place: null });
 	});
 });

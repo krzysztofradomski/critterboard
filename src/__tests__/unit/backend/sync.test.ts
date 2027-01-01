@@ -113,6 +113,14 @@ describe("syncCatches", () => {
 		expect(sent).toMatchObject({ lat: 50 });
 	});
 
+	it("never sends the place of a library photo: its date isn't the one the server would show", async () => {
+		const catchLog = log(1, 30_000).map((c) => ({ ...c, takenAt: 5 }));
+		setup({ catchLog, online: { since: 1 }, share: true });
+		const spy = vi.spyOn(backend, "publishCatches").mockResolvedValue();
+		await syncCatches();
+		expect(spy.mock.lastCall![0]).toEqual([{ bugId: "bug0", at: 30_000 }]);
+	});
+
 	it("does nothing while Network is off", async () => {
 		setup({ catchLog: log(2, 10_000), online: { since: 1 }, networkOn: false });
 		const spy = vi.spyOn(backend, "publishCatches").mockResolvedValue();

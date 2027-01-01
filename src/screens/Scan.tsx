@@ -38,7 +38,7 @@ import { getModelPath, getPackData } from "@/data/regionPacks";
 import { bugName, useT } from "@/i18n/helpers";
 import { track } from "@/lib/analytics";
 import { haptics } from "@/lib/haptics";
-import { photoPosition, roughPosition } from "@/lib/roughPosition";
+import { photoTaken, roughPosition, type Taken } from "@/lib/roughPosition";
 import { scanOutcome } from "@/lib/scanOutcome";
 import { isScanDoubleTap, type Point, type ScanTap } from "@/lib/scanTap";
 import { usePersona } from "@/personas/hooks";
@@ -47,8 +47,8 @@ import { useNav } from "@/store/useNav";
 import { PB } from "@/tokens/pb";
 
 type Phase = "aim" | "flash" | "analyzing";
-/** `at`: where a photo from the library was taken, null when it doesn't say. */
-type Shot = { uri: string; fromCamera: boolean; at?: Position | null };
+/** `taken`: only on a photo from the library. */
+type Shot = { uri: string; fromCamera: boolean; taken?: Taken };
 
 /** Live guess: shown from this confidence; snaps on its own when the same species stays this sure. */
 const LIVE_SHOW = 0.3;
@@ -274,12 +274,7 @@ export function Scan() {
 	 * spread. Holds the analysing animation for ~2 s so the UX feels
 	 * deliberate even when inference is sub-100 ms.
 	 */
-	const classifyAndRoute = (
-		photoUri: string | null,
-		fromCamera: boolean,
-		tap: Point | null = null,
-		at: Position | null = position.current,
-	) => {
+	const classifyAndRoute = (photoUri: string | null, fromCamera: boolean, tap: Point | null = null, taken?: Taken) => {
 		if (photoUri) setLastPhotoUri(photoUri);
 		const startedAt = Date.now();
 		void (async () => {
@@ -319,7 +314,11 @@ export function Scan() {
 				const crops = photoUri && !isWeb ? await scanCrops(photoUri, aim) : null;
 				try {
 					// Every score, not only the best: a wider answer adds them up (see widerAnswer).
-					candidates = await classifyFn(crops ?? photoUri, { hint, topK: Number.POSITIVE_INFINITY, at });
+					candidates = await classifyFn(crops ?? photoUri, {
+						hint,
+						topK: Number.POSITIVE_INFINITY,
+						at: taken ? taken.place : position.current,
+					});
 				} finally {
 					crops?.release();
 				}
@@ -331,7 +330,7 @@ export function Scan() {
 				() => {
 					track("scan:complete"); // that a scan finished, never what it found
 					if (!isOnTop(route)) return; // the player left Scan meanwhile
-					const next = scanOutcome(candidates, minConfidence, { photoUri, aim: aimRef.current });
+					const next = scanOutcome(candidates, minConfidence, { photoUri, aim: aimRef.current, taken });
 					if (next.name === "result") {
 						haptics.success();
 						go("result", next.params);
@@ -353,7 +352,7 @@ export function Scan() {
 		setShot(next);
 		setTapPoint(tap);
 		setPhase("analyzing");
-		classifyAndRoute(next.uri, next.fromCamera, tap, next.at);
+		classifyAndRoute(next.uri, next.fromCamera, tap, next.taken);
 	};
 
 	const focusAt = (point: Point) =>
@@ -450,7 +449,7 @@ export function Scan() {
 				mediaTypes: ["images"],
 				quality: 0.85,
 				allowsEditing: false,
-				exif: true, // for where it was taken; read here and not kept
+				exif: true, // for when and where it was taken
 			});
 			if (result.canceled || !result.assets?.length) {
 				captureInFlight.current = false;
@@ -459,7 +458,7 @@ export function Scan() {
 			const photoUri = result.assets[0]?.uri ?? null;
 			haptics.tap();
 			if (photoUri && !isWeb) {
-				analyse({ uri: photoUri, fromCamera: false, at: photoPosition(result.assets[0]?.exif) }, null);
+				analyse({ uri: photoUri, fromCamera: false, taken: photoTaken(result.assets[0]?.exif) }, null);
 				return;
 			}
 			setPhase("analyzing");

@@ -7,6 +7,7 @@ import { CatchPhoto } from "@/components/CatchPhoto";
 import { ShareTick, useCanShareTraining } from "@/components/ShareTick";
 import { allBugs, type Bug, findBug } from "@/data/bugs";
 import { bugName, useT } from "@/i18n/helpers";
+import type { Taken } from "@/lib/roughPosition";
 import { shareForTraining } from "@/lib/shareTraining";
 import { searchSpecies } from "@/lib/speciesSearch";
 import { useAddCatch } from "@/lib/useAddCatch";
@@ -26,6 +27,7 @@ export function NameItSheet({
 	top3 = [],
 	top3p,
 	aim,
+	taken,
 	onClose,
 }: {
 	visible: boolean;
@@ -35,6 +37,7 @@ export function NameItSheet({
 	/** The model's scores for `top3`, and where the scan looked: sent with a shared photo. */
 	top3p?: number[];
 	aim?: Aim;
+	taken?: Taken;
 	onClose: () => void;
 }) {
 	const t = useT();
@@ -81,6 +84,7 @@ export function NameItSheet({
 		addCatch(picked, photoUri, {
 			source: "manual",
 			name: nameOf(picked),
+			taken,
 			...(canShare && share
 				? { share: { kind: "manual" as const, top3, ...(top3p ? { top3p } : {}), ...(aim ? { aim } : {}) } }
 				: {}),
