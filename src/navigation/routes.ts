@@ -14,6 +14,9 @@ import type { WiderAnswer } from "@/lib/widerAnswer";
 
 type ScanHint = string;
 
+/** A photo from the library: the copy the picker made, and what the photo says about itself. */
+export type LibraryPhoto = { uri: string; taken: Taken };
+
 type UnsureScan = {
 	photoUri?: string;
 	top3?: string[];
@@ -55,6 +58,8 @@ export type RouteParamMap = {
 	/** wider: the group (genus, family or order) the model is sure of when it isn't of the species. Only shown. */
 	disambiguate: (UnsureScan & { candidates?: string[]; confs?: number[] }) | undefined;
 	nomatch: UnsureScan | undefined;
+	/** Several photos picked at once; the screen deletes the copies when the player leaves. */
+	importPhotos: { photos: LibraryPhoto[] };
 	activity: undefined;
 	region: { id: string };
 	streak: undefined;

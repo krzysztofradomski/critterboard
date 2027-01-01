@@ -90,7 +90,7 @@
       "modelMissingCta": "Abrir el paquete",
       "webOnlyTitle": "El escaneo funciona en la app del teléfono",
       "webOnlyBody": "Identificar bichos necesita la cámara del teléfono y el modelo en el dispositivo. Abre Critterboard en iPhone o Android para escanear; el resto de la vista web funciona como siempre.",
-      "fromGallery": "Elegir una foto de la galería"
+      "fromGallery": "Elegir fotos de la galería"
     },
     "result": {
       "headTitle": "¡IDENTIFICADO!",
@@ -127,6 +127,17 @@
       "nearby": "👀 Visto {n}× cerca de ti en el último año",
       "openPhoto": "Abrir la foto a pantalla completa",
       "closePhoto": "Cerrar la foto"
+    },
+    "importPhotos": {
+      "title": "Tus fotos",
+      "note": "Solo se añaden las fotos marcadas. Revisa las de menos del {sure}%.",
+      "progress": "Mirando la foto {n} de {total}…",
+      "none": "Ningún bicho reconocido",
+      "new": "✨ Nuevo en tu Dex",
+      "again": "👀 Visto otra vez",
+      "same": "Ya está en tu Dex",
+      "add": "Añadir {n} al Dex 📔",
+      "added": "Añadidas: {n} · Especies nuevas: {new}"
     },
     "facts": {
       "habitat": "Hábitat",

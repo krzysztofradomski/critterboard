@@ -90,7 +90,7 @@
       "modelMissingCta": "Paket öffnen",
       "webOnlyTitle": "Scannen geht in der Handy-App",
       "webOnlyBody": "Zum Bestimmen braucht es die Kamera des Telefons und das Modell auf dem Gerät. Öffne Critterboard auf dem iPhone oder unter Android, um zu scannen; der Rest der Web-Vorschau funktioniert wie gewohnt.",
-      "fromGallery": "Foto aus der Galerie wählen"
+      "fromGallery": "Fotos aus der Galerie wählen"
     },
     "result": {
       "headTitle": "IDENTIFIZIERT!",
@@ -127,6 +127,17 @@
       "nearby": "👀 {n}× in deiner Nähe gesehen (letztes Jahr)",
       "openPhoto": "Foto im Vollbild öffnen",
       "closePhoto": "Foto schließen"
+    },
+    "importPhotos": {
+      "title": "Deine Fotos",
+      "note": "Nur angehakte Fotos werden hinzugefügt. Prüfe die unter {sure}%.",
+      "progress": "Foto {n} von {total} wird geprüft…",
+      "none": "Kein Insekt erkannt",
+      "new": "✨ Neu im Dex",
+      "again": "👀 Wieder gesehen",
+      "same": "Schon in deinem Dex",
+      "add": "{n} zum Dex hinzufügen 📔",
+      "added": "Hinzugefügt: {n} · Neue Arten: {new}"
     },
     "facts": {
       "habitat": "Lebensraum",

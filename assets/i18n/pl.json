@@ -90,7 +90,7 @@
       "modelMissingCta": "Otwórz paczkę",
       "webOnlyTitle": "Skanowanie działa w aplikacji na telefon",
       "webOnlyBody": "Rozpoznawanie owadów potrzebuje aparatu telefonu i modelu w urządzeniu. Aby skanować, otwórz Critterboard na iPhonie lub Androidzie; reszta podglądu w przeglądarce działa normalnie.",
-      "fromGallery": "Wybierz zdjęcie z galerii"
+      "fromGallery": "Wybierz zdjęcia z galerii"
     },
     "result": {
       "headTitle": "ROZPOZNANO!",
@@ -127,6 +127,17 @@
       "nearby": "👀 Widziany {n}× w pobliżu w ostatnim roku",
       "openPhoto": "Otwórz zdjęcie na pełnym ekranie",
       "closePhoto": "Zamknij zdjęcie"
+    },
+    "importPhotos": {
+      "title": "Twoje zdjęcia",
+      "note": "Dodane zostaną tylko zaznaczone zdjęcia. Sprawdź te poniżej {sure}%.",
+      "progress": "Sprawdzam zdjęcie {n} z {total}…",
+      "none": "Nie rozpoznano owada",
+      "new": "✨ Nowy w Dexie",
+      "again": "👀 Widziany ponownie",
+      "same": "Już w Twoim Dexie",
+      "add": "Dodaj {n} do Dexa 📔",
+      "added": "Dodano: {n} · Nowe gatunki: {new}"
     },
     "facts": {
       "habitat": "Siedlisko",

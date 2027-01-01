@@ -347,6 +347,29 @@ describe("choosing a photo from the gallery", () => {
 		expect(top().params).not.toHaveProperty("taken");
 	});
 
+	it("several at once are looked at on their own screen, with the model free for them", async () => {
+		const exif = { DateTimeOriginal: "2026:07:14 10:00:00" };
+		pick({
+			canceled: false,
+			assets: [
+				{ uri: "file:///a.jpg", width: 1, height: 1, exif },
+				{ uri: "file:///b.jpg", width: 1, height: 1 },
+			],
+		});
+		await open();
+		await press(say("scan.fromGallery"));
+		expect(classify).not.toHaveBeenCalled();
+		expect(top()).toEqual({
+			name: "importPhotos",
+			params: {
+				photos: [
+					{ uri: "file:///a.jpg", taken: { at: new Date(2026, 6, 14, 10).getTime(), place: null } },
+					{ uri: "file:///b.jpg", taken: { at: null, place: null } },
+				],
+			},
+		});
+	});
+
 	it("goes back to the camera when none was chosen", async () => {
 		pick({ canceled: true, assets: null });
 		await open();

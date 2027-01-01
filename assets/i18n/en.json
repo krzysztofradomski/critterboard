@@ -90,7 +90,7 @@
       "modelMissingCta": "Open the pack",
       "webOnlyTitle": "Scanning runs in the phone app",
       "webOnlyBody": "Identifying bugs needs the phone's camera and the on-device model. Open Critterboard on iPhone or Android to scan; the rest of the web preview works as usual.",
-      "fromGallery": "Pick a photo from your gallery"
+      "fromGallery": "Pick photos from your gallery"
     },
     "result": {
       "headTitle": "IDENTIFIED!",
@@ -127,6 +127,17 @@
       "nearby": "👀 Spotted {n}× near you in the last year",
       "openPhoto": "Open photo full screen",
       "closePhoto": "Close photo"
+    },
+    "importPhotos": {
+      "title": "Your photos",
+      "note": "Only ticked photos are added. Check the ones under {sure}%.",
+      "progress": "Looking at photo {n} of {total}…",
+      "none": "No bug recognised",
+      "new": "✨ New in your Dex",
+      "again": "👀 Seen again",
+      "same": "Already in your Dex",
+      "add": "Add {n} to Dex 📔",
+      "added": "Added: {n} · New species: {new}"
     },
     "facts": {
       "habitat": "Habitat",

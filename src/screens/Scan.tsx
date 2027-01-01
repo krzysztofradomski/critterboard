@@ -1,4 +1,3 @@
-import * as FileSystem from "expo-file-system/legacy";
 import * as ImagePicker from "expo-image-picker";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -23,7 +22,7 @@ import {
 	useCameraPermission,
 	usePhotoOutput,
 } from "react-native-vision-camera";
-import { type Candidate, USE_NATIVE_VISION, useExecutorchClassifier, vision } from "@/ai";
+import { type Candidate, USE_NATIVE_VISION, vision } from "@/ai";
 import type { Position } from "@/ai/place";
 import { selectScanClassifier } from "@/ai/scanClassifier";
 import { type Aim, scanCrops } from "@/ai/scanCrops";
@@ -34,13 +33,13 @@ import { IconBtn } from "@/components/IconBtn";
 import { PhotoTipsDialog } from "@/components/PhotoTipsDialog";
 import { Sticker } from "@/components/Sticker";
 import { TabBar } from "@/components/TabBar";
-import { getModelPath, getPackData } from "@/data/regionPacks";
 import { bugName, useT } from "@/i18n/helpers";
 import { track } from "@/lib/analytics";
 import { haptics } from "@/lib/haptics";
 import { photoTaken, roughPosition, type Taken } from "@/lib/roughPosition";
 import { scanOutcome } from "@/lib/scanOutcome";
 import { isScanDoubleTap, type Point, type ScanTap } from "@/lib/scanTap";
+import { useScanModel } from "@/lib/useScanModel";
 import { usePersona } from "@/personas/hooks";
 import { isOnTop, useAppStore, useCurrentRoute } from "@/store/useAppStore";
 import { useNav } from "@/store/useNav";
@@ -64,6 +63,8 @@ const TAP_MAX_MS = 300;
 const FOCUS_RING_MS = 1000;
 /** A quick scan still shows the frozen photo this long, so the screen doesn't just jump. */
 const MIN_HOLD_MS = 600;
+/** Photos picked at once: the picker copies them all before it answers, about a second per ten. */
+const MAX_IMPORT = 30;
 /** Bottom of the top bar and height of the shutter row + tab bar (pt). */
 const TOP_BAR_BOTTOM = 96;
 const CONTROLS_HEIGHT = 210;
@@ -99,20 +100,7 @@ export function Scan() {
 	const hint = (route.params as { hint?: string } | undefined)?.hint ?? "lady";
 
 	const activeRegionId = useAppStore((s) => s.activeRegion);
-	const activeLabelMap = useAppStore((s) => s.activeLabelMap);
-	const modelSource =
-		activeRegionId && FileSystem.documentDirectory ? getModelPath(FileSystem.documentDirectory, activeRegionId) : null;
-
-	// ExecuTorch on-device classifier. Driven by the active region
-	// pack — modelSource is its .pte path on disk, labelMap maps scientific
-	// names to class indices. preventLoad keeps it dormant until both
-	// USE_NATIVE_VISION is on and a pack has been installed.
-	const executorch = useExecutorchClassifier({
-		modelSource,
-		labelMap: activeLabelMap,
-		places: activeRegionId ? getPackData(activeRegionId)?.places : undefined,
-		preventLoad: !USE_NATIVE_VISION || !activeRegionId,
-	});
+	const executorch = useScanModel();
 
 	// Phones identify only with the on-device model. No pack installed → ask
 	// the user to install one; the web preview (no ExecuTorch) uses the mock.
@@ -451,9 +439,16 @@ export function Scan() {
 				quality: 0.85,
 				allowsEditing: false,
 				exif: true, // for when and where it was taken
+				allowsMultipleSelection: true,
+				selectionLimit: MAX_IMPORT,
 			});
 			if (result.canceled || !result.assets?.length) {
 				captureInFlight.current = false;
+				return;
+			}
+			if (result.assets.length > 1) {
+				await live.idle(); // the model runs one input at a time
+				go("importPhotos", { photos: result.assets.map((a) => ({ uri: a.uri, taken: photoTaken(a.exif) })) });
 				return;
 			}
 			const photoUri = result.assets[0]?.uri ?? null;

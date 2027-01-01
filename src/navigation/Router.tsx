@@ -10,6 +10,7 @@ import { Dex } from "@/screens/Dex";
 import { Disambiguate } from "@/screens/Disambiguate";
 import { Help } from "@/screens/Help";
 import { Home } from "@/screens/Home";
+import { ImportPhotos } from "@/screens/ImportPhotos";
 import { LoadFailed } from "@/screens/LoadFailed";
 import { MapScreen } from "@/screens/Map";
 import { MeHub } from "@/screens/MeHub";
@@ -39,6 +40,7 @@ const REGISTRY: Record<RouteName, React.ComponentType> = {
 	settings: Settings,
 	disambiguate: Disambiguate,
 	nomatch: NoMatch,
+	importPhotos: ImportPhotos,
 	activity: Activity,
 	region: RegionDetail,
 	streak: Streak,
