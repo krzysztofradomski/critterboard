@@ -61,7 +61,11 @@
         "rank": "PUESTO"
       },
       "bugOfDayXpAmount": " +{xp} XP ",
-      "recentFinds": "Capturas recientes"
+      "recentFinds": "Capturas recientes",
+      "near": "Este mes cerca de ti",
+      "nearCount": "{caught} de {total} especies probables capturadas. Mira qué buscar →",
+      "photosCta": "Añade fotos que ya tienes",
+      "photosText": "¿Tienes insectos en la galería? Elige hasta 30 a la vez; entran en tu Dex con su fecha y lugar."
     },
     "scan": {
       "galleryFailed": "No se pudieron abrir tus fotos. Inténtalo de nuevo.",
@@ -318,6 +322,7 @@
       "searchPlaceholder": "Buscar por nombre, latín, rareza…",
       "filter": {
         "all": "Todos",
+        "near": "📍 Ahora cerca de ti",
         "common": "Común",
         "uncommon": "Poco común",
         "rare": "Raro",
@@ -327,6 +332,7 @@
       "emptyTitle": "Nada coincide con \"{query}\"",
       "emptyDesc": "Prueba menos letras, un nombre latino o una rareza ({rarities}).",
       "emptyHint": "Truco: añade ? para buscar huecos sin capturar por número (p. ej. ?7)",
+      "nearEmpty": "Este mes hay pocos insectos cerca de ti.",
       "uncaughtName": "???",
       "ribbon": {
         "halfTitle": "A medio camino",

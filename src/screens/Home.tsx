@@ -11,7 +11,8 @@ import { findBug } from "@/data/bugs";
 import { bugName, useBugName, useT } from "@/i18n/helpers";
 import { bugOfDay } from "@/lib/bugOfDay";
 import { formatXp, useLevel, useRank } from "@/lib/level";
-import { latestPhotoFor } from "@/lib/streak";
+import { useSpeciesNear } from "@/lib/nearby";
+import { latestPhotoFor, todayKey } from "@/lib/streak";
 import { useChatAvailability } from "@/lib/useChatAvailability";
 import { useCalendar, useRecentBugIds, useStreakSummary } from "@/lib/useStreak";
 import { usePersona } from "@/personas/hooks";
@@ -21,11 +22,16 @@ import { PB } from "@/tokens/pb";
 
 /** First-letter day labels for the rolling 7-day strip, oldest → today. */
 const WEEK_LETTERS = ["M", "T", "W", "T", "F", "S", "S"];
+/** Fewer species than this around here is a quiet month. */
+const PLENTY = 5;
+/** Up to here a player is starting out. */
+const SMALL_DEX = 10;
 
 export function Home() {
 	const { go } = useNav();
 	const persona = useAppStore((s) => s.persona);
-	const dexSize = useAppStore((s) => s.dex.size);
+	const dex = useAppStore((s) => s.dex);
+	const hasPack = useAppStore((s) => s.activeRegion !== null);
 	const catchLog = useAppStore((s) => s.catchLog);
 	const P = usePersona(persona);
 	const t = useT();
@@ -34,7 +40,10 @@ export function Home() {
 
 	// Today's hero bug — same calendar day → same pick, so a user
 	// closing and reopening the app doesn't see the card flicker.
-	const todayBug = useMemo(() => bugOfDay(), []);
+	const labelMap = useAppStore((s) => s.activeLabelMap);
+	const today = todayKey();
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `today` makes it a new pick after midnight.
+	const todayBug = useMemo(() => bugOfDay(new Date(), labelMap), [today, labelMap]);
 	const todayName = useBugName(todayBug.id);
 	const level = useLevel();
 	const rank = useRank();
@@ -53,6 +62,11 @@ export function Home() {
 	const personaLine = streakAtRisk ? P.streakSass : streakDays >= 1 ? P.lines.streak : P.lines.intro;
 	const personaStickerBg = streakAtRisk ? PB.red : PB.yellow;
 	const personaTextColor = streakAtRisk ? PB.cream : PB.ink;
+
+	// What is likely here this month; with little out (winter), photos from before are what there is to add.
+	const near = useSpeciesNear();
+	const plenty = near !== null && near.length >= PLENTY;
+	const offerPhotos = hasPack && (dex.size < SMALL_DEX || (near !== null && !plenty));
 
 	// Recent finds — last 4 distinct caught bugs, newest first.
 	const recentIds = useRecentBugIds(4);
@@ -124,6 +138,22 @@ export function Home() {
 					</View>
 				</Sticker>
 
+				{plenty && (
+					<Sticker bg={PB.green} rotate={1} style={styles.card} onPress={() => go("dex", { near: true })}>
+						<Text style={[styles.cardTitle, { color: PB.cream }]}>📍 {t("home.near")}</Text>
+						<Text style={[styles.cardText, { color: PB.cream }]}>
+							{t("home.nearCount", { caught: near.filter((b) => dex.has(b.id)).length, total: near.length })}
+						</Text>
+					</Sticker>
+				)}
+
+				{offerPhotos && (
+					<Sticker bg={PB.cream2} rotate={-1} style={styles.card} onPress={() => go("scan", { gallery: true })}>
+						<Text style={styles.cardTitle}>🖼️ {t("home.photosCta")}</Text>
+						<Text style={styles.cardText}>{t("home.photosText")}</Text>
+					</Sticker>
+				)}
+
 				{recentIds.length > 0 && (
 					<View style={styles.recentBlock}>
 						<Text style={styles.recentHeader}>{t("home.recentFinds")}</Text>
@@ -181,7 +211,7 @@ export function Home() {
 					{[
 						{
 							k: t("home.stat.caught"),
-							v: String(dexSize),
+							v: String(dex.size),
 							c: PB.blue,
 							route: "dex" as const,
 						},
@@ -362,6 +392,9 @@ const styles = StyleSheet.create({
 		marginTop: 4,
 		letterSpacing: 0.5,
 	},
+	card: { marginTop: 14, paddingVertical: 12, paddingHorizontal: 14 },
+	cardTitle: { fontSize: 16, fontWeight: "800", color: PB.ink },
+	cardText: { marginTop: 2, fontSize: 13, fontWeight: "600", color: PB.ink },
 	recentBlock: { marginTop: 14 },
 	recentHeader: {
 		fontSize: 11,

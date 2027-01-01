@@ -61,7 +61,11 @@
         "rank": "RANG"
       },
       "bugOfDayXpAmount": " +{xp} XP ",
-      "recentFinds": "Ostatnie zdobycze"
+      "recentFinds": "Ostatnie zdobycze",
+      "near": "W tym miesiącu w okolicy",
+      "nearCount": "Złapane {caught} z {total} prawdopodobnych gatunków. Zobacz, czego szukać →",
+      "photosCta": "Dodaj zdjęcia, które już masz",
+      "photosText": "Masz owady w galerii? Wybierz do 30 zdjęć naraz; trafią do Dexa ze swoją datą i miejscem."
     },
     "scan": {
       "galleryFailed": "Nie udało się otworzyć zdjęć. Spróbuj ponownie.",
@@ -318,6 +322,7 @@
       "searchPlaceholder": "Szukaj po nazwie, łacinie, rzadkości…",
       "filter": {
         "all": "Wszystkie",
+        "near": "📍 Teraz w okolicy",
         "common": "Pospolite",
         "uncommon": "Niezbyt pospolite",
         "rare": "Rzadkie",
@@ -327,6 +332,7 @@
       "emptyTitle": "Nic nie pasuje do \"{query}\"",
       "emptyDesc": "Spróbuj krócej, łacińskiej nazwy lub rzadkości ({rarities}).",
       "emptyHint": "Wskazówka: dodaj ? aby szukać niezłapanych po numerze (np. ?7)",
+      "nearEmpty": "W tym miesiącu w Twojej okolicy jest mało owadów.",
       "uncaughtName": "???",
       "ribbon": {
         "halfTitle": "Półmetek",

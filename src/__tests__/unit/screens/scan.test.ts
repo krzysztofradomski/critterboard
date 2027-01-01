@@ -370,6 +370,18 @@ describe("choosing a photo from the gallery", () => {
 		});
 	});
 
+	it("opens by itself when the player came to add photos, once the model is ready", async () => {
+		pick({ canceled: true, assets: null });
+		phone.model = { isReady: false, error: null, downloadProgress: 0.4 };
+		useAppStore.getState().go("scan", { gallery: true });
+		await open();
+		expect(ImagePicker.launchImageLibraryAsync).not.toHaveBeenCalled();
+		phone.model = { isReady: true, error: null, downloadProgress: 1 };
+		await redraw();
+		await redraw();
+		expect(ImagePicker.launchImageLibraryAsync).toHaveBeenCalledOnce();
+	});
+
 	it("goes back to the camera when none was chosen", async () => {
 		pick({ canceled: true, assets: null });
 		await open();

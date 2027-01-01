@@ -40,6 +40,7 @@ import { photoTaken, roughPosition, type Taken } from "@/lib/roughPosition";
 import { scanOutcome } from "@/lib/scanOutcome";
 import { isScanDoubleTap, type Point, type ScanTap } from "@/lib/scanTap";
 import { useScanModel } from "@/lib/useScanModel";
+import type { RouteParamMap } from "@/navigation/routes";
 import { usePersona } from "@/personas/hooks";
 import { isOnTop, useAppStore, useCurrentRoute } from "@/store/useAppStore";
 import { useNav } from "@/store/useNav";
@@ -97,7 +98,8 @@ export function Scan() {
 	const P = usePersona(persona);
 	const t = useT();
 	const route = useCurrentRoute();
-	const hint = (route.params as { hint?: string } | undefined)?.hint ?? "lady";
+	const params = route.params as RouteParamMap["scan"];
+	const hint = params?.hint ?? "lady";
 
 	const activeRegionId = useAppStore((s) => s.activeRegion);
 	const executorch = useScanModel();
@@ -465,6 +467,15 @@ export function Scan() {
 			showToast({ text: t("scan.galleryFailed"), icon: "⚠️", bg: PB.red });
 		}
 	};
+
+	// Came here to add photos: open the picker once, as soon as the model could name them.
+	const galleryDue = useRef(params?.gallery === true);
+	// biome-ignore lint/correctness/useExhaustiveDependencies: runs when the model becomes ready; the picker function is read fresh then.
+	useEffect(() => {
+		if (!galleryDue.current || !executorch.isReady) return;
+		galleryDue.current = false;
+		void pickFromGallery();
+	}, [executorch.isReady]);
 
 	/**
 	 * Permission states:

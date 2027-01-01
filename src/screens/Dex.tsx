@@ -9,14 +9,16 @@ import type { Bug } from "@/data/bugs";
 import { bugName, useT } from "@/i18n/helpers";
 import { type DexSort, sortDexEntries } from "@/lib/dexSort";
 import { haptics } from "@/lib/haptics";
+import { useSpeciesNear } from "@/lib/nearby";
 import { latestPhotoFor } from "@/lib/streak";
 import { useBugs } from "@/lib/useBugs";
-import { useAppStore } from "@/store/useAppStore";
+import type { RouteParamMap } from "@/navigation/routes";
+import { useAppStore, useCurrentRoute } from "@/store/useAppStore";
 import { useNav } from "@/store/useNav";
 import { PB, RARITY_COLOR } from "@/tokens/pb";
 
 const FILTER_KEYS = ["all", "common", "uncommon", "rare", "epic", "legendary"] as const;
-type FilterKey = (typeof FILTER_KEYS)[number];
+type FilterKey = (typeof FILTER_KEYS)[number] | "near";
 
 export function Dex() {
 	const { go } = useNav();
@@ -24,7 +26,11 @@ export function Dex() {
 	const catchLog = useAppStore((s) => s.catchLog);
 	const language = useAppStore((s) => s.language);
 	const t = useT();
-	const [filter, setFilter] = useState<FilterKey>("all");
+	const route = useCurrentRoute();
+	const near = useSpeciesNear();
+	const [filter, setFilter] = useState<FilterKey>((route.params as RouteParamMap["dex"])?.near ? "near" : "all");
+	const isNear = filter === "near";
+	const filters: FilterKey[] = near || isNear ? ["all", "near", ...FILTER_KEYS.slice(1)] : [...FILTER_KEYS];
 	const [sort, setSort] = useState<DexSort>("date");
 	const [query, setQuery] = useState("");
 	// Bundled + installed pack species (1,000 with the eu-ce pack).
@@ -38,10 +44,15 @@ export function Dex() {
 
 	const filtered = useMemo(() => {
 		const q = query.trim().toLowerCase();
-		return sorted.filter((b) => {
-			if (filter !== "all" && b.rarity !== filter) return false;
+		// Near you: what is still to find, the likeliest first, then what is caught.
+		const here = new Set(near);
+		const list = isNear
+			? [...(near ?? []).filter((b) => !dex.has(b.id)), ...sorted.filter((b) => dex.has(b.id) && here.has(b))]
+			: sorted;
+		return list.filter((b) => {
+			if (!isNear && filter !== "all" && b.rarity !== filter) return false;
 			if (!q) return true;
-			if (dex.has(b.id)) {
+			if (isNear || dex.has(b.id)) {
 				return (
 					bugName(language, b.id).toLowerCase().includes(q) ||
 					b.latin.toLowerCase().includes(q) ||
@@ -56,7 +67,7 @@ export function Dex() {
 			}
 			return false;
 		});
-	}, [sorted, numberOf, filter, query, dex, language, t]);
+	}, [sorted, numberOf, filter, isNear, near, query, dex, language, t]);
 
 	const total = bugs.length;
 	// Only count catches of species that are listed (a removed pack's species
@@ -81,11 +92,13 @@ export function Dex() {
 	const renderCell = useCallback(
 		({ item: b }: { item: Bug }) => {
 			const isCaught = dex.has(b.id);
+			// A list of what to look for has to say what it is.
+			const named = isCaught || isNear;
 			const mark = isCaught ? trainingMarkFor(b.id) : null;
 			return (
 				<Pressable
 					accessibilityRole="button"
-					disabled={!isCaught}
+					disabled={!named}
 					onPress={() => {
 						const photoUri = latestPhotoFor(catchLog, b.id);
 						go("result", photoUri ? { id: b.id, photoUri } : { id: b.id });
@@ -102,7 +115,7 @@ export function Dex() {
 						<Text style={styles.tierText}>{b.tier}</Text>
 					</View>
 					<View style={[styles.cellArt, { backgroundColor: isCaught ? "#fff" : PB.cream2 }]}>
-						<BugIcon bug={b} size={70} silhouette={!isCaught} />
+						<BugIcon bug={b} size={70} silhouette={!named} />
 						{mark ? (
 							<View
 								style={[styles.trainDot, { backgroundColor: mark === "shared" ? PB.green : PB.yellow }]}
@@ -113,13 +126,13 @@ export function Dex() {
 						) : null}
 					</View>
 					<Text style={styles.cellName} numberOfLines={2}>
-						{isCaught ? bugName(language, b.id) : t("dex.uncaughtName")}
+						{named ? bugName(language, b.id) : t("dex.uncaughtName")}
 					</Text>
 					<Text style={styles.cellId}>#{String(numberOf.get(b.id)).padStart(3, "0")}</Text>
 				</Pressable>
 			);
 		},
-		[dex, catchLog, go, language, t, numberOf, trainingMarkFor],
+		[dex, isNear, catchLog, go, language, t, numberOf, trainingMarkFor],
 	);
 
 	const header = (
@@ -178,7 +191,7 @@ export function Dex() {
 					>
 						<Text style={styles.filterText}>↕ {sortLabel}</Text>
 					</Pressable>
-					{FILTER_KEYS.map((c) => (
+					{filters.map((c) => (
 						<Pressable
 							key={c}
 							accessibilityRole="button"
@@ -219,14 +232,20 @@ export function Dex() {
 		</View>
 	);
 
-	const emptyEl = (
-		<View style={styles.empty}>
-			<Text style={{ fontSize: 56 }}>🪰</Text>
-			<Text style={styles.emptyTitle}>{t("dex.emptyTitle", { query })}</Text>
-			<Text style={styles.emptyDesc}>{t("dex.emptyDesc", { rarities })}</Text>
-			<Text style={styles.emptyHint}>{t("dex.emptyHint")}</Text>
-		</View>
-	);
+	const emptyEl =
+		isNear && !query ? (
+			<View style={styles.empty}>
+				<Text style={{ fontSize: 56 }}>🍂</Text>
+				<Text style={styles.emptyTitle}>{t("dex.nearEmpty")}</Text>
+			</View>
+		) : (
+			<View style={styles.empty}>
+				<Text style={{ fontSize: 56 }}>🪰</Text>
+				<Text style={styles.emptyTitle}>{t("dex.emptyTitle", { query })}</Text>
+				<Text style={styles.emptyDesc}>{t("dex.emptyDesc", { rarities })}</Text>
+				<Text style={styles.emptyHint}>{t("dex.emptyHint")}</Text>
+			</View>
+		);
 
 	return (
 		<View style={styles.root}>

@@ -61,7 +61,11 @@
         "rank": "RANG"
       },
       "bugOfDayXpAmount": " +{xp} XP ",
-      "recentFinds": "Zuletzt gefangen"
+      "recentFinds": "Zuletzt gefangen",
+      "near": "Diesen Monat in deiner Nähe",
+      "nearCount": "{caught} von {total} wahrscheinlichen Arten gefangen. Sieh, wonach du suchen kannst →",
+      "photosCta": "Fotos hinzufügen, die du schon hast",
+      "photosText": "Insekten in der Galerie? Wähle bis zu 30 auf einmal; sie kommen mit Datum und Ort in deinen Dex."
     },
     "scan": {
       "galleryFailed": "Fotos konnten nicht geöffnet werden. Versuch es nochmal.",
@@ -318,6 +322,7 @@
       "searchPlaceholder": "Suche nach Name, Latein, Seltenheit…",
       "filter": {
         "all": "Alle",
+        "near": "📍 Jetzt in der Nähe",
         "common": "Häufig",
         "uncommon": "Selten",
         "rare": "Rar",
@@ -327,6 +332,7 @@
       "emptyTitle": "Nichts passt zu \"{query}\"",
       "emptyDesc": "Probiere weniger Buchstaben, einen lateinischen Namen oder eine Seltenheit ({rarities}).",
       "emptyHint": "Tipp: Mit ? voranstellen, um ungefangene Plätze per Nummer zu suchen (z. B. ?7)",
+      "nearEmpty": "In diesem Monat sind in deiner Nähe wenige Insekten unterwegs.",
       "uncaughtName": "???",
       "ribbon": {
         "halfTitle": "Halbzeit",

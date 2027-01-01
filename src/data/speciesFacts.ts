@@ -329,12 +329,15 @@ export function seasonLevels(bug: Bug): number[] | null {
 	return m && /^\d{12}$/.test(m) ? Array.from(m, Number) : null;
 }
 
+/** A month counts as busy from this level. */
+export const PEAK = 5;
+
 /**
  * The busiest stretch: the shortest run of months (wrapping over New Year) that holds every month
- * at 5 or more. Returns [first, last] month indexes, 0 = January.
+ * at PEAK or more. Returns [first, last] month indexes, 0 = January.
  */
 export function peakMonths(levels: number[]): [number, number] | null {
-	const hot = levels.map((v, i) => (v >= 5 ? i : -1)).filter((i) => i >= 0);
+	const hot = levels.map((v, i) => (v >= PEAK ? i : -1)).filter((i) => i >= 0);
 	if (hot.length === 0) return null;
 	let best: [number, number] = [hot[0]!, hot[hot.length - 1]!];
 	let bestLen = 12;

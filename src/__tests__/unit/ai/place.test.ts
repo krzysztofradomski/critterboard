@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { heldBack, placeTable } from "@/ai/place";
+import { heldBack, localTable, placeFactor, placeTable } from "@/ai/place";
 
 const LABELS = { bee: 0, wasp: 1, "No animal": 2 };
 const WARSAW = { lat: 52.2, lng: 21 };
@@ -30,5 +30,20 @@ describe("what is likely at a place", () => {
 	it("leaves the scores of an older pack, which has no table, as they are", () => {
 		const scores = { bee: 0.6, wasp: 0.4 };
 		expect(heldBack(scores, { bee: 0, wasp: 1 }, null)).toBe(scores);
+	});
+});
+
+describe("what lives in a square", () => {
+	it("is known only where enough was seen", () => {
+		expect(localTable(places, WARSAW)).toBe("#}}");
+		expect(localTable(places, { lat: 49.9, lng: 21 })).toBeNull();
+		expect(localTable(places, null)).toBeNull();
+		expect(localTable(undefined, WARSAW)).toBeNull();
+	});
+
+	it("says how likely a class is there, from hardly ever to as often as anywhere", () => {
+		expect(placeFactor("#}", 0)).toBeCloseTo(0.05);
+		expect(placeFactor("#}", 1)).toBe(1);
+		expect(placeFactor("#}", undefined)).toBe(0);
 	});
 });

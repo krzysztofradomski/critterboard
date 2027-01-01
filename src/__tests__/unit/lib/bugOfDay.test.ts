@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BUGS } from "@/data/bugs";
+import { BUGS, type Bug, mergeBugs } from "@/data/bugs";
 import { bugOfDay } from "@/lib/bugOfDay";
 
 describe("bugOfDay (U-BOD-*)", () => {
@@ -53,5 +53,27 @@ describe("bugOfDay (U-BOD-*)", () => {
 
 	it("handles leap year dates without throwing", () => {
 		expect(() => bugOfDay(new Date("2024-02-29T12:00:00"))).not.toThrow();
+	});
+});
+
+describe("the season", () => {
+	const rare = (id: string, m: string): Bug => ({ ...BUGS[0]!, id, latin: id, rarity: "rare", facts: { m } }) as Bug;
+	const summer = Array.from({ length: 10 }, (_, i) => rare(`summer-${i}`, "000016996100"));
+	const winter = rare("winter", "900000000009");
+	const week = (from: string) =>
+		Array.from({ length: 7 }, (_, i) => bugOfDay(new Date(new Date(from).getTime() + i * 86_400_000)).id);
+
+	it("picks a bug that is out now, unless too few are for a week without repeats", () => {
+		mergeBugs([...summer, winter]);
+		expect(week("2026-07-10T12:00").every((id) => id.startsWith("summer"))).toBe(true);
+		expect(new Set(week("2026-01-10T12:00")).size).toBe(7);
+	});
+
+	it("leaves out a species the installed model can't name", () => {
+		mergeBugs(summer);
+		const known = Object.fromEntries(summer.slice(0, 8).map((b, i) => [b.latin, i]));
+		for (let day = 1; day <= 20; day++) {
+			expect(known).toHaveProperty(bugOfDay(new Date(2026, 6, day, 12), known).id);
+		}
 	});
 });

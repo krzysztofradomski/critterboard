@@ -30,7 +30,8 @@ export type RouteParamMap = {
 	onboarding: undefined;
 	permissions: undefined;
 	home: undefined;
-	scan: { hint?: ScanHint } | undefined;
+	/** `gallery`: open the photo picker right away. */
+	scan: { hint?: ScanHint; gallery?: boolean } | undefined;
 	/**
 	 * top3/top3p: the model's guesses (bug ids) and their scores, offered first by "Name it yourself"
 	 * and sent with a shared training photo; aim: where the scan looked (view coordinates).
@@ -48,7 +49,8 @@ export type RouteParamMap = {
 		taken?: Taken;
 	};
 	chat: { topic?: string } | undefined;
-	dex: undefined;
+	/** `near`: open on what is likely here this month. */
+	dex: { near?: boolean } | undefined;
 	/** `focus`: open on this point (e.g. a catch from the species card) instead of framing all pins. */
 	map: { focus?: { lat: number; lng: number } } | undefined;
 	me: { sub?: MeSub; tab?: "global" | "weekly" | "friends" } | undefined;

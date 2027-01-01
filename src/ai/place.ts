@@ -14,12 +14,19 @@ const FACTORS = Array.from({ length: LEVELS + 1 }, (_, k) => 0.05 ** (1 - k / LE
 /** The model's class for a photo without an animal; in the label map of packs since nh-3k-v1. */
 const NO_ANIMAL = "No animal";
 
-/** The table for a position: its square's, or the continent's when the square or the position isn't known. */
-export function placeTable(places: PackPlaces | undefined, at: Position | null | undefined): string | null {
-	if (!places) return null;
+/** The table of the square around a position; null when the position isn't known, or too little was seen there. */
+export function localTable(places: PackPlaces | undefined, at: Position | null | undefined): string | null {
 	const cell = at && Math.floor((at.lat + 90) / STEP) * COLS + (Math.floor((at.lng + 180) / STEP) % COLS);
-	return places.cells[String(cell)] ?? places.default;
+	return places?.cells[String(cell)] ?? null;
 }
+
+/** The table to scan with: the square's, or else the continent's. */
+export const placeTable = (places: PackPlaces | undefined, at: Position | null | undefined): string | null =>
+	localTable(places, at) ?? places?.default ?? null;
+
+/** How likely a class is at the table's place, 0.05 to 1; 0 for one the model doesn't have. */
+export const placeFactor = (table: string, index: number | undefined): number =>
+	index === undefined ? 0 : (FACTORS[table.charCodeAt(index) - FIRST] ?? 0);
 
 /**
  * The scores of one crop, with species that are unlikely there held back. "No animal" is shared out evenly among

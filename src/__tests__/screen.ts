@@ -1,4 +1,12 @@
-import { type FunctionComponent, isValidElement, type ReactNode, useEffect, useRef } from "react";
+import {
+	createElement,
+	Fragment,
+	type FunctionComponent,
+	isValidElement,
+	type ReactNode,
+	useEffect,
+	useRef,
+} from "react";
 import { vi } from "vitest";
 
 import { change } from "./mount";
@@ -53,6 +61,15 @@ export async function press(name: string): Promise<void> {
 	await change(() => target.onPress?.());
 }
 
+type Item = { id: string };
+type ListProps = {
+	data: readonly Item[];
+	keyExtractor: (item: Item) => string;
+	renderItem: (row: { item: Item }) => ReactNode;
+	ListHeaderComponent: ReactNode;
+	ListEmptyComponent: ReactNode;
+};
+
 class Value {
 	interpolate() {
 		return this;
@@ -64,6 +81,11 @@ export const reactNative = {
 	Alert: { alert: vi.fn<(title: string, body: string, buttons: { text: string; onPress?: () => void }[]) => void>() },
 	Animated: { View: part("View"), Value, loop: animation, sequence: animation, timing: animation },
 	AppState: { addEventListener: () => ({ remove: () => undefined }) },
+	FlatList: (props: ListProps) => [
+		createElement(Fragment, { key: "header" }, props.ListHeaderComponent),
+		...props.data.map((item) => createElement(Fragment, { key: props.keyExtractor(item) }, props.renderItem({ item }))),
+		props.data.length === 0 ? createElement(Fragment, { key: "empty" }, props.ListEmptyComponent) : null,
+	],
 	Image: part("Image"),
 	Linking: { openSettings: vi.fn(async () => undefined), openURL: vi.fn(async () => undefined) },
 	PanResponder: { create: (handlers: object) => ({ panHandlers: handlers }) },
@@ -73,6 +95,7 @@ export const reactNative = {
 	Share: { share: vi.fn(async () => undefined) },
 	StyleSheet: { create: (s: unknown) => s, absoluteFill: {} },
 	Text: part("Text"),
+	TextInput: part("TextInput"),
 	useWindowDimensions: () => ({ width: 400, height: 800 }),
 	View: part("View"),
 };
